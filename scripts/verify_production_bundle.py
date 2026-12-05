@@ -13,6 +13,7 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import subprocess
 import sys
@@ -139,6 +140,8 @@ elif mode == "fbx":
     KTIME = 46186158000.0
     raw_models = []
     raw_geometries = []
+    raw_textures = []
+    raw_videos = []
     global_times = {}
     stack_times = {}
     take_times = {}
@@ -157,6 +160,10 @@ elif mode == "fbx":
                     raw_geometries.append({"name": sub.props[1].split(b"\x00")[0].decode(), "subtype": sub.props[2].decode()})
                 elif sub.id == b"Model":
                     raw_models.append({"name": sub.props[1].split(b"\x00")[0].decode(), "subtype": sub.props[2].decode()})
+                elif sub.id == b"Texture":
+                    raw_textures.append(sub.props[1].split(b"\x00")[0].decode())
+                elif sub.id == b"Video":
+                    raw_videos.append(sub.props[1].split(b"\x00")[0].decode())
                 elif sub.id == b"AnimationStack":
                     for p in sub.elems:
                         for pp in p.elems:
@@ -203,11 +210,33 @@ elif mode == "fbx":
             motion_deltas[f"{prev_f}->{cur_f}"] = round(pose_delta(prev_sig, cur_sig), 5)
             prev_f, prev_sig = cur_f, cur_sig
 
+    fbx_mat_audit = []
+    mesh = next((o for o in bpy.data.objects if o.type == "MESH"), None)
+    if mesh:
+        for mat in mesh.data.materials:
+            if mat is None:
+                continue
+            tex_info = []
+            if mat.use_nodes and mat.node_tree:
+                for n in mat.node_tree.nodes:
+                    if n.type == "TEX_IMAGE":
+                        img = n.image
+                        tex_info.append({
+                            "node": n.name,
+                            "image_name": img.name if img else None,
+                            "packed": bool(img and img.packed_file is not None),
+                            "packed_bytes": len(img.packed_file.data) if (img and img.packed_file) else 0,
+                            "size": list(img.size) if img else [0, 0],
+                        })
+            fbx_mat_audit.append({"material": mat.name, "texture_nodes": tex_info})
+
     result.update({
         "fbx_version": fbx_ver,
         "raw_geometries": raw_geometries,
         "raw_mesh_models": [m for m in raw_models if m["subtype"] == "Mesh"],
         "raw_bone_models": [m["name"] for m in raw_models if m["subtype"] == "LimbNode"],
+        "raw_textures": raw_textures,
+        "raw_videos": raw_videos,
         "raw_cube_count": sum(1 for m in raw_models if "cube" in m["name"].lower()),
         "global_settings_time": global_times,
         "animation_stack_time": stack_times,
@@ -220,8 +249,8 @@ elif mode == "fbx":
         "action_frame_range_offset0": act_range,
         "fcurve_count": len(act.fcurves) if act else 0,
         "motion_deltas": motion_deltas,
-        "materials": [m.name for m in bpy.data.materials],
-        "images": [{"name": i.name, "size": list(i.size), "packed": bool(i.packed_file)} for i in bpy.data.images],
+        "materials": fbx_mat_audit,
+        "images": [{"name": i.name, "size": list(i.size), "packed": bool(i.packed_file), "packed_bytes": len(i.packed_file.data) if i.packed_file else 0} for i in bpy.data.images],
     })
 
 out_json.write_text(json.dumps(result, indent=2), encoding="utf-8")
@@ -371,6 +400,17 @@ def verify_bundle(target_dir: Path) -> Dict[str, Any]:
             failures.append(f"FBX AnimationStack.LocalStop too short: {fbx_audit['animation_stack_time']}")
         if any(v <= 1e-4 for v in fbx_audit["motion_deltas"].values()):
             failures.append(f"FBX has frozen motion interval(s): {fbx_audit['motion_deltas']}")
+        fbx_tex_ok = (
+            len(fbx_audit.get("raw_textures", [])) >= 1
+            and len(fbx_audit.get("raw_videos", [])) >= 1
+            and any(
+                tn["image_name"] is not None and tn["size"][0] > 0
+                for m in fbx_audit.get("materials", [])
+                for tn in m.get("texture_nodes", [])
+            )
+        )
+        if not fbx_tex_ok:
+            failures.append("FBX clean Blender import has no embedded image texture linked to material")
     else:
         failures.append("Blender executable not configured/found for .blend and .fbx verification")
 
@@ -378,6 +418,35 @@ def verify_bundle(target_dir: Path) -> Dict[str, Any]:
     report["status"] = "PASSED" if not failures else "FAILED"
     out_report = target_dir / "verification_report.json"
     out_report.write_text(json.dumps(report, indent=2), encoding="utf-8")
+
+    # Emit machine-readable artifact manifest with SHA-256 checksums and sidecar dependencies
+    sidecar_map = {
+        "creature_rigged.gltf": ["creature_diffuse.png"],
+        "creature_mesh.obj": ["creature_material.mtl", "creature_diffuse.png"],
+        "creature_material.mtl": ["creature_diffuse.png"],
+        "creature_rigged.blend": [],  # self-contained (creature_diffuse.png packed inside .blend)
+        "creature_rigged.fbx": [],    # self-contained (creature_diffuse.png embedded inside .fbx)
+        "creature_animation.bvh": [],
+    }
+    manifest_entries = []
+    for p in sorted(target_dir.iterdir()):
+        if not p.is_file() or p.name.startswith("_") or p.name == "artifact_manifest.json":
+            continue
+        sha = hashlib.sha256(p.read_bytes()).hexdigest()
+        manifest_entries.append({
+            "file": p.name,
+            "bytes": p.stat().st_size,
+            "sha256": sha,
+            "sidecar_dependencies": sidecar_map.get(p.name, []),
+            "self_contained": len(sidecar_map.get(p.name, [])) == 0,
+        })
+    manifest = {
+        "directory": target_dir.name,
+        "verification_status": report["status"],
+        "artifact_count": len(manifest_entries),
+        "artifacts": manifest_entries,
+    }
+    (target_dir / "artifact_manifest.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
     return report
 
 

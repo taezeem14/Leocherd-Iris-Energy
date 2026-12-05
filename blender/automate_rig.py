@@ -353,7 +353,20 @@ def ensure_packed_material_texture(mesh_obj, tex_file: Path):
     else:
         tex_node = nodes.new("ShaderNodeTexImage")
         tex_node.image = bpy.data.images.load(str(resolved), check_existing=True)
-        links.new(bsdf.inputs["Base Color"], tex_node.outputs["Color"])
+
+    # IMPORTANT for FBX compatibility:
+    # Blender's glTF importer inserts a Mix node (Image Texture -> Mix -> Base Color) whenever
+    # baseColorFactor != white, but Blender's FBX exporter (PrincipledBSDFWrapper) only exports
+    # and embeds textures linked DIRECTLY to Principled BSDF.Base Color. Remove intermediate Mix
+    # nodes and connect Image Texture directly to Base Color so both .blend and .fbx embed it.
+    base_color_input = bsdf.inputs.get("Base Color")
+    if base_color_input is not None:
+        for link in list(base_color_input.links):
+            from_node = link.from_node
+            links.remove(link)
+            if from_node != tex_node and from_node.type in {"MIX", "MIX_RGB"}:
+                nodes.remove(from_node)
+        links.new(base_color_input, tex_node.outputs["Color"])
 
     # Normalize image name (avoid .001 suffixes) and pack directly into the .blend file
     img = tex_node.image

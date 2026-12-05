@@ -1,36 +1,85 @@
-# Leocherd Iris Energy - Project Status
+# Leocherd Iris Energy — Project Status & Next Testable Milestones
 
-## Executive Summary
-Leocherd Iris Energy is a Python-first, hardware-aware computer vision and 3D rigging platform.
-As of Milestone 1, the foundational architecture, video processing, neural pose estimation, temporal motion processing, morphology plugins, graph skeleton reconstruction, and kinematic regularization subsystems have been successfully engineered, verified, and committed to version control (`ee0754e`).
+**Last Updated:** 2026-12-05
+
+## 1. Honest Current State Summary
+
+We align with the independent technical assessment of the current prototype:
+
+- **Demonstrated & Independently Verified Today:**
+  - 19-bone humanoid skeletal hierarchy (including `LeftShoulder` and `RightShoulder`), 412-frame @ 30 FPS (13.7s) animation baking, and live bone deformation verified through the final keyframe in both `.blend` and `.fbx`.
+  - **Khronos glTF-Validator `2.0.0-dev.3.10`**: `0 errors, 0 warnings, 0 infos, 0 hints` (`outputs/creature_dwarf/gltf_validation_report.json`).
+  - Self-contained `.blend` (packed `512×512` diffuse texture) and self-contained `.fbx` (embedded `512×512` diffuse texture linked directly to `Principled BSDF.Base Color`, 0 stray cubes, synchronized `GlobalSettings.TimeSpanStop`).
+  - Automated multi-format QA CLI (`python main.py verify-exports outputs/creature_dwarf`) emitting `verification_report.json` and `artifact_manifest.json`.
+  - Interactive WebGL inspection viewer (`viewer/index.html`) and 384 passing unit/E2E tests.
+
+- **Not Yet Fully Demonstrated (Gaps to Close in Upcoming Milestones):**
+  - Multi-clip **real-world MP4 → animated rig** accuracy benchmarks measuring motion fidelity against source video under varied movement and occlusion/visibility conditions.
+  - Motion transfer/retargeting onto a **separate finalized studio-style replaceable low-poly character rig** (beyond the procedural skeletal figure/proxy).
+  - Verified **Unreal Engine 5** and **Unity** engine-side round-trip imports (screenshots/logs of hierarchy, animation timing, materials, and deformation inside actual UE5 and Unity projects).
+  - Real-world multi-species **creature rigging validation** (documenting exact supported morphologies vs. concrete failure modes on quadrupeds, avians, and novel creatures).
 
 ---
 
-## Component Audit Matrix
+## 2. Proposed Testable Milestones (M1–M5)
 
-| Subsystem | Module Path | Status | Validation Summary |
+Each milestone is gated by reproducible CLI commands, committed inputs/outputs, and objective pass/fail verification reports.
+
+### Milestone 1 — End-to-End MP4-to-Rig & Motion Fidelity Benchmark
+- **Goal:** Prove repeatable `MP4 → 3D pose → 19-bone rig → glTF/Blend/FBX/BVH` execution on multiple rights-cleared human clips and measure how closely reconstructed motion matches the source video.
+- **Scope:**
+  - Test at least **3 distinct MP4 clips**: (a) frontal/oblique walking (`clean visibility`), (b) dynamic upper/lower-body movement (`arm raises / turns`), and (c) partial occlusion or fast motion (`stress case`).
+  - Add an automated benchmark script (`scripts/benchmark_motion_fidelity.py`) reporting:
+    - 2D reprojection error (normalized pixel RMSE against source video keypoints)
+    - Bone-length invariance drift (%) across all frames
+    - Temporal jitter / angular velocity smoothness and foot-sliding metric
+    - Per-clip Khronos glTF-Validator + Blender `.blend`/`.fbx` verification reports
+- **Exit Criteria:** Exact reproducible command log + committed environment spec + benchmark JSON/Markdown report across all 3 clips with documented failure/degradation thresholds.
+
+### Milestone 2 — Finalized Replaceable Low-Poly Character Rig & Motion Transfer
+- **Goal:** Demonstrate transferring video-derived motion cleanly onto a **separate finalized low-poly studio-style humanoid rig** (e.g., standard Mixamo/UE5-compatible bone naming and clean UV-mapped mesh, replaceable by any compatible character mesh).
+- **Scope:**
+  - Provide a clean, original/CC0 low-poly character mesh & rest-pose armature (`assets/studio_rig/`).
+  - Implement and document retargeting (`video motion JSON → studio rig`) preserving root trajectory, limb angles, and ground contact without mesh collapse or rest-pose offset explosion.
+  - Demonstrate swapping at least **two** distinct low-poly character meshes onto the same retargeted motion track.
+- **Exit Criteria:** Side-by-side rest-pose & animated deformation checks across frames `1..N`, joint-angle preservation error report, and verified `.blend`, `.fbx`, and `.gltf` outputs.
+
+### Milestone 3 — Cross-Engine Round-Trip Verification (Blender, Unreal Engine 5, Unity)
+- **Goal:** Verify that exported `.fbx` / `.gltf` assets import cleanly into **Blender**, **Unity**, and **Unreal Engine 5** with no broken hierarchies, truncated timelines, missing textures, or inverted skinning.
+- **Scope:**
+  - Standardized engine test checklist covering: (1) bone hierarchy & naming, (2) frame rate & full animation playback duration, (3) embedded/sidecar material & texture relinking, and (4) live skinned mesh deformation at early/mid/late keyframes.
+  - Include exact engine import settings (scale, axis conversion, `anim_offset`, texture extraction/relinking) and verification screenshots/logs from each engine.
+- **Exit Criteria:** Signed verification table across all 3 engines + updated `docs/ENGINE_IMPORT_GUIDE.md`.
+
+### Milestone 4 — Creature Workflow Evaluation & Capability Matrix
+- **Goal:** Test the creature image-to-rig and multi-morphology pipeline independently and publish an honest capability & failure-mode report.
+- **Scope:**
+  - Run repeatable test cases across **humanoid/stocky biped**, **quadruped**, **avian**, **serpentine**, and **arbitrary/novel non-humanoid** inputs.
+  - Clearly document: (a) what works reliably today (2D silhouette proportion scaling on bipedal creatures + procedural morphology templates), (b) where it degrades or fails (e.g., side-view occlusion, multi-limb arbitrary creatures without pose-detector training data), and (c) required architecture upgrades for general arbitrary creatures.
+- **Exit Criteria:** Committed `docs/CREATURE_CAPABILITY_MATRIX.md` with reproducible test outputs per category.
+
+### Milestone 5 — Release Candidate State, Artifact Manifest & IP/Licensing Alignment
+- **Goal:** Package the verified milestone outputs with complete provenance and governance readiness.
+- **Scope:**
+  - Machine-readable `artifact_manifest.json` (SHA-256 hashes, file sizes, sidecar requirements) for every deliverable folder.
+  - All test fixtures replaced with original / rights-cleared clips and artwork.
+  - Licensing, copyright, and ownership terms documented in `docs/LICENSING.md` and formally reviewed with all stakeholders (including parent/guardian representation).
+
+---
+
+## 3. Sidecar & Texture Relinking Reference (Current Exports)
+
+| Export Format | Texture Packaging | Sidecar Files Required? | Relinking Notes |
 | :--- | :--- | :--- | :--- |
-| **System Diagnostics** | `scripts/system_diagnostics.py` | Complete | Tested on host hardware (Intel Pentium B950, 8GB RAM, no CUDA, Windows 10). Auto-selects `CPU_LIGHTWEIGHT` profile. |
-| **Installer & Cache** | `scripts/install.py` | Complete | Implements Drive D: cache redirection (`--cache-dir D:\...`) preventing disk exhaustion on partition C:. |
-| **Configuration & Pipeline** | `iris.core.config`, `pipeline` | Complete | Pydantic v2 settings, EventBus, error hierarchy, stage lifecycle manager. |
-| **Video Ingestion** | `iris.video` | Complete | Format validation, magic byte checks, OpenCV metadata probe, memory-bounded streaming extractor with resolution scaling. |
-| **Detection & Tracking** | `iris.vision` | Complete | Bounding box regression, contour motion detector, IoU multi-subject tracker, 2D overlay visualizer. |
-| **Pose Estimation** | `iris.pose` | Complete | Strongly-typed 3D landmarks, confidence filtering, humanoid rig synthesizer, and ONNX BlazePose adapter. |
-| **Model Weights** | `iris.models` | Complete | Downloaded and validated official OpenCV Zoo BlazePose ONNX model (`5.3 MB`) in `data/models/`. Built-in kinematic fallback available. |
-| **Motion Engine** | `iris.motion` | Complete | Time-series trajectory representation, central-difference velocity/acceleration derivatives, One Euro adaptive filtering, spline imputation. |
-| **Morphology Engine** | `iris.morphology` | Complete | Plugin system with Human (19 joints), Biped, Quadruped (mammal/reptile), Serpentine (N-joint), Tentacular, and Custom JSON graphs. |
-| **Rigging & Kinematics** | `iris.rigging` | Complete | Full quaternion rotation algebra (`QuaternionMath`), tree skeleton with recursive bone length enforcement, Linear Blend Skinning (LBS). |
-| **Animation Engine** | `iris.retargeting.animation` | Complete | Animation keyframe generation, root motion tracking, local bone quaternion curves. |
-| **Compute Providers** | `iris.compute` | In Progress | Hybrid Local CPU/GPU + Kaggle Notebook compute abstraction. |
-| **Asset Exporters** | `iris.export` | In Progress | Native glTF 2.0 with skeleton/skin/animation, BVH exporter, Blender automation. |
-| **API & CLI** | `iris.api`, `main.py` | In Progress | FastAPI REST service and CLI tool (`iris inspect-video`, `iris reconstruct`). |
+| **`creature_rigged.blend`** | **Packed inside `.blend`** (`262,496` bytes, `512×512`) | No (self-contained) | Opens directly in Blender 4.2+/4.5+ with `Image Texture → Principled BSDF.Base Color` active. |
+| **`creature_rigged.fbx`** | **Embedded inside `.fbx`** (`path_mode="COPY"`, `embed_textures=True`) | No (self-contained) | Import cleanly via `blender --python blender/import_fbx_clean.py -- outputs/creature_dwarf/creature_rigged.fbx`. In Unity: `Materials → Extract Textures`; in UE5: enable `Import Textures` in FBX Import Options. |
+| **`creature_rigged.gltf`** | External URI (`creature_diffuse.png`) | Yes: `creature_diffuse.png` | Keep `creature_diffuse.png` in the same folder as `creature_rigged.gltf`. |
+| **`creature_mesh.obj`** | External MTL (`creature_material.mtl`) | Yes: `creature_material.mtl` + `creature_diffuse.png` | Keep `.obj`, `.mtl`, and `.png` in the same folder. |
+| **`creature_animation.bvh`** | Motion skeleton only (no mesh/texture) | No | Import into any BVH-compatible DCC/engine. |
 
 ---
 
-## Active Hardware & Resource Profile
-- **Host CPU:** Intel Pentium B950 @ 2.10 GHz (2 physical cores / 2 threads, Sandy Bridge).
-- **Instruction Support:** SSE4.1, SSE4.2 (No AVX/AVX2).
-- **RAM:** 7.9 GB visible (~1.8 GB free).
-- **Host GPU:** Intel HD Graphics (No CUDA).
-- **Primary Execution Engine:** ONNX Runtime 1.31 CPU Execution Provider with multi-threading set to 2 intra-op threads.
-- **Drive Partitioning:** All virtual environments, pip wheel caches, and models isolated to Drive D: (27.4 GB free).
+## 4. Active Development Hardware Profile
+- **Host CPU:** Intel Pentium B950 @ 2.10 GHz (2 cores, SSE4.2, no AVX/CUDA), 8 GB RAM, Windows.
+- **Blender CLI:** Portable Blender 4.2.3 LTS headless (`--background`) for automated `.blend`/`.fbx` baking and verification.
+- **GPU Inference (for heavy neural video pose estimation):** Offloaded to Kaggle GPU notebook (`experiments/kaggle/leocherd_iris_gpu_inference.ipynb`) or local CPU ONNX Runtime fallback.

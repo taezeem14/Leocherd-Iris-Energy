@@ -577,6 +577,17 @@ pytest tests/unit/test_skinning_dqs.py -k test_dqs_volume_preservation -v
 | **9** | **Missing Clavicle / Shoulder Joints in Armature** | [`iris/mesh/creature_rig.py`](iris/mesh/creature_rig.py) | **Cause**: Armature connected `Chest -> LeftArm` directly without intermediate shoulder joints, causing `LeftShoulder` and `RightShoulder` animation tracks to be omitted.<br>**Solution**: Upgraded skeleton to 19 articulated joints and 18 bones with `LeftShoulder` and `RightShoulder` clavicles, fully mapping rotational motion tracks from mocap. |
 | **10** | **Packed `.blend` Image, Power-of-Two Texture & MTL Packaging** | [`iris/export/gltf.py`](iris/export/gltf.py), [`iris/mesh/creature_rig.py`](iris/mesh/creature_rig.py) & [`blender/automate_rig.py`](blender/automate_rig.py) | **Cause**: OBJ lacked `creature_material.mtl`, glTF lacked `TEXCOORD_0`/texture samplers and had NPOT texture dimensions, and `.blend` referenced an unpacked external absolute path.<br>**Solution**: Resized `creature_diffuse.png` to power-of-two `512×512`, packaged `creature_material.mtl`, bound glTF `baseColorTexture` + `TEXCOORD_0`, embedded texture in FBX, and packed `creature_diffuse.png` (262 KB) directly inside `.blend` via `img.pack()` + `pack_all()`. |
 | **11** | **FBX `GlobalSettings.TimeSpanStop` & Clean Blender FBX Import** | [`blender/automate_rig.py`](blender/automate_rig.py) & [`blender/import_fbx_clean.py`](blender/import_fbx_clean.py) | **Cause**: Blender's FBX exporter hardcodes `GlobalSettings.TimeSpanStop = 1.0s`; additionally, importing an FBX into Blender's default startup scene retains Blender's default 2m `Cube` and 1–250 timeline.<br>**Solution**: Synchronized `GlobalSettings.TimeSpanStart`/`TimeSpanStop` (13.733s) in-place with `AnimationStack`/`Takes`, verified 0 Cubes in raw FBX binary AST (`parse_fbx`), and provided `blender/import_fbx_clean.py` for 1-command clean Blender import. |
+| **12** | **FBX Texture Stripped by Intermediate glTF `Mix` Shader Node** | [`blender/automate_rig.py`](blender/automate_rig.py) & [`scripts/verify_production_bundle.py`](scripts/verify_production_bundle.py) | **Cause**: Importing glTF with both `baseColorTexture` and non-white `baseColorFactor` inserts `Image Texture -> Mix -> Principled BSDF.Base Color`. Blender's FBX exporter (`PrincipledBSDFWrapper`) does not traverse `Mix` nodes and silently omits the texture.<br>**Solution**: Link `ShaderNodeTexImage.Color` directly to `Principled BSDF.Base Color` before saving `.blend` and exporting `.fbx`, and enforce an automated FBX embedded-texture assertion (`512×512`, `262,496` bytes packed on clean re-import) plus SHA-256 `artifact_manifest.json`. |
+
+---
+
+## 📋 Governance, Roadmap & Artifact Provenance
+
+- **Milestones & Honest Project State:** [`docs/PROJECT_STATUS.md`](docs/PROJECT_STATUS.md) (Milestones M1–M5, sidecar/texture relinking table)
+- **Licensing, Source & Ownership Status:** [`docs/LICENSING.md`](docs/LICENSING.md) (Apache 2.0 public status, code vs. sample-fixture provenance, third-party dependencies)
+- **Deliverable Checksums & Sidecars:** [`outputs/creature_dwarf/artifact_manifest.json`](outputs/creature_dwarf/artifact_manifest.json)
+- **Khronos glTF-Validator Report:** [`outputs/creature_dwarf/gltf_validation_report.json`](outputs/creature_dwarf/gltf_validation_report.json)
+- **Multi-Format QA Verification Report:** [`outputs/creature_dwarf/verification_report.json`](outputs/creature_dwarf/verification_report.json)
 
 ---
 

@@ -166,6 +166,12 @@
         "RightLeg",
         "RightFoot"
       ],
+      "raw_textures": [
+        "base_color_texture"
+      ],
+      "raw_videos": [
+        "creature_diffuse.png"
+      ],
       "raw_cube_count": 0,
       "global_settings_time": {
         "TimeMode": 6,
@@ -249,9 +255,33 @@
         "390->412": 1.85809
       },
       "materials": [
-        "Cyan_Luminous_Skeletal_Material"
+        {
+          "material": "Cyan_Luminous_Skeletal_Material",
+          "texture_nodes": [
+            {
+              "node": "Image Texture",
+              "image_name": "creature_diffuse.png",
+              "packed": true,
+              "packed_bytes": 262496,
+              "size": [
+                512,
+                512
+              ]
+            }
+          ]
+        }
       ],
-      "images": []
+      "images": [
+        {
+          "name": "creature_diffuse.png",
+          "size": [
+            512,
+            512
+          ],
+          "packed": true,
+          "packed_bytes": 262496
+        }
+      ]
     }
   },
   "failures": []

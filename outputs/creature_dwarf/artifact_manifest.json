@@ -1,0 +1,91 @@
+{
+  "directory": "creature_dwarf",
+  "verification_status": "PASSED",
+  "artifact_count": 11,
+  "artifacts": [
+    {
+      "file": "creature_anim_data.json",
+      "bytes": 1156369,
+      "sha256": "6ebb19898ee95ffdb3aa8889a75ca29dc58e0907ca14a3f1d7ebdaaaa5c86a31",
+      "sidecar_dependencies": [],
+      "self_contained": true
+    },
+    {
+      "file": "creature_animation.bvh",
+      "bytes": 149927,
+      "sha256": "cf35b144c4f910971de24b77e7bab9828c283a1ae6e0f63d4ed34a69c9306549",
+      "sidecar_dependencies": [],
+      "self_contained": true
+    },
+    {
+      "file": "creature_diffuse.png",
+      "bytes": 262496,
+      "sha256": "32a18f86e7a109d9375d55b644202bfcfab72e2cbd50442d6d45d9d2b34a5958",
+      "sidecar_dependencies": [],
+      "self_contained": true
+    },
+    {
+      "file": "creature_material.mtl",
+      "bytes": 208,
+      "sha256": "f186f048230f2c55b777a94e30f8f8fa1ba31d0daa9aadf75495a250a8f2d33d",
+      "sidecar_dependencies": [
+        "creature_diffuse.png"
+      ],
+      "self_contained": false
+    },
+    {
+      "file": "creature_mesh.obj",
+      "bytes": 395217,
+      "sha256": "70b6cfd263785025d9d9b7ca45111d59c8d97777c24589677334b7c9216b6c2b",
+      "sidecar_dependencies": [
+        "creature_material.mtl",
+        "creature_diffuse.png"
+      ],
+      "self_contained": false
+    },
+    {
+      "file": "creature_rig_data.json",
+      "bytes": 14482,
+      "sha256": "94120005dbdda14d81e93fcece3e33f66b7f0617a8f08e789f02ef8d96be4d8a",
+      "sidecar_dependencies": [],
+      "self_contained": true
+    },
+    {
+      "file": "creature_rigged.blend",
+      "bytes": 3665672,
+      "sha256": "08d42f233b0b29592da0e314e7add0aaf8d551223e66910091c46cc83e63e9ba",
+      "sidecar_dependencies": [],
+      "self_contained": true
+    },
+    {
+      "file": "creature_rigged.fbx",
+      "bytes": 1045596,
+      "sha256": "3c8fe3e6d335da9fa12ac7ad68560c7519f25727e59703a67cd268a4f5d51403",
+      "sidecar_dependencies": [],
+      "self_contained": true
+    },
+    {
+      "file": "creature_rigged.gltf",
+      "bytes": 428682,
+      "sha256": "497816789079723504c30da08b5986883d33a7bdaa531031a8cff3ce88e2d830",
+      "sidecar_dependencies": [
+        "creature_diffuse.png"
+      ],
+      "self_contained": false
+    },
+    {
+      "file": "gltf_validation_report.json",
+      "bytes": 1230,
+      "sha256": "a2af2144586193c391f0b4ccf5e687418660d0b97e28cf02a7e085ed8eb90c9a",
+      "sidecar_dependencies": [],
+      "self_contained": true
+    },
+    {
+      "file": "verification_report.json",
+      "bytes": 6758,
+      "sha256": "0e77401a80766f3e745444fb763389b7216d9791979034fe24bcf7e7bfcc34a1",
+      "sidecar_dependencies": [],
+      "self_contained": true
+    }
+  ]
+}
