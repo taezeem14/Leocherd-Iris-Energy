@@ -583,6 +583,8 @@ pytest tests/unit/test_skinning_dqs.py -k test_dqs_volume_preservation -v
 
 ## 📋 Governance, Roadmap & Artifact Provenance
 
+- **Milestone 1 MP4-to-Rig Motion Fidelity Report:** [`docs/MILESTONE1_BENCHMARK_REPORT.md`](docs/MILESTONE1_BENCHMARK_REPORT.md) (`python scripts/benchmark_motion_fidelity.py --fps 15 --output-dir outputs/benchmark_m1`)
+- **Benchmark Input Provenance (CC BY 2.0 / CC BY 4.0):** [`data/benchmarks/PROVENANCE.md`](data/benchmarks/PROVENANCE.md) & [`outputs/benchmark_m1/benchmark_summary.json`](outputs/benchmark_m1/benchmark_summary.json)
 - **Milestones & Honest Project State:** [`docs/PROJECT_STATUS.md`](docs/PROJECT_STATUS.md) (Milestones M1–M5, sidecar/texture relinking table)
 - **Licensing, Source & Ownership Status:** [`docs/LICENSING.md`](docs/LICENSING.md) (Apache 2.0 public status, code vs. sample-fixture provenance, third-party dependencies)
 - **Deliverable Checksums & Sidecars:** [`outputs/creature_dwarf/artifact_manifest.json`](outputs/creature_dwarf/artifact_manifest.json)

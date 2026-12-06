@@ -20,6 +20,8 @@ class Joint3D(BaseModel):
     z: float = Field(default=0.0, description="Inferred depth along Z-axis (camera forward +Z)")
     confidence: float = Field(default=1.0, description="Detection confidence")
     visibility: float = Field(default=1.0, description="Presence/visibility score")
+    screen_x: Optional[float] = Field(default=None, description="Normalized 2D image X coordinate [0, 1]")
+    screen_y: Optional[float] = Field(default=None, description="Normalized 2D image Y coordinate [0, 1]")
 
     def model_post_init(self, __context) -> None:
         object.__setattr__(self, "confidence", min(1.0, max(0.0, float(self.confidence))))

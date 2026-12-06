@@ -112,179 +112,86 @@ class HumanPoseSynthesizer:
                 return raw_joints[name].confidence
             return 0.5
 
+        def get_screen(name: str) -> Optional[np.ndarray]:
+            j = raw_joints.get(name)
+            if j is not None and j.screen_x is not None and j.screen_y is not None:
+                return np.array([j.screen_x, j.screen_y], dtype=np.float32)
+            return None
+
+        def make_joint(
+            name: str,
+            pos: np.ndarray,
+            conf: float,
+            screen: Optional[np.ndarray] = None,
+            visibility: float = 1.0,
+        ) -> Joint3D:
+            return Joint3D(
+                name=name,
+                x=float(pos[0]),
+                y=float(pos[1]),
+                z=float(pos[2]),
+                confidence=conf,
+                visibility=visibility,
+                screen_x=round(float(screen[0]), 5) if screen is not None else None,
+                screen_y=round(float(screen[1]), 5) if screen is not None else None,
+            )
+
+        def mix_screen(a: Optional[np.ndarray], b: Optional[np.ndarray], wa: float = 0.5, wb: float = 0.5) -> Optional[np.ndarray]:
+            if a is not None and b is not None:
+                return a * wa + b * wb
+            return a if a is not None else b
+
         # 1. Hips (Root) - midpoint between left and right hip
         lh_pos = get_pos("left_hip")
         rh_pos = get_pos("right_hip")
         hips_pos = (lh_pos + rh_pos) * 0.5
         hips_conf = min(get_conf("left_hip"), get_conf("right_hip"))
-        rig["Hips"] = Joint3D(
-            name="Hips",
-            x=float(hips_pos[0]),
-            y=float(hips_pos[1]),
-            z=float(hips_pos[2]),
-            confidence=hips_conf,
-            visibility=1.0,
-        )
+        lh_s, rh_s = get_screen("left_hip"), get_screen("right_hip")
+        hips_s = mix_screen(lh_s, rh_s, 0.5, 0.5)
+        rig["Hips"] = make_joint("Hips", hips_pos, hips_conf, hips_s)
 
         # 2. Chest - midpoint between left and right shoulder
         ls_pos = get_pos("left_shoulder")
         rs_pos = get_pos("right_shoulder")
         chest_pos = (ls_pos + rs_pos) * 0.5
         chest_conf = min(get_conf("left_shoulder"), get_conf("right_shoulder"))
-        rig["Chest"] = Joint3D(
-            name="Chest",
-            x=float(chest_pos[0]),
-            y=float(chest_pos[1]),
-            z=float(chest_pos[2]),
-            confidence=chest_conf,
-            visibility=1.0,
-        )
+        ls_s, rs_s = get_screen("left_shoulder"), get_screen("right_shoulder")
+        chest_s = mix_screen(ls_s, rs_s, 0.5, 0.5)
+        rig["Chest"] = make_joint("Chest", chest_pos, chest_conf, chest_s)
 
         # 3. Spine - positioned midway between Hips and Chest
         spine_pos = hips_pos * 0.5 + chest_pos * 0.5
-        rig["Spine"] = Joint3D(
-            name="Spine",
-            x=float(spine_pos[0]),
-            y=float(spine_pos[1]),
-            z=float(spine_pos[2]),
-            confidence=min(hips_conf, chest_conf),
-            visibility=1.0,
-        )
+        rig["Spine"] = make_joint("Spine", spine_pos, min(hips_conf, chest_conf), mix_screen(hips_s, chest_s, 0.5, 0.5))
 
         # 4. Head & Neck
         head_ref = get_pos("nose") if "nose" in raw_joints else chest_pos + np.array([0, 0.25, 0], dtype=np.float32)
+        head_s = get_screen("nose")
         neck_pos = chest_pos * 0.7 + head_ref * 0.3
-        rig["Neck"] = Joint3D(
-            name="Neck",
-            x=float(neck_pos[0]),
-            y=float(neck_pos[1]),
-            z=float(neck_pos[2]),
-            confidence=min(chest_conf, get_conf("nose")),
-            visibility=1.0,
-        )
-        rig["Head"] = Joint3D(
-            name="Head",
-            x=float(head_ref[0]),
-            y=float(head_ref[1]),
-            z=float(head_ref[2]),
-            confidence=get_conf("nose"),
-            visibility=1.0,
-        )
+        rig["Neck"] = make_joint("Neck", neck_pos, min(chest_conf, get_conf("nose")), mix_screen(chest_s, head_s, 0.7, 0.3))
+        rig["Head"] = make_joint("Head", head_ref, get_conf("nose"), head_s)
 
         # 5. Upper Limbs
         # Clavicles (midpoint from chest out toward the shoulder socket)
         left_clavicle = chest_pos * 0.4 + ls_pos * 0.6
         right_clavicle = chest_pos * 0.4 + rs_pos * 0.6
 
-        rig["LeftShoulder"] = Joint3D(
-            name="LeftShoulder",
-            x=float(left_clavicle[0]),
-            y=float(left_clavicle[1]),
-            z=float(left_clavicle[2]),
-            confidence=min(chest_conf, get_conf("left_shoulder")),
-        )
-        rig["LeftArm"] = Joint3D(
-            name="LeftArm",
-            x=float(ls_pos[0]),
-            y=float(ls_pos[1]),
-            z=float(ls_pos[2]),
-            confidence=get_conf("left_shoulder"),
-        )
-        le_pos = get_pos("left_elbow")
-        rig["LeftForeArm"] = Joint3D(
-            name="LeftForeArm",
-            x=float(le_pos[0]),
-            y=float(le_pos[1]),
-            z=float(le_pos[2]),
-            confidence=get_conf("left_elbow"),
-        )
-        lw_pos = get_pos("left_wrist")
-        rig["LeftHand"] = Joint3D(
-            name="LeftHand",
-            x=float(lw_pos[0]),
-            y=float(lw_pos[1]),
-            z=float(lw_pos[2]),
-            confidence=get_conf("left_wrist"),
-        )
+        rig["LeftShoulder"] = make_joint("LeftShoulder", left_clavicle, min(chest_conf, get_conf("left_shoulder")), mix_screen(chest_s, ls_s, 0.4, 0.6))
+        rig["LeftArm"] = make_joint("LeftArm", ls_pos, get_conf("left_shoulder"), ls_s)
+        rig["LeftForeArm"] = make_joint("LeftForeArm", get_pos("left_elbow"), get_conf("left_elbow"), get_screen("left_elbow"))
+        rig["LeftHand"] = make_joint("LeftHand", get_pos("left_wrist"), get_conf("left_wrist"), get_screen("left_wrist"))
 
-        rig["RightShoulder"] = Joint3D(
-            name="RightShoulder",
-            x=float(right_clavicle[0]),
-            y=float(right_clavicle[1]),
-            z=float(right_clavicle[2]),
-            confidence=min(chest_conf, get_conf("right_shoulder")),
-        )
-        rig["RightArm"] = Joint3D(
-            name="RightArm",
-            x=float(rs_pos[0]),
-            y=float(rs_pos[1]),
-            z=float(rs_pos[2]),
-            confidence=get_conf("right_shoulder"),
-        )
-        re_pos = get_pos("right_elbow")
-        rig["RightForeArm"] = Joint3D(
-            name="RightForeArm",
-            x=float(re_pos[0]),
-            y=float(re_pos[1]),
-            z=float(re_pos[2]),
-            confidence=get_conf("right_elbow"),
-        )
-        rw_pos = get_pos("right_wrist")
-        rig["RightHand"] = Joint3D(
-            name="RightHand",
-            x=float(rw_pos[0]),
-            y=float(rw_pos[1]),
-            z=float(rw_pos[2]),
-            confidence=get_conf("right_wrist"),
-        )
+        rig["RightShoulder"] = make_joint("RightShoulder", right_clavicle, min(chest_conf, get_conf("right_shoulder")), mix_screen(chest_s, rs_s, 0.4, 0.6))
+        rig["RightArm"] = make_joint("RightArm", rs_pos, get_conf("right_shoulder"), rs_s)
+        rig["RightForeArm"] = make_joint("RightForeArm", get_pos("right_elbow"), get_conf("right_elbow"), get_screen("right_elbow"))
+        rig["RightHand"] = make_joint("RightHand", get_pos("right_wrist"), get_conf("right_wrist"), get_screen("right_wrist"))
 
         # 6. Lower Limbs
-        rig["LeftUpLeg"] = Joint3D(
-            name="LeftUpLeg",
-            x=float(lh_pos[0]),
-            y=float(lh_pos[1]),
-            z=float(lh_pos[2]),
-            confidence=get_conf("left_hip"),
-        )
-        lk_pos = get_pos("left_knee")
-        rig["LeftLeg"] = Joint3D(
-            name="LeftLeg",
-            x=float(lk_pos[0]),
-            y=float(lk_pos[1]),
-            z=float(lk_pos[2]),
-            confidence=get_conf("left_knee"),
-        )
-        la_pos = get_pos("left_ankle")
-        rig["LeftFoot"] = Joint3D(
-            name="LeftFoot",
-            x=float(la_pos[0]),
-            y=float(la_pos[1]),
-            z=float(la_pos[2]),
-            confidence=get_conf("left_ankle"),
-        )
+        rig["LeftUpLeg"] = make_joint("LeftUpLeg", lh_pos, get_conf("left_hip"), lh_s)
+        rig["LeftLeg"] = make_joint("LeftLeg", get_pos("left_knee"), get_conf("left_knee"), get_screen("left_knee"))
+        rig["LeftFoot"] = make_joint("LeftFoot", get_pos("left_ankle"), get_conf("left_ankle"), get_screen("left_ankle"))
 
-        rig["RightUpLeg"] = Joint3D(
-            name="RightUpLeg",
-            x=float(rh_pos[0]),
-            y=float(rh_pos[1]),
-            z=float(rh_pos[2]),
-            confidence=get_conf("right_hip"),
-        )
-        rk_pos = get_pos("right_knee")
-        rig["RightLeg"] = Joint3D(
-            name="RightLeg",
-            x=float(rk_pos[0]),
-            y=float(rk_pos[1]),
-            z=float(rk_pos[2]),
-            confidence=get_conf("right_knee"),
-        )
-        ra_pos = get_pos("right_ankle")
-        rig["RightFoot"] = Joint3D(
-            name="RightFoot",
-            x=float(ra_pos[0]),
-            y=float(ra_pos[1]),
-            z=float(ra_pos[2]),
-            confidence=get_conf("right_ankle"),
-        )
+        rig["RightUpLeg"] = make_joint("RightUpLeg", rh_pos, get_conf("right_hip"), rh_s)
+        rig["RightLeg"] = make_joint("RightLeg", get_pos("right_knee"), get_conf("right_knee"), get_screen("right_knee"))
+        rig["RightFoot"] = make_joint("RightFoot", get_pos("right_ankle"), get_conf("right_ankle"), get_screen("right_ankle"))
 
         return rig

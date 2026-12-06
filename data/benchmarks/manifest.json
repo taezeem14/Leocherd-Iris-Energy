@@ -1,0 +1,80 @@
+[
+  {
+    "clip_id": "clip1_clear_walk",
+    "category": "clear_walk",
+    "file": "data/benchmarks/clip1_clear_walk.mp4",
+    "bytes": 381598,
+    "sha256": "c14a5481299727394d43e407a1eac6f9058bac345c2bd49fa4ac602ccd459593",
+    "resolution": [
+      640,
+      426
+    ],
+    "fps": 29.97,
+    "frame_count": 135,
+    "duration_sec": 4.505,
+    "source_trim_frames": [
+      1140,
+      1275
+    ],
+    "source_title": "File:A-novel-walking-speed-estimation-scheme-and-its-application-to-treadmill-control-for-gait-1743-0003-9-62-S1.ogv",
+    "source_page_url": "https://commons.wikimedia.org/wiki/File%3AA-novel-walking-speed-estimation-scheme-and-its-application-to-treadmill-control-for-gait-1743-0003-9-62-S1.ogv",
+    "source_media_url": "https://upload.wikimedia.org/wikipedia/commons/1/1d/A-novel-walking-speed-estimation-scheme-and-its-application-to-treadmill-control-for-gait-1743-0003-9-62-S1.ogv",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "author": "Yoon J, Park H, Damiano D",
+    "credit": "Yoon J, Park H, Damiano D (2012). \"A novel walking speed estimation scheme and its application to treadmill control for gait rehabilitation\". Journal of NeuroEngineering and Rehabilitation. DOI:10.1186/1743-0003-9-62. PMID 22929169. PMC: 3546912.",
+    "notes": "Steady human treadmill walking clip from an open-access gait study (clear full-body visibility)."
+  },
+  {
+    "clip_id": "clip2_dynamic_turns",
+    "category": "turns_dynamic",
+    "file": "data/benchmarks/clip2_dynamic_turns.mp4",
+    "bytes": 1574824,
+    "sha256": "4e8771ce33ea89952bb316e233cd61c44165239a069952cdb296f53b54301f98",
+    "resolution": [
+      640,
+      360
+    ],
+    "fps": 29.97,
+    "frame_count": 150,
+    "duration_sec": 5.005,
+    "source_trim_frames": [
+      0,
+      150
+    ],
+    "source_title": "File:Boryana Kaleyn 2024 Sofia World Cup turns.webm",
+    "source_page_url": "https://commons.wikimedia.org/wiki/File%3ABoryana_Kaleyn_2024_Sofia_World_Cup_turns.webm",
+    "source_media_url": "https://upload.wikimedia.org/wikipedia/commons/d/d3/Boryana_Kaleyn_2024_Sofia_World_Cup_turns.webm",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0",
+    "author": "FloweringDagwood",
+    "credit": "Own work",
+    "notes": "Rhythmic gymnastics full-body turns and wide arm swings (dynamic rotational motion)."
+  },
+  {
+    "clip_id": "clip3_fast_occlusion",
+    "category": "fast_occlusion",
+    "file": "data/benchmarks/clip3_fast_occlusion.mp4",
+    "bytes": 1546184,
+    "sha256": "b3d7d827e85f27fece5b4a869962cac0b8a2e7bccc3cc02acde7b1529ce1ec24",
+    "resolution": [
+      640,
+      360
+    ],
+    "fps": 29.97,
+    "frame_count": 165,
+    "duration_sec": 5.506,
+    "source_trim_frames": [
+      0,
+      165
+    ],
+    "source_title": "File:Elzhana Taniyeva 2024 Sofia World Cup clubs handling.webm",
+    "source_page_url": "https://commons.wikimedia.org/wiki/File%3AElzhana_Taniyeva_2024_Sofia_World_Cup_clubs_handling.webm",
+    "source_media_url": "https://upload.wikimedia.org/wikipedia/commons/8/83/Elzhana_Taniyeva_2024_Sofia_World_Cup_clubs_handling.webm",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0",
+    "author": "FloweringDagwood",
+    "credit": "Own work",
+    "notes": "Fast upper/lower-body gymnastics movement with clubs prop handling and transient self-occlusion."
+  }
+]

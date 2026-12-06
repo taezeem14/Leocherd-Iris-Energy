@@ -112,13 +112,16 @@ class MotionProcessingStage(PipelineStage):
             for j_name, traj in trajectories.items():
                 pos = traj.positions[t]
                 conf = float(traj.confidences[t])
+                orig_j = orig_pose.joints.get(j_name)
                 new_joints[j_name] = Joint3D(
                     name=j_name,
                     x=round(float(pos[0]), 4),
                     y=round(float(pos[1]), 4),
                     z=round(float(pos[2]), 4),
                     confidence=round(conf, 3),
-                    visibility=1.0,
+                    visibility=orig_j.visibility if orig_j is not None else 1.0,
+                    screen_x=orig_j.screen_x if orig_j is not None else None,
+                    screen_y=orig_j.screen_y if orig_j is not None else None,
                 )
             updated_poses.append(
                 PoseFrame(

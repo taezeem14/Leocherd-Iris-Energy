@@ -152,6 +152,8 @@ class ONNXBlazePoseEstimator(BasePoseEstimator):
                 z=round(world_z, 4),
                 confidence=round(conf, 3),
                 visibility=round(pres_prob, 3),
+                screen_x=round(float(screen_x), 5),
+                screen_y=round(float(screen_y), 5),
             )
 
         return PoseFrame(

@@ -25,16 +25,13 @@ We align with the independent technical assessment of the current prototype:
 
 Each milestone is gated by reproducible CLI commands, committed inputs/outputs, and objective pass/fail verification reports.
 
-### Milestone 1 — End-to-End MP4-to-Rig & Motion Fidelity Benchmark
-- **Goal:** Prove repeatable `MP4 → 3D pose → 19-bone rig → glTF/Blend/FBX/BVH` execution on multiple rights-cleared human clips and measure how closely reconstructed motion matches the source video.
-- **Scope:**
-  - Test at least **3 distinct MP4 clips**: (a) frontal/oblique walking (`clean visibility`), (b) dynamic upper/lower-body movement (`arm raises / turns`), and (c) partial occlusion or fast motion (`stress case`).
-  - Add an automated benchmark script (`scripts/benchmark_motion_fidelity.py`) reporting:
-    - 2D reprojection error (normalized pixel RMSE against source video keypoints)
-    - Bone-length invariance drift (%) across all frames
-    - Temporal jitter / angular velocity smoothness and foot-sliding metric
-    - Per-clip Khronos glTF-Validator + Blender `.blend`/`.fbx` verification reports
-- **Exit Criteria:** Exact reproducible command log + committed environment spec + benchmark JSON/Markdown report across all 3 clips with documented failure/degradation thresholds.
+### Milestone 1 — End-to-End MP4-to-Rig & Motion Fidelity Benchmark ✅ COMPLETED
+- **Status:** **Completed & Verified** — full reproducible report in [`docs/MILESTONE1_BENCHMARK_REPORT.md`](MILESTONE1_BENCHMARK_REPORT.md), aggregate metrics in [`outputs/benchmark_m1/benchmark_summary.json`](../outputs/benchmark_m1/benchmark_summary.json), and input attribution in [`data/benchmarks/PROVENANCE.md`](../data/benchmarks/PROVENANCE.md).
+- **Command:** `python scripts/benchmark_motion_fidelity.py --fps 15 --output-dir outputs/benchmark_m1`
+- **Results Across 3 Rights-Cleared Wikimedia Commons CC BY Clips:**
+  - `clip1_clear_walk.mp4` (CC BY 2.0): mean conf `0.875`, 2D pose RMSE `19.95 px` (`4.68%` H), MP4→rig $r = 0.9637$, FK bone drift `0.000%` (raw `80.26%`), jerk `-65.9%`, foot slide `4.38 cm/f`, Khronos `0/0/0/0`.
+  - `clip2_dynamic_turns.mp4` (CC BY 4.0): mean conf `0.825`, 2D pose RMSE `26.77 px` (`7.44%` H), MP4→rig $r = 0.8978$, FK bone drift `0.000%` (raw `166.27%`), jerk `-63.3%`, foot slide `5.05 cm/f`, Khronos `0/0/0/0`.
+  - `clip3_fast_occlusion.mp4` (CC BY 4.0): mean conf `0.672`, 2D pose RMSE `26.13 px` (`7.26%` H, global `48.78 px` under camera pan), MP4→rig $r = 0.8378$, FK bone drift `0.000%` (raw `135.57%`), jerk `-75.5%`, foot slide `9.68 cm/f`, Khronos `0/0/0/0`.
 
 ### Milestone 2 — Finalized Replaceable Low-Poly Character Rig & Motion Transfer
 - **Goal:** Demonstrate transferring video-derived motion cleanly onto a **separate finalized low-poly studio-style humanoid rig** (e.g., standard Mixamo/UE5-compatible bone naming and clean UV-mapped mesh, replaceable by any compatible character mesh).

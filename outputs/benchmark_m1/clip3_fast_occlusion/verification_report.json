@@ -1,0 +1,193 @@
+{
+  "clip_id": "clip3_fast_occlusion",
+  "category": "fast_occlusion",
+  "verification_status": "PASSED",
+  "failures": [],
+  "commands": {
+    "reconstruct": "python main.py reconstruct data/benchmarks/clip3_fast_occlusion.mp4 --morphology human --fps 15 --output-dir outputs/benchmark_m1/clip3_fast_occlusion --formats gltf,bvh,blender",
+    "blender_bake": "blender --background --python blender/automate_rig.py -- --mesh outputs/benchmark_m1/clip3_fast_occlusion/clip3_fast_occlusion.gltf --rig outputs/benchmark_m1/clip3_fast_occlusion/clip3_fast_occlusion_rig_data.json --anim outputs/benchmark_m1/clip3_fast_occlusion/clip3_fast_occlusion_anim_data.json --output outputs/benchmark_m1/clip3_fast_occlusion/clip3_fast_occlusion.blend --export-fbx outputs/benchmark_m1/clip3_fast_occlusion/clip3_fast_occlusion.fbx"
+  },
+  "runtime_sec": 15.22,
+  "input_provenance": {
+    "clip_id": "clip3_fast_occlusion",
+    "category": "fast_occlusion",
+    "file": "data/benchmarks/clip3_fast_occlusion.mp4",
+    "bytes": 1546184,
+    "sha256": "b3d7d827e85f27fece5b4a869962cac0b8a2e7bccc3cc02acde7b1529ce1ec24",
+    "resolution": [
+      640,
+      360
+    ],
+    "fps": 29.97,
+    "frame_count": 165,
+    "duration_sec": 5.506,
+    "source_trim_frames": [
+      0,
+      165
+    ],
+    "source_title": "File:Elzhana Taniyeva 2024 Sofia World Cup clubs handling.webm",
+    "source_page_url": "https://commons.wikimedia.org/wiki/File%3AElzhana_Taniyeva_2024_Sofia_World_Cup_clubs_handling.webm",
+    "source_media_url": "https://upload.wikimedia.org/wikipedia/commons/8/83/Elzhana_Taniyeva_2024_Sofia_World_Cup_clubs_handling.webm",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0",
+    "author": "FloweringDagwood",
+    "credit": "Own work",
+    "notes": "Fast upper/lower-body gymnastics movement with clubs prop handling and transient self-occlusion."
+  },
+  "exported_files": [
+    "clip3_fast_occlusion.blend",
+    "clip3_fast_occlusion.bvh",
+    "clip3_fast_occlusion.fbx",
+    "clip3_fast_occlusion.gltf",
+    "clip3_fast_occlusion_anim_data.json",
+    "clip3_fast_occlusion_detected_keypoints.json",
+    "clip3_fast_occlusion_rig_data.json",
+    "gltf_validation_report.json",
+    "verification_report.json"
+  ],
+  "khronos_gltf_validator": {
+    "validator_version": "2.0.0-dev.3.10",
+    "errors": 0,
+    "warnings": 0,
+    "infos": 0,
+    "hints": 0
+  },
+  "strict_gltf_math": {
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "stats": {
+      "node_count": 20,
+      "skin_count": 1,
+      "total_skin_joints": 19,
+      "mesh_count": 1,
+      "total_vertices": 1008,
+      "total_faces": 1642,
+      "animation_count": 1,
+      "max_keyframes": 83
+    }
+  },
+  "blender_and_fbx_audit": {
+    "blend": {
+      "objects": [
+        "Character_Mesh",
+        "Skin_human"
+      ],
+      "cube_count": 0,
+      "bone_count": 19,
+      "frame_range": [
+        1,
+        83
+      ],
+      "fps": 15,
+      "action_range": [
+        1.0,
+        83.0
+      ],
+      "motion_delta_start_mid": 11.2319,
+      "motion_delta_mid_end": 9.9032
+    },
+    "fbx": {
+      "objects": [
+        "Character_Mesh",
+        "Skin_human"
+      ],
+      "cube_count": 0,
+      "bone_count": 19,
+      "action_range_offset0": [
+        1.0,
+        83.0
+      ],
+      "motion_delta_start_mid": 11.2319,
+      "motion_delta_mid_end": 9.9032
+    }
+  },
+  "motion_fidelity": {
+    "frames_evaluated": 83,
+    "dt_sec": 0.0667,
+    "detection_confidence": {
+      "mean": 0.672,
+      "min": 0.0,
+      "max": 0.9748,
+      "frames_below_0_45": 20,
+      "pct_frames_tracked_ge_0_45": 75.9
+    },
+    "reprojection_2d": {
+      "frame_size_px": [
+        640,
+        360
+      ],
+      "pose_aligned_rmse_px": 26.13,
+      "pose_aligned_mae_px": 20.01,
+      "pose_aligned_p95_px": 50.37,
+      "pose_aligned_rmse_pct_height": 7.26,
+      "global_camera_rmse_px": 48.78,
+      "global_camera_mae_px": 40.43,
+      "global_camera_p95_px": 97.92,
+      "global_camera_rmse_pct_height": 13.55,
+      "mp4_to_rig_motion_pearson_r": 0.8378
+    },
+    "bone_length_drift": {
+      "exported_fk_max_drift_pct": 0.0,
+      "exported_fk_mean_drift_pct": 0.0,
+      "raw_blazepose_max_drift_pct": 135.57,
+      "raw_blazepose_mean_drift_pct": 85.85,
+      "per_bone_fk_drift_pct": {
+        "Spine->Chest": 0.0,
+        "Neck->Head": 0.0,
+        "LeftShoulder->LeftArm": 0.0,
+        "LeftLeg->LeftFoot": 0.0,
+        "LeftArm->LeftForeArm": 0.0,
+        "LeftForeArm->LeftHand": 0.0,
+        "LeftUpLeg->LeftLeg": 0.0,
+        "Chest->LeftShoulder": 0.0,
+        "Hips->LeftUpLeg": 0.0,
+        "Chest->Neck": 0.0,
+        "RightShoulder->RightArm": 0.0,
+        "RightLeg->RightFoot": 0.0,
+        "RightArm->RightForeArm": 0.0,
+        "RightForeArm->RightHand": 0.0,
+        "RightUpLeg->RightLeg": 0.0,
+        "Chest->RightShoulder": 0.0,
+        "Hips->RightUpLeg": 0.0,
+        "Hips->Spine": 0.0
+      }
+    },
+    "temporal_jitter": {
+      "exported_fk_mean_jerk_m_s3": 610.69,
+      "exported_fk_p95_jerk_m_s3": 1370.53,
+      "raw_blazepose_mean_jerk_m_s3": 2490.69,
+      "jerk_reduction_pct": 75.5,
+      "mean_joint_angular_vel_deg_per_frame": 23.421,
+      "p95_joint_angular_vel_deg_per_frame": 97.319
+    },
+    "foot_sliding": {
+      "combined_mean_cm_per_frame": 9.675,
+      "combined_max_cm_per_frame": 31.038,
+      "per_foot": {
+        "LeftFoot": {
+          "stance_frames": 8,
+          "mean_slide_cm_per_frame": 12.181,
+          "max_slide_cm_per_frame": 31.038,
+          "mean_slide_m_per_sec": 1.826
+        },
+        "RightFoot": {
+          "stance_frames": 6,
+          "mean_slide_cm_per_frame": 6.334,
+          "max_slide_cm_per_frame": 9.926,
+          "mean_slide_m_per_sec": 0.95
+        }
+      }
+    },
+    "degradation_diagnostics": {
+      "lowest_confidence_frame": 23,
+      "lowest_confidence_timestamp_sec": 1.535,
+      "lowest_confidence_value": 0.0,
+      "worst_reprojection_frame": 57,
+      "worst_reprojection_timestamp_sec": 3.804,
+      "worst_reprojection_rmse_px": 53.8,
+      "peak_jitter_frame": 17,
+      "peak_jitter_timestamp_sec": 1.135
+    }
+  }
+}

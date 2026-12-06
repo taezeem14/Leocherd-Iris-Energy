@@ -1,0 +1,193 @@
+{
+  "clip_id": "clip2_dynamic_turns",
+  "category": "turns_dynamic",
+  "verification_status": "PASSED",
+  "failures": [],
+  "commands": {
+    "reconstruct": "python main.py reconstruct data/benchmarks/clip2_dynamic_turns.mp4 --morphology human --fps 15 --output-dir outputs/benchmark_m1/clip2_dynamic_turns --formats gltf,bvh,blender",
+    "blender_bake": "blender --background --python blender/automate_rig.py -- --mesh outputs/benchmark_m1/clip2_dynamic_turns/clip2_dynamic_turns.gltf --rig outputs/benchmark_m1/clip2_dynamic_turns/clip2_dynamic_turns_rig_data.json --anim outputs/benchmark_m1/clip2_dynamic_turns/clip2_dynamic_turns_anim_data.json --output outputs/benchmark_m1/clip2_dynamic_turns/clip2_dynamic_turns.blend --export-fbx outputs/benchmark_m1/clip2_dynamic_turns/clip2_dynamic_turns.fbx"
+  },
+  "runtime_sec": 10.63,
+  "input_provenance": {
+    "clip_id": "clip2_dynamic_turns",
+    "category": "turns_dynamic",
+    "file": "data/benchmarks/clip2_dynamic_turns.mp4",
+    "bytes": 1574824,
+    "sha256": "4e8771ce33ea89952bb316e233cd61c44165239a069952cdb296f53b54301f98",
+    "resolution": [
+      640,
+      360
+    ],
+    "fps": 29.97,
+    "frame_count": 150,
+    "duration_sec": 5.005,
+    "source_trim_frames": [
+      0,
+      150
+    ],
+    "source_title": "File:Boryana Kaleyn 2024 Sofia World Cup turns.webm",
+    "source_page_url": "https://commons.wikimedia.org/wiki/File%3ABoryana_Kaleyn_2024_Sofia_World_Cup_turns.webm",
+    "source_media_url": "https://upload.wikimedia.org/wikipedia/commons/d/d3/Boryana_Kaleyn_2024_Sofia_World_Cup_turns.webm",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0",
+    "author": "FloweringDagwood",
+    "credit": "Own work",
+    "notes": "Rhythmic gymnastics full-body turns and wide arm swings (dynamic rotational motion)."
+  },
+  "exported_files": [
+    "clip2_dynamic_turns.blend",
+    "clip2_dynamic_turns.bvh",
+    "clip2_dynamic_turns.fbx",
+    "clip2_dynamic_turns.gltf",
+    "clip2_dynamic_turns_anim_data.json",
+    "clip2_dynamic_turns_detected_keypoints.json",
+    "clip2_dynamic_turns_rig_data.json",
+    "gltf_validation_report.json",
+    "verification_report.json"
+  ],
+  "khronos_gltf_validator": {
+    "validator_version": "2.0.0-dev.3.10",
+    "errors": 0,
+    "warnings": 0,
+    "infos": 0,
+    "hints": 0
+  },
+  "strict_gltf_math": {
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "stats": {
+      "node_count": 20,
+      "skin_count": 1,
+      "total_skin_joints": 19,
+      "mesh_count": 1,
+      "total_vertices": 1008,
+      "total_faces": 1642,
+      "animation_count": 1,
+      "max_keyframes": 75
+    }
+  },
+  "blender_and_fbx_audit": {
+    "blend": {
+      "objects": [
+        "Character_Mesh",
+        "Skin_human"
+      ],
+      "cube_count": 0,
+      "bone_count": 19,
+      "frame_range": [
+        1,
+        75
+      ],
+      "fps": 15,
+      "action_range": [
+        1.0,
+        75.0
+      ],
+      "motion_delta_start_mid": 6.3356,
+      "motion_delta_mid_end": 7.3502
+    },
+    "fbx": {
+      "objects": [
+        "Character_Mesh",
+        "Skin_human"
+      ],
+      "cube_count": 0,
+      "bone_count": 19,
+      "action_range_offset0": [
+        1.0,
+        75.0
+      ],
+      "motion_delta_start_mid": 6.3356,
+      "motion_delta_mid_end": 7.3502
+    }
+  },
+  "motion_fidelity": {
+    "frames_evaluated": 75,
+    "dt_sec": 0.0667,
+    "detection_confidence": {
+      "mean": 0.8254,
+      "min": 0.1311,
+      "max": 0.9912,
+      "frames_below_0_45": 3,
+      "pct_frames_tracked_ge_0_45": 96.0
+    },
+    "reprojection_2d": {
+      "frame_size_px": [
+        640,
+        360
+      ],
+      "pose_aligned_rmse_px": 26.77,
+      "pose_aligned_mae_px": 20.63,
+      "pose_aligned_p95_px": 54.19,
+      "pose_aligned_rmse_pct_height": 7.44,
+      "global_camera_rmse_px": 27.67,
+      "global_camera_mae_px": 22.74,
+      "global_camera_p95_px": 53.04,
+      "global_camera_rmse_pct_height": 7.69,
+      "mp4_to_rig_motion_pearson_r": 0.8978
+    },
+    "bone_length_drift": {
+      "exported_fk_max_drift_pct": 0.0,
+      "exported_fk_mean_drift_pct": 0.0,
+      "raw_blazepose_max_drift_pct": 166.27,
+      "raw_blazepose_mean_drift_pct": 87.01,
+      "per_bone_fk_drift_pct": {
+        "Spine->Chest": 0.0,
+        "Neck->Head": 0.0,
+        "LeftShoulder->LeftArm": 0.0,
+        "LeftLeg->LeftFoot": 0.0,
+        "LeftArm->LeftForeArm": 0.0,
+        "LeftForeArm->LeftHand": 0.0,
+        "LeftUpLeg->LeftLeg": 0.0,
+        "Chest->LeftShoulder": 0.0,
+        "Hips->LeftUpLeg": 0.0,
+        "Chest->Neck": 0.0,
+        "RightShoulder->RightArm": 0.0,
+        "RightLeg->RightFoot": 0.0,
+        "RightArm->RightForeArm": 0.0,
+        "RightForeArm->RightHand": 0.0,
+        "RightUpLeg->RightLeg": 0.0,
+        "Chest->RightShoulder": 0.0,
+        "Hips->RightUpLeg": 0.0,
+        "Hips->Spine": 0.0
+      }
+    },
+    "temporal_jitter": {
+      "exported_fk_mean_jerk_m_s3": 510.51,
+      "exported_fk_p95_jerk_m_s3": 788.29,
+      "raw_blazepose_mean_jerk_m_s3": 1391.94,
+      "jerk_reduction_pct": 63.3,
+      "mean_joint_angular_vel_deg_per_frame": 22.014,
+      "p95_joint_angular_vel_deg_per_frame": 86.258
+    },
+    "foot_sliding": {
+      "combined_mean_cm_per_frame": 5.051,
+      "combined_max_cm_per_frame": 11.443,
+      "per_foot": {
+        "LeftFoot": {
+          "stance_frames": 6,
+          "mean_slide_cm_per_frame": 4.561,
+          "max_slide_cm_per_frame": 6.92,
+          "mean_slide_m_per_sec": 0.684
+        },
+        "RightFoot": {
+          "stance_frames": 14,
+          "mean_slide_cm_per_frame": 5.261,
+          "max_slide_cm_per_frame": 11.443,
+          "mean_slide_m_per_sec": 0.789
+        }
+      }
+    },
+    "degradation_diagnostics": {
+      "lowest_confidence_frame": 48,
+      "lowest_confidence_timestamp_sec": 3.203,
+      "lowest_confidence_value": 0.1311,
+      "worst_reprojection_frame": 57,
+      "worst_reprojection_timestamp_sec": 3.804,
+      "worst_reprojection_rmse_px": 47.26,
+      "peak_jitter_frame": 4,
+      "peak_jitter_timestamp_sec": 0.267
+    }
+  }
+}

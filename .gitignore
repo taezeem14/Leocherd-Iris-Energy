@@ -17,6 +17,7 @@ ENV/
 # Output files & large model binaries
 outputs/*
 !outputs/creature_dwarf/
+!outputs/benchmark_m1/
 !outputs/dance_fixed/
 outputs/dance_fixed/*
 !outputs/dance_fixed/reconstruction_77bd452d_anim_data.json
