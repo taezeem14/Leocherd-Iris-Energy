@@ -1,6 +1,6 @@
 # Leocherd Iris Energy — Project Status & Next Testable Milestones
 
-**Last Updated:** 2026-12-05
+**Last Updated:** 2026-12-06
 
 ## 1. Honest Current State Summary
 
@@ -14,10 +14,10 @@ We align with the independent technical assessment of the current prototype:
   - Interactive WebGL inspection viewer (`viewer/index.html`) and 384 passing unit/E2E tests.
 
 - **Not Yet Fully Demonstrated (Gaps to Close in Upcoming Milestones):**
-  - Multi-clip **real-world MP4 → animated rig** accuracy benchmarks measuring motion fidelity against source video under varied movement and occlusion/visibility conditions.
-  - Motion transfer/retargeting onto a **separate finalized studio-style replaceable low-poly character rig** (beyond the procedural skeletal figure/proxy).
-  - Verified **Unreal Engine 5** and **Unity** engine-side round-trip imports (screenshots/logs of hierarchy, animation timing, materials, and deformation inside actual UE5 and Unity projects).
-  - Real-world multi-species **creature rigging validation** (documenting exact supported morphologies vs. concrete failure modes on quadrupeds, avians, and novel creatures).
+  - Independent optical motion-capture ground-truth benchmarking and reduced foot sliding (M1 metrics measure agreement with BlazePose detections, not independent ground truth).
+  - Verified **Unreal Engine 5** and **Unity** engine-side round-trip imports (screenshots/logs of hierarchy, animation timing, materials, and deformation inside actual UE5 and Unity projects — Milestone 3).
+  - Real-world multi-species **creature rigging validation** (documenting exact supported morphologies vs. concrete failure modes on quadrupeds, avians, and novel creatures — Milestone 4).
+  - One-command consumer packaging, self-collision avoidance, and written commercial handoff/IP clearance (Milestones 5–6).
 
 ---
 
@@ -33,13 +33,14 @@ Each milestone is gated by reproducible CLI commands, committed inputs/outputs, 
   - `clip2_dynamic_turns.mp4` (CC BY 4.0): mean conf `0.825`, 2D pose RMSE `26.77 px` (`7.44%` H), MP4→rig $r = 0.8978$, FK bone drift `0.000%` (raw `166.27%`), jerk `-63.3%`, foot slide `5.05 cm/f`, Khronos `0/0/0/0`.
   - `clip3_fast_occlusion.mp4` (CC BY 4.0): mean conf `0.672`, 2D pose RMSE `26.13 px` (`7.26%` H, global `48.78 px` under camera pan), MP4→rig $r = 0.8378$, FK bone drift `0.000%` (raw `135.57%`), jerk `-75.5%`, foot slide `9.68 cm/f`, Khronos `0/0/0/0`.
 
-### Milestone 2 — Finalized Replaceable Low-Poly Character Rig & Motion Transfer
-- **Goal:** Demonstrate transferring video-derived motion cleanly onto a **separate finalized low-poly studio-style humanoid rig** (e.g., standard Mixamo/UE5-compatible bone naming and clean UV-mapped mesh, replaceable by any compatible character mesh).
-- **Scope:**
-  - Provide a clean, original/CC0 low-poly character mesh & rest-pose armature (`assets/studio_rig/`).
-  - Implement and document retargeting (`video motion JSON → studio rig`) preserving root trajectory, limb angles, and ground contact without mesh collapse or rest-pose offset explosion.
-  - Demonstrate swapping at least **two** distinct low-poly character meshes onto the same retargeted motion track.
-- **Exit Criteria:** Side-by-side rest-pose & animated deformation checks across frames `1..N`, joint-angle preservation error report, and verified `.blend`, `.fbx`, and `.gltf` outputs.
+### Milestone 2 — Finalized Replaceable Low-Poly Character Rig & Motion Transfer ✅ COMPLETED
+- **Status:** **Completed & Verified (pending reviewer sign-off)** — full reproducible report in [`docs/MILESTONE2_STUDIO_RIG_REPORT.md`](MILESTONE2_STUDIO_RIG_REPORT.md), aggregate metrics in [`outputs/milestone2_studio_rig/m2_studio_rig_report.json`](../outputs/milestone2_studio_rig/m2_studio_rig_report.json), and unit tests in [`tests/unit/test_studio_rig.py`](../tests/unit/test_studio_rig.py).
+- **Command:** `python scripts/benchmark_m2_studio_rig.py --source-dir outputs/benchmark_m1/clip2_dynamic_turns --output-dir outputs/milestone2_studio_rig`
+- **Results:**
+  - Standalone canonical 19-bone `StudioHeroRig` (`1.86 m` T-pose, `1.0185×` spatial scale vs. M1 rig) retargeted from M1 `clip2_dynamic_turns` (`75 frames @ 15 FPS`, `50.64°` root orientation excursion).
+  - Two distinct watertight low-poly character meshes swapped onto the identical rig & animation: `studio_athletic_runner` (`452 verts / 868 tris`) and `studio_armored_sentinel` (`380 verts / 692 tris`).
+  - Preservation & swap identity: Root RMSE `0.0000 mm`, local joint-angle error `0.0000°` (all 19 joints × 75 frames), cross-mesh FK delta `0.0000000 m` / `0.000000°`.
+  - Exports & deformation: Khronos `glTF-Validator 2.0.0-dev.3.10` (`0/0/0/0`), `.blend` (packed `512×512` textures, DQS area ratio `0.9888–0.9974`, 0 degenerate faces, 0 cubes), clean-import `.fbx` (embedded `512×512` textures, 0 degenerate faces, 0 cubes), and Early/Middle/Late Cycles CPU visual contact sheets.
 
 ### Milestone 3 — Cross-Engine Round-Trip Verification (Blender, Unreal Engine 5, Unity)
 - **Goal:** Verify that exported `.fbx` / `.gltf` assets import cleanly into **Blender**, **Unity**, and **Unreal Engine 5** with no broken hierarchies, truncated timelines, missing textures, or inverted skinning.

@@ -1,0 +1,407 @@
+{
+  "mesh_id": "studio_armored_sentinel",
+  "display_name": "Studio Armored Sentinel (Low-Poly Heavy)",
+  "description": "Heavy stylized armored low-poly humanoid character bound to the IDENTICAL 19-bone StudioHeroRig.",
+  "mesh_topology": {
+    "vertices": 380,
+    "triangles": 692,
+    "texture_size": [
+      512,
+      512
+    ]
+  },
+  "verification_status": "PASSED",
+  "failures": [],
+  "khronos_gltf_validator": {
+    "validator_version": "2.0.0-dev.3.10",
+    "errors": 0,
+    "warnings": 0,
+    "infos": 0,
+    "hints": 0
+  },
+  "strict_gltf_math": {
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "stats": {
+      "node_count": 20,
+      "skin_count": 1,
+      "total_skin_joints": 19,
+      "mesh_count": 1,
+      "total_vertices": 380,
+      "total_faces": 692,
+      "animation_count": 1,
+      "max_keyframes": 75
+    }
+  },
+  "retargeting_preservation": {
+    "frames_compared": 75,
+    "spatial_scale_ratio": 1.0185,
+    "root_trajectory_preservation": {
+      "rmse_mm": 0.0,
+      "max_error_mm": 0.0,
+      "per_axis_pearson_r": {
+        "X": 1.0,
+        "Y": 1.0,
+        "Z": 1.0
+      },
+      "root_translation_span_mm_xyz": [
+        0.2037,
+        0.2036,
+        0.2037
+      ],
+      "root_orientation_excursion_deg": 50.64,
+      "note": "M1 BlazePose world landmarks are hip-centered (<1mm root translation span); full 3D root turns are carried in Hips orientation."
+    },
+    "joint_angle_preservation": {
+      "overall_mean_deg": 0.0,
+      "overall_p95_deg": 0.0,
+      "overall_max_deg": 0.0,
+      "per_joint_deg": {
+        "Hips": {
+          "mean_deg": 0.0,
+          "max_deg": 0.0
+        },
+        "Spine": {
+          "mean_deg": 0.0,
+          "max_deg": 0.0
+        },
+        "Chest": {
+          "mean_deg": 0.0,
+          "max_deg": 0.0
+        },
+        "Neck": {
+          "mean_deg": 0.0,
+          "max_deg": 0.0
+        },
+        "Head": {
+          "mean_deg": 0.0,
+          "max_deg": 0.0
+        },
+        "LeftShoulder": {
+          "mean_deg": 0.0,
+          "max_deg": 0.0
+        },
+        "LeftArm": {
+          "mean_deg": 0.0,
+          "max_deg": 0.0
+        },
+        "LeftForeArm": {
+          "mean_deg": 0.0,
+          "max_deg": 0.0
+        },
+        "LeftHand": {
+          "mean_deg": 0.0,
+          "max_deg": 0.0
+        },
+        "RightShoulder": {
+          "mean_deg": 0.0,
+          "max_deg": 0.0
+        },
+        "RightArm": {
+          "mean_deg": 0.0,
+          "max_deg": 0.0
+        },
+        "RightForeArm": {
+          "mean_deg": 0.0,
+          "max_deg": 0.0
+        },
+        "RightHand": {
+          "mean_deg": 0.0,
+          "max_deg": 0.0
+        },
+        "LeftUpLeg": {
+          "mean_deg": 0.0,
+          "max_deg": 0.0
+        },
+        "LeftLeg": {
+          "mean_deg": 0.0,
+          "max_deg": 0.0
+        },
+        "LeftFoot": {
+          "mean_deg": 0.0,
+          "max_deg": 0.0
+        },
+        "RightUpLeg": {
+          "mean_deg": 0.0,
+          "max_deg": 0.0
+        },
+        "RightLeg": {
+          "mean_deg": 0.0,
+          "max_deg": 0.0
+        },
+        "RightFoot": {
+          "mean_deg": 0.0,
+          "max_deg": 0.0
+        }
+      }
+    },
+    "world_bone_direction_preservation": {
+      "overall_mean_deg": 4.508,
+      "overall_p95_deg": 26.565,
+      "overall_max_deg": 26.565,
+      "per_bone_mean_deg": {
+        "Hips->Spine": 0.0,
+        "Spine->Chest": 0.0,
+        "Chest->Neck": 0.0,
+        "Neck->Head": 0.0,
+        "Chest->LeftShoulder": 26.565,
+        "LeftShoulder->LeftArm": 4.764,
+        "LeftArm->LeftForeArm": 0.0,
+        "LeftForeArm->LeftHand": 0.0,
+        "Chest->RightShoulder": 26.565,
+        "RightShoulder->RightArm": 4.764,
+        "RightArm->RightForeArm": 0.0,
+        "RightForeArm->RightHand": 0.0,
+        "Hips->LeftUpLeg": 2.121,
+        "LeftUpLeg->LeftLeg": 0.0,
+        "LeftLeg->LeftFoot": 7.125,
+        "Hips->RightUpLeg": 2.121,
+        "RightUpLeg->RightLeg": 0.0,
+        "RightLeg->RightFoot": 7.125
+      }
+    }
+  },
+  "blender_and_fbx_audit": {
+    "blend": {
+      "objects": [
+        "Character_Mesh",
+        "Skin_StudioHeroRig"
+      ],
+      "cube_count": 0,
+      "bone_count": 19,
+      "bones": [
+        "Hips",
+        "Spine",
+        "Chest",
+        "Neck",
+        "Head",
+        "LeftShoulder",
+        "LeftArm",
+        "LeftForeArm",
+        "LeftHand",
+        "RightShoulder",
+        "RightArm",
+        "RightForeArm",
+        "RightHand",
+        "LeftUpLeg",
+        "LeftLeg",
+        "LeftFoot",
+        "RightUpLeg",
+        "RightLeg",
+        "RightFoot"
+      ],
+      "frame_range": [
+        1,
+        75
+      ],
+      "fps": 15,
+      "action_range": [
+        1.0,
+        75.0
+      ],
+      "materials": [
+        {
+          "material": "studio_armored_sentinel_PBR_Material",
+          "texture_nodes": [
+            {
+              "image_name": "studio_armored_sentinel_diffuse.png",
+              "packed": true,
+              "packed_bytes": 2941,
+              "size": [
+                512,
+                512
+              ]
+            }
+          ]
+        }
+      ],
+      "deformation": {
+        "rest_surface_area_m2": 3.8161,
+        "rest_non_manifold_edges": 0,
+        "dqs_preserve_volume_enabled": true,
+        "frames": {
+          "early": {
+            "frame": 1,
+            "vertex_count": 380,
+            "degenerate_faces": 0,
+            "surface_area_ratio": 0.9974,
+            "edge_stretch_p05": 0.9087,
+            "edge_stretch_p95": 1.2181,
+            "edge_stretch_min": 0.5038,
+            "edge_stretch_max": 1.6046,
+            "bbox_dims_m": [
+              0.7911,
+              0.9178,
+              1.8739
+            ],
+            "has_nan_vertex": false
+          },
+          "middle": {
+            "frame": 38,
+            "vertex_count": 380,
+            "degenerate_faces": 0,
+            "surface_area_ratio": 0.9951,
+            "edge_stretch_p05": 0.9105,
+            "edge_stretch_p95": 1.1944,
+            "edge_stretch_min": 0.6458,
+            "edge_stretch_max": 1.4594,
+            "bbox_dims_m": [
+              0.6845,
+              0.6003,
+              1.8946
+            ],
+            "has_nan_vertex": false
+          },
+          "late": {
+            "frame": 75,
+            "vertex_count": 380,
+            "degenerate_faces": 0,
+            "surface_area_ratio": 0.9951,
+            "edge_stretch_p05": 0.8503,
+            "edge_stretch_p95": 1.2753,
+            "edge_stretch_min": 0.5331,
+            "edge_stretch_max": 1.5389,
+            "bbox_dims_m": [
+              0.5681,
+              0.6984,
+              1.6901
+            ],
+            "has_nan_vertex": false
+          }
+        }
+      },
+      "contact_sheet": "deformation_contact_sheet.png"
+    },
+    "fbx": {
+      "objects": [
+        "Character_Mesh",
+        "Skin_StudioHeroRig"
+      ],
+      "cube_count": 0,
+      "bone_count": 19,
+      "action_range_offset0": [
+        1.0,
+        75.0
+      ],
+      "materials": [
+        {
+          "material": "studio_armored_sentinel_PBR_Material",
+          "texture_nodes": [
+            {
+              "image_name": "studio_armored_sentinel_diffuse.png",
+              "packed": true,
+              "packed_bytes": 2941,
+              "size": [
+                512,
+                512
+              ]
+            }
+          ]
+        }
+      ],
+      "deformation": {
+        "rest_surface_area_m2": 3.8161,
+        "rest_non_manifold_edges": 0,
+        "dqs_preserve_volume_enabled": false,
+        "frames": {
+          "early": {
+            "frame": 1,
+            "vertex_count": 380,
+            "degenerate_faces": 0,
+            "surface_area_ratio": 0.9254,
+            "edge_stretch_p05": 0.6178,
+            "edge_stretch_p95": 1.1525,
+            "edge_stretch_min": 0.3026,
+            "edge_stretch_max": 1.5407,
+            "bbox_dims_m": [
+              0.7328,
+              0.9178,
+              1.8739
+            ],
+            "has_nan_vertex": false
+          },
+          "middle": {
+            "frame": 38,
+            "vertex_count": 380,
+            "degenerate_faces": 0,
+            "surface_area_ratio": 0.9139,
+            "edge_stretch_p05": 0.6316,
+            "edge_stretch_p95": 1.1647,
+            "edge_stretch_min": 0.4166,
+            "edge_stretch_max": 1.3727,
+            "bbox_dims_m": [
+              0.6697,
+              0.578,
+              1.8946
+            ],
+            "has_nan_vertex": false
+          },
+          "late": {
+            "frame": 75,
+            "vertex_count": 380,
+            "degenerate_faces": 0,
+            "surface_area_ratio": 0.875,
+            "edge_stretch_p05": 0.531,
+            "edge_stretch_p95": 1.2244,
+            "edge_stretch_min": 0.3513,
+            "edge_stretch_max": 1.4646,
+            "bbox_dims_m": [
+              0.5091,
+              0.6823,
+              1.6901
+            ],
+            "has_nan_vertex": false
+          }
+        }
+      }
+    }
+  },
+  "artifacts": [
+    {
+      "file": "deformation_contact_sheet.png",
+      "bytes": 266712,
+      "sha256": "4c3634031a7407ef7253581efdd4dbb54f5d3ea60c8ed105ee56e8d013d5355f"
+    },
+    {
+      "file": "gltf_validation_report.json",
+      "bytes": 1250,
+      "sha256": "7effe07bc3220991f2fd9533fbf8ca00c1e61ae5c398cf9521d461c24852eb1c"
+    },
+    {
+      "file": "studio_armored_sentinel.blend",
+      "bytes": 1003348,
+      "sha256": "5d6baf93195a035e94e96a71194b59a93966da7c5721d79a10079ea40a85de14"
+    },
+    {
+      "file": "studio_armored_sentinel.bvh",
+      "bytes": 31068,
+      "sha256": "7d3a6d530687d21eaa5117a4a5b4d8950d47f4dfc99e040da2e8f01322b2bae0"
+    },
+    {
+      "file": "studio_armored_sentinel.fbx",
+      "bytes": 291116,
+      "sha256": "747d00911bb00afd8f25ae212ad2efb95fc90bf8770af3439b48ab451da4be9e"
+    },
+    {
+      "file": "studio_armored_sentinel.gltf",
+      "bytes": 86671,
+      "sha256": "27a8fadd43edad18d9c3aa279965fc43273ef7850a648c5355adf28c69ce710a"
+    },
+    {
+      "file": "studio_armored_sentinel_anim_data.json",
+      "bytes": 188673,
+      "sha256": "b20797dc4090014257714f35f00c47f746669a5693fed22d50e3cdd0ed3f0c6f"
+    },
+    {
+      "file": "studio_armored_sentinel_diffuse.png",
+      "bytes": 2941,
+      "sha256": "496f083d195f4e6d133d1cf6d6765e57702d22c75d33f3d62442f0c3693a65d8"
+    },
+    {
+      "file": "studio_armored_sentinel_rig_data.json",
+      "bytes": 13984,
+      "sha256": "f27c64d6f76c77e39cd4b526928a23b3e410db941bb79d75fa55e1d0952378dc"
+    }
+  ]
+}

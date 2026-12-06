@@ -476,12 +476,18 @@ def main():
             if mod.type == "ARMATURE":
                 mod.use_deform_preserve_volume = True
 
-    # 3b. Ensure Creature Diffuse Texture is connected AND packed inside .blend
+    # 3b. Ensure Diffuse Texture is connected directly to Base Color AND packed inside .blend/.fbx
     tex_file = None
     if args.mesh:
-        candidate_tex = Path(args.mesh).resolve().parent / "creature_diffuse.png"
-        if candidate_tex.exists():
-            tex_file = candidate_tex
+        mesh_p = Path(args.mesh).resolve()
+        for candidate in [
+            mesh_p.parent / f"{mesh_p.stem}_diffuse.png",
+            mesh_p.parent / "creature_diffuse.png",
+            *sorted(mesh_p.parent.glob("*_diffuse.png")),
+        ]:
+            if candidate.exists():
+                tex_file = candidate
+                break
     if tex_file and mesh_obj:
         ensure_packed_material_texture(mesh_obj, tex_file)
 

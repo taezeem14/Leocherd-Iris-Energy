@@ -634,21 +634,46 @@ def run_clip_benchmark(
     )
 
     # Validate glTF via official Khronos glTF-Validator + strict math validator
+    failures: List[str] = []
     khronos_report_path = clip_dir / "gltf_validation_report.json"
     validator_mjs = PROJECT_ROOT / "tools" / "gltf-validator" / "validate.mjs"
-    subprocess.run(
-        ["node", str(validator_mjs), str(gltf_out), "--report", str(khronos_report_path)],
-        capture_output=True,
-        text=True,
-        check=False,
-    )
-    k_doc = json.loads(khronos_report_path.read_text(encoding="utf-8"))
-    k_issues = k_doc["issues"]
-    strict_res = validate_gltf_strict(gltf_out, check_ibms=True)
+    k_doc: Dict[str, Any] = {}
+    k_issues: Dict[str, int] = {"numErrors": -1, "numWarnings": -1, "numInfos": -1, "numHints": -1}
+    if not validator_mjs.exists():
+        failures.append(f"Khronos validator script missing: {validator_mjs}")
+    else:
+        k_proc = subprocess.run(
+            ["node", str(validator_mjs), str(gltf_out), "--report", str(khronos_report_path)],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        if k_proc.returncode != 0:
+            failures.append(
+                f"Khronos glTF-Validator exited with non-zero code {k_proc.returncode}: "
+                f"{(k_proc.stderr or k_proc.stdout or '').strip()[:300]}"
+            )
+        if not khronos_report_path.exists():
+            failures.append("Khronos glTF-Validator did not generate gltf_validation_report.json")
+        else:
+            k_doc = json.loads(khronos_report_path.read_text(encoding="utf-8"))
+            k_issues = k_doc.get("issues", k_issues)
+            if k_issues.get("numErrors", 1) != 0 or k_issues.get("numWarnings", 1) != 0:
+                failures.append(
+                    f"Khronos validator: {k_issues.get('numErrors')} errors, {k_issues.get('numWarnings')} warnings"
+                )
 
-    # Audit .blend & .fbx headlessly
+    strict_res = validate_gltf_strict(gltf_out, check_ibms=True)
+    if not strict_res.is_valid or len(strict_res.warnings) != 0:
+        failures.append(f"Strict glTF math: errors={strict_res.errors}, warnings={strict_res.warnings}")
+
+    # Require Blender to be available and both .blend & .fbx audits to run and pass
     blender_audit: Dict[str, Any] = {}
-    if blender_bin and blender_bin.exists() and blend_out.exists() and fbx_out.exists():
+    if not blender_bin or not blender_bin.exists():
+        failures.append("Blender executable is unavailable; .blend and .fbx compilation/audit is required.")
+    elif not blend_out.exists() or not fbx_out.exists():
+        failures.append("Expected .blend or .fbx export is missing after Blender bake.")
+    else:
         tmp_script = clip_dir / "_audit.py"
         tmp_out = clip_dir / "_audit.json"
         tmp_script.write_text(BLENDER_CLIP_AUDIT, encoding="utf-8")
@@ -656,25 +681,34 @@ def run_clip_benchmark(
             [str(blender_bin), "--background", "--python", str(tmp_script), "--", str(blend_out), str(fbx_out), str(tmp_out)],
             capture_output=True, text=True, check=False,
         )
-        if proc.returncode == 0 and tmp_out.exists():
+        if proc.returncode != 0 or not tmp_out.exists():
+            failures.append(
+                f"Blender .blend/.fbx audit failed (rc={proc.returncode}): {(proc.stderr or proc.stdout or '').strip()[-300:]}"
+            )
+        else:
             blender_audit = json.loads(tmp_out.read_text(encoding="utf-8"))
         tmp_script.unlink(missing_ok=True)
         tmp_out.unlink(missing_ok=True)
 
-    failures: List[str] = []
-    if k_issues["numErrors"] != 0 or k_issues["numWarnings"] != 0:
-        failures.append(f"Khronos validator: {k_issues['numErrors']} errors, {k_issues['numWarnings']} warnings")
-    if not strict_res.is_valid or len(strict_res.warnings) != 0:
-        failures.append(f"Strict glTF math: errors={strict_res.errors}, warnings={strict_res.warnings}")
-    if blender_audit:
+    if not blender_audit or "blend" not in blender_audit or "fbx" not in blender_audit:
+        if not any("Blender" in f for f in failures):
+            failures.append("Blender .blend/.fbx audit did not produce valid results.")
+    else:
         if blender_audit["blend"]["cube_count"] != 0 or blender_audit["fbx"]["cube_count"] != 0:
             failures.append("Stray Cube detected in .blend or .fbx")
         if blender_audit["blend"]["motion_delta_start_mid"] <= 1e-3 or blender_audit["blend"]["motion_delta_mid_end"] <= 1e-3:
             failures.append("Frozen motion detected in .blend")
         if blender_audit["fbx"]["motion_delta_start_mid"] <= 1e-3 or blender_audit["fbx"]["motion_delta_mid_end"] <= 1e-3:
             failures.append("Frozen motion detected in .fbx")
+
     if metrics["reprojection_2d"]["mp4_to_rig_motion_pearson_r"] < 0.70:
         failures.append(f"Low MP4-to-rig motion correlation r={metrics['reprojection_2d']['mp4_to_rig_motion_pearson_r']}")
+
+    # Explicitly label metric scope per M1 review feedback
+    metrics["metric_scope"] = (
+        "Agreement between exported FK rig and BlazePose detections from the same pipeline "
+        "(not independent motion-capture ground-truth accuracy)."
+    )
 
     clip_report = {
         "clip_id": clip_id,
@@ -785,6 +819,10 @@ def main() -> int:
 
     summary = {
         "benchmark": "Milestone 1 — MP4-to-Rig Motion Fidelity Benchmark",
+        "metric_scope": (
+            "Agreement between exported FK rig and BlazePose detections from the same pipeline "
+            "(not independent motion-capture ground-truth accuracy)."
+        ),
         "command": f"python scripts/benchmark_motion_fidelity.py --fps {args.fps} --output-dir {args.output_dir}",
         "environment": env_info,
         "overall_status": "PASSED" if all(r["verification_status"] == "PASSED" for r in results) else "FAILED",

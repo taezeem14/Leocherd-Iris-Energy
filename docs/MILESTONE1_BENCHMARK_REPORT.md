@@ -47,7 +47,10 @@ Full attribution, URLs, and SHA-256 hashes are documented in [`data/benchmarks/P
 
 ---
 
-## 3. Quantitative Motion Fidelity & Export Verification Results
+## 3. Quantitative Motion Fidelity (Agreement With BlazePose Detections) & Export Verification
+
+> **Important Scope Note:** The 2D reprojection and correlation metrics below measure **agreement between the exported FK rig and BlazePose detections from the same pipeline**—they are **not** independent optical motion-capture ground-truth accuracy.  
+> **Strict Pass/Fail Enforcement:** `scripts/benchmark_motion_fidelity.py` fails automatically if Blender is unavailable, if the headless `.blend`/`.fbx` audit does not run or returns incomplete output, or if the official Khronos `glTF-Validator` exits with a non-zero status code.
 
 All 3D metrics below are evaluated by **reading the actual exported `.gltf` file back from disk**, computing Forward Kinematics (FK) across every keyframe of the 19-bone skeleton, and comparing against the **raw unsmoothed 2D/3D BlazePose keypoints** detected directly from each MP4 frame (`<clip_id>_detected_keypoints.json`).
 

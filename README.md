@@ -583,6 +583,8 @@ pytest tests/unit/test_skinning_dqs.py -k test_dqs_volume_preservation -v
 
 ## 📋 Governance, Roadmap & Artifact Provenance
 
+- **Milestone 2 Finalized Replaceable Studio Rig Report:** [`docs/MILESTONE2_STUDIO_RIG_REPORT.md`](docs/MILESTONE2_STUDIO_RIG_REPORT.md) (`python scripts/benchmark_m2_studio_rig.py --source-dir outputs/benchmark_m1/clip2_dynamic_turns --output-dir outputs/milestone2_studio_rig`)
+- **Milestone 2 Aggregate Verification & Contact Sheets:** [`outputs/milestone2_studio_rig/m2_studio_rig_report.json`](outputs/milestone2_studio_rig/m2_studio_rig_report.json) (`studio_athletic_runner` & `studio_armored_sentinel` on `StudioHeroRig`)
 - **Milestone 1 MP4-to-Rig Motion Fidelity Report:** [`docs/MILESTONE1_BENCHMARK_REPORT.md`](docs/MILESTONE1_BENCHMARK_REPORT.md) (`python scripts/benchmark_motion_fidelity.py --fps 15 --output-dir outputs/benchmark_m1`)
 - **Benchmark Input Provenance (CC BY 2.0 / CC BY 4.0):** [`data/benchmarks/PROVENANCE.md`](data/benchmarks/PROVENANCE.md) & [`outputs/benchmark_m1/benchmark_summary.json`](outputs/benchmark_m1/benchmark_summary.json)
 - **Milestones & Honest Project State:** [`docs/PROJECT_STATUS.md`](docs/PROJECT_STATUS.md) (Milestones M1–M5, sidecar/texture relinking table)
