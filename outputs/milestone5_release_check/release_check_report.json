@@ -1,0 +1,66 @@
+{
+  "release_gate": "Milestone 5 \u2014 Repeatable Release Check",
+  "command": "python scripts/release_check.py",
+  "status": "PASSED",
+  "failures": [],
+  "environment": {
+    "os": "Windows 10",
+    "python": "3.13.14",
+    "blender_configured": true,
+    "blender_path": "D:\\blender\\blender-4.2.3-windows-x64\\blender.exe",
+    "khronos_validator_present": true
+  },
+  "unit_tests": {
+    "command": "C:\\Users\\Matta\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe -m pytest tests/unit/test_studio_rig.py tests/unit/test_studio_workflow.py tests/unit/test_retargeting.py tests/unit/test_skeleton.py -q",
+    "returncode": 0,
+    "stdout_tail": "..................................                                       [100%]\n34 passed in 13.31s\n",
+    "stderr_tail": "",
+    "passed": true
+  },
+  "customer_cli_smoke": {
+    "result": {
+      "command": "C:\\Users\\Matta\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe main.py studio-pipeline data/benchmarks/clip2_dynamic_turns.mp4 --character athletic_runner --max-frames 12 --fps 15 --output-dir outputs\\milestone5_release_check\\customer_smoke",
+      "returncode": 0,
+      "stdout_tail": "_rig_data.json\n   [ANIM_JSON] -> outputs\\milestone5_release_check\\customer_smoke\\studio_athletic_runner_anim_data.json\n   [BLEND    ] -> outputs\\milestone5_release_check\\customer_smoke\\studio_athletic_runner.blend\n   [FBX      ] -> outputs\\milestone5_release_check\\customer_smoke\\studio_athletic_runner.fbx\n   [MANIFEST ] -> outputs\\milestone5_release_check\\customer_smoke\\artifact_manifest.json\n Verification Status    : PASSED\n======================================================================\n",
+      "stderr_tail": "",
+      "passed": true
+    },
+    "missing_files": []
+  },
+  "milestone_reports": {
+    "m1_benchmark": {
+      "present": true,
+      "path": "outputs/benchmark_m1/benchmark_summary.json",
+      "status": "PASSED"
+    },
+    "m2_studio_rig": {
+      "present": true,
+      "path": "outputs/milestone2_studio_rig/m2_studio_rig_report.json",
+      "status": "PASSED"
+    },
+    "m3_engine_roundtrips": {
+      "present": true,
+      "path": "outputs/milestone3_engine_roundtrips/m3_engine_roundtrip_report.json",
+      "status": "PASSED"
+    },
+    "m4_creature_matrix": {
+      "present": true,
+      "path": "outputs/milestone4_creature_matrix/m4_creature_matrix_report.json",
+      "status": "RECORDED"
+    }
+  },
+  "asset_clearance": {
+    "cleared_for_release_workflows": [
+      "data/benchmarks/clip1_clear_walk.mp4 (CC BY 2.0)",
+      "data/benchmarks/clip2_dynamic_turns.mp4 (CC BY 4.0)",
+      "data/benchmarks/clip3_fast_occlusion.mp4 (CC BY 4.0)",
+      "data/benchmarks/creatures/*.png (Apache 2.0 original procedural)",
+      "iris/rigging/studio_rig.py meshes & textures (Apache 2.0 original procedural)"
+    ],
+    "excluded_legacy_demo_fixtures": [
+      "data/samples/creature_reference.jpg (legacy review fixture - excluded from commercial builds)",
+      "data/samples/dance_animation_sample.json (legacy review fixture - excluded from commercial builds)",
+      "outputs/creature_dwarf/* (derived from legacy review fixtures - excluded from commercial builds)"
+    ]
+  }
+}

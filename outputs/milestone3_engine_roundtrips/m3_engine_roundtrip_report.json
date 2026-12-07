@@ -1,0 +1,1009 @@
+{
+  "milestone": "Milestone 3 \u2014 Multi-Engine Round-Trip Verification",
+  "command": "python scripts/verify_engine_roundtrips.py",
+  "engine_status": {
+    "blender_4_2_3_lts": {
+      "live_editor_verified": true,
+      "status": "PASSED",
+      "tested_modes": [
+        "native_blend",
+        "clean_fbx_import",
+        "clean_gltf_import"
+      ]
+    },
+    "unity": {
+      "live_editor_installed_on_host": false,
+      "live_editor_verified": false,
+      "status": "PENDING_EXTERNAL_EDITOR_HOST",
+      "preflight_fbx_and_gltf_profile_passed": true,
+      "automated_harness": "engines/unity/Editor/IrisRoundTripVerifier.cs",
+      "run_command": ".\\engines\\unity\\verify_unity_roundtrip.ps1 -FbxPath outputs\\milestone2_studio_rig\\studio_athletic_runner\\studio_athletic_runner.fbx",
+      "reason_pending": "Unity Editor is not installed on this low-storage development host (2 GB free on C:); automated C# batchmode verifier is packaged for immediate execution on a Unity workstation."
+    },
+    "unreal_engine_5": {
+      "live_editor_installed_on_host": false,
+      "live_editor_verified": false,
+      "status": "PENDING_EXTERNAL_EDITOR_HOST",
+      "preflight_fbx_binary_passed": true,
+      "automated_harness": "engines/unreal/verify_ue5_roundtrip.py",
+      "run_command": ".\\engines\\unreal\\run_ue5_roundtrip.ps1 -ProjectPath <Path\\To\\UE5Project.uproject> -FbxPath outputs\\milestone2_studio_rig\\studio_athletic_runner\\studio_athletic_runner.fbx",
+      "reason_pending": "Unreal Engine 5 (~50 GB install) is not installed on this low-storage development host; automated UE5 Python commandlet verifier is packaged for immediate execution on a UE5 workstation."
+    }
+  },
+  "assets": [
+    {
+      "asset_id": "studio_athletic_runner",
+      "blender_roundtrip_status": "PASSED",
+      "blender_failures": [],
+      "blender_modes": {
+        "native_blend": {
+          "mode": "Blender Native (.blend)",
+          "import_settings": {
+            "op": "bpy.ops.wm.open_mainfile",
+            "scene_fps": 15
+          },
+          "objects": [
+            "Character_Mesh",
+            "Skin_StudioHeroRig"
+          ],
+          "cube_count": 0,
+          "bone_count": 19,
+          "bone_hierarchy": [
+            {
+              "bone": "Hips",
+              "parent": null
+            },
+            {
+              "bone": "Spine",
+              "parent": "Hips"
+            },
+            {
+              "bone": "Chest",
+              "parent": "Spine"
+            },
+            {
+              "bone": "Neck",
+              "parent": "Chest"
+            },
+            {
+              "bone": "Head",
+              "parent": "Neck"
+            },
+            {
+              "bone": "LeftShoulder",
+              "parent": "Chest"
+            },
+            {
+              "bone": "LeftArm",
+              "parent": "LeftShoulder"
+            },
+            {
+              "bone": "LeftForeArm",
+              "parent": "LeftArm"
+            },
+            {
+              "bone": "LeftHand",
+              "parent": "LeftForeArm"
+            },
+            {
+              "bone": "RightShoulder",
+              "parent": "Chest"
+            },
+            {
+              "bone": "RightArm",
+              "parent": "RightShoulder"
+            },
+            {
+              "bone": "RightForeArm",
+              "parent": "RightArm"
+            },
+            {
+              "bone": "RightHand",
+              "parent": "RightForeArm"
+            },
+            {
+              "bone": "LeftUpLeg",
+              "parent": "Hips"
+            },
+            {
+              "bone": "LeftLeg",
+              "parent": "LeftUpLeg"
+            },
+            {
+              "bone": "LeftFoot",
+              "parent": "LeftLeg"
+            },
+            {
+              "bone": "RightUpLeg",
+              "parent": "Hips"
+            },
+            {
+              "bone": "RightLeg",
+              "parent": "RightUpLeg"
+            },
+            {
+              "bone": "RightFoot",
+              "parent": "RightLeg"
+            }
+          ],
+          "fps": 15,
+          "frame_range": [
+            1,
+            75
+          ],
+          "duration_sec": 4.9333,
+          "action_name": "StudioRetarget_clip2_dynamic_turns_Skin_StudioHeroRig",
+          "root_motion_curve_paths": [
+            "pose.bones[\"Hips\"].location",
+            "pose.bones[\"Hips\"].rotation_quaternion"
+          ],
+          "materials": [
+            {
+              "material": "studio_athletic_runner_PBR_Material",
+              "texture_nodes": [
+                {
+                  "image_name": "studio_athletic_runner_diffuse.png",
+                  "packed": true,
+                  "packed_bytes": 2175,
+                  "size": [
+                    512,
+                    512
+                  ]
+                }
+              ]
+            }
+          ],
+          "deformation_early_mid_late": {
+            "early": {
+              "frame": 1,
+              "vertex_count": 452,
+              "degenerate_faces": 0,
+              "surface_area_ratio": 0.9945,
+              "max_vertex_displacement_from_rest_m": 1.1916,
+              "has_nan_vertex": false
+            },
+            "middle": {
+              "frame": 38,
+              "vertex_count": 452,
+              "degenerate_faces": 0,
+              "surface_area_ratio": 0.9888,
+              "max_vertex_displacement_from_rest_m": 0.9944,
+              "has_nan_vertex": false
+            },
+            "late": {
+              "frame": 75,
+              "vertex_count": 452,
+              "degenerate_faces": 0,
+              "surface_area_ratio": 0.9904,
+              "max_vertex_displacement_from_rest_m": 1.0908,
+              "has_nan_vertex": false
+            }
+          }
+        },
+        "clean_fbx_import": {
+          "mode": "Blender Clean FBX Import (.fbx)",
+          "import_settings": {
+            "op": "bpy.ops.import_scene.fbx",
+            "use_empty_scene": true,
+            "anim_offset": 0.0,
+            "pre_set_fps": 15
+          },
+          "objects": [
+            "Character_Mesh",
+            "Skin_StudioHeroRig"
+          ],
+          "cube_count": 0,
+          "bone_count": 19,
+          "bone_hierarchy": [
+            {
+              "bone": "Hips",
+              "parent": null
+            },
+            {
+              "bone": "Spine",
+              "parent": "Hips"
+            },
+            {
+              "bone": "Chest",
+              "parent": "Spine"
+            },
+            {
+              "bone": "Neck",
+              "parent": "Chest"
+            },
+            {
+              "bone": "Head",
+              "parent": "Neck"
+            },
+            {
+              "bone": "LeftShoulder",
+              "parent": "Chest"
+            },
+            {
+              "bone": "LeftArm",
+              "parent": "LeftShoulder"
+            },
+            {
+              "bone": "LeftForeArm",
+              "parent": "LeftArm"
+            },
+            {
+              "bone": "LeftHand",
+              "parent": "LeftForeArm"
+            },
+            {
+              "bone": "RightShoulder",
+              "parent": "Chest"
+            },
+            {
+              "bone": "RightArm",
+              "parent": "RightShoulder"
+            },
+            {
+              "bone": "RightForeArm",
+              "parent": "RightArm"
+            },
+            {
+              "bone": "RightHand",
+              "parent": "RightForeArm"
+            },
+            {
+              "bone": "LeftUpLeg",
+              "parent": "Hips"
+            },
+            {
+              "bone": "LeftLeg",
+              "parent": "LeftUpLeg"
+            },
+            {
+              "bone": "LeftFoot",
+              "parent": "LeftLeg"
+            },
+            {
+              "bone": "RightUpLeg",
+              "parent": "Hips"
+            },
+            {
+              "bone": "RightLeg",
+              "parent": "RightUpLeg"
+            },
+            {
+              "bone": "RightFoot",
+              "parent": "RightLeg"
+            }
+          ],
+          "fps": 15,
+          "frame_range": [
+            1,
+            75
+          ],
+          "duration_sec": 4.9333,
+          "action_name": "Skin_StudioHeroRig|Scene",
+          "root_motion_curve_paths": [
+            "location",
+            "pose.bones[\"Chest\"].location",
+            "pose.bones[\"Head\"].location",
+            "pose.bones[\"Hips\"].location",
+            "pose.bones[\"Hips\"].rotation_quaternion",
+            "pose.bones[\"Hips\"].scale",
+            "pose.bones[\"LeftArm\"].location",
+            "pose.bones[\"LeftFoot\"].location",
+            "pose.bones[\"LeftForeArm\"].location",
+            "pose.bones[\"LeftHand\"].location",
+            "pose.bones[\"LeftLeg\"].location",
+            "pose.bones[\"LeftShoulder\"].location",
+            "pose.bones[\"LeftUpLeg\"].location",
+            "pose.bones[\"Neck\"].location",
+            "pose.bones[\"RightArm\"].location",
+            "pose.bones[\"RightFoot\"].location",
+            "pose.bones[\"RightForeArm\"].location",
+            "pose.bones[\"RightHand\"].location",
+            "pose.bones[\"RightLeg\"].location",
+            "pose.bones[\"RightShoulder\"].location",
+            "pose.bones[\"RightUpLeg\"].location",
+            "pose.bones[\"Spine\"].location"
+          ],
+          "materials": [
+            {
+              "material": "studio_athletic_runner_PBR_Material",
+              "texture_nodes": [
+                {
+                  "image_name": "studio_athletic_runner_diffuse.png",
+                  "packed": true,
+                  "packed_bytes": 2175,
+                  "size": [
+                    512,
+                    512
+                  ]
+                }
+              ]
+            }
+          ],
+          "deformation_early_mid_late": {
+            "early": {
+              "frame": 1,
+              "vertex_count": 452,
+              "degenerate_faces": 0,
+              "surface_area_ratio": 0.9294,
+              "max_vertex_displacement_from_rest_m": 1.1916,
+              "has_nan_vertex": false
+            },
+            "middle": {
+              "frame": 38,
+              "vertex_count": 452,
+              "degenerate_faces": 0,
+              "surface_area_ratio": 0.9299,
+              "max_vertex_displacement_from_rest_m": 0.9944,
+              "has_nan_vertex": false
+            },
+            "late": {
+              "frame": 75,
+              "vertex_count": 452,
+              "degenerate_faces": 0,
+              "surface_area_ratio": 0.9115,
+              "max_vertex_displacement_from_rest_m": 1.0908,
+              "has_nan_vertex": false
+            }
+          }
+        },
+        "clean_gltf_import": {
+          "mode": "Blender Clean glTF 2.0 Import (.gltf)",
+          "import_settings": {
+            "op": "bpy.ops.import_scene.gltf",
+            "use_empty_scene": true,
+            "pre_set_fps": 15
+          },
+          "objects": [
+            "Skin_StudioHeroRig",
+            "SkinnedMesh_StudioHeroRig"
+          ],
+          "cube_count": 0,
+          "bone_count": 19,
+          "bone_hierarchy": [
+            {
+              "bone": "Hips",
+              "parent": null
+            },
+            {
+              "bone": "Spine",
+              "parent": "Hips"
+            },
+            {
+              "bone": "Chest",
+              "parent": "Spine"
+            },
+            {
+              "bone": "Neck",
+              "parent": "Chest"
+            },
+            {
+              "bone": "Head",
+              "parent": "Neck"
+            },
+            {
+              "bone": "LeftShoulder",
+              "parent": "Chest"
+            },
+            {
+              "bone": "LeftArm",
+              "parent": "LeftShoulder"
+            },
+            {
+              "bone": "LeftForeArm",
+              "parent": "LeftArm"
+            },
+            {
+              "bone": "LeftHand",
+              "parent": "LeftForeArm"
+            },
+            {
+              "bone": "RightShoulder",
+              "parent": "Chest"
+            },
+            {
+              "bone": "RightArm",
+              "parent": "RightShoulder"
+            },
+            {
+              "bone": "RightForeArm",
+              "parent": "RightArm"
+            },
+            {
+              "bone": "RightHand",
+              "parent": "RightForeArm"
+            },
+            {
+              "bone": "LeftUpLeg",
+              "parent": "Hips"
+            },
+            {
+              "bone": "LeftLeg",
+              "parent": "LeftUpLeg"
+            },
+            {
+              "bone": "LeftFoot",
+              "parent": "LeftLeg"
+            },
+            {
+              "bone": "RightUpLeg",
+              "parent": "Hips"
+            },
+            {
+              "bone": "RightLeg",
+              "parent": "RightUpLeg"
+            },
+            {
+              "bone": "RightFoot",
+              "parent": "RightLeg"
+            }
+          ],
+          "fps": 15,
+          "frame_range": [
+            0,
+            74
+          ],
+          "duration_sec": 4.9333,
+          "action_name": "StudioRetarget_clip2_dynamic_turns_Skin_StudioHeroRig",
+          "root_motion_curve_paths": [
+            "pose.bones[\"Hips\"].location",
+            "pose.bones[\"Hips\"].rotation_quaternion"
+          ],
+          "materials": [
+            {
+              "material": "studio_athletic_runner_PBR_Material",
+              "texture_nodes": [
+                {
+                  "image_name": "studio_athletic_runner_diffuse.png",
+                  "packed": true,
+                  "packed_bytes": 2175,
+                  "size": [
+                    512,
+                    512
+                  ]
+                }
+              ]
+            }
+          ],
+          "deformation_early_mid_late": {
+            "early": {
+              "frame": 0,
+              "vertex_count": 452,
+              "degenerate_faces": 0,
+              "surface_area_ratio": 0.9294,
+              "max_vertex_displacement_from_rest_m": 1.1916,
+              "has_nan_vertex": false
+            },
+            "middle": {
+              "frame": 37,
+              "vertex_count": 452,
+              "degenerate_faces": 0,
+              "surface_area_ratio": 0.9302,
+              "max_vertex_displacement_from_rest_m": 0.9881,
+              "has_nan_vertex": false
+            },
+            "late": {
+              "frame": 74,
+              "vertex_count": 452,
+              "degenerate_faces": 0,
+              "surface_area_ratio": 0.9114,
+              "max_vertex_displacement_from_rest_m": 1.0928,
+              "has_nan_vertex": false
+            }
+          }
+        }
+      },
+      "fbx_binary_preflight": {
+        "file": "outputs/milestone2_studio_rig/studio_athletic_runner/studio_athletic_runner.fbx",
+        "bytes": 294268,
+        "kaydara_fbx_binary_header": true,
+        "embedded_png_textures_found": 1,
+        "has_animation_stack": true,
+        "has_timespan_stop": true,
+        "has_skin_cluster_deformer": true,
+        "has_limb_nodes_and_hips": true,
+        "stray_cube_marker_found": false,
+        "preflight_status": "PASSED",
+        "failures": []
+      },
+      "unity_generic_rig_gltf_profile": {
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "stats": {
+          "node_count": 20,
+          "skin_count": 1,
+          "joint_count": 19,
+          "root_joint": "Hips",
+          "total_vertices": 452
+        }
+      }
+    },
+    {
+      "asset_id": "studio_armored_sentinel",
+      "blender_roundtrip_status": "PASSED",
+      "blender_failures": [],
+      "blender_modes": {
+        "native_blend": {
+          "mode": "Blender Native (.blend)",
+          "import_settings": {
+            "op": "bpy.ops.wm.open_mainfile",
+            "scene_fps": 15
+          },
+          "objects": [
+            "Character_Mesh",
+            "Skin_StudioHeroRig"
+          ],
+          "cube_count": 0,
+          "bone_count": 19,
+          "bone_hierarchy": [
+            {
+              "bone": "Hips",
+              "parent": null
+            },
+            {
+              "bone": "Spine",
+              "parent": "Hips"
+            },
+            {
+              "bone": "Chest",
+              "parent": "Spine"
+            },
+            {
+              "bone": "Neck",
+              "parent": "Chest"
+            },
+            {
+              "bone": "Head",
+              "parent": "Neck"
+            },
+            {
+              "bone": "LeftShoulder",
+              "parent": "Chest"
+            },
+            {
+              "bone": "LeftArm",
+              "parent": "LeftShoulder"
+            },
+            {
+              "bone": "LeftForeArm",
+              "parent": "LeftArm"
+            },
+            {
+              "bone": "LeftHand",
+              "parent": "LeftForeArm"
+            },
+            {
+              "bone": "RightShoulder",
+              "parent": "Chest"
+            },
+            {
+              "bone": "RightArm",
+              "parent": "RightShoulder"
+            },
+            {
+              "bone": "RightForeArm",
+              "parent": "RightArm"
+            },
+            {
+              "bone": "RightHand",
+              "parent": "RightForeArm"
+            },
+            {
+              "bone": "LeftUpLeg",
+              "parent": "Hips"
+            },
+            {
+              "bone": "LeftLeg",
+              "parent": "LeftUpLeg"
+            },
+            {
+              "bone": "LeftFoot",
+              "parent": "LeftLeg"
+            },
+            {
+              "bone": "RightUpLeg",
+              "parent": "Hips"
+            },
+            {
+              "bone": "RightLeg",
+              "parent": "RightUpLeg"
+            },
+            {
+              "bone": "RightFoot",
+              "parent": "RightLeg"
+            }
+          ],
+          "fps": 15,
+          "frame_range": [
+            1,
+            75
+          ],
+          "duration_sec": 4.9333,
+          "action_name": "StudioRetarget_clip2_dynamic_turns_Skin_StudioHeroRig",
+          "root_motion_curve_paths": [
+            "pose.bones[\"Hips\"].location",
+            "pose.bones[\"Hips\"].rotation_quaternion"
+          ],
+          "materials": [
+            {
+              "material": "studio_armored_sentinel_PBR_Material",
+              "texture_nodes": [
+                {
+                  "image_name": "studio_armored_sentinel_diffuse.png",
+                  "packed": true,
+                  "packed_bytes": 2941,
+                  "size": [
+                    512,
+                    512
+                  ]
+                }
+              ]
+            }
+          ],
+          "deformation_early_mid_late": {
+            "early": {
+              "frame": 1,
+              "vertex_count": 380,
+              "degenerate_faces": 0,
+              "surface_area_ratio": 0.9974,
+              "max_vertex_displacement_from_rest_m": 1.2458,
+              "has_nan_vertex": false
+            },
+            "middle": {
+              "frame": 38,
+              "vertex_count": 380,
+              "degenerate_faces": 0,
+              "surface_area_ratio": 0.9951,
+              "max_vertex_displacement_from_rest_m": 1.0643,
+              "has_nan_vertex": false
+            },
+            "late": {
+              "frame": 75,
+              "vertex_count": 380,
+              "degenerate_faces": 0,
+              "surface_area_ratio": 0.9951,
+              "max_vertex_displacement_from_rest_m": 1.1634,
+              "has_nan_vertex": false
+            }
+          }
+        },
+        "clean_fbx_import": {
+          "mode": "Blender Clean FBX Import (.fbx)",
+          "import_settings": {
+            "op": "bpy.ops.import_scene.fbx",
+            "use_empty_scene": true,
+            "anim_offset": 0.0,
+            "pre_set_fps": 15
+          },
+          "objects": [
+            "Character_Mesh",
+            "Skin_StudioHeroRig"
+          ],
+          "cube_count": 0,
+          "bone_count": 19,
+          "bone_hierarchy": [
+            {
+              "bone": "Hips",
+              "parent": null
+            },
+            {
+              "bone": "Spine",
+              "parent": "Hips"
+            },
+            {
+              "bone": "Chest",
+              "parent": "Spine"
+            },
+            {
+              "bone": "Neck",
+              "parent": "Chest"
+            },
+            {
+              "bone": "Head",
+              "parent": "Neck"
+            },
+            {
+              "bone": "LeftShoulder",
+              "parent": "Chest"
+            },
+            {
+              "bone": "LeftArm",
+              "parent": "LeftShoulder"
+            },
+            {
+              "bone": "LeftForeArm",
+              "parent": "LeftArm"
+            },
+            {
+              "bone": "LeftHand",
+              "parent": "LeftForeArm"
+            },
+            {
+              "bone": "RightShoulder",
+              "parent": "Chest"
+            },
+            {
+              "bone": "RightArm",
+              "parent": "RightShoulder"
+            },
+            {
+              "bone": "RightForeArm",
+              "parent": "RightArm"
+            },
+            {
+              "bone": "RightHand",
+              "parent": "RightForeArm"
+            },
+            {
+              "bone": "LeftUpLeg",
+              "parent": "Hips"
+            },
+            {
+              "bone": "LeftLeg",
+              "parent": "LeftUpLeg"
+            },
+            {
+              "bone": "LeftFoot",
+              "parent": "LeftLeg"
+            },
+            {
+              "bone": "RightUpLeg",
+              "parent": "Hips"
+            },
+            {
+              "bone": "RightLeg",
+              "parent": "RightUpLeg"
+            },
+            {
+              "bone": "RightFoot",
+              "parent": "RightLeg"
+            }
+          ],
+          "fps": 15,
+          "frame_range": [
+            1,
+            75
+          ],
+          "duration_sec": 4.9333,
+          "action_name": "Skin_StudioHeroRig|Scene",
+          "root_motion_curve_paths": [
+            "location",
+            "pose.bones[\"Chest\"].location",
+            "pose.bones[\"Head\"].location",
+            "pose.bones[\"Hips\"].location",
+            "pose.bones[\"Hips\"].rotation_quaternion",
+            "pose.bones[\"Hips\"].scale",
+            "pose.bones[\"LeftArm\"].location",
+            "pose.bones[\"LeftFoot\"].location",
+            "pose.bones[\"LeftForeArm\"].location",
+            "pose.bones[\"LeftHand\"].location",
+            "pose.bones[\"LeftLeg\"].location",
+            "pose.bones[\"LeftShoulder\"].location",
+            "pose.bones[\"LeftUpLeg\"].location",
+            "pose.bones[\"Neck\"].location",
+            "pose.bones[\"RightArm\"].location",
+            "pose.bones[\"RightFoot\"].location",
+            "pose.bones[\"RightForeArm\"].location",
+            "pose.bones[\"RightHand\"].location",
+            "pose.bones[\"RightLeg\"].location",
+            "pose.bones[\"RightShoulder\"].location",
+            "pose.bones[\"RightUpLeg\"].location",
+            "pose.bones[\"Spine\"].location"
+          ],
+          "materials": [
+            {
+              "material": "studio_armored_sentinel_PBR_Material",
+              "texture_nodes": [
+                {
+                  "image_name": "studio_armored_sentinel_diffuse.png",
+                  "packed": true,
+                  "packed_bytes": 2941,
+                  "size": [
+                    512,
+                    512
+                  ]
+                }
+              ]
+            }
+          ],
+          "deformation_early_mid_late": {
+            "early": {
+              "frame": 1,
+              "vertex_count": 380,
+              "degenerate_faces": 0,
+              "surface_area_ratio": 0.9254,
+              "max_vertex_displacement_from_rest_m": 1.2458,
+              "has_nan_vertex": false
+            },
+            "middle": {
+              "frame": 38,
+              "vertex_count": 380,
+              "degenerate_faces": 0,
+              "surface_area_ratio": 0.9139,
+              "max_vertex_displacement_from_rest_m": 1.0643,
+              "has_nan_vertex": false
+            },
+            "late": {
+              "frame": 75,
+              "vertex_count": 380,
+              "degenerate_faces": 0,
+              "surface_area_ratio": 0.875,
+              "max_vertex_displacement_from_rest_m": 1.1634,
+              "has_nan_vertex": false
+            }
+          }
+        },
+        "clean_gltf_import": {
+          "mode": "Blender Clean glTF 2.0 Import (.gltf)",
+          "import_settings": {
+            "op": "bpy.ops.import_scene.gltf",
+            "use_empty_scene": true,
+            "pre_set_fps": 15
+          },
+          "objects": [
+            "Skin_StudioHeroRig",
+            "SkinnedMesh_StudioHeroRig"
+          ],
+          "cube_count": 0,
+          "bone_count": 19,
+          "bone_hierarchy": [
+            {
+              "bone": "Hips",
+              "parent": null
+            },
+            {
+              "bone": "Spine",
+              "parent": "Hips"
+            },
+            {
+              "bone": "Chest",
+              "parent": "Spine"
+            },
+            {
+              "bone": "Neck",
+              "parent": "Chest"
+            },
+            {
+              "bone": "Head",
+              "parent": "Neck"
+            },
+            {
+              "bone": "LeftShoulder",
+              "parent": "Chest"
+            },
+            {
+              "bone": "LeftArm",
+              "parent": "LeftShoulder"
+            },
+            {
+              "bone": "LeftForeArm",
+              "parent": "LeftArm"
+            },
+            {
+              "bone": "LeftHand",
+              "parent": "LeftForeArm"
+            },
+            {
+              "bone": "RightShoulder",
+              "parent": "Chest"
+            },
+            {
+              "bone": "RightArm",
+              "parent": "RightShoulder"
+            },
+            {
+              "bone": "RightForeArm",
+              "parent": "RightArm"
+            },
+            {
+              "bone": "RightHand",
+              "parent": "RightForeArm"
+            },
+            {
+              "bone": "LeftUpLeg",
+              "parent": "Hips"
+            },
+            {
+              "bone": "LeftLeg",
+              "parent": "LeftUpLeg"
+            },
+            {
+              "bone": "LeftFoot",
+              "parent": "LeftLeg"
+            },
+            {
+              "bone": "RightUpLeg",
+              "parent": "Hips"
+            },
+            {
+              "bone": "RightLeg",
+              "parent": "RightUpLeg"
+            },
+            {
+              "bone": "RightFoot",
+              "parent": "RightLeg"
+            }
+          ],
+          "fps": 15,
+          "frame_range": [
+            0,
+            74
+          ],
+          "duration_sec": 4.9333,
+          "action_name": "StudioRetarget_clip2_dynamic_turns_Skin_StudioHeroRig",
+          "root_motion_curve_paths": [
+            "pose.bones[\"Hips\"].location",
+            "pose.bones[\"Hips\"].rotation_quaternion"
+          ],
+          "materials": [
+            {
+              "material": "studio_armored_sentinel_PBR_Material",
+              "texture_nodes": [
+                {
+                  "image_name": "studio_armored_sentinel_diffuse.png",
+                  "packed": true,
+                  "packed_bytes": 2941,
+                  "size": [
+                    512,
+                    512
+                  ]
+                }
+              ]
+            }
+          ],
+          "deformation_early_mid_late": {
+            "early": {
+              "frame": 0,
+              "vertex_count": 380,
+              "degenerate_faces": 0,
+              "surface_area_ratio": 0.9254,
+              "max_vertex_displacement_from_rest_m": 1.2458,
+              "has_nan_vertex": false
+            },
+            "middle": {
+              "frame": 37,
+              "vertex_count": 380,
+              "degenerate_faces": 0,
+              "surface_area_ratio": 0.914,
+              "max_vertex_displacement_from_rest_m": 1.0609,
+              "has_nan_vertex": false
+            },
+            "late": {
+              "frame": 74,
+              "vertex_count": 380,
+              "degenerate_faces": 0,
+              "surface_area_ratio": 0.8747,
+              "max_vertex_displacement_from_rest_m": 1.1661,
+              "has_nan_vertex": false
+            }
+          }
+        }
+      },
+      "fbx_binary_preflight": {
+        "file": "outputs/milestone2_studio_rig/studio_armored_sentinel/studio_armored_sentinel.fbx",
+        "bytes": 291116,
+        "kaydara_fbx_binary_header": true,
+        "embedded_png_textures_found": 1,
+        "has_animation_stack": true,
+        "has_timespan_stop": true,
+        "has_skin_cluster_deformer": true,
+        "has_limb_nodes_and_hips": true,
+        "stray_cube_marker_found": false,
+        "preflight_status": "PASSED",
+        "failures": []
+      },
+      "unity_generic_rig_gltf_profile": {
+        "valid": true,
+        "errors": [],
+        "warnings": [],
+        "stats": {
+          "node_count": 20,
+          "skin_count": 1,
+          "joint_count": 19,
+          "root_joint": "Hips",
+          "total_vertices": 380
+        }
+      }
+    }
+  ]
+}

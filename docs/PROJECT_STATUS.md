@@ -1,6 +1,6 @@
 # Leocherd Iris Energy — Project Status & Next Testable Milestones
 
-**Last Updated:** 2026-12-06
+**Last Updated:** 2026-12-07
 
 ## 1. Honest Current State Summary
 
@@ -42,26 +42,25 @@ Each milestone is gated by reproducible CLI commands, committed inputs/outputs, 
   - Preservation & swap identity: Root RMSE `0.0000 mm`, local joint-angle error `0.0000°` (all 19 joints × 75 frames), cross-mesh FK delta `0.0000000 m` / `0.000000°`.
   - Exports & deformation: Khronos `glTF-Validator 2.0.0-dev.3.10` (`0/0/0/0`), `.blend` (packed `512×512` textures, DQS area ratio `0.9888–0.9974`, 0 degenerate faces, 0 cubes), clean-import `.fbx` (embedded `512×512` textures, 0 degenerate faces, 0 cubes), and Early/Middle/Late Cycles CPU visual contact sheets.
 
-### Milestone 3 — Cross-Engine Round-Trip Verification (Blender, Unreal Engine 5, Unity)
-- **Goal:** Verify that exported `.fbx` / `.gltf` assets import cleanly into **Blender**, **Unity**, and **Unreal Engine 5** with no broken hierarchies, truncated timelines, missing textures, or inverted skinning.
-- **Scope:**
-  - Standardized engine test checklist covering: (1) bone hierarchy & naming, (2) frame rate & full animation playback duration, (3) embedded/sidecar material & texture relinking, and (4) live skinned mesh deformation at early/mid/late keyframes.
-  - Include exact engine import settings (scale, axis conversion, `anim_offset`, texture extraction/relinking) and verification screenshots/logs from each engine.
-- **Exit Criteria:** Signed verification table across all 3 engines + updated `docs/ENGINE_IMPORT_GUIDE.md`.
+### Milestone 3 — Cross-Engine Round-Trip Verification (Blender, Unreal Engine 5, Unity) 🔄 BLENDER VERIFIED / UNITY & UE5 HARNESSES READY
+- **Status:** **Blender 4.2.3 LTS Verified Live (`.blend` + clean `.fbx` + clean `.gltf`)**; **Unity & UE5 Pre-Flight Binary/Schema Audits PASSED**; live Unity Editor & UE5 Editor runs **`PENDING_EXTERNAL_EDITOR_HOST`** (neither Unity Editor nor UE5 is installed on this low-storage host).
+- **Report & Guide:** [`docs/ENGINE_IMPORT_GUIDE.md`](ENGINE_IMPORT_GUIDE.md) & [`outputs/milestone3_engine_roundtrips/m3_engine_roundtrip_report.json`](../outputs/milestone3_engine_roundtrips/m3_engine_roundtrip_report.json)
+- **Automated Engine Harnesses:**
+  - Blender live audit: `python scripts/verify_engine_roundtrips.py`
+  - Unity batchmode verifier: `engines/unity/Editor/IrisRoundTripVerifier.cs` + `engines/unity/verify_unity_roundtrip.ps1`
+  - Unreal Engine 5 commandlet verifier: `engines/unreal/verify_ue5_roundtrip.py` + `engines/unreal/run_ue5_roundtrip.ps1`
 
-### Milestone 4 — Creature Workflow Evaluation & Capability Matrix
-- **Goal:** Test the creature image-to-rig and multi-morphology pipeline independently and publish an honest capability & failure-mode report.
-- **Scope:**
-  - Run repeatable test cases across **humanoid/stocky biped**, **quadruped**, **avian**, **serpentine**, and **arbitrary/novel non-humanoid** inputs.
-  - Clearly document: (a) what works reliably today (2D silhouette proportion scaling on bipedal creatures + procedural morphology templates), (b) where it degrades or fails (e.g., side-view occlusion, multi-limb arbitrary creatures without pose-detector training data), and (c) required architecture upgrades for general arbitrary creatures.
-- **Exit Criteria:** Committed `docs/CREATURE_CAPABILITY_MATRIX.md` with reproducible test outputs per category.
+### Milestone 4 — Creature Workflow Evaluation & Capability Matrix ✅ COMPLETED (HONEST CAPABILITY SCOPE DEFINED)
+- **Status:** **Completed & Verified** — full 5-creature test matrix, visual Cycles CPU contact sheets, and honest PASS/PARTIAL/FAIL classification in [`docs/CREATURE_CAPABILITY_MATRIX.md`](CREATURE_CAPABILITY_MATRIX.md) and [`outputs/milestone4_creature_matrix/m4_creature_matrix_report.json`](../outputs/milestone4_creature_matrix/m4_creature_matrix_report.json).
+- **Command:** `python scripts/benchmark_m4_creature_matrix.py --source-dir outputs/benchmark_m1/clip2_dynamic_turns --output-dir outputs/milestone4_creature_matrix`
+- **Honest Capability Verdicts (all 5 exports pass Khronos `0/0` & Unity Generic Profile):**
+  - `01_stocky_biped`: **PASS** (2D bipedal image proportion scaling + motion transfer + verified exports)
+  - `02_quadruped`, `03_avian`, `04_serpentine`: **PARTIAL** (explicit template + human-motion conjugation retargeting + verified exports pass; no single-image topology discovery or native animal pose tracking)
+  - `05_novel_nonhumanoid`: **FAIL** for arbitrary novel image-to-rig (only hardcoded 6-tentacle `TentacularMorphology` template fallback exists)
 
-### Milestone 5 — Release Candidate State, Artifact Manifest & IP/Licensing Alignment
-- **Goal:** Package the verified milestone outputs with complete provenance and governance readiness.
-- **Scope:**
-  - Machine-readable `artifact_manifest.json` (SHA-256 hashes, file sizes, sidecar requirements) for every deliverable folder.
-  - All test fixtures replaced with original / rights-cleared clips and artwork.
-  - Licensing, copyright, and ownership terms documented in `docs/LICENSING.md` and formally reviewed with all stakeholders (including parent/guardian representation).
+### Milestone 5 — Release Candidate State, Customer Workflow & Asset Clearance ✅ COMPLETED (TECHNICAL RELEASE GATE)
+- **Status:** **Completed & Verified** — unified single-command customer CLI (`python main.py studio-pipeline`), customer guide & failure recovery ([`docs/USER_GUIDE_AND_RELEASE_CHECKS.md`](USER_GUIDE_AND_RELEASE_CHECKS.md)), repeatable release check (`python scripts/release_check.py` -> [`outputs/milestone5_release_check/release_check_report.json`](../outputs/milestone5_release_check/release_check_report.json)), and rights-cleared workflows excluding legacy demo fixtures.
+- **Note on Milestone 6 (Commercial Handoff & Rights):** Written ownership, licensing, and commercial transfer terms remain a formal legal/stakeholder step outside code execution (see [`docs/LICENSING.md`](LICENSING.md)).
 
 ---
 

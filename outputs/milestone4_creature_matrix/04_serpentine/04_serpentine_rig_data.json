@@ -1,0 +1,468 @@
+{
+  "name": "serpentine",
+  "root_name": "Vertebra_0",
+  "joints": {
+    "Vertebra_0": {
+      "parent": null,
+      "children": [
+        "Vertebra_1"
+      ],
+      "rest_world_pos": [
+        0.0,
+        0.05000000074505806,
+        0.0
+      ],
+      "world_pos": [
+        0.0,
+        0.05000000074505806,
+        0.0
+      ],
+      "local_pos": [
+        0.0,
+        0.05000000074505806,
+        0.0
+      ],
+      "world_rotation": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "local_rotation": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Vertebra_1": {
+      "parent": "Vertebra_0",
+      "children": [
+        "Vertebra_2"
+      ],
+      "rest_world_pos": [
+        0.0,
+        0.05000000074505806,
+        0.1818181872367859
+      ],
+      "world_pos": [
+        0.0,
+        0.05000000074505806,
+        0.1818181872367859
+      ],
+      "local_pos": [
+        0.0,
+        0.0,
+        0.1818181872367859
+      ],
+      "world_rotation": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "local_rotation": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Vertebra_10": {
+      "parent": "Vertebra_9",
+      "children": [
+        "Vertebra_11"
+      ],
+      "rest_world_pos": [
+        0.0,
+        0.05000000074505806,
+        1.8181818723678589
+      ],
+      "world_pos": [
+        0.0,
+        0.05000000074505806,
+        1.8181818723678589
+      ],
+      "local_pos": [
+        0.0,
+        0.0,
+        0.18181824684143066
+      ],
+      "world_rotation": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "local_rotation": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Vertebra_11": {
+      "parent": "Vertebra_10",
+      "children": [],
+      "rest_world_pos": [
+        0.0,
+        0.05000000074505806,
+        2.0
+      ],
+      "world_pos": [
+        0.0,
+        0.05000000074505806,
+        2.0
+      ],
+      "local_pos": [
+        0.0,
+        0.0,
+        0.1818181276321411
+      ],
+      "world_rotation": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "local_rotation": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Vertebra_2": {
+      "parent": "Vertebra_1",
+      "children": [
+        "Vertebra_3"
+      ],
+      "rest_world_pos": [
+        0.0,
+        0.05000000074505806,
+        0.3636363744735718
+      ],
+      "world_pos": [
+        0.0,
+        0.05000000074505806,
+        0.3636363744735718
+      ],
+      "local_pos": [
+        0.0,
+        0.0,
+        0.1818181872367859
+      ],
+      "world_rotation": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "local_rotation": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Vertebra_3": {
+      "parent": "Vertebra_2",
+      "children": [
+        "Vertebra_4"
+      ],
+      "rest_world_pos": [
+        0.0,
+        0.05000000074505806,
+        0.5454545617103577
+      ],
+      "world_pos": [
+        0.0,
+        0.05000000074505806,
+        0.5454545617103577
+      ],
+      "local_pos": [
+        0.0,
+        0.0,
+        0.1818181872367859
+      ],
+      "world_rotation": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "local_rotation": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Vertebra_4": {
+      "parent": "Vertebra_3",
+      "children": [
+        "Vertebra_5"
+      ],
+      "rest_world_pos": [
+        0.0,
+        0.05000000074505806,
+        0.7272727489471436
+      ],
+      "world_pos": [
+        0.0,
+        0.05000000074505806,
+        0.7272727489471436
+      ],
+      "local_pos": [
+        0.0,
+        0.0,
+        0.1818181872367859
+      ],
+      "world_rotation": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "local_rotation": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Vertebra_5": {
+      "parent": "Vertebra_4",
+      "children": [
+        "Vertebra_6"
+      ],
+      "rest_world_pos": [
+        0.0,
+        0.05000000074505806,
+        0.9090909361839294
+      ],
+      "world_pos": [
+        0.0,
+        0.05000000074505806,
+        0.9090909361839294
+      ],
+      "local_pos": [
+        0.0,
+        0.0,
+        0.1818181872367859
+      ],
+      "world_rotation": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "local_rotation": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Vertebra_6": {
+      "parent": "Vertebra_5",
+      "children": [
+        "Vertebra_7"
+      ],
+      "rest_world_pos": [
+        0.0,
+        0.05000000074505806,
+        1.0909091234207153
+      ],
+      "world_pos": [
+        0.0,
+        0.05000000074505806,
+        1.0909091234207153
+      ],
+      "local_pos": [
+        0.0,
+        0.0,
+        0.1818181872367859
+      ],
+      "world_rotation": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "local_rotation": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Vertebra_7": {
+      "parent": "Vertebra_6",
+      "children": [
+        "Vertebra_8"
+      ],
+      "rest_world_pos": [
+        0.0,
+        0.05000000074505806,
+        1.2727272510528564
+      ],
+      "world_pos": [
+        0.0,
+        0.05000000074505806,
+        1.2727272510528564
+      ],
+      "local_pos": [
+        0.0,
+        0.0,
+        0.1818181276321411
+      ],
+      "world_rotation": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "local_rotation": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Vertebra_8": {
+      "parent": "Vertebra_7",
+      "children": [
+        "Vertebra_9"
+      ],
+      "rest_world_pos": [
+        0.0,
+        0.05000000074505806,
+        1.454545497894287
+      ],
+      "world_pos": [
+        0.0,
+        0.05000000074505806,
+        1.454545497894287
+      ],
+      "local_pos": [
+        0.0,
+        0.0,
+        0.18181824684143066
+      ],
+      "world_rotation": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "local_rotation": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Vertebra_9": {
+      "parent": "Vertebra_8",
+      "children": [
+        "Vertebra_10"
+      ],
+      "rest_world_pos": [
+        0.0,
+        0.05000000074505806,
+        1.6363636255264282
+      ],
+      "world_pos": [
+        0.0,
+        0.05000000074505806,
+        1.6363636255264282
+      ],
+      "local_pos": [
+        0.0,
+        0.0,
+        0.1818181276321411
+      ],
+      "world_rotation": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "local_rotation": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "bones": [
+    {
+      "name": "Bone_Vert_0_1",
+      "parent": "Vertebra_0",
+      "child": "Vertebra_1",
+      "rest_length": 0.1818181872367859
+    },
+    {
+      "name": "Bone_Vert_1_2",
+      "parent": "Vertebra_1",
+      "child": "Vertebra_2",
+      "rest_length": 0.1818181872367859
+    },
+    {
+      "name": "Bone_Vert_2_3",
+      "parent": "Vertebra_2",
+      "child": "Vertebra_3",
+      "rest_length": 0.1818181872367859
+    },
+    {
+      "name": "Bone_Vert_3_4",
+      "parent": "Vertebra_3",
+      "child": "Vertebra_4",
+      "rest_length": 0.1818181872367859
+    },
+    {
+      "name": "Bone_Vert_4_5",
+      "parent": "Vertebra_4",
+      "child": "Vertebra_5",
+      "rest_length": 0.1818181872367859
+    },
+    {
+      "name": "Bone_Vert_5_6",
+      "parent": "Vertebra_5",
+      "child": "Vertebra_6",
+      "rest_length": 0.1818181872367859
+    },
+    {
+      "name": "Bone_Vert_6_7",
+      "parent": "Vertebra_6",
+      "child": "Vertebra_7",
+      "rest_length": 0.1818181276321411
+    },
+    {
+      "name": "Bone_Vert_7_8",
+      "parent": "Vertebra_7",
+      "child": "Vertebra_8",
+      "rest_length": 0.18181824684143066
+    },
+    {
+      "name": "Bone_Vert_8_9",
+      "parent": "Vertebra_8",
+      "child": "Vertebra_9",
+      "rest_length": 0.1818181276321411
+    },
+    {
+      "name": "Bone_Vert_9_10",
+      "parent": "Vertebra_9",
+      "child": "Vertebra_10",
+      "rest_length": 0.18181824684143066
+    },
+    {
+      "name": "Bone_Vert_10_11",
+      "parent": "Vertebra_10",
+      "child": "Vertebra_11",
+      "rest_length": 0.1818181276321411
+    }
+  ]
+}

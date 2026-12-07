@@ -1,0 +1,295 @@
+{
+  "creature_id": "01_stocky_biped",
+  "label": "01 Stocky Biped (Dwarf / Golem)",
+  "category": "stocky_biped",
+  "overall_capability_verdict": "PASS",
+  "track_a_image_to_rig_verdict": "PASS",
+  "track_b_template_motion_export_verdict": "PASS",
+  "export_failures": [],
+  "image_to_rig_analysis": {
+    "input_image": "data/benchmarks/creatures/01_stocky_biped.png",
+    "detected_width_ratio": 0.837,
+    "detected_height_m": 1.45,
+    "classified_is_stocky": true,
+    "emitted_skeleton_joints": 19,
+    "topology_matches_creature": true,
+    "honest_finding": "2D silhouette width-to-height ratio triggers stocky biped proportion profile (1.45m, wide shoulders/hips, 19 joints) matching bipedal anatomy."
+  },
+  "skeleton_and_retargeting": {
+    "rig_name": "CreatureRig",
+    "root_joint": "Hips",
+    "joint_count": 19,
+    "bone_count": 18,
+    "mapped_source_joints": 19,
+    "active_moving_joints_gt_1cm": 18,
+    "max_joint_displacement_m": 0.7319,
+    "frames": 75,
+    "fps": 14.98491382598877
+  },
+  "mesh_topology": {
+    "vertices": 380,
+    "triangles": 692,
+    "texture_size": [
+      512,
+      512
+    ]
+  },
+  "khronos_gltf_validator": {
+    "validator_version": "2.0.0-dev.3.10",
+    "errors": 0,
+    "warnings": 0,
+    "infos": 0,
+    "hints": 0
+  },
+  "unity_generic_rig_profile": {
+    "valid": true,
+    "errors": [],
+    "warnings": []
+  },
+  "blender_and_fbx_audit": {
+    "blend": {
+      "objects": [
+        "Character_Mesh",
+        "Skin_CreatureRig"
+      ],
+      "cube_count": 0,
+      "bone_count": 19,
+      "bones": [
+        "Hips",
+        "Spine",
+        "Chest",
+        "Neck",
+        "Head",
+        "LeftShoulder",
+        "LeftArm",
+        "LeftForeArm",
+        "LeftHand",
+        "RightShoulder",
+        "RightArm",
+        "RightForeArm",
+        "RightHand",
+        "LeftUpLeg",
+        "LeftLeg",
+        "LeftFoot",
+        "RightUpLeg",
+        "RightLeg",
+        "RightFoot"
+      ],
+      "frame_range": [
+        1,
+        75
+      ],
+      "fps": 15,
+      "action_range": [
+        1.0,
+        75.0
+      ],
+      "materials": [
+        {
+          "material": "01_stocky_biped_Material",
+          "texture_nodes": [
+            {
+              "image_name": "01_stocky_biped_diffuse.png",
+              "packed": true,
+              "packed_bytes": 2941,
+              "size": [
+                512,
+                512
+              ]
+            }
+          ]
+        }
+      ],
+      "deformation": {
+        "rest_surface_area_m2": 3.4301,
+        "rest_non_manifold_edges": 0,
+        "dqs_preserve_volume_enabled": true,
+        "frames": {
+          "early": {
+            "frame": 1,
+            "vertex_count": 380,
+            "degenerate_faces": 0,
+            "surface_area_ratio": 1.0042,
+            "edge_stretch_p05": 0.8998,
+            "edge_stretch_p95": 1.2899,
+            "edge_stretch_min": 0.6225,
+            "edge_stretch_max": 1.687,
+            "bbox_dims_m": [
+              0.8669,
+              0.7945,
+              1.4391
+            ],
+            "has_nan_vertex": false
+          },
+          "middle": {
+            "frame": 38,
+            "vertex_count": 380,
+            "degenerate_faces": 0,
+            "surface_area_ratio": 0.9994,
+            "edge_stretch_p05": 0.902,
+            "edge_stretch_p95": 1.2365,
+            "edge_stretch_min": 0.6783,
+            "edge_stretch_max": 1.6794,
+            "bbox_dims_m": [
+              1.0603,
+              0.5875,
+              1.5096
+            ],
+            "has_nan_vertex": false
+          },
+          "late": {
+            "frame": 75,
+            "vertex_count": 380,
+            "degenerate_faces": 0,
+            "surface_area_ratio": 1.0106,
+            "edge_stretch_p05": 0.8929,
+            "edge_stretch_p95": 1.3543,
+            "edge_stretch_min": 0.3472,
+            "edge_stretch_max": 1.9032,
+            "bbox_dims_m": [
+              0.9721,
+              0.8724,
+              1.2916
+            ],
+            "has_nan_vertex": false
+          }
+        }
+      },
+      "contact_sheet": "deformation_contact_sheet.png"
+    },
+    "fbx": {
+      "objects": [
+        "Character_Mesh",
+        "Skin_CreatureRig"
+      ],
+      "cube_count": 0,
+      "bone_count": 19,
+      "action_range_offset0": [
+        1.0,
+        75.0
+      ],
+      "materials": [
+        {
+          "material": "01_stocky_biped_Material",
+          "texture_nodes": [
+            {
+              "image_name": "01_stocky_biped_diffuse.png",
+              "packed": true,
+              "packed_bytes": 2941,
+              "size": [
+                512,
+                512
+              ]
+            }
+          ]
+        }
+      ],
+      "deformation": {
+        "rest_surface_area_m2": 3.4301,
+        "rest_non_manifold_edges": 0,
+        "dqs_preserve_volume_enabled": false,
+        "frames": {
+          "early": {
+            "frame": 1,
+            "vertex_count": 380,
+            "degenerate_faces": 0,
+            "surface_area_ratio": 0.9374,
+            "edge_stretch_p05": 0.6027,
+            "edge_stretch_p95": 1.2029,
+            "edge_stretch_min": 0.3093,
+            "edge_stretch_max": 1.5661,
+            "bbox_dims_m": [
+              0.8364,
+              0.7726,
+              1.4391
+            ],
+            "has_nan_vertex": false
+          },
+          "middle": {
+            "frame": 38,
+            "vertex_count": 380,
+            "degenerate_faces": 0,
+            "surface_area_ratio": 0.8947,
+            "edge_stretch_p05": 0.5567,
+            "edge_stretch_p95": 1.1304,
+            "edge_stretch_min": 0.3914,
+            "edge_stretch_max": 1.6905,
+            "bbox_dims_m": [
+              1.0488,
+              0.5724,
+              1.5096
+            ],
+            "has_nan_vertex": false
+          },
+          "late": {
+            "frame": 75,
+            "vertex_count": 380,
+            "degenerate_faces": 0,
+            "surface_area_ratio": 0.8678,
+            "edge_stretch_p05": 0.5208,
+            "edge_stretch_p95": 1.1732,
+            "edge_stretch_min": 0.3163,
+            "edge_stretch_max": 1.8683,
+            "bbox_dims_m": [
+              0.9721,
+              0.8724,
+              1.2916
+            ],
+            "has_nan_vertex": false
+          }
+        }
+      }
+    }
+  },
+  "known_limitations": [
+    "Single front-view 2D image estimates frontal proportions only; depth (Z-thickness) is procedural.",
+    "Requires clean silhouette separation on solid/contrasting background; complex cluttered photos degrade contour extraction."
+  ],
+  "artifacts": [
+    {
+      "file": "01_stocky_biped.blend",
+      "bytes": 1003348,
+      "sha256": "6da24ac84e060a90282bbf22a7ef74bc6825aa8b22d6bac4ddc747262948f5a0"
+    },
+    {
+      "file": "01_stocky_biped.bvh",
+      "bytes": 30928,
+      "sha256": "75419988bb9125ccc4aac416bc0fbda87a614fefc9f0f41b282fbfee138104d8"
+    },
+    {
+      "file": "01_stocky_biped.fbx",
+      "bytes": 291372,
+      "sha256": "bd2ed8104da67aaf2fe7584d1e3b555d1cd0fb416ae8b7bc708397d487020189"
+    },
+    {
+      "file": "01_stocky_biped.gltf",
+      "bytes": 86903,
+      "sha256": "8d0a6982f1c474d825ca616e47cc78775ede7b02543d63d61961c825ec291f0d"
+    },
+    {
+      "file": "01_stocky_biped_anim_data.json",
+      "bytes": 192119,
+      "sha256": "576caa0e9ca1f92f4383afd7dbe90c6f79df6e81628722d6ddcc4790c9b3a95e"
+    },
+    {
+      "file": "01_stocky_biped_diffuse.png",
+      "bytes": 2941,
+      "sha256": "496f083d195f4e6d133d1cf6d6765e57702d22c75d33f3d62442f0c3693a65d8"
+    },
+    {
+      "file": "01_stocky_biped_rig_data.json",
+      "bytes": 14516,
+      "sha256": "7ea614a444c49692bbde30a448bf51260b3a5521a83af72a7e16284058d1a440"
+    },
+    {
+      "file": "deformation_contact_sheet.png",
+      "bytes": 302798,
+      "sha256": "07561770743dccd14a6a0058f6ea8deb0dbb9071795191f08381f3a690f4c0ae"
+    },
+    {
+      "file": "gltf_validation_report.json",
+      "bytes": 1234,
+      "sha256": "37619c5b3745c254d4308f934250aea2d11b6cbfabc25446d4545fb0e7c4a51d"
+    }
+  ]
+}

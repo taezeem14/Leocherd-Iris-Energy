@@ -19,6 +19,9 @@ outputs/*
 !outputs/creature_dwarf/
 !outputs/benchmark_m1/
 !outputs/milestone2_studio_rig/
+!outputs/milestone3_engine_roundtrips/
+!outputs/milestone4_creature_matrix/
+!outputs/milestone5_release_check/
 !outputs/dance_fixed/
 outputs/dance_fixed/*
 !outputs/dance_fixed/reconstruction_77bd452d_anim_data.json

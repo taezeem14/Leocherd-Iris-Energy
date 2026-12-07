@@ -1,0 +1,1496 @@
+{
+  "milestone": "Milestone 4 \u2014 Creature Capability Matrix",
+  "command": "python scripts/benchmark_m4_creature_matrix.py --source-dir outputs/benchmark_m1/clip2_dynamic_turns --output-dir outputs/milestone4_creature_matrix",
+  "source_motion_clip": "outputs/benchmark_m1/clip2_dynamic_turns",
+  "supported_scope_statement": "Reliably supported today: Humanoid and stocky-biped workflows (end-to-end MP4 pose extraction, 2D bipedal silhouette proportion scaling, replaceable studio rig retargeting, and verified glTF/Blend/FBX export). Partially supported (explicit template + human-motion retargeting only, no single-image topology discovery or native animal video pose tracking): Quadruped, Avian, and Serpentine templates. Not supported for general 'any arbitrary creature' image-to-rig: Novel non-humanoid designs without a predefined template.",
+  "counts": {
+    "PASS": 1,
+    "PARTIAL": 3,
+    "FAIL": 1,
+    "export_pipeline_valid_count": 5
+  },
+  "creatures": [
+    {
+      "creature_id": "01_stocky_biped",
+      "label": "01 Stocky Biped (Dwarf / Golem)",
+      "category": "stocky_biped",
+      "overall_capability_verdict": "PASS",
+      "track_a_image_to_rig_verdict": "PASS",
+      "track_b_template_motion_export_verdict": "PASS",
+      "export_failures": [],
+      "image_to_rig_analysis": {
+        "input_image": "data/benchmarks/creatures/01_stocky_biped.png",
+        "detected_width_ratio": 0.837,
+        "detected_height_m": 1.45,
+        "classified_is_stocky": true,
+        "emitted_skeleton_joints": 19,
+        "topology_matches_creature": true,
+        "honest_finding": "2D silhouette width-to-height ratio triggers stocky biped proportion profile (1.45m, wide shoulders/hips, 19 joints) matching bipedal anatomy."
+      },
+      "skeleton_and_retargeting": {
+        "rig_name": "CreatureRig",
+        "root_joint": "Hips",
+        "joint_count": 19,
+        "bone_count": 18,
+        "mapped_source_joints": 19,
+        "active_moving_joints_gt_1cm": 18,
+        "max_joint_displacement_m": 0.7319,
+        "frames": 75,
+        "fps": 14.98491382598877
+      },
+      "mesh_topology": {
+        "vertices": 380,
+        "triangles": 692,
+        "texture_size": [
+          512,
+          512
+        ]
+      },
+      "khronos_gltf_validator": {
+        "validator_version": "2.0.0-dev.3.10",
+        "errors": 0,
+        "warnings": 0,
+        "infos": 0,
+        "hints": 0
+      },
+      "unity_generic_rig_profile": {
+        "valid": true,
+        "errors": [],
+        "warnings": []
+      },
+      "blender_and_fbx_audit": {
+        "blend": {
+          "objects": [
+            "Character_Mesh",
+            "Skin_CreatureRig"
+          ],
+          "cube_count": 0,
+          "bone_count": 19,
+          "bones": [
+            "Hips",
+            "Spine",
+            "Chest",
+            "Neck",
+            "Head",
+            "LeftShoulder",
+            "LeftArm",
+            "LeftForeArm",
+            "LeftHand",
+            "RightShoulder",
+            "RightArm",
+            "RightForeArm",
+            "RightHand",
+            "LeftUpLeg",
+            "LeftLeg",
+            "LeftFoot",
+            "RightUpLeg",
+            "RightLeg",
+            "RightFoot"
+          ],
+          "frame_range": [
+            1,
+            75
+          ],
+          "fps": 15,
+          "action_range": [
+            1.0,
+            75.0
+          ],
+          "materials": [
+            {
+              "material": "01_stocky_biped_Material",
+              "texture_nodes": [
+                {
+                  "image_name": "01_stocky_biped_diffuse.png",
+                  "packed": true,
+                  "packed_bytes": 2941,
+                  "size": [
+                    512,
+                    512
+                  ]
+                }
+              ]
+            }
+          ],
+          "deformation": {
+            "rest_surface_area_m2": 3.4301,
+            "rest_non_manifold_edges": 0,
+            "dqs_preserve_volume_enabled": true,
+            "frames": {
+              "early": {
+                "frame": 1,
+                "vertex_count": 380,
+                "degenerate_faces": 0,
+                "surface_area_ratio": 1.0042,
+                "edge_stretch_p05": 0.8998,
+                "edge_stretch_p95": 1.2899,
+                "edge_stretch_min": 0.6225,
+                "edge_stretch_max": 1.687,
+                "bbox_dims_m": [
+                  0.8669,
+                  0.7945,
+                  1.4391
+                ],
+                "has_nan_vertex": false
+              },
+              "middle": {
+                "frame": 38,
+                "vertex_count": 380,
+                "degenerate_faces": 0,
+                "surface_area_ratio": 0.9994,
+                "edge_stretch_p05": 0.902,
+                "edge_stretch_p95": 1.2365,
+                "edge_stretch_min": 0.6783,
+                "edge_stretch_max": 1.6794,
+                "bbox_dims_m": [
+                  1.0603,
+                  0.5875,
+                  1.5096
+                ],
+                "has_nan_vertex": false
+              },
+              "late": {
+                "frame": 75,
+                "vertex_count": 380,
+                "degenerate_faces": 0,
+                "surface_area_ratio": 1.0106,
+                "edge_stretch_p05": 0.8929,
+                "edge_stretch_p95": 1.3543,
+                "edge_stretch_min": 0.3472,
+                "edge_stretch_max": 1.9032,
+                "bbox_dims_m": [
+                  0.9721,
+                  0.8724,
+                  1.2916
+                ],
+                "has_nan_vertex": false
+              }
+            }
+          },
+          "contact_sheet": "deformation_contact_sheet.png"
+        },
+        "fbx": {
+          "objects": [
+            "Character_Mesh",
+            "Skin_CreatureRig"
+          ],
+          "cube_count": 0,
+          "bone_count": 19,
+          "action_range_offset0": [
+            1.0,
+            75.0
+          ],
+          "materials": [
+            {
+              "material": "01_stocky_biped_Material",
+              "texture_nodes": [
+                {
+                  "image_name": "01_stocky_biped_diffuse.png",
+                  "packed": true,
+                  "packed_bytes": 2941,
+                  "size": [
+                    512,
+                    512
+                  ]
+                }
+              ]
+            }
+          ],
+          "deformation": {
+            "rest_surface_area_m2": 3.4301,
+            "rest_non_manifold_edges": 0,
+            "dqs_preserve_volume_enabled": false,
+            "frames": {
+              "early": {
+                "frame": 1,
+                "vertex_count": 380,
+                "degenerate_faces": 0,
+                "surface_area_ratio": 0.9374,
+                "edge_stretch_p05": 0.6027,
+                "edge_stretch_p95": 1.2029,
+                "edge_stretch_min": 0.3093,
+                "edge_stretch_max": 1.5661,
+                "bbox_dims_m": [
+                  0.8364,
+                  0.7726,
+                  1.4391
+                ],
+                "has_nan_vertex": false
+              },
+              "middle": {
+                "frame": 38,
+                "vertex_count": 380,
+                "degenerate_faces": 0,
+                "surface_area_ratio": 0.8947,
+                "edge_stretch_p05": 0.5567,
+                "edge_stretch_p95": 1.1304,
+                "edge_stretch_min": 0.3914,
+                "edge_stretch_max": 1.6905,
+                "bbox_dims_m": [
+                  1.0488,
+                  0.5724,
+                  1.5096
+                ],
+                "has_nan_vertex": false
+              },
+              "late": {
+                "frame": 75,
+                "vertex_count": 380,
+                "degenerate_faces": 0,
+                "surface_area_ratio": 0.8678,
+                "edge_stretch_p05": 0.5208,
+                "edge_stretch_p95": 1.1732,
+                "edge_stretch_min": 0.3163,
+                "edge_stretch_max": 1.8683,
+                "bbox_dims_m": [
+                  0.9721,
+                  0.8724,
+                  1.2916
+                ],
+                "has_nan_vertex": false
+              }
+            }
+          }
+        }
+      },
+      "known_limitations": [
+        "Single front-view 2D image estimates frontal proportions only; depth (Z-thickness) is procedural.",
+        "Requires clean silhouette separation on solid/contrasting background; complex cluttered photos degrade contour extraction."
+      ],
+      "artifacts": [
+        {
+          "file": "01_stocky_biped.blend",
+          "bytes": 1003348,
+          "sha256": "6da24ac84e060a90282bbf22a7ef74bc6825aa8b22d6bac4ddc747262948f5a0"
+        },
+        {
+          "file": "01_stocky_biped.bvh",
+          "bytes": 30928,
+          "sha256": "75419988bb9125ccc4aac416bc0fbda87a614fefc9f0f41b282fbfee138104d8"
+        },
+        {
+          "file": "01_stocky_biped.fbx",
+          "bytes": 291372,
+          "sha256": "bd2ed8104da67aaf2fe7584d1e3b555d1cd0fb416ae8b7bc708397d487020189"
+        },
+        {
+          "file": "01_stocky_biped.gltf",
+          "bytes": 86903,
+          "sha256": "8d0a6982f1c474d825ca616e47cc78775ede7b02543d63d61961c825ec291f0d"
+        },
+        {
+          "file": "01_stocky_biped_anim_data.json",
+          "bytes": 192119,
+          "sha256": "576caa0e9ca1f92f4383afd7dbe90c6f79df6e81628722d6ddcc4790c9b3a95e"
+        },
+        {
+          "file": "01_stocky_biped_diffuse.png",
+          "bytes": 2941,
+          "sha256": "496f083d195f4e6d133d1cf6d6765e57702d22c75d33f3d62442f0c3693a65d8"
+        },
+        {
+          "file": "01_stocky_biped_rig_data.json",
+          "bytes": 14516,
+          "sha256": "7ea614a444c49692bbde30a448bf51260b3a5521a83af72a7e16284058d1a440"
+        },
+        {
+          "file": "deformation_contact_sheet.png",
+          "bytes": 302798,
+          "sha256": "07561770743dccd14a6a0058f6ea8deb0dbb9071795191f08381f3a690f4c0ae"
+        },
+        {
+          "file": "gltf_validation_report.json",
+          "bytes": 1234,
+          "sha256": "37619c5b3745c254d4308f934250aea2d11b6cbfabc25446d4545fb0e7c4a51d"
+        }
+      ]
+    },
+    {
+      "creature_id": "02_quadruped",
+      "label": "02 Quadruped (Canine / Four-Legged)",
+      "category": "quadruped",
+      "overall_capability_verdict": "PARTIAL",
+      "track_a_image_to_rig_verdict": "FAIL",
+      "track_b_template_motion_export_verdict": "PASS",
+      "export_failures": [],
+      "image_to_rig_analysis": {
+        "input_image": "data/benchmarks/creatures/02_quadruped.png",
+        "detected_width_ratio": 1.14,
+        "detected_height_m": 1.45,
+        "classified_is_stocky": true,
+        "emitted_skeleton_joints": 19,
+        "topology_matches_creature": false,
+        "honest_finding": "CreatureImageAnalyzer hardcodes a 19-joint bipedal humanoid skeleton and CANNOT auto-discover a horizontal spine, 4 legs, or tail from a 2D quadruped image. Explicit `--morphology quadruped` template is required."
+      },
+      "skeleton_and_retargeting": {
+        "rig_name": "quadruped",
+        "root_joint": "Pelvis",
+        "joint_count": 24,
+        "bone_count": 23,
+        "mapped_source_joints": 19,
+        "active_moving_joints_gt_1cm": 23,
+        "max_joint_displacement_m": 0.9834,
+        "frames": 75,
+        "fps": 14.98491382598877
+      },
+      "mesh_topology": {
+        "vertices": 1196,
+        "triangles": 2300,
+        "texture_size": [
+          512,
+          512
+        ]
+      },
+      "khronos_gltf_validator": {
+        "validator_version": "2.0.0-dev.3.10",
+        "errors": 0,
+        "warnings": 0,
+        "infos": 0,
+        "hints": 0
+      },
+      "unity_generic_rig_profile": {
+        "valid": true,
+        "errors": [],
+        "warnings": []
+      },
+      "blender_and_fbx_audit": {
+        "blend": {
+          "objects": [
+            "Character_Mesh",
+            "Skin_quadruped"
+          ],
+          "cube_count": 0,
+          "bone_count": 24,
+          "bones": [
+            "Pelvis",
+            "Spine_Lumbar",
+            "Spine_Thoracic",
+            "Neck",
+            "Head",
+            "FrontLeft_Scapula",
+            "FrontLeft_Knee",
+            "FrontLeft_Ankle",
+            "FrontLeft_Paw",
+            "FrontRight_Scapula",
+            "FrontRight_Knee",
+            "FrontRight_Ankle",
+            "FrontRight_Paw",
+            "Tail_Base",
+            "Tail_Mid",
+            "Tail_Tip",
+            "BackLeft_Hip",
+            "BackLeft_Knee",
+            "BackLeft_Hock",
+            "BackLeft_Paw",
+            "BackRight_Hip",
+            "BackRight_Knee",
+            "BackRight_Hock",
+            "BackRight_Paw"
+          ],
+          "frame_range": [
+            1,
+            75
+          ],
+          "fps": 15,
+          "action_range": [
+            1.0,
+            75.0
+          ],
+          "materials": [
+            {
+              "material": "02_quadruped_Material",
+              "texture_nodes": [
+                {
+                  "image_name": "02_quadruped_diffuse.png",
+                  "packed": true,
+                  "packed_bytes": 2192,
+                  "size": [
+                    512,
+                    512
+                  ]
+                }
+              ]
+            }
+          ],
+          "deformation": {
+            "rest_surface_area_m2": 2.0759,
+            "rest_non_manifold_edges": 0,
+            "dqs_preserve_volume_enabled": true,
+            "frames": {
+              "early": {
+                "frame": 1,
+                "vertex_count": 1196,
+                "degenerate_faces": 0,
+                "surface_area_ratio": 1.0504,
+                "edge_stretch_p05": 0.9364,
+                "edge_stretch_p95": 1.2593,
+                "edge_stretch_min": 0.2577,
+                "edge_stretch_max": 3.0962,
+                "bbox_dims_m": [
+                  0.5577,
+                  1.5193,
+                  0.6258
+                ],
+                "has_nan_vertex": false
+              },
+              "middle": {
+                "frame": 38,
+                "vertex_count": 1196,
+                "degenerate_faces": 0,
+                "surface_area_ratio": 1.0505,
+                "edge_stretch_p05": 0.942,
+                "edge_stretch_p95": 1.4022,
+                "edge_stretch_min": 0.3512,
+                "edge_stretch_max": 2.7585,
+                "bbox_dims_m": [
+                  0.6363,
+                  1.4968,
+                  0.7277
+                ],
+                "has_nan_vertex": false
+              },
+              "late": {
+                "frame": 75,
+                "vertex_count": 1196,
+                "degenerate_faces": 0,
+                "surface_area_ratio": 1.0757,
+                "edge_stretch_p05": 0.9236,
+                "edge_stretch_p95": 1.4991,
+                "edge_stretch_min": 0.2045,
+                "edge_stretch_max": 2.9564,
+                "bbox_dims_m": [
+                  0.6337,
+                  1.4967,
+                  0.6921
+                ],
+                "has_nan_vertex": false
+              }
+            }
+          },
+          "contact_sheet": "deformation_contact_sheet.png"
+        },
+        "fbx": {
+          "objects": [
+            "Character_Mesh",
+            "Skin_quadruped"
+          ],
+          "cube_count": 0,
+          "bone_count": 24,
+          "action_range_offset0": [
+            1.0,
+            75.0
+          ],
+          "materials": [
+            {
+              "material": "02_quadruped_Material",
+              "texture_nodes": [
+                {
+                  "image_name": "02_quadruped_diffuse.png",
+                  "packed": true,
+                  "packed_bytes": 2192,
+                  "size": [
+                    512,
+                    512
+                  ]
+                }
+              ]
+            }
+          ],
+          "deformation": {
+            "rest_surface_area_m2": 2.0759,
+            "rest_non_manifold_edges": 0,
+            "dqs_preserve_volume_enabled": false,
+            "frames": {
+              "early": {
+                "frame": 1,
+                "vertex_count": 1196,
+                "degenerate_faces": 0,
+                "surface_area_ratio": 0.9354,
+                "edge_stretch_p05": 0.777,
+                "edge_stretch_p95": 1.1674,
+                "edge_stretch_min": 0.0683,
+                "edge_stretch_max": 1.8314,
+                "bbox_dims_m": [
+                  0.5317,
+                  1.5193,
+                  0.6093
+                ],
+                "has_nan_vertex": false
+              },
+              "middle": {
+                "frame": 38,
+                "vertex_count": 1196,
+                "degenerate_faces": 0,
+                "surface_area_ratio": 0.8987,
+                "edge_stretch_p05": 0.6988,
+                "edge_stretch_p95": 1.1956,
+                "edge_stretch_min": 0.1839,
+                "edge_stretch_max": 1.8445,
+                "bbox_dims_m": [
+                  0.6316,
+                  1.4968,
+                  0.7277
+                ],
+                "has_nan_vertex": false
+              },
+              "late": {
+                "frame": 75,
+                "vertex_count": 1196,
+                "degenerate_faces": 0,
+                "surface_area_ratio": 0.8932,
+                "edge_stretch_p05": 0.6608,
+                "edge_stretch_p95": 1.2736,
+                "edge_stretch_min": 0.1145,
+                "edge_stretch_max": 1.8516,
+                "bbox_dims_m": [
+                  0.564,
+                  1.4949,
+                  0.6361
+                ],
+                "has_nan_vertex": false
+              }
+            }
+          }
+        }
+      },
+      "known_limitations": [
+        "Image-to-rig does NOT infer quadruped bone topology automatically; user must select the explicit `quadruped` template.",
+        "Motion comes from cross-morphology retargeting of human video (BlazePose), not native quadruped animal video pose estimation; tail bones are unmapped and paws are not gait-phase locked."
+      ],
+      "artifacts": [
+        {
+          "file": "02_quadruped.blend",
+          "bytes": 1316012,
+          "sha256": "10ab213aed300d6594aca20cbf06a8c8526d9413bca760abda1d74426d0fffe3"
+        },
+        {
+          "file": "02_quadruped.bvh",
+          "bytes": 37263,
+          "sha256": "4d92959729939125b458a8abad38840064127008dac1531304c09d41d762ac36"
+        },
+        {
+          "file": "02_quadruped.fbx",
+          "bytes": 390092,
+          "sha256": "0df14080cfc1ce8b9a765e035e7bf06d264d05eff0fd84732ac5f7de7e2b8ebe"
+        },
+        {
+          "file": "02_quadruped.gltf",
+          "bytes": 172999,
+          "sha256": "26a3fd7751247ecf2c788540a4cec0a9e69a5db033e2dff575d98f06d993799e"
+        },
+        {
+          "file": "02_quadruped_anim_data.json",
+          "bytes": 221765,
+          "sha256": "2f03f05108ca6f2f67c0b8a986b10e222908464cf4e7216a32eeddfbd85a2d02"
+        },
+        {
+          "file": "02_quadruped_diffuse.png",
+          "bytes": 2192,
+          "sha256": "72980193c2425b1a700fedca9fa39583acc04555ed3ea9655ba728158c829d04"
+        },
+        {
+          "file": "02_quadruped_rig_data.json",
+          "bytes": 19071,
+          "sha256": "c42f18d67ee99bfe347c1b038ee219d75ca33d6bc124c63082eb19b9cc792117"
+        },
+        {
+          "file": "deformation_contact_sheet.png",
+          "bytes": 230584,
+          "sha256": "2472ca5969c6c0dc23e6d9192db82429ff08fd424f549920c392370b8b5ba485"
+        },
+        {
+          "file": "gltf_validation_report.json",
+          "bytes": 1231,
+          "sha256": "e456797767c8ec19f606cba2195b14c7ce07307b44475d73bad4951524106545"
+        }
+      ]
+    },
+    {
+      "creature_id": "03_avian",
+      "label": "03 Avian (Winged Raptor / Biped)",
+      "category": "avian",
+      "overall_capability_verdict": "PARTIAL",
+      "track_a_image_to_rig_verdict": "FAIL",
+      "track_b_template_motion_export_verdict": "PASS",
+      "export_failures": [],
+      "image_to_rig_analysis": {
+        "input_image": "data/benchmarks/creatures/03_avian.png",
+        "detected_width_ratio": 1.34,
+        "detected_height_m": 1.45,
+        "classified_is_stocky": true,
+        "emitted_skeleton_joints": 19,
+        "topology_matches_creature": false,
+        "honest_finding": "CreatureImageAnalyzer emits a 19-joint human skeleton instead of wings, digitigrade ankles, and tail. Explicit `BipedMorphology(with_tail=True)` template is required."
+      },
+      "skeleton_and_retargeting": {
+        "rig_name": "biped",
+        "root_joint": "Hips",
+        "joint_count": 22,
+        "bone_count": 21,
+        "mapped_source_joints": 17,
+        "active_moving_joints_gt_1cm": 21,
+        "max_joint_displacement_m": 1.2161,
+        "frames": 75,
+        "fps": 14.98491382598877
+      },
+      "mesh_topology": {
+        "vertices": 1092,
+        "triangles": 2100,
+        "texture_size": [
+          512,
+          512
+        ]
+      },
+      "khronos_gltf_validator": {
+        "validator_version": "2.0.0-dev.3.10",
+        "errors": 0,
+        "warnings": 0,
+        "infos": 0,
+        "hints": 0
+      },
+      "unity_generic_rig_profile": {
+        "valid": true,
+        "errors": [],
+        "warnings": []
+      },
+      "blender_and_fbx_audit": {
+        "blend": {
+          "objects": [
+            "Character_Mesh",
+            "Skin_biped"
+          ],
+          "cube_count": 0,
+          "bone_count": 22,
+          "bones": [
+            "Hips",
+            "Spine",
+            "Chest",
+            "Neck",
+            "Head",
+            "LeftWing_Base",
+            "LeftWing_Mid",
+            "LeftWing_Tip",
+            "RightWing_Base",
+            "RightWing_Mid",
+            "RightWing_Tip",
+            "LeftThigh",
+            "LeftKnee",
+            "LeftAnkle",
+            "LeftFoot",
+            "RightThigh",
+            "RightKnee",
+            "RightAnkle",
+            "RightFoot",
+            "Tail_1",
+            "Tail_2",
+            "Tail_3"
+          ],
+          "frame_range": [
+            1,
+            75
+          ],
+          "fps": 15,
+          "action_range": [
+            1.0,
+            75.0
+          ],
+          "materials": [
+            {
+              "material": "03_avian_Material",
+              "texture_nodes": [
+                {
+                  "image_name": "03_avian_diffuse.png",
+                  "packed": true,
+                  "packed_bytes": 2176,
+                  "size": [
+                    512,
+                    512
+                  ]
+                }
+              ]
+            }
+          ],
+          "deformation": {
+            "rest_surface_area_m2": 2.2114,
+            "rest_non_manifold_edges": 0,
+            "dqs_preserve_volume_enabled": true,
+            "frames": {
+              "early": {
+                "frame": 1,
+                "vertex_count": 1092,
+                "degenerate_faces": 0,
+                "surface_area_ratio": 1.0312,
+                "edge_stretch_p05": 0.9437,
+                "edge_stretch_p95": 1.3447,
+                "edge_stretch_min": 0.2191,
+                "edge_stretch_max": 3.159,
+                "bbox_dims_m": [
+                  1.0653,
+                  1.4823,
+                  1.3751
+                ],
+                "has_nan_vertex": false
+              },
+              "middle": {
+                "frame": 38,
+                "vertex_count": 1092,
+                "degenerate_faces": 0,
+                "surface_area_ratio": 1.0332,
+                "edge_stretch_p05": 0.957,
+                "edge_stretch_p95": 1.3115,
+                "edge_stretch_min": 0.2685,
+                "edge_stretch_max": 2.8596,
+                "bbox_dims_m": [
+                  0.8353,
+                  1.4201,
+                  1.7352
+                ],
+                "has_nan_vertex": false
+              },
+              "late": {
+                "frame": 75,
+                "vertex_count": 1092,
+                "degenerate_faces": 0,
+                "surface_area_ratio": 1.058,
+                "edge_stretch_p05": 0.9409,
+                "edge_stretch_p95": 1.5029,
+                "edge_stretch_min": 0.1536,
+                "edge_stretch_max": 3.056,
+                "bbox_dims_m": [
+                  0.8282,
+                  1.4767,
+                  1.5629
+                ],
+                "has_nan_vertex": false
+              }
+            }
+          },
+          "contact_sheet": "deformation_contact_sheet.png"
+        },
+        "fbx": {
+          "objects": [
+            "Character_Mesh",
+            "Skin_biped"
+          ],
+          "cube_count": 0,
+          "bone_count": 22,
+          "action_range_offset0": [
+            1.0,
+            75.0
+          ],
+          "materials": [
+            {
+              "material": "03_avian_Material",
+              "texture_nodes": [
+                {
+                  "image_name": "03_avian_diffuse.png",
+                  "packed": true,
+                  "packed_bytes": 2176,
+                  "size": [
+                    512,
+                    512
+                  ]
+                }
+              ]
+            }
+          ],
+          "deformation": {
+            "rest_surface_area_m2": 2.2114,
+            "rest_non_manifold_edges": 0,
+            "dqs_preserve_volume_enabled": false,
+            "frames": {
+              "early": {
+                "frame": 1,
+                "vertex_count": 1092,
+                "degenerate_faces": 0,
+                "surface_area_ratio": 0.9359,
+                "edge_stretch_p05": 0.6936,
+                "edge_stretch_p95": 1.1734,
+                "edge_stretch_min": 0.1465,
+                "edge_stretch_max": 1.9186,
+                "bbox_dims_m": [
+                  0.9459,
+                  1.4823,
+                  1.3751
+                ],
+                "has_nan_vertex": false
+              },
+              "middle": {
+                "frame": 38,
+                "vertex_count": 1092,
+                "degenerate_faces": 0,
+                "surface_area_ratio": 0.9234,
+                "edge_stretch_p05": 0.7131,
+                "edge_stretch_p95": 1.1614,
+                "edge_stretch_min": 0.154,
+                "edge_stretch_max": 1.9047,
+                "bbox_dims_m": [
+                  0.8286,
+                  1.4201,
+                  1.7352
+                ],
+                "has_nan_vertex": false
+              },
+              "late": {
+                "frame": 75,
+                "vertex_count": 1092,
+                "degenerate_faces": 0,
+                "surface_area_ratio": 0.9084,
+                "edge_stretch_p05": 0.6805,
+                "edge_stretch_p95": 1.2369,
+                "edge_stretch_min": 0.1081,
+                "edge_stretch_max": 1.9147,
+                "bbox_dims_m": [
+                  0.8282,
+                  1.4754,
+                  1.5629
+                ],
+                "has_nan_vertex": false
+              }
+            }
+          }
+        }
+      },
+      "known_limitations": [
+        "No automatic wing/tail landmark detection from 2D concept art or bird video; requires explicit `avian` template.",
+        "Human arm motion retargeted to wing joints produces expressive flapping approximations, not aerodynamic wing folding or feather deformation; `Tail_1..3` remain passive."
+      ],
+      "artifacts": [
+        {
+          "file": "03_avian.blend",
+          "bytes": 1243068,
+          "sha256": "15c248aa430c7bfaa68651649181f848580c4282614e626f41cdfc9ddf99dee0"
+        },
+        {
+          "file": "03_avian.bvh",
+          "bytes": 33864,
+          "sha256": "f43e91ca6bc030a1de6d9345528b8a534e4ea656b129cf19b80f9fb3066a70ea"
+        },
+        {
+          "file": "03_avian.fbx",
+          "bytes": 360204,
+          "sha256": "1cbbf6271d67cce36ec5a7281c5eb430ad0e63038e20203af5499553482e58b3"
+        },
+        {
+          "file": "03_avian.gltf",
+          "bytes": 158662,
+          "sha256": "a150b2ca4b0fd551203c8ebb97421adf41a454b2f06ced3a46e12f9968b9601f"
+        },
+        {
+          "file": "03_avian_anim_data.json",
+          "bytes": 200529,
+          "sha256": "dd65b01d5111151380de8209457d142d451497813f68a3a98948e88ec765a30a"
+        },
+        {
+          "file": "03_avian_diffuse.png",
+          "bytes": 2176,
+          "sha256": "8a7947d7f4fa7564b4f8a5fa5490374d11cd96aa1869d1b8cf25dfe69ade278b"
+        },
+        {
+          "file": "03_avian_rig_data.json",
+          "bytes": 16884,
+          "sha256": "ce40ca107566fbeb892543e28f45a897587e77e1eb8bd71b39705b093f93b8d1"
+        },
+        {
+          "file": "deformation_contact_sheet.png",
+          "bytes": 298998,
+          "sha256": "17071a94265796c86404f74c1e1f9a4625fd75d082263b8880b7b4240bd8b6e2"
+        },
+        {
+          "file": "gltf_validation_report.json",
+          "bytes": 1223,
+          "sha256": "66dad8f01c2904b236628969f0d2c7dca97f7fd8b99f5463deaef19e420dd54f"
+        }
+      ]
+    },
+    {
+      "creature_id": "04_serpentine",
+      "label": "04 Serpentine (12-Vertebra Limbless Wyrm)",
+      "category": "serpentine",
+      "overall_capability_verdict": "PARTIAL",
+      "track_a_image_to_rig_verdict": "FAIL",
+      "track_b_template_motion_export_verdict": "PASS",
+      "export_failures": [],
+      "image_to_rig_analysis": {
+        "input_image": "data/benchmarks/creatures/04_serpentine.png",
+        "detected_width_ratio": 1.839,
+        "detected_height_m": 1.45,
+        "classified_is_stocky": true,
+        "emitted_skeleton_joints": 19,
+        "topology_matches_creature": false,
+        "honest_finding": "CreatureImageAnalyzer attempts to fit bipedal arms and legs onto a limbless S-curve silhouette. Explicit `SerpentineMorphology` template is required."
+      },
+      "skeleton_and_retargeting": {
+        "rig_name": "serpentine",
+        "root_joint": "Vertebra_0",
+        "joint_count": 12,
+        "bone_count": 11,
+        "mapped_source_joints": 5,
+        "active_moving_joints_gt_1cm": 11,
+        "max_joint_displacement_m": 0.852,
+        "frames": 75,
+        "fps": 14.98491382598877
+      },
+      "mesh_topology": {
+        "vertices": 572,
+        "triangles": 1100,
+        "texture_size": [
+          512,
+          512
+        ]
+      },
+      "khronos_gltf_validator": {
+        "validator_version": "2.0.0-dev.3.10",
+        "errors": 0,
+        "warnings": 0,
+        "infos": 0,
+        "hints": 0
+      },
+      "unity_generic_rig_profile": {
+        "valid": true,
+        "errors": [],
+        "warnings": []
+      },
+      "blender_and_fbx_audit": {
+        "blend": {
+          "objects": [
+            "Character_Mesh",
+            "Skin_serpentine"
+          ],
+          "cube_count": 0,
+          "bone_count": 12,
+          "bones": [
+            "Vertebra_0",
+            "Vertebra_1",
+            "Vertebra_2",
+            "Vertebra_3",
+            "Vertebra_4",
+            "Vertebra_5",
+            "Vertebra_6",
+            "Vertebra_7",
+            "Vertebra_8",
+            "Vertebra_9",
+            "Vertebra_10",
+            "Vertebra_11"
+          ],
+          "frame_range": [
+            1,
+            75
+          ],
+          "fps": 15,
+          "action_range": [
+            1.0,
+            75.0
+          ],
+          "materials": [
+            {
+              "material": "04_serpentine_Material",
+              "texture_nodes": [
+                {
+                  "image_name": "04_serpentine_diffuse.png",
+                  "packed": true,
+                  "packed_bytes": 2922,
+                  "size": [
+                    512,
+                    512
+                  ]
+                }
+              ]
+            }
+          ],
+          "deformation": {
+            "rest_surface_area_m2": 0.869,
+            "rest_non_manifold_edges": 0,
+            "dqs_preserve_volume_enabled": true,
+            "frames": {
+              "early": {
+                "frame": 1,
+                "vertex_count": 572,
+                "degenerate_faces": 0,
+                "surface_area_ratio": 1.0009,
+                "edge_stretch_p05": 0.9816,
+                "edge_stretch_p95": 1.0154,
+                "edge_stretch_min": 0.8438,
+                "edge_stretch_max": 1.1915,
+                "bbox_dims_m": [
+                  0.2337,
+                  1.8293,
+                  0.6832
+                ],
+                "has_nan_vertex": false
+              },
+              "middle": {
+                "frame": 38,
+                "vertex_count": 572,
+                "degenerate_faces": 0,
+                "surface_area_ratio": 1.0001,
+                "edge_stretch_p05": 0.9954,
+                "edge_stretch_p95": 1.0045,
+                "edge_stretch_min": 0.9185,
+                "edge_stretch_max": 1.0867,
+                "bbox_dims_m": [
+                  0.2412,
+                  1.9859,
+                  0.2718
+                ],
+                "has_nan_vertex": false
+              },
+              "late": {
+                "frame": 75,
+                "vertex_count": 572,
+                "degenerate_faces": 0,
+                "surface_area_ratio": 1.0025,
+                "edge_stretch_p05": 0.9757,
+                "edge_stretch_p95": 1.0628,
+                "edge_stretch_min": 0.7481,
+                "edge_stretch_max": 1.3234,
+                "bbox_dims_m": [
+                  0.4999,
+                  1.7424,
+                  0.5932
+                ],
+                "has_nan_vertex": false
+              }
+            }
+          },
+          "contact_sheet": "deformation_contact_sheet.png"
+        },
+        "fbx": {
+          "objects": [
+            "Character_Mesh",
+            "Skin_serpentine"
+          ],
+          "cube_count": 0,
+          "bone_count": 12,
+          "action_range_offset0": [
+            1.0,
+            75.0
+          ],
+          "materials": [
+            {
+              "material": "04_serpentine_Material",
+              "texture_nodes": [
+                {
+                  "image_name": "04_serpentine_diffuse.png",
+                  "packed": true,
+                  "packed_bytes": 2922,
+                  "size": [
+                    512,
+                    512
+                  ]
+                }
+              ]
+            }
+          ],
+          "deformation": {
+            "rest_surface_area_m2": 0.869,
+            "rest_non_manifold_edges": 0,
+            "dqs_preserve_volume_enabled": false,
+            "frames": {
+              "early": {
+                "frame": 1,
+                "vertex_count": 572,
+                "degenerate_faces": 0,
+                "surface_area_ratio": 0.9935,
+                "edge_stretch_p05": 0.9607,
+                "edge_stretch_p95": 1.0082,
+                "edge_stretch_min": 0.8621,
+                "edge_stretch_max": 1.1828,
+                "bbox_dims_m": [
+                  0.2337,
+                  1.8293,
+                  0.6832
+                ],
+                "has_nan_vertex": false
+              },
+              "middle": {
+                "frame": 38,
+                "vertex_count": 572,
+                "degenerate_faces": 0,
+                "surface_area_ratio": 0.9997,
+                "edge_stretch_p05": 0.9951,
+                "edge_stretch_p95": 1.0042,
+                "edge_stretch_min": 0.922,
+                "edge_stretch_max": 1.0885,
+                "bbox_dims_m": [
+                  0.2412,
+                  1.9859,
+                  0.2718
+                ],
+                "has_nan_vertex": false
+              },
+              "late": {
+                "frame": 75,
+                "vertex_count": 572,
+                "degenerate_faces": 0,
+                "surface_area_ratio": 0.9912,
+                "edge_stretch_p05": 0.9468,
+                "edge_stretch_p95": 1.0371,
+                "edge_stretch_min": 0.7899,
+                "edge_stretch_max": 1.3242,
+                "bbox_dims_m": [
+                  0.4999,
+                  1.7415,
+                  0.5932
+                ],
+                "has_nan_vertex": false
+              }
+            }
+          }
+        }
+      },
+      "known_limitations": [
+        "No automatic serpentine centerline skeletonization from 2D images or video; requires explicit `serpentine` template.",
+        "Only 5 of 12 vertebrae (`0, 3, 6, 9, 11`) map directly from human spine tracks; intermediate vertebrae hold identity unless procedural travelling-wave interpolation is added."
+      ],
+      "artifacts": [
+        {
+          "file": "04_serpentine.blend",
+          "bytes": 881228,
+          "sha256": "f896b706c5baf2e7d7c007f393957e3e99207d72dbc1061d8f00348c68416797"
+        },
+        {
+          "file": "04_serpentine.bvh",
+          "bytes": 17931,
+          "sha256": "0ceec1b8a5e3da96d02a04d51275fb41f5dd5f6bbf1762c25fa3a87392fc9e24"
+        },
+        {
+          "file": "04_serpentine.fbx",
+          "bytes": 212108,
+          "sha256": "b18c3755af1c8c9825764ce414eac347b1eb5482db6d3ef4e302e1a2c261cbcd"
+        },
+        {
+          "file": "04_serpentine.gltf",
+          "bytes": 87213,
+          "sha256": "aa64fbf46e48d1ae1f1d502fdf8f404acefb484eb9a655dc7455c1f58e3ae2df"
+        },
+        {
+          "file": "04_serpentine_anim_data.json",
+          "bytes": 99719,
+          "sha256": "ed3304a2d3dbedaeaafc5f8570f925fc3af6c28023ccc402885400e6cc9824ed"
+        },
+        {
+          "file": "04_serpentine_diffuse.png",
+          "bytes": 2922,
+          "sha256": "dc9c99c3aac609133c096c571f7622e088c7a9755f90d474ae69c3ede32cced3"
+        },
+        {
+          "file": "04_serpentine_rig_data.json",
+          "bytes": 8816,
+          "sha256": "abe36a093158badba543b7c2ebf1b09274a22a66f258bb1e9cf99482fbd78e3c"
+        },
+        {
+          "file": "deformation_contact_sheet.png",
+          "bytes": 198080,
+          "sha256": "ea5fd66a729b847f4547a52904c41f67c4891c73b967d164c23bf1b4a138155f"
+        },
+        {
+          "file": "gltf_validation_report.json",
+          "bytes": 1231,
+          "sha256": "e1f3b962076213f80661ac0114a1bb9a05ec85eb5af4c6091d09b3861bf2039f"
+        }
+      ]
+    },
+    {
+      "creature_id": "05_novel_nonhumanoid",
+      "label": "05 Novel Non-Humanoid (6-Tentacle Radial)",
+      "category": "novel_nonhumanoid",
+      "overall_capability_verdict": "FAIL",
+      "track_a_image_to_rig_verdict": "FAIL",
+      "track_b_template_motion_export_verdict": "PASS",
+      "export_failures": [],
+      "image_to_rig_analysis": {
+        "input_image": "data/benchmarks/creatures/05_novel_nonhumanoid.png",
+        "detected_width_ratio": 1.056,
+        "detected_height_m": 1.45,
+        "classified_is_stocky": true,
+        "emitted_skeleton_joints": 19,
+        "topology_matches_creature": false,
+        "honest_finding": "FAIL for arbitrary novel creature image-to-rig: cannot infer custom radial/multi-limb topologies from a static concept image. Only the hardcoded `TentacularMorphology` (6x4) procedural fallback exists."
+      },
+      "skeleton_and_retargeting": {
+        "rig_name": "tentacular",
+        "root_joint": "CentralBody",
+        "joint_count": 25,
+        "bone_count": 24,
+        "mapped_source_joints": 17,
+        "active_moving_joints_gt_1cm": 24,
+        "max_joint_displacement_m": 1.0406,
+        "frames": 75,
+        "fps": 14.98491382598877
+      },
+      "mesh_topology": {
+        "vertices": 1298,
+        "triangles": 2496,
+        "texture_size": [
+          512,
+          512
+        ]
+      },
+      "khronos_gltf_validator": {
+        "validator_version": "2.0.0-dev.3.10",
+        "errors": 0,
+        "warnings": 0,
+        "infos": 0,
+        "hints": 0
+      },
+      "unity_generic_rig_profile": {
+        "valid": true,
+        "errors": [],
+        "warnings": []
+      },
+      "blender_and_fbx_audit": {
+        "blend": {
+          "objects": [
+            "Character_Mesh",
+            "Skin_tentacular"
+          ],
+          "cube_count": 0,
+          "bone_count": 25,
+          "bones": [
+            "CentralBody",
+            "Tentacle_0_Seg_0",
+            "Tentacle_0_Seg_1",
+            "Tentacle_0_Seg_2",
+            "Tentacle_0_Seg_3",
+            "Tentacle_1_Seg_0",
+            "Tentacle_1_Seg_1",
+            "Tentacle_1_Seg_2",
+            "Tentacle_1_Seg_3",
+            "Tentacle_2_Seg_0",
+            "Tentacle_2_Seg_1",
+            "Tentacle_2_Seg_2",
+            "Tentacle_2_Seg_3",
+            "Tentacle_3_Seg_0",
+            "Tentacle_3_Seg_1",
+            "Tentacle_3_Seg_2",
+            "Tentacle_3_Seg_3",
+            "Tentacle_4_Seg_0",
+            "Tentacle_4_Seg_1",
+            "Tentacle_4_Seg_2",
+            "Tentacle_4_Seg_3",
+            "Tentacle_5_Seg_0",
+            "Tentacle_5_Seg_1",
+            "Tentacle_5_Seg_2",
+            "Tentacle_5_Seg_3"
+          ],
+          "frame_range": [
+            1,
+            75
+          ],
+          "fps": 15,
+          "action_range": [
+            1.0,
+            75.0
+          ],
+          "materials": [
+            {
+              "material": "05_novel_nonhumanoid_Material",
+              "texture_nodes": [
+                {
+                  "image_name": "05_novel_nonhumanoid_diffuse.png",
+                  "packed": true,
+                  "packed_bytes": 2189,
+                  "size": [
+                    512,
+                    512
+                  ]
+                }
+              ]
+            }
+          ],
+          "deformation": {
+            "rest_surface_area_m2": 2.5543,
+            "rest_non_manifold_edges": 0,
+            "dqs_preserve_volume_enabled": true,
+            "frames": {
+              "early": {
+                "frame": 1,
+                "vertex_count": 1298,
+                "degenerate_faces": 0,
+                "surface_area_ratio": 1.0256,
+                "edge_stretch_p05": 0.9755,
+                "edge_stretch_p95": 1.2166,
+                "edge_stretch_min": 0.6724,
+                "edge_stretch_max": 2.1981,
+                "bbox_dims_m": [
+                  1.6614,
+                  1.3669,
+                  1.129
+                ],
+                "has_nan_vertex": false
+              },
+              "middle": {
+                "frame": 38,
+                "vertex_count": 1298,
+                "degenerate_faces": 0,
+                "surface_area_ratio": 1.0169,
+                "edge_stretch_p05": 0.9856,
+                "edge_stretch_p95": 1.1827,
+                "edge_stretch_min": 0.5244,
+                "edge_stretch_max": 1.9975,
+                "bbox_dims_m": [
+                  1.6403,
+                  1.6275,
+                  0.9439
+                ],
+                "has_nan_vertex": false
+              },
+              "late": {
+                "frame": 75,
+                "vertex_count": 1298,
+                "degenerate_faces": 0,
+                "surface_area_ratio": 1.0356,
+                "edge_stretch_p05": 0.9724,
+                "edge_stretch_p95": 1.2899,
+                "edge_stretch_min": 0.5076,
+                "edge_stretch_max": 2.525,
+                "bbox_dims_m": [
+                  1.4055,
+                  1.7165,
+                  1.0993
+                ],
+                "has_nan_vertex": false
+              }
+            }
+          },
+          "contact_sheet": "deformation_contact_sheet.png"
+        },
+        "fbx": {
+          "objects": [
+            "Character_Mesh",
+            "Skin_tentacular"
+          ],
+          "cube_count": 0,
+          "bone_count": 25,
+          "action_range_offset0": [
+            1.0,
+            75.0
+          ],
+          "materials": [
+            {
+              "material": "05_novel_nonhumanoid_Material",
+              "texture_nodes": [
+                {
+                  "image_name": "05_novel_nonhumanoid_diffuse.png",
+                  "packed": true,
+                  "packed_bytes": 2189,
+                  "size": [
+                    512,
+                    512
+                  ]
+                }
+              ]
+            }
+          ],
+          "deformation": {
+            "rest_surface_area_m2": 2.5543,
+            "rest_non_manifold_edges": 0,
+            "dqs_preserve_volume_enabled": false,
+            "frames": {
+              "early": {
+                "frame": 1,
+                "vertex_count": 1298,
+                "degenerate_faces": 0,
+                "surface_area_ratio": 0.9235,
+                "edge_stretch_p05": 0.7621,
+                "edge_stretch_p95": 1.0911,
+                "edge_stretch_min": 0.0746,
+                "edge_stretch_max": 1.7646,
+                "bbox_dims_m": [
+                  1.6614,
+                  1.3669,
+                  1.129
+                ],
+                "has_nan_vertex": false
+              },
+              "middle": {
+                "frame": 38,
+                "vertex_count": 1298,
+                "degenerate_faces": 0,
+                "surface_area_ratio": 0.9078,
+                "edge_stretch_p05": 0.742,
+                "edge_stretch_p95": 1.0742,
+                "edge_stretch_min": 0.1575,
+                "edge_stretch_max": 1.5519,
+                "bbox_dims_m": [
+                  1.6403,
+                  1.6275,
+                  0.9439
+                ],
+                "has_nan_vertex": false
+              },
+              "late": {
+                "frame": 75,
+                "vertex_count": 1298,
+                "degenerate_faces": 0,
+                "surface_area_ratio": 0.8946,
+                "edge_stretch_p05": 0.7134,
+                "edge_stretch_p95": 1.1525,
+                "edge_stretch_min": 0.1118,
+                "edge_stretch_max": 1.7118,
+                "bbox_dims_m": [
+                  1.4055,
+                  1.7165,
+                  1.0993
+                ],
+                "has_nan_vertex": false
+              }
+            }
+          }
+        }
+      },
+      "known_limitations": [
+        "Unsupported for true 'any arbitrary creature' image-to-rig: the system cannot invent custom bone graphs or skin weights from arbitrary novel concept art.",
+        "Cross-morphology retargeting via the hardcoded 6-tentacle template exports valid animated glTF/Blend/FBX, but maps human limbs arbitrarily onto tentacles 0-5 (distal tip segments `Seg_3` remain unmapped) and produces abstract motion rather than natural cephalopod locomotion."
+      ],
+      "artifacts": [
+        {
+          "file": "05_novel_nonhumanoid.blend",
+          "bytes": 1363716,
+          "sha256": "ab0c2a3a5e7a4d759a55c3a48f3ca2e811eaaca819f9758bc48c08dda6370258"
+        },
+        {
+          "file": "05_novel_nonhumanoid.bvh",
+          "bytes": 37916,
+          "sha256": "eb680d36e0878482e4e0271669ce7dc8d7f13cf258f466b693a13dd244e9ade1"
+        },
+        {
+          "file": "05_novel_nonhumanoid.fbx",
+          "bytes": 405004,
+          "sha256": "b30ef901e31a56f180d00285f2b5460482c2d92639291ca0f2bcc703696074bc"
+        },
+        {
+          "file": "05_novel_nonhumanoid.gltf",
+          "bytes": 184615,
+          "sha256": "f69cbc980e28a084c3de157a5830023288a41ee57b1eb0ef597b91cf2ca8ee0c"
+        },
+        {
+          "file": "05_novel_nonhumanoid_anim_data.json",
+          "bytes": 216114,
+          "sha256": "6adfd83e1ac8c79ead668d2f7c301045e3d86723d97792b791b52095c2e176cb"
+        },
+        {
+          "file": "05_novel_nonhumanoid_diffuse.png",
+          "bytes": 2189,
+          "sha256": "390a507f24ae12debd06dbb4fc7c9a9c4bf54fa8776f139704e1c96845e3829b"
+        },
+        {
+          "file": "05_novel_nonhumanoid_rig_data.json",
+          "bytes": 19048,
+          "sha256": "9b74cb0249e2462d6974626b07ca734fd361c27a0c88e3196041d4d88e352c9c"
+        },
+        {
+          "file": "deformation_contact_sheet.png",
+          "bytes": 290959,
+          "sha256": "b2caa1b579d29976e962b3e3e8db836bd9ff8bde657631d37c6f2164107e6fc2"
+        },
+        {
+          "file": "gltf_validation_report.json",
+          "bytes": 1247,
+          "sha256": "aceb9826df305fcc30fe0c3b0bfbc45e747ec9c0ce9ff99a5219ee658418054c"
+        }
+      ]
+    }
+  ]
+}

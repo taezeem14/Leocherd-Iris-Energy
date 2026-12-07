@@ -274,6 +274,43 @@ def cmd_diagnostics(args: argparse.Namespace) -> None:
     print_report(profile)
 
 
+def cmd_studio_pipeline(args: argparse.Namespace) -> None:
+    """Single-command customer workflow: MP4 + character -> verified studio exports."""
+    from iris.studio_workflow import StudioWorkflowError, run_studio_workflow
+
+    print("=" * 70)
+    print(" LEOCHERD IRIS ENERGY - UNIFIED STUDIO PIPELINE")
+    print("=" * 70)
+    print(f" Input Video            : {args.video_path}")
+    print(f" Character Target       : {args.character}")
+    print(f" Sampling FPS           : {args.fps}")
+    print(f" Output Directory       : {args.output_dir}")
+    print(f" Export Blend/FBX       : {not args.skip_blender}")
+    print(f" Automated QA Verify    : {not args.no_verify}")
+    print("-" * 70)
+    try:
+        res = run_studio_workflow(
+            video_path=args.video_path,
+            character=args.character,
+            output_dir=args.output_dir,
+            fps=args.fps,
+            max_frames=args.max_frames,
+            export_blender_fbx=not args.skip_blender,
+            verify=not args.no_verify,
+        )
+        print(f" [OK] {res['character']} ({res['joints']} joints, {res['frames']} frames @ {res['fps']:.1f} FPS)")
+        for k, v in res["exports"].items():
+            print(f"   [{k.upper():<9}] -> {v}")
+        print(f" Verification Status    : {res['verification']['status']}")
+        print("=" * 70)
+    except StudioWorkflowError as exc:
+        print(f"\n[ERROR] {exc}\n")
+        sys.exit(1)
+    except Exception as exc:
+        logger.error(f"Studio pipeline failed: {exc}")
+        sys.exit(1)
+
+
 def cmd_verify_exports(args: argparse.Namespace) -> None:
     """Runs the full automated QA suite across exported glTF, .blend, .fbx, OBJ/MTL, and BVH assets."""
     from scripts.verify_production_bundle import verify_bundle
@@ -396,6 +433,25 @@ def build_parser() -> argparse.ArgumentParser:
     # diagnostics
     p_diag = subparsers.add_parser("diagnostics", help="Run system hardware and environment diagnostics")
     p_diag.set_defaults(func=cmd_diagnostics)
+
+    # studio-pipeline (Unified Milestone 5 customer CLI)
+    p_studio = subparsers.add_parser(
+        "studio-pipeline",
+        help="Single-command workflow: MP4 + character preset/image -> verified glTF, BVH, .blend, .fbx",
+    )
+    p_studio.add_argument("video_path", help="Path to input MP4/MOV video (full body visible head-to-toe)")
+    p_studio.add_argument(
+        "--character",
+        "-c",
+        default="athletic_runner",
+        help="Target character: 'athletic_runner', 'armored_sentinel', or path to a bipedal concept image (.png/.jpg)",
+    )
+    p_studio.add_argument("--fps", type=int, default=15, help="Sampling frame rate (default: 15)")
+    p_studio.add_argument("--max-frames", type=int, default=None, help="Optional frame cap for quick preview runs")
+    p_studio.add_argument("--output-dir", "-o", default="outputs/studio_run", help="Output directory")
+    p_studio.add_argument("--skip-blender", action="store_true", help="Skip headless Blender .blend/.fbx baking")
+    p_studio.add_argument("--no-verify", action="store_true", help="Skip post-export Khronos & Unity QA checks")
+    p_studio.set_defaults(func=cmd_studio_pipeline)
 
     # verify-exports
     p_verify = subparsers.add_parser(

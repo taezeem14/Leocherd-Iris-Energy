@@ -1,0 +1,300 @@
+{
+  "creature_id": "02_quadruped",
+  "label": "02 Quadruped (Canine / Four-Legged)",
+  "category": "quadruped",
+  "overall_capability_verdict": "PARTIAL",
+  "track_a_image_to_rig_verdict": "FAIL",
+  "track_b_template_motion_export_verdict": "PASS",
+  "export_failures": [],
+  "image_to_rig_analysis": {
+    "input_image": "data/benchmarks/creatures/02_quadruped.png",
+    "detected_width_ratio": 1.14,
+    "detected_height_m": 1.45,
+    "classified_is_stocky": true,
+    "emitted_skeleton_joints": 19,
+    "topology_matches_creature": false,
+    "honest_finding": "CreatureImageAnalyzer hardcodes a 19-joint bipedal humanoid skeleton and CANNOT auto-discover a horizontal spine, 4 legs, or tail from a 2D quadruped image. Explicit `--morphology quadruped` template is required."
+  },
+  "skeleton_and_retargeting": {
+    "rig_name": "quadruped",
+    "root_joint": "Pelvis",
+    "joint_count": 24,
+    "bone_count": 23,
+    "mapped_source_joints": 19,
+    "active_moving_joints_gt_1cm": 23,
+    "max_joint_displacement_m": 0.9834,
+    "frames": 75,
+    "fps": 14.98491382598877
+  },
+  "mesh_topology": {
+    "vertices": 1196,
+    "triangles": 2300,
+    "texture_size": [
+      512,
+      512
+    ]
+  },
+  "khronos_gltf_validator": {
+    "validator_version": "2.0.0-dev.3.10",
+    "errors": 0,
+    "warnings": 0,
+    "infos": 0,
+    "hints": 0
+  },
+  "unity_generic_rig_profile": {
+    "valid": true,
+    "errors": [],
+    "warnings": []
+  },
+  "blender_and_fbx_audit": {
+    "blend": {
+      "objects": [
+        "Character_Mesh",
+        "Skin_quadruped"
+      ],
+      "cube_count": 0,
+      "bone_count": 24,
+      "bones": [
+        "Pelvis",
+        "Spine_Lumbar",
+        "Spine_Thoracic",
+        "Neck",
+        "Head",
+        "FrontLeft_Scapula",
+        "FrontLeft_Knee",
+        "FrontLeft_Ankle",
+        "FrontLeft_Paw",
+        "FrontRight_Scapula",
+        "FrontRight_Knee",
+        "FrontRight_Ankle",
+        "FrontRight_Paw",
+        "Tail_Base",
+        "Tail_Mid",
+        "Tail_Tip",
+        "BackLeft_Hip",
+        "BackLeft_Knee",
+        "BackLeft_Hock",
+        "BackLeft_Paw",
+        "BackRight_Hip",
+        "BackRight_Knee",
+        "BackRight_Hock",
+        "BackRight_Paw"
+      ],
+      "frame_range": [
+        1,
+        75
+      ],
+      "fps": 15,
+      "action_range": [
+        1.0,
+        75.0
+      ],
+      "materials": [
+        {
+          "material": "02_quadruped_Material",
+          "texture_nodes": [
+            {
+              "image_name": "02_quadruped_diffuse.png",
+              "packed": true,
+              "packed_bytes": 2192,
+              "size": [
+                512,
+                512
+              ]
+            }
+          ]
+        }
+      ],
+      "deformation": {
+        "rest_surface_area_m2": 2.0759,
+        "rest_non_manifold_edges": 0,
+        "dqs_preserve_volume_enabled": true,
+        "frames": {
+          "early": {
+            "frame": 1,
+            "vertex_count": 1196,
+            "degenerate_faces": 0,
+            "surface_area_ratio": 1.0504,
+            "edge_stretch_p05": 0.9364,
+            "edge_stretch_p95": 1.2593,
+            "edge_stretch_min": 0.2577,
+            "edge_stretch_max": 3.0962,
+            "bbox_dims_m": [
+              0.5577,
+              1.5193,
+              0.6258
+            ],
+            "has_nan_vertex": false
+          },
+          "middle": {
+            "frame": 38,
+            "vertex_count": 1196,
+            "degenerate_faces": 0,
+            "surface_area_ratio": 1.0505,
+            "edge_stretch_p05": 0.942,
+            "edge_stretch_p95": 1.4022,
+            "edge_stretch_min": 0.3512,
+            "edge_stretch_max": 2.7585,
+            "bbox_dims_m": [
+              0.6363,
+              1.4968,
+              0.7277
+            ],
+            "has_nan_vertex": false
+          },
+          "late": {
+            "frame": 75,
+            "vertex_count": 1196,
+            "degenerate_faces": 0,
+            "surface_area_ratio": 1.0757,
+            "edge_stretch_p05": 0.9236,
+            "edge_stretch_p95": 1.4991,
+            "edge_stretch_min": 0.2045,
+            "edge_stretch_max": 2.9564,
+            "bbox_dims_m": [
+              0.6337,
+              1.4967,
+              0.6921
+            ],
+            "has_nan_vertex": false
+          }
+        }
+      },
+      "contact_sheet": "deformation_contact_sheet.png"
+    },
+    "fbx": {
+      "objects": [
+        "Character_Mesh",
+        "Skin_quadruped"
+      ],
+      "cube_count": 0,
+      "bone_count": 24,
+      "action_range_offset0": [
+        1.0,
+        75.0
+      ],
+      "materials": [
+        {
+          "material": "02_quadruped_Material",
+          "texture_nodes": [
+            {
+              "image_name": "02_quadruped_diffuse.png",
+              "packed": true,
+              "packed_bytes": 2192,
+              "size": [
+                512,
+                512
+              ]
+            }
+          ]
+        }
+      ],
+      "deformation": {
+        "rest_surface_area_m2": 2.0759,
+        "rest_non_manifold_edges": 0,
+        "dqs_preserve_volume_enabled": false,
+        "frames": {
+          "early": {
+            "frame": 1,
+            "vertex_count": 1196,
+            "degenerate_faces": 0,
+            "surface_area_ratio": 0.9354,
+            "edge_stretch_p05": 0.777,
+            "edge_stretch_p95": 1.1674,
+            "edge_stretch_min": 0.0683,
+            "edge_stretch_max": 1.8314,
+            "bbox_dims_m": [
+              0.5317,
+              1.5193,
+              0.6093
+            ],
+            "has_nan_vertex": false
+          },
+          "middle": {
+            "frame": 38,
+            "vertex_count": 1196,
+            "degenerate_faces": 0,
+            "surface_area_ratio": 0.8987,
+            "edge_stretch_p05": 0.6988,
+            "edge_stretch_p95": 1.1956,
+            "edge_stretch_min": 0.1839,
+            "edge_stretch_max": 1.8445,
+            "bbox_dims_m": [
+              0.6316,
+              1.4968,
+              0.7277
+            ],
+            "has_nan_vertex": false
+          },
+          "late": {
+            "frame": 75,
+            "vertex_count": 1196,
+            "degenerate_faces": 0,
+            "surface_area_ratio": 0.8932,
+            "edge_stretch_p05": 0.6608,
+            "edge_stretch_p95": 1.2736,
+            "edge_stretch_min": 0.1145,
+            "edge_stretch_max": 1.8516,
+            "bbox_dims_m": [
+              0.564,
+              1.4949,
+              0.6361
+            ],
+            "has_nan_vertex": false
+          }
+        }
+      }
+    }
+  },
+  "known_limitations": [
+    "Image-to-rig does NOT infer quadruped bone topology automatically; user must select the explicit `quadruped` template.",
+    "Motion comes from cross-morphology retargeting of human video (BlazePose), not native quadruped animal video pose estimation; tail bones are unmapped and paws are not gait-phase locked."
+  ],
+  "artifacts": [
+    {
+      "file": "02_quadruped.blend",
+      "bytes": 1316012,
+      "sha256": "10ab213aed300d6594aca20cbf06a8c8526d9413bca760abda1d74426d0fffe3"
+    },
+    {
+      "file": "02_quadruped.bvh",
+      "bytes": 37263,
+      "sha256": "4d92959729939125b458a8abad38840064127008dac1531304c09d41d762ac36"
+    },
+    {
+      "file": "02_quadruped.fbx",
+      "bytes": 390092,
+      "sha256": "0df14080cfc1ce8b9a765e035e7bf06d264d05eff0fd84732ac5f7de7e2b8ebe"
+    },
+    {
+      "file": "02_quadruped.gltf",
+      "bytes": 172999,
+      "sha256": "26a3fd7751247ecf2c788540a4cec0a9e69a5db033e2dff575d98f06d993799e"
+    },
+    {
+      "file": "02_quadruped_anim_data.json",
+      "bytes": 221765,
+      "sha256": "2f03f05108ca6f2f67c0b8a986b10e222908464cf4e7216a32eeddfbd85a2d02"
+    },
+    {
+      "file": "02_quadruped_diffuse.png",
+      "bytes": 2192,
+      "sha256": "72980193c2425b1a700fedca9fa39583acc04555ed3ea9655ba728158c829d04"
+    },
+    {
+      "file": "02_quadruped_rig_data.json",
+      "bytes": 19071,
+      "sha256": "c42f18d67ee99bfe347c1b038ee219d75ca33d6bc124c63082eb19b9cc792117"
+    },
+    {
+      "file": "deformation_contact_sheet.png",
+      "bytes": 230584,
+      "sha256": "2472ca5969c6c0dc23e6d9192db82429ff08fd424f549920c392370b8b5ba485"
+    },
+    {
+      "file": "gltf_validation_report.json",
+      "bytes": 1231,
+      "sha256": "e456797767c8ec19f606cba2195b14c7ce07307b44475d73bad4951524106545"
+    }
+  ]
+}

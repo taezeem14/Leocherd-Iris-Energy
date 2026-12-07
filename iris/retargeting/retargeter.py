@@ -124,12 +124,18 @@ class RetargetingEngine:
                 continue
 
             q_off = mapping.get_offset(src_name)
+            q_off_inv = QuaternionMath.conjugate(q_off)
             src_rots = source_anim.rotations[src_name]
 
             for t in range(T):
                 q_src = src_rots[t]
-                # Combine rest-pose offset with animated local rotation
-                q_aligned = QuaternionMath.multiply(q_off, q_src)
+                # Exact change-of-basis conjugation (q_off * q_src * q_off^-1):
+                # preserves exact target rest pose when q_src == identity while mapping
+                # source joint rotation axes into the target bone's rest frame.
+                q_aligned = QuaternionMath.multiply(
+                    QuaternionMath.multiply(q_off, q_src),
+                    q_off_inv,
+                )
                 target_rotations[tgt_name][t] = QuaternionMath.normalize_quat(q_aligned)
 
         return target_rotations
@@ -227,7 +233,7 @@ class RetargetingEngine:
         source_skel: Skeleton,
         target_skel: Skeleton,
         mapping: Optional[RigMapping] = None,
-        enable_ik: bool = True,
+        enable_ik: bool = False,
         enable_smoothing: bool = True,
         enable_foot_locking: bool = True,
     ) -> SkeletalAnimation:

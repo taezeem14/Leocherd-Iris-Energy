@@ -1,0 +1,301 @@
+{
+  "creature_id": "05_novel_nonhumanoid",
+  "label": "05 Novel Non-Humanoid (6-Tentacle Radial)",
+  "category": "novel_nonhumanoid",
+  "overall_capability_verdict": "FAIL",
+  "track_a_image_to_rig_verdict": "FAIL",
+  "track_b_template_motion_export_verdict": "PASS",
+  "export_failures": [],
+  "image_to_rig_analysis": {
+    "input_image": "data/benchmarks/creatures/05_novel_nonhumanoid.png",
+    "detected_width_ratio": 1.056,
+    "detected_height_m": 1.45,
+    "classified_is_stocky": true,
+    "emitted_skeleton_joints": 19,
+    "topology_matches_creature": false,
+    "honest_finding": "FAIL for arbitrary novel creature image-to-rig: cannot infer custom radial/multi-limb topologies from a static concept image. Only the hardcoded `TentacularMorphology` (6x4) procedural fallback exists."
+  },
+  "skeleton_and_retargeting": {
+    "rig_name": "tentacular",
+    "root_joint": "CentralBody",
+    "joint_count": 25,
+    "bone_count": 24,
+    "mapped_source_joints": 17,
+    "active_moving_joints_gt_1cm": 24,
+    "max_joint_displacement_m": 1.0406,
+    "frames": 75,
+    "fps": 14.98491382598877
+  },
+  "mesh_topology": {
+    "vertices": 1298,
+    "triangles": 2496,
+    "texture_size": [
+      512,
+      512
+    ]
+  },
+  "khronos_gltf_validator": {
+    "validator_version": "2.0.0-dev.3.10",
+    "errors": 0,
+    "warnings": 0,
+    "infos": 0,
+    "hints": 0
+  },
+  "unity_generic_rig_profile": {
+    "valid": true,
+    "errors": [],
+    "warnings": []
+  },
+  "blender_and_fbx_audit": {
+    "blend": {
+      "objects": [
+        "Character_Mesh",
+        "Skin_tentacular"
+      ],
+      "cube_count": 0,
+      "bone_count": 25,
+      "bones": [
+        "CentralBody",
+        "Tentacle_0_Seg_0",
+        "Tentacle_0_Seg_1",
+        "Tentacle_0_Seg_2",
+        "Tentacle_0_Seg_3",
+        "Tentacle_1_Seg_0",
+        "Tentacle_1_Seg_1",
+        "Tentacle_1_Seg_2",
+        "Tentacle_1_Seg_3",
+        "Tentacle_2_Seg_0",
+        "Tentacle_2_Seg_1",
+        "Tentacle_2_Seg_2",
+        "Tentacle_2_Seg_3",
+        "Tentacle_3_Seg_0",
+        "Tentacle_3_Seg_1",
+        "Tentacle_3_Seg_2",
+        "Tentacle_3_Seg_3",
+        "Tentacle_4_Seg_0",
+        "Tentacle_4_Seg_1",
+        "Tentacle_4_Seg_2",
+        "Tentacle_4_Seg_3",
+        "Tentacle_5_Seg_0",
+        "Tentacle_5_Seg_1",
+        "Tentacle_5_Seg_2",
+        "Tentacle_5_Seg_3"
+      ],
+      "frame_range": [
+        1,
+        75
+      ],
+      "fps": 15,
+      "action_range": [
+        1.0,
+        75.0
+      ],
+      "materials": [
+        {
+          "material": "05_novel_nonhumanoid_Material",
+          "texture_nodes": [
+            {
+              "image_name": "05_novel_nonhumanoid_diffuse.png",
+              "packed": true,
+              "packed_bytes": 2189,
+              "size": [
+                512,
+                512
+              ]
+            }
+          ]
+        }
+      ],
+      "deformation": {
+        "rest_surface_area_m2": 2.5543,
+        "rest_non_manifold_edges": 0,
+        "dqs_preserve_volume_enabled": true,
+        "frames": {
+          "early": {
+            "frame": 1,
+            "vertex_count": 1298,
+            "degenerate_faces": 0,
+            "surface_area_ratio": 1.0256,
+            "edge_stretch_p05": 0.9755,
+            "edge_stretch_p95": 1.2166,
+            "edge_stretch_min": 0.6724,
+            "edge_stretch_max": 2.1981,
+            "bbox_dims_m": [
+              1.6614,
+              1.3669,
+              1.129
+            ],
+            "has_nan_vertex": false
+          },
+          "middle": {
+            "frame": 38,
+            "vertex_count": 1298,
+            "degenerate_faces": 0,
+            "surface_area_ratio": 1.0169,
+            "edge_stretch_p05": 0.9856,
+            "edge_stretch_p95": 1.1827,
+            "edge_stretch_min": 0.5244,
+            "edge_stretch_max": 1.9975,
+            "bbox_dims_m": [
+              1.6403,
+              1.6275,
+              0.9439
+            ],
+            "has_nan_vertex": false
+          },
+          "late": {
+            "frame": 75,
+            "vertex_count": 1298,
+            "degenerate_faces": 0,
+            "surface_area_ratio": 1.0356,
+            "edge_stretch_p05": 0.9724,
+            "edge_stretch_p95": 1.2899,
+            "edge_stretch_min": 0.5076,
+            "edge_stretch_max": 2.525,
+            "bbox_dims_m": [
+              1.4055,
+              1.7165,
+              1.0993
+            ],
+            "has_nan_vertex": false
+          }
+        }
+      },
+      "contact_sheet": "deformation_contact_sheet.png"
+    },
+    "fbx": {
+      "objects": [
+        "Character_Mesh",
+        "Skin_tentacular"
+      ],
+      "cube_count": 0,
+      "bone_count": 25,
+      "action_range_offset0": [
+        1.0,
+        75.0
+      ],
+      "materials": [
+        {
+          "material": "05_novel_nonhumanoid_Material",
+          "texture_nodes": [
+            {
+              "image_name": "05_novel_nonhumanoid_diffuse.png",
+              "packed": true,
+              "packed_bytes": 2189,
+              "size": [
+                512,
+                512
+              ]
+            }
+          ]
+        }
+      ],
+      "deformation": {
+        "rest_surface_area_m2": 2.5543,
+        "rest_non_manifold_edges": 0,
+        "dqs_preserve_volume_enabled": false,
+        "frames": {
+          "early": {
+            "frame": 1,
+            "vertex_count": 1298,
+            "degenerate_faces": 0,
+            "surface_area_ratio": 0.9235,
+            "edge_stretch_p05": 0.7621,
+            "edge_stretch_p95": 1.0911,
+            "edge_stretch_min": 0.0746,
+            "edge_stretch_max": 1.7646,
+            "bbox_dims_m": [
+              1.6614,
+              1.3669,
+              1.129
+            ],
+            "has_nan_vertex": false
+          },
+          "middle": {
+            "frame": 38,
+            "vertex_count": 1298,
+            "degenerate_faces": 0,
+            "surface_area_ratio": 0.9078,
+            "edge_stretch_p05": 0.742,
+            "edge_stretch_p95": 1.0742,
+            "edge_stretch_min": 0.1575,
+            "edge_stretch_max": 1.5519,
+            "bbox_dims_m": [
+              1.6403,
+              1.6275,
+              0.9439
+            ],
+            "has_nan_vertex": false
+          },
+          "late": {
+            "frame": 75,
+            "vertex_count": 1298,
+            "degenerate_faces": 0,
+            "surface_area_ratio": 0.8946,
+            "edge_stretch_p05": 0.7134,
+            "edge_stretch_p95": 1.1525,
+            "edge_stretch_min": 0.1118,
+            "edge_stretch_max": 1.7118,
+            "bbox_dims_m": [
+              1.4055,
+              1.7165,
+              1.0993
+            ],
+            "has_nan_vertex": false
+          }
+        }
+      }
+    }
+  },
+  "known_limitations": [
+    "Unsupported for true 'any arbitrary creature' image-to-rig: the system cannot invent custom bone graphs or skin weights from arbitrary novel concept art.",
+    "Cross-morphology retargeting via the hardcoded 6-tentacle template exports valid animated glTF/Blend/FBX, but maps human limbs arbitrarily onto tentacles 0-5 (distal tip segments `Seg_3` remain unmapped) and produces abstract motion rather than natural cephalopod locomotion."
+  ],
+  "artifacts": [
+    {
+      "file": "05_novel_nonhumanoid.blend",
+      "bytes": 1363716,
+      "sha256": "ab0c2a3a5e7a4d759a55c3a48f3ca2e811eaaca819f9758bc48c08dda6370258"
+    },
+    {
+      "file": "05_novel_nonhumanoid.bvh",
+      "bytes": 37916,
+      "sha256": "eb680d36e0878482e4e0271669ce7dc8d7f13cf258f466b693a13dd244e9ade1"
+    },
+    {
+      "file": "05_novel_nonhumanoid.fbx",
+      "bytes": 405004,
+      "sha256": "b30ef901e31a56f180d00285f2b5460482c2d92639291ca0f2bcc703696074bc"
+    },
+    {
+      "file": "05_novel_nonhumanoid.gltf",
+      "bytes": 184615,
+      "sha256": "f69cbc980e28a084c3de157a5830023288a41ee57b1eb0ef597b91cf2ca8ee0c"
+    },
+    {
+      "file": "05_novel_nonhumanoid_anim_data.json",
+      "bytes": 216114,
+      "sha256": "6adfd83e1ac8c79ead668d2f7c301045e3d86723d97792b791b52095c2e176cb"
+    },
+    {
+      "file": "05_novel_nonhumanoid_diffuse.png",
+      "bytes": 2189,
+      "sha256": "390a507f24ae12debd06dbb4fc7c9a9c4bf54fa8776f139704e1c96845e3829b"
+    },
+    {
+      "file": "05_novel_nonhumanoid_rig_data.json",
+      "bytes": 19048,
+      "sha256": "9b74cb0249e2462d6974626b07ca734fd361c27a0c88e3196041d4d88e352c9c"
+    },
+    {
+      "file": "deformation_contact_sheet.png",
+      "bytes": 290959,
+      "sha256": "b2caa1b579d29976e962b3e3e8db836bd9ff8bde657631d37c6f2164107e6fc2"
+    },
+    {
+      "file": "gltf_validation_report.json",
+      "bytes": 1247,
+      "sha256": "aceb9826df305fcc30fe0c3b0bfbc45e747ec9c0ce9ff99a5219ee658418054c"
+    }
+  ]
+}

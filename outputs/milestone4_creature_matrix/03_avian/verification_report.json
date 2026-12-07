@@ -1,0 +1,298 @@
+{
+  "creature_id": "03_avian",
+  "label": "03 Avian (Winged Raptor / Biped)",
+  "category": "avian",
+  "overall_capability_verdict": "PARTIAL",
+  "track_a_image_to_rig_verdict": "FAIL",
+  "track_b_template_motion_export_verdict": "PASS",
+  "export_failures": [],
+  "image_to_rig_analysis": {
+    "input_image": "data/benchmarks/creatures/03_avian.png",
+    "detected_width_ratio": 1.34,
+    "detected_height_m": 1.45,
+    "classified_is_stocky": true,
+    "emitted_skeleton_joints": 19,
+    "topology_matches_creature": false,
+    "honest_finding": "CreatureImageAnalyzer emits a 19-joint human skeleton instead of wings, digitigrade ankles, and tail. Explicit `BipedMorphology(with_tail=True)` template is required."
+  },
+  "skeleton_and_retargeting": {
+    "rig_name": "biped",
+    "root_joint": "Hips",
+    "joint_count": 22,
+    "bone_count": 21,
+    "mapped_source_joints": 17,
+    "active_moving_joints_gt_1cm": 21,
+    "max_joint_displacement_m": 1.2161,
+    "frames": 75,
+    "fps": 14.98491382598877
+  },
+  "mesh_topology": {
+    "vertices": 1092,
+    "triangles": 2100,
+    "texture_size": [
+      512,
+      512
+    ]
+  },
+  "khronos_gltf_validator": {
+    "validator_version": "2.0.0-dev.3.10",
+    "errors": 0,
+    "warnings": 0,
+    "infos": 0,
+    "hints": 0
+  },
+  "unity_generic_rig_profile": {
+    "valid": true,
+    "errors": [],
+    "warnings": []
+  },
+  "blender_and_fbx_audit": {
+    "blend": {
+      "objects": [
+        "Character_Mesh",
+        "Skin_biped"
+      ],
+      "cube_count": 0,
+      "bone_count": 22,
+      "bones": [
+        "Hips",
+        "Spine",
+        "Chest",
+        "Neck",
+        "Head",
+        "LeftWing_Base",
+        "LeftWing_Mid",
+        "LeftWing_Tip",
+        "RightWing_Base",
+        "RightWing_Mid",
+        "RightWing_Tip",
+        "LeftThigh",
+        "LeftKnee",
+        "LeftAnkle",
+        "LeftFoot",
+        "RightThigh",
+        "RightKnee",
+        "RightAnkle",
+        "RightFoot",
+        "Tail_1",
+        "Tail_2",
+        "Tail_3"
+      ],
+      "frame_range": [
+        1,
+        75
+      ],
+      "fps": 15,
+      "action_range": [
+        1.0,
+        75.0
+      ],
+      "materials": [
+        {
+          "material": "03_avian_Material",
+          "texture_nodes": [
+            {
+              "image_name": "03_avian_diffuse.png",
+              "packed": true,
+              "packed_bytes": 2176,
+              "size": [
+                512,
+                512
+              ]
+            }
+          ]
+        }
+      ],
+      "deformation": {
+        "rest_surface_area_m2": 2.2114,
+        "rest_non_manifold_edges": 0,
+        "dqs_preserve_volume_enabled": true,
+        "frames": {
+          "early": {
+            "frame": 1,
+            "vertex_count": 1092,
+            "degenerate_faces": 0,
+            "surface_area_ratio": 1.0312,
+            "edge_stretch_p05": 0.9437,
+            "edge_stretch_p95": 1.3447,
+            "edge_stretch_min": 0.2191,
+            "edge_stretch_max": 3.159,
+            "bbox_dims_m": [
+              1.0653,
+              1.4823,
+              1.3751
+            ],
+            "has_nan_vertex": false
+          },
+          "middle": {
+            "frame": 38,
+            "vertex_count": 1092,
+            "degenerate_faces": 0,
+            "surface_area_ratio": 1.0332,
+            "edge_stretch_p05": 0.957,
+            "edge_stretch_p95": 1.3115,
+            "edge_stretch_min": 0.2685,
+            "edge_stretch_max": 2.8596,
+            "bbox_dims_m": [
+              0.8353,
+              1.4201,
+              1.7352
+            ],
+            "has_nan_vertex": false
+          },
+          "late": {
+            "frame": 75,
+            "vertex_count": 1092,
+            "degenerate_faces": 0,
+            "surface_area_ratio": 1.058,
+            "edge_stretch_p05": 0.9409,
+            "edge_stretch_p95": 1.5029,
+            "edge_stretch_min": 0.1536,
+            "edge_stretch_max": 3.056,
+            "bbox_dims_m": [
+              0.8282,
+              1.4767,
+              1.5629
+            ],
+            "has_nan_vertex": false
+          }
+        }
+      },
+      "contact_sheet": "deformation_contact_sheet.png"
+    },
+    "fbx": {
+      "objects": [
+        "Character_Mesh",
+        "Skin_biped"
+      ],
+      "cube_count": 0,
+      "bone_count": 22,
+      "action_range_offset0": [
+        1.0,
+        75.0
+      ],
+      "materials": [
+        {
+          "material": "03_avian_Material",
+          "texture_nodes": [
+            {
+              "image_name": "03_avian_diffuse.png",
+              "packed": true,
+              "packed_bytes": 2176,
+              "size": [
+                512,
+                512
+              ]
+            }
+          ]
+        }
+      ],
+      "deformation": {
+        "rest_surface_area_m2": 2.2114,
+        "rest_non_manifold_edges": 0,
+        "dqs_preserve_volume_enabled": false,
+        "frames": {
+          "early": {
+            "frame": 1,
+            "vertex_count": 1092,
+            "degenerate_faces": 0,
+            "surface_area_ratio": 0.9359,
+            "edge_stretch_p05": 0.6936,
+            "edge_stretch_p95": 1.1734,
+            "edge_stretch_min": 0.1465,
+            "edge_stretch_max": 1.9186,
+            "bbox_dims_m": [
+              0.9459,
+              1.4823,
+              1.3751
+            ],
+            "has_nan_vertex": false
+          },
+          "middle": {
+            "frame": 38,
+            "vertex_count": 1092,
+            "degenerate_faces": 0,
+            "surface_area_ratio": 0.9234,
+            "edge_stretch_p05": 0.7131,
+            "edge_stretch_p95": 1.1614,
+            "edge_stretch_min": 0.154,
+            "edge_stretch_max": 1.9047,
+            "bbox_dims_m": [
+              0.8286,
+              1.4201,
+              1.7352
+            ],
+            "has_nan_vertex": false
+          },
+          "late": {
+            "frame": 75,
+            "vertex_count": 1092,
+            "degenerate_faces": 0,
+            "surface_area_ratio": 0.9084,
+            "edge_stretch_p05": 0.6805,
+            "edge_stretch_p95": 1.2369,
+            "edge_stretch_min": 0.1081,
+            "edge_stretch_max": 1.9147,
+            "bbox_dims_m": [
+              0.8282,
+              1.4754,
+              1.5629
+            ],
+            "has_nan_vertex": false
+          }
+        }
+      }
+    }
+  },
+  "known_limitations": [
+    "No automatic wing/tail landmark detection from 2D concept art or bird video; requires explicit `avian` template.",
+    "Human arm motion retargeted to wing joints produces expressive flapping approximations, not aerodynamic wing folding or feather deformation; `Tail_1..3` remain passive."
+  ],
+  "artifacts": [
+    {
+      "file": "03_avian.blend",
+      "bytes": 1243068,
+      "sha256": "15c248aa430c7bfaa68651649181f848580c4282614e626f41cdfc9ddf99dee0"
+    },
+    {
+      "file": "03_avian.bvh",
+      "bytes": 33864,
+      "sha256": "f43e91ca6bc030a1de6d9345528b8a534e4ea656b129cf19b80f9fb3066a70ea"
+    },
+    {
+      "file": "03_avian.fbx",
+      "bytes": 360204,
+      "sha256": "1cbbf6271d67cce36ec5a7281c5eb430ad0e63038e20203af5499553482e58b3"
+    },
+    {
+      "file": "03_avian.gltf",
+      "bytes": 158662,
+      "sha256": "a150b2ca4b0fd551203c8ebb97421adf41a454b2f06ced3a46e12f9968b9601f"
+    },
+    {
+      "file": "03_avian_anim_data.json",
+      "bytes": 200529,
+      "sha256": "dd65b01d5111151380de8209457d142d451497813f68a3a98948e88ec765a30a"
+    },
+    {
+      "file": "03_avian_diffuse.png",
+      "bytes": 2176,
+      "sha256": "8a7947d7f4fa7564b4f8a5fa5490374d11cd96aa1869d1b8cf25dfe69ade278b"
+    },
+    {
+      "file": "03_avian_rig_data.json",
+      "bytes": 16884,
+      "sha256": "ce40ca107566fbeb892543e28f45a897587e77e1eb8bd71b39705b093f93b8d1"
+    },
+    {
+      "file": "deformation_contact_sheet.png",
+      "bytes": 298998,
+      "sha256": "17071a94265796c86404f74c1e1f9a4625fd75d082263b8880b7b4240bd8b6e2"
+    },
+    {
+      "file": "gltf_validation_report.json",
+      "bytes": 1223,
+      "sha256": "66dad8f01c2904b236628969f0d2c7dca97f7fd8b99f5463deaef19e420dd54f"
+    }
+  ]
+}

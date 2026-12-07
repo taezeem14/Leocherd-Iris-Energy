@@ -146,15 +146,16 @@ class CreatureImageAnalyzer:
         neck_y = float(head_top_y - 0.20 * height_m)
 
         # Chest / Shoulders: ~28% from top
+        # Clamp spans relative to height_m because `bw` includes outstretched arms/weapons.
         chest_y = float(head_top_y - 0.28 * height_m)
-        sh_span = float(bw * 0.48 * scale)
+        sh_span = float(min(bw * 0.24 * scale, 0.20 * height_m))
 
         # Spine / Waist: ~45% from top
         spine_y = float(head_top_y - 0.45 * height_m)
 
         # Hips / Pelvis: ~56% from top
         hips_y = float(head_top_y - 0.56 * height_m)
-        hip_span = float(bw * 0.30 * scale)
+        hip_span = float(min(bw * 0.14 * scale, 0.11 * height_m))
 
         # Knees: ~75% from top
         knee_y = float(head_top_y - 0.75 * height_m)
@@ -162,11 +163,11 @@ class CreatureImageAnalyzer:
         # Feet / Ankles: ground level + 0.04m
         foot_y = 0.04
 
-        # Arm spans: A-pose elbows and hands
-        elbow_y = float(chest_y - 0.22 * height_m)
-        hand_y = float(hips_y - 0.10 * height_m)
-        elbow_span = float(sh_span * 1.35)
-        hand_span = float(sh_span * 1.55)
+        # Arm spans: natural T/A-pose elbows and hands proportional to creature height
+        elbow_y = float(chest_y - 0.05 * height_m)
+        hand_y = float(chest_y - 0.10 * height_m)
+        elbow_span = float(sh_span + 0.17 * height_m)
+        hand_span = float(sh_span + 0.32 * height_m)
 
         anchors = {
             "Hips": np.array([0.0, hips_y, 0.0], dtype=np.float32),

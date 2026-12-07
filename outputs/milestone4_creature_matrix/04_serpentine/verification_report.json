@@ -1,0 +1,288 @@
+{
+  "creature_id": "04_serpentine",
+  "label": "04 Serpentine (12-Vertebra Limbless Wyrm)",
+  "category": "serpentine",
+  "overall_capability_verdict": "PARTIAL",
+  "track_a_image_to_rig_verdict": "FAIL",
+  "track_b_template_motion_export_verdict": "PASS",
+  "export_failures": [],
+  "image_to_rig_analysis": {
+    "input_image": "data/benchmarks/creatures/04_serpentine.png",
+    "detected_width_ratio": 1.839,
+    "detected_height_m": 1.45,
+    "classified_is_stocky": true,
+    "emitted_skeleton_joints": 19,
+    "topology_matches_creature": false,
+    "honest_finding": "CreatureImageAnalyzer attempts to fit bipedal arms and legs onto a limbless S-curve silhouette. Explicit `SerpentineMorphology` template is required."
+  },
+  "skeleton_and_retargeting": {
+    "rig_name": "serpentine",
+    "root_joint": "Vertebra_0",
+    "joint_count": 12,
+    "bone_count": 11,
+    "mapped_source_joints": 5,
+    "active_moving_joints_gt_1cm": 11,
+    "max_joint_displacement_m": 0.852,
+    "frames": 75,
+    "fps": 14.98491382598877
+  },
+  "mesh_topology": {
+    "vertices": 572,
+    "triangles": 1100,
+    "texture_size": [
+      512,
+      512
+    ]
+  },
+  "khronos_gltf_validator": {
+    "validator_version": "2.0.0-dev.3.10",
+    "errors": 0,
+    "warnings": 0,
+    "infos": 0,
+    "hints": 0
+  },
+  "unity_generic_rig_profile": {
+    "valid": true,
+    "errors": [],
+    "warnings": []
+  },
+  "blender_and_fbx_audit": {
+    "blend": {
+      "objects": [
+        "Character_Mesh",
+        "Skin_serpentine"
+      ],
+      "cube_count": 0,
+      "bone_count": 12,
+      "bones": [
+        "Vertebra_0",
+        "Vertebra_1",
+        "Vertebra_2",
+        "Vertebra_3",
+        "Vertebra_4",
+        "Vertebra_5",
+        "Vertebra_6",
+        "Vertebra_7",
+        "Vertebra_8",
+        "Vertebra_9",
+        "Vertebra_10",
+        "Vertebra_11"
+      ],
+      "frame_range": [
+        1,
+        75
+      ],
+      "fps": 15,
+      "action_range": [
+        1.0,
+        75.0
+      ],
+      "materials": [
+        {
+          "material": "04_serpentine_Material",
+          "texture_nodes": [
+            {
+              "image_name": "04_serpentine_diffuse.png",
+              "packed": true,
+              "packed_bytes": 2922,
+              "size": [
+                512,
+                512
+              ]
+            }
+          ]
+        }
+      ],
+      "deformation": {
+        "rest_surface_area_m2": 0.869,
+        "rest_non_manifold_edges": 0,
+        "dqs_preserve_volume_enabled": true,
+        "frames": {
+          "early": {
+            "frame": 1,
+            "vertex_count": 572,
+            "degenerate_faces": 0,
+            "surface_area_ratio": 1.0009,
+            "edge_stretch_p05": 0.9816,
+            "edge_stretch_p95": 1.0154,
+            "edge_stretch_min": 0.8438,
+            "edge_stretch_max": 1.1915,
+            "bbox_dims_m": [
+              0.2337,
+              1.8293,
+              0.6832
+            ],
+            "has_nan_vertex": false
+          },
+          "middle": {
+            "frame": 38,
+            "vertex_count": 572,
+            "degenerate_faces": 0,
+            "surface_area_ratio": 1.0001,
+            "edge_stretch_p05": 0.9954,
+            "edge_stretch_p95": 1.0045,
+            "edge_stretch_min": 0.9185,
+            "edge_stretch_max": 1.0867,
+            "bbox_dims_m": [
+              0.2412,
+              1.9859,
+              0.2718
+            ],
+            "has_nan_vertex": false
+          },
+          "late": {
+            "frame": 75,
+            "vertex_count": 572,
+            "degenerate_faces": 0,
+            "surface_area_ratio": 1.0025,
+            "edge_stretch_p05": 0.9757,
+            "edge_stretch_p95": 1.0628,
+            "edge_stretch_min": 0.7481,
+            "edge_stretch_max": 1.3234,
+            "bbox_dims_m": [
+              0.4999,
+              1.7424,
+              0.5932
+            ],
+            "has_nan_vertex": false
+          }
+        }
+      },
+      "contact_sheet": "deformation_contact_sheet.png"
+    },
+    "fbx": {
+      "objects": [
+        "Character_Mesh",
+        "Skin_serpentine"
+      ],
+      "cube_count": 0,
+      "bone_count": 12,
+      "action_range_offset0": [
+        1.0,
+        75.0
+      ],
+      "materials": [
+        {
+          "material": "04_serpentine_Material",
+          "texture_nodes": [
+            {
+              "image_name": "04_serpentine_diffuse.png",
+              "packed": true,
+              "packed_bytes": 2922,
+              "size": [
+                512,
+                512
+              ]
+            }
+          ]
+        }
+      ],
+      "deformation": {
+        "rest_surface_area_m2": 0.869,
+        "rest_non_manifold_edges": 0,
+        "dqs_preserve_volume_enabled": false,
+        "frames": {
+          "early": {
+            "frame": 1,
+            "vertex_count": 572,
+            "degenerate_faces": 0,
+            "surface_area_ratio": 0.9935,
+            "edge_stretch_p05": 0.9607,
+            "edge_stretch_p95": 1.0082,
+            "edge_stretch_min": 0.8621,
+            "edge_stretch_max": 1.1828,
+            "bbox_dims_m": [
+              0.2337,
+              1.8293,
+              0.6832
+            ],
+            "has_nan_vertex": false
+          },
+          "middle": {
+            "frame": 38,
+            "vertex_count": 572,
+            "degenerate_faces": 0,
+            "surface_area_ratio": 0.9997,
+            "edge_stretch_p05": 0.9951,
+            "edge_stretch_p95": 1.0042,
+            "edge_stretch_min": 0.922,
+            "edge_stretch_max": 1.0885,
+            "bbox_dims_m": [
+              0.2412,
+              1.9859,
+              0.2718
+            ],
+            "has_nan_vertex": false
+          },
+          "late": {
+            "frame": 75,
+            "vertex_count": 572,
+            "degenerate_faces": 0,
+            "surface_area_ratio": 0.9912,
+            "edge_stretch_p05": 0.9468,
+            "edge_stretch_p95": 1.0371,
+            "edge_stretch_min": 0.7899,
+            "edge_stretch_max": 1.3242,
+            "bbox_dims_m": [
+              0.4999,
+              1.7415,
+              0.5932
+            ],
+            "has_nan_vertex": false
+          }
+        }
+      }
+    }
+  },
+  "known_limitations": [
+    "No automatic serpentine centerline skeletonization from 2D images or video; requires explicit `serpentine` template.",
+    "Only 5 of 12 vertebrae (`0, 3, 6, 9, 11`) map directly from human spine tracks; intermediate vertebrae hold identity unless procedural travelling-wave interpolation is added."
+  ],
+  "artifacts": [
+    {
+      "file": "04_serpentine.blend",
+      "bytes": 881228,
+      "sha256": "f896b706c5baf2e7d7c007f393957e3e99207d72dbc1061d8f00348c68416797"
+    },
+    {
+      "file": "04_serpentine.bvh",
+      "bytes": 17931,
+      "sha256": "0ceec1b8a5e3da96d02a04d51275fb41f5dd5f6bbf1762c25fa3a87392fc9e24"
+    },
+    {
+      "file": "04_serpentine.fbx",
+      "bytes": 212108,
+      "sha256": "b18c3755af1c8c9825764ce414eac347b1eb5482db6d3ef4e302e1a2c261cbcd"
+    },
+    {
+      "file": "04_serpentine.gltf",
+      "bytes": 87213,
+      "sha256": "aa64fbf46e48d1ae1f1d502fdf8f404acefb484eb9a655dc7455c1f58e3ae2df"
+    },
+    {
+      "file": "04_serpentine_anim_data.json",
+      "bytes": 99719,
+      "sha256": "ed3304a2d3dbedaeaafc5f8570f925fc3af6c28023ccc402885400e6cc9824ed"
+    },
+    {
+      "file": "04_serpentine_diffuse.png",
+      "bytes": 2922,
+      "sha256": "dc9c99c3aac609133c096c571f7622e088c7a9755f90d474ae69c3ede32cced3"
+    },
+    {
+      "file": "04_serpentine_rig_data.json",
+      "bytes": 8816,
+      "sha256": "abe36a093158badba543b7c2ebf1b09274a22a66f258bb1e9cf99482fbd78e3c"
+    },
+    {
+      "file": "deformation_contact_sheet.png",
+      "bytes": 198080,
+      "sha256": "ea5fd66a729b847f4547a52904c41f67c4891c73b967d164c23bf1b4a138155f"
+    },
+    {
+      "file": "gltf_validation_report.json",
+      "bytes": 1231,
+      "sha256": "e1f3b962076213f80661ac0114a1bb9a05ec85eb5af4c6091d09b3861bf2039f"
+    }
+  ]
+}

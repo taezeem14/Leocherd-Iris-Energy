@@ -945,8 +945,11 @@ class ProxyMeshGenerator:
         joint_names = list(skeleton.joints.keys())
         joint_to_idx = {name: i for i, name in enumerate(joint_names)}
 
-        # Strict check: Does this skeleton satisfy full humanoid morphology?
-        humanoid_required = ["Hips", "Spine", "Chest", "Neck", "Head"]
+        # Strict check: Does this skeleton satisfy full humanoid morphology (not avian/quadruped/serpentine)?
+        humanoid_required = [
+            "Hips", "Spine", "Chest", "Neck", "Head",
+            "LeftArm", "RightArm", "LeftUpLeg", "RightUpLeg",
+        ]
         if not all(k in joint_to_idx for k in humanoid_required):
             v, n, f, ji, jw = cls._generate_procedural_mesh_components(skeleton)
             return (v, n, f.astype(np.uint16), ji, jw)

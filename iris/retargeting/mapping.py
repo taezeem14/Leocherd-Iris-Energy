@@ -236,7 +236,7 @@ class RigMapping:
             return cls.create_human_to_serpentine_mapping()
         elif src in ("human", "biped") and tgt == "tentacular":
             return cls.create_human_to_tentacular_mapping()
-        elif src in ("human", "biped") and tgt in ("avian", "bird"):
+        elif src == "human" and tgt in ("avian", "bird", "biped"):
             return cls.create_human_to_avian_mapping()
         elif src == tgt:
             # Identity mapping
