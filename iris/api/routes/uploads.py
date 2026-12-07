@@ -19,6 +19,8 @@ router = APIRouter(prefix="/uploads", tags=["Uploads"])
 
 @router.post("")
 async def upload_video(file: UploadFile = File(...)):
+    if not file.filename or not file.filename.strip():
+        raise HTTPException(status_code=400, detail="Uploaded file is missing a filename.")
     filename = Path(file.filename).name
     ext = Path(filename).suffix.lower()
 
@@ -29,6 +31,7 @@ async def upload_video(file: UploadFile = File(...)):
         )
 
     settings = get_settings()
+    settings.uploads_dir.mkdir(parents=True, exist_ok=True)
     upload_id = str(uuid.uuid4())[:8]
     safe_filename = f"{upload_id}_{filename}"
     target_path = settings.uploads_dir / safe_filename

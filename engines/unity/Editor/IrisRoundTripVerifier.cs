@@ -96,14 +96,19 @@ public static class IrisRoundTripVerifier
                 return;
             }
 
-            string importFolder = "Assets/IrisRoundTrip";
-            string texFolder = importFolder + "/Textures";
-            Directory.CreateDirectory(importFolder);
-            Directory.CreateDirectory(texFolder);
+            // Anchor physical disk I/O to Application.dataPath so CWD differences in -batchmode never misplace files,
+            // while keeping "Assets/..." project-relative paths for AssetDatabase APIs.
+            string diskImportDir = Path.Combine(Application.dataPath, "IrisRoundTrip");
+            string diskTexDir = Path.Combine(diskImportDir, "Textures");
+            Directory.CreateDirectory(diskImportDir);
+            Directory.CreateDirectory(diskTexDir);
 
             string assetFileName = Path.GetFileName(fbxSrc);
-            string assetPath = importFolder + "/" + assetFileName;
-            File.Copy(fbxSrc, assetPath, true);
+            string diskAssetPath = Path.Combine(diskImportDir, assetFileName);
+            string assetPath = "Assets/IrisRoundTrip/" + assetFileName;
+            string texAssetFolder = "Assets/IrisRoundTrip/Textures";
+
+            File.Copy(fbxSrc, diskAssetPath, true);
             AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
 
             var importer = AssetImporter.GetAtPath(assetPath) as ModelImporter;
@@ -120,12 +125,13 @@ public static class IrisRoundTripVerifier
             importer.useFileScale = true;
             importer.importAnimation = true;
             importer.materialImportMode = ModelImporterMaterialImportMode.ImportStandard;
-            importer.materialLocation = ModelImporterMaterialLocation.External;
+            importer.materialLocation = ModelImporterMaterialLocation.InPrefab;
             importer.animationType = string.Equals(rigMode, "Humanoid", StringComparison.OrdinalIgnoreCase)
                 ? ModelImporterAnimationType.Human
                 : ModelImporterAnimationType.Generic;
-            importer.ExtractTextures(texFolder);
-            importer.SaveAndReimport();
+            importer.ExtractTextures(texAssetFolder);
+            AssetDatabase.WriteImportSettingsIfDirty(assetPath);
+            AssetDatabase.ImportAsset(assetPath, ImportAssetOptions.ForceUpdate | ImportAssetOptions.ForceSynchronousImport);
             AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
 
             GameObject prefab = AssetDatabase.LoadAssetAtPath<GameObject>(assetPath);

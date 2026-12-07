@@ -2,12 +2,12 @@
 ### Universal Python-First AI Video-to-3D Rigging & Motion Reconstruction Engine
 
 [![Python 3.11+](https://img.shields.io/badge/python-3.11+-blue.svg)](https://www.python.org/downloads/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![License: Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-green.svg)](LICENSE)
 [![glTF 2.0 Valid](https://img.shields.io/badge/glTF%202.0-Khronos%20Strict%20Valid-brightgreen.svg)](https://www.khronos.org/gltf/)
 [![Blender Rig Ready](https://img.shields.io/badge/Blender-Rig%20%26%20NLA%20Verified-orange.svg)](https://www.blender.org/)
 [![Unity Generic Avatar](https://img.shields.io/badge/Unity-Generic%20Avatar%20Ready-black.svg)](https://unity.com/)
 [![Kaggle GPU Acceleration](https://img.shields.io/badge/Kaggle-GPU%20Acceleration-blueviolet.svg)](experiments/kaggle/)
-[![Tests Passing](https://img.shields.io/badge/Tests-377%20Passed%20(100%25)-success.svg)](tests/)
+[![Tests Passing](https://img.shields.io/badge/Tests-396%20Passed%20(100%25)-success.svg)](tests/)
 
 **Leocherd Iris Energy** is an end-to-end, Python-first 3D computer vision and rigging platform that reconstructs articulated skeletal hierarchies, biomechanically regularized kinematics, watertight proxy meshes, and production-ready 3D character animations directly from standard monocular video footage (`.mp4`, `.mov`).
 
@@ -534,8 +534,8 @@ Commands:
 
 ## 🧪 Automated Testing & Verification
 
-Iris Energy maintains a 100% green, strict automated testing suite with **377 passing tests**:
-- **130 Unit Tests**: Mathematical correctness of quaternions, dual quaternions, kinematics, morphology classifiers, and skinning algorithms.
+Iris Energy maintains a 100% green, strict automated testing suite with **396 passing tests**:
+- **149 Unit Tests**: Mathematical correctness of quaternions, dual quaternions, kinematics, morphology classifiers, studio rigs, FastAPI security/CORS, and skinning algorithms.
 - **247 Multi-Tier E2E Tests**:
   - *Tier 1*: 110 Feature tests (IK convergence, DQS volume retention, Khronos matrix normalization).
   - *Tier 2*: 110 Boundary tests (extreme joint angles, degenerate meshes, zero-length bones).
@@ -544,7 +544,7 @@ Iris Energy maintains a 100% green, strict automated testing suite with **377 pa
 
 ### Running the Test & Verification Suite
 ```bash
-# Run all 384 unit and E2E tests
+# Run all 396 unit and E2E tests
 pytest tests/unit/ tests/e2e/ -v
 
 # Run complete multi-format QA verification (Khronos glTF-Validator + Blender .blend + FBX + OBJ/MTL + BVH)
@@ -578,6 +578,14 @@ pytest tests/unit/test_skinning_dqs.py -k test_dqs_volume_preservation -v
 | **10** | **Packed `.blend` Image, Power-of-Two Texture & MTL Packaging** | [`iris/export/gltf.py`](iris/export/gltf.py), [`iris/mesh/creature_rig.py`](iris/mesh/creature_rig.py) & [`blender/automate_rig.py`](blender/automate_rig.py) | **Cause**: OBJ lacked `creature_material.mtl`, glTF lacked `TEXCOORD_0`/texture samplers and had NPOT texture dimensions, and `.blend` referenced an unpacked external absolute path.<br>**Solution**: Resized `creature_diffuse.png` to power-of-two `512×512`, packaged `creature_material.mtl`, bound glTF `baseColorTexture` + `TEXCOORD_0`, embedded texture in FBX, and packed `creature_diffuse.png` (262 KB) directly inside `.blend` via `img.pack()` + `pack_all()`. |
 | **11** | **FBX `GlobalSettings.TimeSpanStop` & Clean Blender FBX Import** | [`blender/automate_rig.py`](blender/automate_rig.py) & [`blender/import_fbx_clean.py`](blender/import_fbx_clean.py) | **Cause**: Blender's FBX exporter hardcodes `GlobalSettings.TimeSpanStop = 1.0s`; additionally, importing an FBX into Blender's default startup scene retains Blender's default 2m `Cube` and 1–250 timeline.<br>**Solution**: Synchronized `GlobalSettings.TimeSpanStart`/`TimeSpanStop` (13.733s) in-place with `AnimationStack`/`Takes`, verified 0 Cubes in raw FBX binary AST (`parse_fbx`), and provided `blender/import_fbx_clean.py` for 1-command clean Blender import. |
 | **12** | **FBX Texture Stripped by Intermediate glTF `Mix` Shader Node** | [`blender/automate_rig.py`](blender/automate_rig.py) & [`scripts/verify_production_bundle.py`](scripts/verify_production_bundle.py) | **Cause**: Importing glTF with both `baseColorTexture` and non-white `baseColorFactor` inserts `Image Texture -> Mix -> Principled BSDF.Base Color`. Blender's FBX exporter (`PrincipledBSDFWrapper`) does not traverse `Mix` nodes and silently omits the texture.<br>**Solution**: Link `ShaderNodeTexImage.Color` directly to `Principled BSDF.Base Color` before saving `.blend` and exporting `.fbx`, and enforce an automated FBX embedded-texture assertion (`512×512`, `262,496` bytes packed on clean re-import) plus SHA-256 `artifact_manifest.json`. |
+| **13** | **FastAPI `LocalCPUProvider` Missing Export & Retargeting Stages** | [`iris/compute/local_cpu.py`](iris/compute/local_cpu.py) | **Cause**: `_run_job_worker` stopped after `AnimationGenerationStage` without running `RetargetingStage` or `AssetExportStage`, leaving `output_assets={}` and returning HTTP 404 on downloads.<br>**Solution**: Wired `RetargetingStage()` and `AssetExportStage(formats=export_formats)` into `LocalCPUProvider`. |
+| **14** | **FastAPI Asset Path Traversal & Nested Milestone Download Blindness** | [`iris/api/routes/assets.py`](iris/api/routes/assets.py) | **Cause**: Unchecked `job_id`/`rig_id` joining allowed `..` traversal and wildcard extensions, while single-level `glob()` missed nested studio/creature folders.<br>**Solution**: Added `Path.resolve().is_relative_to(outputs_root)` containment checks, format whitelisting, and recursive `rglob()` lookup. |
+| **15** | **Unreal Engine 5 Python Verifier `FBoneNode` Property Crash & CLI Quoting** | [`engines/unreal/verify_ue5_roundtrip.py`](engines/unreal/verify_ue5_roundtrip.py) & [`engines/unreal/run_ue5_roundtrip.ps1`](engines/unreal/run_ue5_roundtrip.ps1) | **Cause**: `USkeleton.bone_tree` (`FBoneNode`) has no `name` property in UE5 Python, and nested CLI quotes break on Windows paths with spaces.<br>**Solution**: Query bone names via `unreal.SkeletalMeshComponent.get_num_bones()` / `get_bone_name(i)` and pass paths safely via environment variables + `-ExecutePythonScript`. |
+| **16** | **Unity Batchmode Verifier Relative File I/O & `ExtractTextures` Sequencing** | [`engines/unity/Editor/IrisRoundTripVerifier.cs`](engines/unity/Editor/IrisRoundTripVerifier.cs) | **Cause**: `File.Copy` to relative `"Assets/..."` depends on OS CWD in `-batchmode`, and `ExtractTextures` requires explicit settings write + forced reimport.<br>**Solution**: Anchored disk I/O to `Application.dataPath` and invoked `AssetDatabase.WriteImportSettingsIfDirty` + `ImportAsset(..., ForceUpdate)`. |
+| **17** | **`GltfExporter` $SE(3)$ Bind-Pose Parent-Frame Translation Desynchronization** | [`iris/export/gltf.py`](iris/export/gltf.py) | **Cause**: When any parent joint had non-identity `world_rotation`, `GltfExporter` wrote unrotated world `p_j - p_parent` into `node.translation` instead of rotating into the parent's local frame $R_{\text{parent}}^T (p_j - p_{\text{parent}})$, violating $G_j \cdot \text{IBM}_j = I_4$.<br>**Solution**: Compute exact $SE(3)$ local bind transforms $L_j = M_{\text{parent}}^{-1} M_j$ ($t_{\text{local}} = R_{\text{parent}}^T (p_j - p_{\text{parent}})$, $q_{\text{local}} = q_{\text{parent}}^{-1} q_j$) so $G_j \cdot \text{IBM}_j = I_4$ holds identically for all joint rotations. |
+| **18** | **`BVHExporter` Hardcoded `+Y` Upward `End Site` Offsets** | [`iris/export/bvh.py`](iris/export/bvh.py) | **Cause**: Every leaf bone (`LeftHand`, `RightHand`, `LeftFoot`, `Tail_Tip`) received `OFFSET 0.0 0.1 0.0`, pointing hands and feet straight up in DCC BVH importers.<br>**Solution**: Compute leaf `End Site` offsets dynamically along $0.5 \cdot (p_{\text{leaf}} - p_{\text{parent}})$. |
+| **19** | **WebGL Viewer Missing Texture `basePath`, Paused Scrub Freeze & Loop Wrap** | [`viewer/index.html`](viewer/index.html) | **Cause**: `GLTFLoader.parse(buffer, '')` resolved external `*_diffuse.png` against `/viewer/` (404), slider `input` skipped `mixer.update(0)`, and `% animDuration` wrapped `LoopOnce` back to `0.00s`.<br>**Solution**: Pass folder `basePath` to `GLTFLoader.parse`, call `mixer.update(0)` on scrub/reset, clamp `LoopOnce`, and default to rights-cleared M2 `StudioHeroRig` with preset switcher. |
+| **20** | **W3C CORS Wildcard Origin + Credentials Spec Violation & Empty Upload Filename** | [`iris/api/main.py`](iris/api/main.py) & [`iris/api/routes/uploads.py`](iris/api/routes/uploads.py) | **Cause**: `allow_origins=["*"]` with `allow_credentials=True` violates W3C Fetch CORS rules; empty upload filename raised `TypeError` (HTTP 500).<br>**Solution**: Set `allow_credentials=False` on wildcard CORS and return HTTP 400 on missing/blank upload filenames. |
 
 ---
 
@@ -633,5 +641,5 @@ Leocherd-Project/
 
 ## 📄 License
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+This project is licensed under the **Apache License 2.0** - see the [LICENSE](LICENSE) and [docs/LICENSING.md](docs/LICENSING.md) files for details.
 All rights reserved by **Team Leocherd**.

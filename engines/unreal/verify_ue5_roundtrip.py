@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -108,17 +109,28 @@ def run_ue5_verification(fbx_path: Path, report_path: Path, dest_content_path: s
     if skel_mesh is None:
         failures.append("No SkeletalMesh asset was imported.")
     else:
-        skeleton = skel_mesh.skeleton
-        bone_names = []
-        if skeleton is not None:
-            ref_skel = skeleton.get_editor_property("bone_tree")
-            bone_names = [str(b.get_editor_property("name")) for b in ref_skel]
+        # Query bone count & names reliably via USkinnedMeshComponent (FBoneNode in USkeleton.bone_tree
+        # does not expose a 'name' property in UE5 Python).
+        comp = unreal.SkeletalMeshComponent()
+        if hasattr(comp, "set_skinned_asset_and_update"):
+            comp.set_skinned_asset_and_update(skel_mesh)
+        else:
+            comp.set_skeletal_mesh(skel_mesh)
+        num_bones = int(comp.get_num_bones())
+        bone_names = [str(comp.get_bone_name(i)) for i in range(num_bones)]
+
+        try:
+            mat_slots = skel_mesh.get_editor_property("materials")
+            mat_slot_count = len(mat_slots) if mat_slots is not None else 0
+        except Exception:
+            mat_slot_count = len(getattr(skel_mesh, "materials", []) or [])
+
         bounds = skel_mesh.get_bounds()
         report["skeletal_mesh"] = {
             "name": skel_mesh.get_name(),
             "bone_count": len(bone_names),
             "bone_names": bone_names,
-            "material_slot_count": len(skel_mesh.materials),
+            "material_slot_count": mat_slot_count,
             "bounds_extent_cm": [
                 round(float(bounds.box_extent.x), 2),
                 round(float(bounds.box_extent.y), 2),
@@ -126,7 +138,7 @@ def run_ue5_verification(fbx_path: Path, report_path: Path, dest_content_path: s
             ],
         }
         if len(bone_names) < 19:
-            failures.append(f"Expected >= 19 bones in Skeleton, got {len(bone_names)}")
+            failures.append(f"Expected >= 19 bones in SkeletalMesh, got {len(bone_names)}")
 
     if anim_seq is None:
         failures.append("No AnimSequence asset was imported.")
@@ -154,9 +166,12 @@ def run_ue5_verification(fbx_path: Path, report_path: Path, dest_content_path: s
 
 def main() -> int:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--fbx", required=True)
-    parser.add_argument("--report", required=True)
+    parser.add_argument("--fbx", default=os.environ.get("IRIS_UE5_FBX_PATH", ""))
+    parser.add_argument("--report", default=os.environ.get("IRIS_UE5_REPORT_PATH", ""))
     args, _ = parser.parse_known_args()
+    if not args.fbx or not args.report:
+        print("[ERROR] Provide --fbx / --report or set IRIS_UE5_FBX_PATH and IRIS_UE5_REPORT_PATH.")
+        return 2
     return run_ue5_verification(Path(args.fbx), Path(args.report))
 
 

@@ -30,8 +30,15 @@ if (-not $UnrealEditorCmd -or -not (Test-Path $UnrealEditorCmd)) {
     exit 2
 }
 
+# Pass paths via environment variables so Windows spaces/quotes are never mangled by UE5's CLI tokenizer
+$env:IRIS_UE5_FBX_PATH = $AbsFbx
+$env:IRIS_UE5_REPORT_PATH = $AbsReport
+
 Write-Host "[*] Running Unreal Engine 5 headless FBX round-trip verification..."
-& $UnrealEditorCmd $ProjectPath -run=pythonscript -script="$ScriptPath --fbx `"$AbsFbx`" --report `"$AbsReport`"" -unattended -nop4 -nosplash -NullRHI
+Write-Host "    UE5   : $UnrealEditorCmd"
+Write-Host "    FBX   : $AbsFbx"
+Write-Host "    Report: $AbsReport"
+& $UnrealEditorCmd $ProjectPath -ExecutePythonScript="$ScriptPath" -unattended -nop4 -nosplash -NullRHI
 $rc = $LASTEXITCODE
 Write-Host "[*] UE5 exited with code $rc."
 if (Test-Path $AbsReport) {

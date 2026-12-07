@@ -380,6 +380,16 @@
     </div>
 
     <div class="top-controls">
+      <select id="presetSelect" class="speed-select" title="Switch Verified Studio & Creature Rigs">
+        <option value="/outputs/milestone2_studio_rig/studio_athletic_runner/studio_athletic_runner.gltf" data-job="milestone2_studio_rig/studio_athletic_runner" selected>🏃 M2: Studio Athletic Runner</option>
+        <option value="/outputs/milestone2_studio_rig/studio_armored_sentinel/studio_armored_sentinel.gltf" data-job="milestone2_studio_rig/studio_armored_sentinel">🛡️ M2: Studio Armored Sentinel</option>
+        <option value="/outputs/milestone4_creature_matrix/01_stocky_biped/01_stocky_biped.gltf" data-job="milestone4_creature_matrix/01_stocky_biped">⚒️ M4: Stocky Biped (PASS)</option>
+        <option value="/outputs/milestone4_creature_matrix/02_quadruped/02_quadruped.gltf" data-job="milestone4_creature_matrix/02_quadruped">🐺 M4: Quadruped (PARTIAL)</option>
+        <option value="/outputs/milestone4_creature_matrix/03_avian/03_avian.gltf" data-job="milestone4_creature_matrix/03_avian">🦅 M4: Avian Raptor (PARTIAL)</option>
+        <option value="/outputs/milestone4_creature_matrix/04_serpentine/04_serpentine.gltf" data-job="milestone4_creature_matrix/04_serpentine">🐍 M4: Serpentine Wyrm (PARTIAL)</option>
+        <option value="/outputs/milestone4_creature_matrix/05_novel_nonhumanoid/05_novel_nonhumanoid.gltf" data-job="milestone4_creature_matrix/05_novel_nonhumanoid">🐙 M4: 6-Tentacle Radial</option>
+      </select>
+
       <!-- EXACT ELEMENT AS REQUESTED BY USER -->
       <label class="custom-file-upload">
         📂 Upload 3D Model
@@ -480,6 +490,7 @@
     let isLooping = true;
     let animDuration = 0;
     let isUserScrubbing = false;
+    let activeJobQuery = 'milestone2_studio_rig/studio_athletic_runner';
 
     function initScene() {
       scene = new THREE.Scene();
@@ -625,7 +636,7 @@
     }
 
     // --- Model Loading & Setup ---
-    function loadModelData(buffer, filename) {
+    function loadModelData(buffer, filename, basePath = '') {
       if (currentModel) {
         scene.remove(currentModel);
         currentModel = null;
@@ -634,7 +645,10 @@
         scene.remove(skeletonHelper);
         skeletonHelper = null;
       }
-      customBoneMeshes.forEach(m => scene.remove(m));
+      customBoneMeshes.forEach(m => {
+        if (m.parent) m.parent.remove(m);
+        scene.remove(m);
+      });
       customBoneMeshes = [];
 
       const ext = filename.split('.').pop().toLowerCase();
@@ -642,7 +656,7 @@
 
       if (ext === 'gltf' || ext === 'glb') {
         const loader = new THREE.GLTFLoader();
-        loader.parse(buffer, '', (gltf) => {
+        loader.parse(buffer, basePath, (gltf) => {
           currentModel = gltf.scene;
           let boneCount = 0;
           let vertCount = 0;
@@ -683,7 +697,10 @@
             mixer = new THREE.AnimationMixer(currentModel);
             const clip = gltf.animations[0];
             activeAction = mixer.clipAction(clip);
+            activeAction.clampWhenFinished = true;
+            activeAction.loop = isLooping ? THREE.LoopRepeat : THREE.LoopOnce;
             animDuration = clip.duration;
+            mixer.timeScale = parseFloat(document.getElementById('speedSelect').value) || 1.0;
             activeAction.play();
             isPlaying = true;
             document.getElementById('btnPlayPause').textContent = '⏸ PAUSE';
@@ -815,8 +832,12 @@
     });
 
     document.getElementById('btnReset').addEventListener('click', () => {
-      if (activeAction) {
-        activeAction.time = 0;
+      if (activeAction && mixer) {
+        activeAction.reset();
+        activeAction.play();
+        if (!isPlaying) {
+          mixer.update(0);
+        }
         timeSlider.value = 0;
         updateTimeDisplay(0);
       }
@@ -828,6 +849,7 @@
       this.classList.toggle('active', isLooping);
       if (activeAction) {
         activeAction.loop = isLooping ? THREE.LoopRepeat : THREE.LoopOnce;
+        activeAction.clampWhenFinished = true;
       }
     });
 
@@ -839,9 +861,12 @@
 
     timeSlider.addEventListener('input', (e) => {
       isUserScrubbing = true;
-      if (activeAction && animDuration > 0) {
+      if (activeAction && mixer && animDuration > 0) {
         const time = (parseFloat(e.target.value) / 100) * animDuration;
         activeAction.time = time;
+        mixer.update(0);
+        if (skeletonHelper && skeletonHelper.visible) skeletonHelper.update();
+        updateGlowingBones();
         updateTimeDisplay(time);
       }
     });
@@ -854,23 +879,20 @@
       timeDisplay.textContent = `${curTime.toFixed(2)}s / ${animDuration.toFixed(2)}s`;
     }
 
-    // --- Engine Export Quick-Links ---
-    document.getElementById('btn-export-blender').addEventListener('click', () => {
-      window.location.href = '/api/v1/assets/download/blender';
-    });
-    document.getElementById('btn-export-unity').addEventListener('click', () => {
-      window.location.href = '/api/v1/assets/download/gltf';
-    });
-    document.getElementById('btn-export-unreal').addEventListener('click', () => {
-      window.location.href = '/api/v1/assets/download/fbx';
-    });
-    document.getElementById('btn-export-bvh').addEventListener('click', () => {
-      window.location.href = '/api/v1/assets/download/bvh';
-    });
+    // --- Engine Export Quick-Links (scoped to active preset when available) ---
+    function downloadFormat(fmt) {
+      const q = activeJobQuery ? `?job=${encodeURIComponent(activeJobQuery)}` : '';
+      window.location.href = `/api/v1/assets/download/${fmt}${q}`;
+    }
+    document.getElementById('btn-export-blender').addEventListener('click', () => downloadFormat('blender'));
+    document.getElementById('btn-export-unity').addEventListener('click', () => downloadFormat('gltf'));
+    document.getElementById('btn-export-unreal').addEventListener('click', () => downloadFormat('fbx'));
+    document.getElementById('btn-export-bvh').addEventListener('click', () => downloadFormat('bvh'));
 
-    // Spacebar to Play/Pause
+    // Spacebar to Play/Pause (ignore when focused inside form controls)
     window.addEventListener('keydown', (e) => {
-      if (e.code === 'Space') {
+      const tag = (e.target && e.target.tagName) ? e.target.tagName.toUpperCase() : '';
+      if (e.code === 'Space' && tag !== 'INPUT' && tag !== 'SELECT' && tag !== 'BUTTON') {
         e.preventDefault();
         btnPlayPause.click();
       }
@@ -885,7 +907,9 @@
       if (mixer && isPlaying && !isUserScrubbing) {
         mixer.update(delta);
         if (activeAction && animDuration > 0) {
-          const t = activeAction.time % animDuration;
+          const t = isLooping
+            ? (activeAction.time % animDuration)
+            : Math.min(activeAction.time, animDuration);
           timeSlider.value = (t / animDuration) * 100;
           updateTimeDisplay(t);
         }
@@ -904,21 +928,35 @@
     initScene();
     animate();
 
-    // Try loading latest reconstruction glTF if available (prioritize creature reconstruction)
-    fetch('/outputs/creature_dwarf/creature_rigged.gltf')
-      .then(res => {
-        if (!res.ok) throw new Error('creature_dwarf not found');
+    function fetchServerGltf(url, jobId = '') {
+      const idx = url.lastIndexOf('/');
+      const basePath = idx >= 0 ? url.substring(0, idx + 1) : '';
+      const fileName = idx >= 0 ? url.substring(idx + 1) : url;
+      activeJobQuery = jobId;
+      return fetch(url).then(res => {
+        if (!res.ok) throw new Error(`HTTP ${res.status} for ${url}`);
         return res.arrayBuffer();
-      })
-      .then(buf => loadModelData(buf, 'creature_rigged.gltf'))
-      .catch(() => {
-        fetch('/outputs/dance_fixed/reconstruction_77bd452d.gltf')
-          .then(res => res.arrayBuffer())
-          .then(buf => loadModelData(buf, 'reconstruction_77bd452d.gltf'))
-          .catch(() => {
-            console.log('No default reconstruction glTF found on local server; ready for user upload.');
-          });
+      }).then(buf => loadModelData(buf, fileName, basePath));
+    }
+
+    const presetSelect = document.getElementById('presetSelect');
+    presetSelect.addEventListener('change', (e) => {
+      const opt = e.target.selectedOptions[0];
+      fetchServerGltf(e.target.value, opt ? (opt.dataset.job || '') : '').catch(err => {
+        console.warn('Preset fetch failed:', err);
       });
+    });
+
+    // Load rights-cleared Milestone 2 StudioHeroRig by default, with graceful fallback
+    fetchServerGltf(
+      '/outputs/milestone2_studio_rig/studio_athletic_runner/studio_athletic_runner.gltf',
+      'milestone2_studio_rig/studio_athletic_runner'
+    ).catch(() => {
+      fetchServerGltf('/outputs/benchmark_m1/clip2_dynamic_turns/clip2_dynamic_turns.gltf', 'benchmark_m1/clip2_dynamic_turns')
+        .catch(() => {
+          console.log('No default studio glTF found on local server; ready for user upload.');
+        });
+    });
   </script>
 </body>
 </html>

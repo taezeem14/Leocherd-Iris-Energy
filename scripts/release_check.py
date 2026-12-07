@@ -67,6 +67,7 @@ def main() -> int:
         sys.executable, "-m", "pytest",
         "tests/unit/test_studio_rig.py",
         "tests/unit/test_studio_workflow.py",
+        "tests/unit/test_bug_audit_fixes.py",
         "tests/unit/test_retargeting.py",
         "tests/unit/test_skeleton.py",
         "-q",

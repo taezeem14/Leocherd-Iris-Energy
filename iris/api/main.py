@@ -18,11 +18,11 @@ app = FastAPI(
     version="0.1.0",
 )
 
-# CORS configuration for Web / Three.js frontend
+# CORS configuration for Web / Three.js frontend (wildcard origin requires allow_credentials=False per W3C CORS spec)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
-    allow_credentials=True,
+    allow_credentials=False,
     allow_methods=["*"],
     allow_headers=["*"],
 )

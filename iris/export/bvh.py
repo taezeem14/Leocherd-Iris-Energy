@@ -138,10 +138,20 @@ class BVHExporter(BaseAssetExporter):
                 for child in node.children_names:
                     format_joint(child, indent_level + 1)
             else:
-                # End site
+                # End site: extend along incoming parent->leaf bone vector so leaf bones
+                # (hands, feet, wingtips, tail tips) preserve natural anatomical orientation
+                if node.parent_name is not None:
+                    p_rest = skeleton.joints[node.parent_name].rest_world_pos
+                    in_vec = node.rest_world_pos - p_rest
+                    if float(np.linalg.norm(in_vec)) > 1e-5:
+                        end_off = 0.5 * in_vec
+                    else:
+                        end_off = np.array([0.0, 0.05, 0.0], dtype=np.float32)
+                else:
+                    end_off = np.array([0.0, 0.1, 0.0], dtype=np.float32)
                 lines.append(f"{indent}  End Site")
                 lines.append(f"{indent}  {{")
-                lines.append(f"{indent}    OFFSET 0.0 0.1 0.0")
+                lines.append(f"{indent}    OFFSET {end_off[0]:.4f} {end_off[1]:.4f} {end_off[2]:.4f}")
                 lines.append(f"{indent}  }}")
 
             lines.append(f"{indent}}}")

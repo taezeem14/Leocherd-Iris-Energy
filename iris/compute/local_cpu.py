@@ -22,9 +22,11 @@ from iris.core.config import get_settings
 from iris.core.events import EventType, PipelineEvent
 from iris.core.logging import get_logger
 from iris.core.pipeline import ExecutionContext, Pipeline
+from iris.export import AssetExportStage
 from iris.motion.reconstruction import MotionProcessingStage
 from iris.pose.estimator import PoseEstimationStage
 from iris.retargeting.animation import AnimationGenerationStage
+from iris.retargeting.retargeter import RetargetingStage
 from iris.rigging.topology import SkeletonReconstructionStage
 from iris.video.ingestion import VideoIngestionStage
 
@@ -79,22 +81,27 @@ class LocalCPUProvider(ComputeProvider):
         out_dir = job_spec.output_dir or str(settings.outputs_dir / job_id)
         Path(out_dir).mkdir(parents=True, exist_ok=True)
 
+        retarget_to = job_spec.config_overrides.get("retarget_to") if job_spec.config_overrides else None
         context = ExecutionContext(
             job_id=job_id,
             input_path=job_spec.video_path,
             output_dir=out_dir,
             morphology_name=job_spec.morphology,
             target_fps=job_spec.target_fps,
+            retarget_to=retarget_to,
             config_overrides=job_spec.config_overrides,
         )
 
-        # Assemble pipeline stages
+        # Assemble complete pipeline stages including retargeting and asset export
+        export_formats = job_spec.export_formats or ["gltf", "bvh"]
         pipeline = Pipeline(name=f"LocalPipeline_{job_id}")
         pipeline.add_stage(VideoIngestionStage())
         pipeline.add_stage(PoseEstimationStage())
         pipeline.add_stage(MotionProcessingStage())
         pipeline.add_stage(SkeletonReconstructionStage())
         pipeline.add_stage(AnimationGenerationStage())
+        pipeline.add_stage(RetargetingStage())
+        pipeline.add_stage(AssetExportStage(formats=export_formats))
 
         # Progress event listener
         def on_event(event: PipelineEvent) -> None:

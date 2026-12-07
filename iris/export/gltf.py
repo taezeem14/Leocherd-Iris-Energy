@@ -87,42 +87,40 @@ class GltfExporter(BaseAssetExporter):
 
         logger.info(f"Exporting glTF 2.0 asset to {out_file}...")
 
-        # 1. Map joint hierarchy to glTF nodes in canonical bind pose (T-pose)
+        # 1. Map joint hierarchy to glTF nodes so global bind transform G_j == M_j = [R_world | p_rest]
+        # Exact SE(3) local transform: L_j = M_parent^-1 * M_j =>
+        #   t_local = R_parent^T * (p_rest_j - p_rest_parent)
+        #   q_local = q_world_parent^-1 * q_world_j
+        # This guarantees G_j * IBM_j == I_4x4 for all joints regardless of rest world_rotation.
         joint_names = list(skeleton.joints.keys())
         node_map = {name: idx for idx, name in enumerate(joint_names)}
+
+        def _get_world_quat(jn: str) -> np.ndarray:
+            nd = skeleton.joints[jn]
+            if hasattr(nd, "world_rotation") and nd.world_rotation is not None:
+                return QuaternionMath.normalize_quat(nd.world_rotation)
+            return QuaternionMath.identity()
 
         nodes = []
         for j_name in joint_names:
             node = skeleton.joints[j_name]
             children_indices = [node_map[c] for c in node.children_names if c in node_map]
+            q_world = _get_world_quat(j_name)
 
             if node.parent_name is not None:
                 parent_node = skeleton.joints[node.parent_name]
-                t_local = node.rest_world_pos - parent_node.rest_world_pos
+                q_parent_inv = QuaternionMath.conjugate(_get_world_quat(node.parent_name))
+                t_local = QuaternionMath.rotate_vector(
+                    q_parent_inv,
+                    (node.rest_world_pos - parent_node.rest_world_pos).astype(np.float32),
+                )
+                q_loc = QuaternionMath.normalize_quat(QuaternionMath.multiply(q_parent_inv, q_world))
             else:
-                t_local = node.rest_world_pos
+                t_local = np.asarray(node.rest_world_pos, dtype=np.float32)
+                q_loc = q_world
 
-            # Determine rest pose rotation [x, y, z, w] for glTF
-            if hasattr(node, "local_rotation") and node.local_rotation is not None and not np.allclose(node.local_rotation, [1.0, 0.0, 0.0, 0.0]):
-                lw, lx, ly, lz = QuaternionMath.normalize_quat(node.local_rotation)
-                r_local = [float(lx), float(ly), float(lz), float(lw)]
-            elif node.parent_name is not None and hasattr(node, "world_rotation") and node.world_rotation is not None:
-                parent_node = skeleton.joints[node.parent_name]
-                if hasattr(parent_node, "world_rotation") and parent_node.world_rotation is not None:
-                    q_loc = QuaternionMath.multiply(QuaternionMath.conjugate(parent_node.world_rotation), node.world_rotation)
-                    qw, qx, qy, qz = QuaternionMath.normalize_quat(q_loc)
-                    r_local = [float(qx), float(qy), float(qz), float(qw)]
-                else:
-                    qw, qx, qy, qz = QuaternionMath.normalize_quat(node.world_rotation)
-                    r_local = [float(qx), float(qy), float(qz), float(qw)]
-            elif node.parent_name is None and hasattr(node, "world_rotation") and node.world_rotation is not None:
-                qw, qx, qy, qz = QuaternionMath.normalize_quat(node.world_rotation)
-                r_local = [float(qx), float(qy), float(qz), float(qw)]
-            elif hasattr(node, "local_rotation") and node.local_rotation is not None:
-                lw, lx, ly, lz = QuaternionMath.normalize_quat(node.local_rotation)
-                r_local = [float(lx), float(ly), float(lz), float(lw)]
-            else:
-                r_local = [0.0, 0.0, 0.0, 1.0]
+            qw, qx, qy, qz = q_loc
+            r_local = [float(qx), float(qy), float(qz), float(qw)]
 
             gltf_node: Dict[str, Any] = {
                 "name": j_name,
@@ -264,8 +262,7 @@ class GltfExporter(BaseAssetExporter):
         for j_idx, j_name in enumerate(joint_names):
             node = skeleton.joints[j_name]
             mat = np.eye(4, dtype=np.float32)
-            if hasattr(node, "world_rotation") and node.world_rotation is not None:
-                mat[:3, :3] = QuaternionMath.quat_to_matrix(node.world_rotation)
+            mat[:3, :3] = QuaternionMath.quat_to_matrix(_get_world_quat(j_name))
             mat[:3, 3] = node.rest_world_pos
             try:
                 m_inv = np.linalg.inv(mat)
