@@ -351,6 +351,35 @@ def main() -> int:
     unity_installed = detected["unity_editor_exe"] is not None
     ue5_installed = detected["unreal_editor_cmd_exe"] is not None
 
+    # Check if live Unity / UE5 round-trip reports already exist on disk in output_dir
+    unity_reports = sorted(out_dir.glob("unity*report*.json"))
+    ue5_reports = sorted(out_dir.glob("ue5*report*.json"))
+
+    def summarize_live_reports(paths: List[Path]) -> Dict[str, Any]:
+        if not paths:
+            return {"present": False, "passed": False, "reports": []}
+        parsed = []
+        all_pass = True
+        for p in paths:
+            try:
+                d = json.loads(p.read_text(encoding="utf-8"))
+                st = d.get("status", "UNKNOWN")
+                if st != "PASSED":
+                    all_pass = False
+                parsed.append({
+                    "file": p.name,
+                    "status": st,
+                    "version": d.get("unityVersion") or d.get("ue_version"),
+                    "bone_count": d.get("boneCount") or d.get("skeletal_mesh", {}).get("bone_count"),
+                })
+            except Exception as exc:
+                all_pass = False
+                parsed.append({"file": p.name, "status": "PARSE_ERROR", "error": str(exc)})
+        return {"present": True, "passed": all_pass, "reports": parsed}
+
+    unity_live = summarize_live_reports(unity_reports)
+    ue5_live = summarize_live_reports(ue5_reports)
+
     summary = {
         "milestone": "Milestone 3 — Multi-Engine Round-Trip Verification",
         "command": "python scripts/verify_engine_roundtrips.py",
@@ -362,8 +391,13 @@ def main() -> int:
             },
             "unity": {
                 "live_editor_installed_on_host": unity_installed,
-                "live_editor_verified": False,
-                "status": "PENDING_EXTERNAL_EDITOR_HOST" if not unity_installed else "READY_TO_RUN",
+                "live_editor_verified": unity_live["present"] and unity_live["passed"],
+                "live_reports_on_disk": unity_live["reports"],
+                "status": (
+                    "PASSED"
+                    if (unity_live["present"] and unity_live["passed"])
+                    else ("FAILED" if unity_live["present"] else "PENDING_EXTERNAL_EDITOR_HOST")
+                ),
                 "preflight_fbx_and_gltf_profile_passed": all(
                     r["fbx_binary_preflight"]["preflight_status"] == "PASSED"
                     and r["unity_generic_rig_gltf_profile"]["valid"]
@@ -371,19 +405,32 @@ def main() -> int:
                 ),
                 "automated_harness": "engines/unity/Editor/IrisRoundTripVerifier.cs",
                 "run_command": r".\engines\unity\verify_unity_roundtrip.ps1 -FbxPath outputs\milestone2_studio_rig\studio_athletic_runner\studio_athletic_runner.fbx",
-                "reason_pending": "Unity Editor is not installed on this low-storage development host (2 GB free on C:); automated C# batchmode verifier is packaged for immediate execution on a Unity workstation.",
+                "reason_pending": (
+                    None
+                    if unity_live["present"]
+                    else "Unity Editor is not installed on this low-storage development host; automated C# batchmode verifier (with blocking WaitForExit & report verification) is packaged for execution on a Unity workstation."
+                ),
             },
             "unreal_engine_5": {
                 "live_editor_installed_on_host": ue5_installed,
-                "live_editor_verified": False,
-                "status": "PENDING_EXTERNAL_EDITOR_HOST" if not ue5_installed else "READY_TO_RUN",
+                "live_editor_verified": ue5_live["present"] and ue5_live["passed"],
+                "live_reports_on_disk": ue5_live["reports"],
+                "status": (
+                    "PASSED"
+                    if (ue5_live["present"] and ue5_live["passed"])
+                    else ("FAILED" if ue5_live["present"] else "PENDING_EXTERNAL_EDITOR_HOST")
+                ),
                 "preflight_fbx_binary_passed": all(
                     r["fbx_binary_preflight"]["preflight_status"] == "PASSED"
                     for r in asset_reports
                 ),
                 "automated_harness": "engines/unreal/verify_ue5_roundtrip.py",
                 "run_command": r".\engines\unreal\run_ue5_roundtrip.ps1 -ProjectPath <Path\To\UE5Project.uproject> -FbxPath outputs\milestone2_studio_rig\studio_athletic_runner\studio_athletic_runner.fbx",
-                "reason_pending": "Unreal Engine 5 (~50 GB install) is not installed on this low-storage development host; automated UE5 Python commandlet verifier is packaged for immediate execution on a UE5 workstation.",
+                "reason_pending": (
+                    None
+                    if ue5_live["present"]
+                    else "Unreal Engine 5 (~50 GB install) is not installed on this low-storage development host; automated UE5 Python commandlet verifier is packaged for execution on a UE5 workstation."
+                ),
             },
         },
         "assets": asset_reports,

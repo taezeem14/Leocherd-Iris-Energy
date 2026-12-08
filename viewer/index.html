@@ -203,6 +203,64 @@
       font-weight: 600;
     }
 
+    /* Customer Rig Finalizer Drawer */
+    .finalizer-drawer {
+      position: absolute;
+      top: 196px;
+      left: 20px;
+      width: 300px;
+      background: var(--bg-panel);
+      border: 1px solid rgba(0, 229, 255, 0.3);
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      z-index: 10;
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+      backdrop-filter: blur(8px);
+    }
+
+    .finalizer-drawer.open {
+      display: flex;
+    }
+
+    .fin-slider-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      color: var(--text-dim);
+    }
+
+    .fin-slider-row input[type="range"] {
+      width: 110px;
+      accent-color: var(--cyan);
+    }
+
+    .fin-action-row {
+      display: flex;
+      gap: 6px;
+      margin-top: 4px;
+    }
+
+    .fin-btn {
+      flex: 1;
+      padding: 6px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: rgba(0, 229, 255, 0.14);
+      color: var(--cyan);
+      font-weight: 600;
+      font-size: 0.72rem;
+      cursor: pointer;
+    }
+
+    .fin-btn:hover {
+      background: rgba(0, 229, 255, 0.25);
+    }
+
     /* Right Side Engine Export Dock */
     .export-dock {
       position: absolute;
@@ -407,6 +465,10 @@
       <button id="toggle-mesh" class="btn-toggle active" title="Toggle Skinned Character Mesh">
         👤 Character Mesh
       </button>
+
+      <button id="toggle-finalizer" class="btn-toggle" title="Inspect & Export Rig Finalizer Spec">
+        🛠️ Rig Finalizer
+      </button>
     </div>
   </header>
 
@@ -429,6 +491,39 @@
       <div class="hud-row"><span>Polygonal Faces:</span> <span class="hud-val" id="hud-face-count">--</span></div>
       <div class="hud-row"><span>Active Animation:</span> <span class="hud-val" id="hud-anim-name">None</span></div>
       <div class="hud-row"><span>Kinematic Rig:</span> <span class="hud-val" style="color: var(--cyan);">Dual Quaternion DQS</span></div>
+    </div>
+
+    <!-- Customer Rig Finalizer Inspector & Adjustment Exporter -->
+    <div class="finalizer-drawer" id="rig-finalizer-drawer">
+      <div class="hud-title">🛠️ RIG FINALIZER INSPECTOR</div>
+      <div class="hud-row"><span>Joint Height Span:</span> <span class="hud-val" id="fin-height">--</span></div>
+      <div class="hud-row"><span>Shoulder / Hip Span:</span> <span class="hud-val" id="fin-spans">--</span></div>
+      <div class="hud-row"><span>Bilateral Asym:</span> <span class="hud-val" id="fin-asym">--</span></div>
+      <hr style="border:none;border-top:1px solid var(--border);margin:2px 0;" />
+      <label class="fin-slider-row">
+        <span>Shoulder Scale <strong id="val-fin-shoulder">1.00</strong></span>
+        <input type="range" id="fin-shoulder" min="0.7" max="1.4" step="0.02" value="1.0" />
+      </label>
+      <label class="fin-slider-row">
+        <span>Hip Scale <strong id="val-fin-hip">1.00</strong></span>
+        <input type="range" id="fin-hip" min="0.7" max="1.4" step="0.02" value="1.0" />
+      </label>
+      <label class="fin-slider-row">
+        <span>Arm Length <strong id="val-fin-arm">1.00</strong></span>
+        <input type="range" id="fin-arm" min="0.7" max="1.4" step="0.02" value="1.0" />
+      </label>
+      <label class="fin-slider-row">
+        <span>Leg Length <strong id="val-fin-leg">1.00</strong></span>
+        <input type="range" id="fin-leg" min="0.7" max="1.4" step="0.02" value="1.0" />
+      </label>
+      <label class="fin-slider-row">
+        <span>Enforce Symmetry</span>
+        <input type="checkbox" id="fin-symmetry" checked />
+      </label>
+      <div class="fin-action-row">
+        <button class="fin-btn" id="btn-fin-reset">Reset</button>
+        <button class="fin-btn" id="btn-fin-export">Export Adjust JSON</button>
+      </div>
     </div>
 
     <!-- Engine Export Dock -->
@@ -717,6 +812,7 @@
           document.getElementById('hud-bone-count').textContent = boneCount;
           document.getElementById('hud-vert-count').textContent = vertCount.toLocaleString();
           document.getElementById('hud-face-count').textContent = Math.round(faceCount).toLocaleString();
+          updateRigFinalizerTelemetry(currentModel);
 
           // Auto-frame camera
           frameCameraToModel(currentModel);
@@ -888,6 +984,104 @@
     document.getElementById('btn-export-unity').addEventListener('click', () => downloadFormat('gltf'));
     document.getElementById('btn-export-unreal').addEventListener('click', () => downloadFormat('fbx'));
     document.getElementById('btn-export-bvh').addEventListener('click', () => downloadFormat('bvh'));
+
+    // --- Rig Finalizer Inspector & Adjustment Spec Export ---
+    function updateRigFinalizerTelemetry(model) {
+      if (!model) return;
+      model.updateMatrixWorld(true);
+      const joints = {};
+      model.traverse((node) => {
+        if (node.isBone && node.name) {
+          const wp = new THREE.Vector3();
+          node.getWorldPosition(wp);
+          joints[node.name] = wp;
+        }
+      });
+      const vals = Object.values(joints);
+      if (vals.length === 0) {
+        document.getElementById('fin-height').textContent = '--';
+        document.getElementById('fin-spans').textContent = '--';
+        document.getElementById('fin-asym').textContent = '--';
+        return;
+      }
+      let minY = Infinity, maxY = -Infinity;
+      vals.forEach((v) => { minY = Math.min(minY, v.y); maxY = Math.max(maxY, v.y); });
+      const shoulderL = joints.LeftShoulder || joints.left_shoulder;
+      const shoulderR = joints.RightShoulder || joints.right_shoulder;
+      const hipL = joints.LeftUpLeg || joints.left_hip;
+      const hipR = joints.RightUpLeg || joints.right_hip;
+      const shoulder = (shoulderL && shoulderR) ? shoulderL.distanceTo(shoulderR) : null;
+      const hip = (hipL && hipR) ? hipL.distanceTo(hipR) : null;
+      const pairs = [
+        ['LeftShoulder', 'RightShoulder'],
+        ['LeftArm', 'RightArm'],
+        ['LeftForeArm', 'RightForeArm'],
+        ['LeftHand', 'RightHand'],
+        ['LeftUpLeg', 'RightUpLeg'],
+        ['LeftLeg', 'RightLeg'],
+        ['LeftFoot', 'RightFoot'],
+        ['left_shoulder', 'right_shoulder'],
+        ['left_elbow', 'right_elbow'],
+        ['left_wrist', 'right_wrist'],
+        ['left_hip', 'right_hip'],
+        ['left_knee', 'right_knee'],
+        ['left_ankle', 'right_ankle'],
+      ];
+      let maxAsym = 0;
+      pairs.forEach(([l, r]) => {
+        if (joints[l] && joints[r]) {
+          const dx = Math.abs(Math.abs(joints[l].x) - Math.abs(joints[r].x));
+          const dy = Math.abs(joints[l].y - joints[r].y);
+          maxAsym = Math.max(maxAsym, Math.hypot(dx, dy));
+        }
+      });
+      document.getElementById('fin-height').textContent = `${(maxY - minY).toFixed(3)} m`;
+      document.getElementById('fin-spans').textContent =
+        `${shoulder !== null ? shoulder.toFixed(2) : '--'} / ${hip !== null ? hip.toFixed(2) : '--'} m`;
+      document.getElementById('fin-asym').textContent = `${(maxAsym * 1000).toFixed(1)} mm`;
+    }
+
+    const finDrawer = document.getElementById('rig-finalizer-drawer');
+    const toggleFinBtn = document.getElementById('toggle-finalizer');
+    toggleFinBtn.addEventListener('click', () => {
+      const open = finDrawer.classList.toggle('open');
+      toggleFinBtn.classList.toggle('active', open);
+    });
+
+    ['shoulder', 'hip', 'arm', 'leg'].forEach((k) => {
+      const el = document.getElementById(`fin-${k}`);
+      const lbl = document.getElementById(`val-fin-${k}`);
+      el.addEventListener('input', () => { lbl.textContent = parseFloat(el.value).toFixed(2); });
+    });
+
+    document.getElementById('btn-fin-reset').addEventListener('click', () => {
+      ['shoulder', 'hip', 'arm', 'leg'].forEach((k) => {
+        document.getElementById(`fin-${k}`).value = '1.0';
+        document.getElementById(`val-fin-${k}`).textContent = '1.00';
+      });
+      document.getElementById('fin-symmetry').checked = true;
+    });
+
+    document.getElementById('btn-fin-export').addEventListener('click', () => {
+      const spec = {
+        ground_snap: true,
+        ground_y: 0.0,
+        enforce_symmetry: document.getElementById('fin-symmetry').checked,
+        shoulder_width_scale: parseFloat(document.getElementById('fin-shoulder').value),
+        hip_width_scale: parseFloat(document.getElementById('fin-hip').value),
+        arm_length_scale: parseFloat(document.getElementById('fin-arm').value),
+        leg_length_scale: parseFloat(document.getElementById('fin-leg').value),
+        joint_offsets: {},
+        propagate_children: true,
+      };
+      const blob = new Blob([JSON.stringify(spec, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'rig_adjustment_spec.json';
+      a.click();
+      URL.revokeObjectURL(url);
+    });
 
     // Spacebar to Play/Pause (ignore when focused inside form controls)
     window.addEventListener('keydown', (e) => {

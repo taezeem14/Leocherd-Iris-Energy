@@ -412,10 +412,12 @@ def compute_preservation_metrics(
             "max_deg": round(float(np.max(angs)), 5),
         }
 
-    # Measure total source & retargeted root orientation excursion (proves active 3D root turning)
+    # Measure total source & retargeted root travel and orientation excursion
     q_root_d = dst_fk["fk_rotations_xyzw"]["Hips"][:T]
     root_rot_excursion_deg = float(np.max(_quat_geodesic_deg(q_root_d, np.repeat(q_root_d[:1], T, axis=0))))
     root_trans_span_mm = [round(float(v) * 1000.0, 4) for v in np.ptp(dst_root, axis=0)]
+    src_root_path_m = float(np.sum(np.linalg.norm(np.diff(src_root, axis=0), axis=1))) if T > 1 else 0.0
+    dst_root_path_m = float(np.sum(np.linalg.norm(np.diff(dst_root, axis=0), axis=1))) if T > 1 else 0.0
 
     # World bone-direction vector preservation across all 18 bones
     bone_dir_errs: Dict[str, float] = {}
@@ -440,8 +442,13 @@ def compute_preservation_metrics(
             "max_error_mm": round(float(np.max(root_errs_mm)), 4),
             "per_axis_pearson_r": axis_corrs,
             "root_translation_span_mm_xyz": root_trans_span_mm,
+            "source_root_3d_path_length_m": round(src_root_path_m, 4),
+            "studio_root_3d_path_length_m": round(dst_root_path_m, 4),
             "root_orientation_excursion_deg": round(root_rot_excursion_deg, 2),
-            "note": "M1 BlazePose world landmarks are hip-centered (<1mm root translation span); full 3D root turns are carried in Hips orientation.",
+            "note": (
+                "Source M1 root travel now recovers camera-plane XY translation scaled by torso height alongside 3D Hips "
+                "orientation (Z depth translation remains unrecoverable from monocular BlazePose world landmarks)."
+            ),
         },
         "joint_angle_preservation": {
             "overall_mean_deg": round(float(np.mean(all_local_errs)), 4) if all_local_errs else 0.0,

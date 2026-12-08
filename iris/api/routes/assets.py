@@ -6,10 +6,13 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
-from fastapi import APIRouter, HTTPException
+from typing import Any, Dict, Optional
+from fastapi import APIRouter, Body, HTTPException
 from fastapi.responses import FileResponse
 
 from iris.core.config import get_settings
+from iris.rigging.finalizer import RigAdjustmentSpec, RigFinalizer
+from iris.rigging.studio_rig import StudioHumanoidRig
 
 router = APIRouter(tags=["Assets & Downloads"])
 
@@ -56,6 +59,43 @@ def get_rig(rig_id: str):
 
     with open(rig_file, "r", encoding="utf-8") as f:
         return json.load(f)
+
+
+@router.post("/rigs/finalize")
+def finalize_rig_endpoint(
+    payload: Dict[str, Any] = Body(...),
+):
+    """
+    Inspects and applies customer rig-finalization adjustments (`RigAdjustmentSpec`)
+    to either an existing output rig (`rig_id`), a `studio_hero` preset, or inline `rig_data`.
+    Returns both the finalized `_rig_data` structure and before/after inspection diagnostics.
+    """
+    settings = get_settings()
+    rig_id: Optional[str] = payload.get("rig_id")
+    adjustments = payload.get("adjustments", {})
+
+    try:
+        spec = RigAdjustmentSpec(**adjustments)
+    except Exception as exc:
+        raise HTTPException(status_code=422, detail=f"Invalid adjustment specification: {exc}")
+
+    if rig_id and rig_id != "studio_hero":
+        rig_dir = _resolve_contained_dir(settings.outputs_dir, rig_id)
+        candidates = sorted(rig_dir.glob("*rig_data.json")) if rig_dir.exists() else []
+        if not candidates:
+            raise HTTPException(status_code=404, detail=f"No rig_data.json found for '{rig_id}'.")
+        skel = RigFinalizer.load_rig(candidates[0])
+    else:
+        skel = StudioHumanoidRig.build_skeleton()
+
+    final_skel, diff = RigFinalizer.finalize(skel, spec)
+    if rig_id and rig_id != "studio_hero":
+        out_path = _resolve_contained_dir(settings.outputs_dir, rig_id) / "finalized_rig_data.json"
+        RigFinalizer.save_rig(final_skel, out_path)
+        diff["saved_path"] = str(out_path)
+
+    diff["finalized_rig_data"] = final_skel.to_dict()
+    return diff
 
 
 @router.get("/animations/{animation_id:path}")

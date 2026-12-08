@@ -1,6 +1,6 @@
 # Milestone 2 — Finalized, Replaceable Studio Rig & Mesh-Swap Verification Report
 
-**Date:** 2026-12-06  
+**Date:** 2026-12-08  
 **Overall Milestone 2 Status:** **PASSED** (`outputs/milestone2_studio_rig/m2_studio_rig_report.json`)
 
 ---
@@ -47,14 +47,16 @@ All preservation metrics below are computed by **re-reading both the M1 source `
 | :--- | :---: | :---: |
 | **Frames Compared (@ 15 FPS, 4.93s)** | 75 | 75 |
 | **Spatial Scale Ratio (`StudioHeroRig / M1`)** | `1.0185×` | `1.0185×` |
-| **Root Trajectory RMSE / Max Error** | **`0.0000 mm` / `0.0000 mm`** | **`0.0000 mm` / `0.0000 mm`** |
+| **Root Trajectory RMSE / Max Error** | **`0.0000 mm` / `0.0001 mm`** | **`0.0000 mm` / `0.0001 mm`** |
+| **Root Travel Span (`[X, Y, Z]` mm)** | **`[219.9, 205.4, 0.2] mm`** | **`[219.9, 205.4, 0.2] mm`** |
+| **Root 3D Path Length (`M1 -> Studio`)** | **`1.7692 m -> 1.8020 m`** | **`1.7692 m -> 1.8020 m`** |
 | **Root Trajectory Per-Axis Pearson $r$ (X / Y / Z)** | `1.0000 / 1.0000 / 1.0000` | `1.0000 / 1.0000 / 1.0000` |
 | **Root Orientation Excursion (`Hips` 3D Turn)** | `50.64°` | `50.64°` |
 | **Local Joint-Angle Preservation (Mean / p95 / Max)** | **`0.0000°` / `0.0000°` / `0.0000°`** | **`0.0000°` / `0.0000°` / `0.0000°`** |
 | **World Bone-Direction Mean / Max Diff (18 bones)** | `4.51°` / `26.57°` | `4.51°` / `26.57°` |
 
 **Notes on Preservation Metrics:**
-1. **Root translation vs. root rotation:** M1 BlazePose world landmarks are hip-centered (`0.20 mm` root translation span across X/Y/Z), so `RetargetingEngine.scale_root_translation()` anchors `StudioHeroRig`'s hips cleanly at `y = 1.04 m` while preserving the full `50.64°` 3D root turning motion in `Hips` orientation.
+1. **Non-Trivial Root Travel Preservation (`1.802 m` path, `0.0000 mm` RMSE):** Using M1's upgraded monocular `X/Y` hip displacement recovery, the source clip carries **`1.7692 m`** of real 3D root path travel (`[219.9, 205.4, 0.2] mm` X/Y/Z excursion on `StudioHeroRig` at `1.0185×` spatial scale, **`1.8020 m`** studio path), preserved identically at `0.0000 mm` RMSE alongside the full `50.64°` 3D pelvis rotation. (Monocular Z-depth root travel remains unrecoverable from single-camera BlazePose world coordinates.)
 2. **World bone-direction difference (`4.51°` mean):** All spine, upper-arm, forearm, and thigh bones match at **`0.000°`**. The non-zero differences are purely the deliberate rest-pose anatomical differences between the M1 proxy rig and `StudioHeroRig` (`Chest -> Left/RightShoulder` sloped clavicle `26.57°`, `Left/RightLeg -> Foot` ankle offset `7.13°`, `Left/RightShoulder -> Arm` `4.76°`, `Hips -> UpLeg` `2.12°`).
 3. **Cross-Mesh Swap Identity Proof:** Re-reading `studio_athletic_runner.gltf` and `studio_armored_sentinel.gltf` independently from disk confirms:
    - **Identical 19-bone hierarchy:** `True`
@@ -88,9 +90,9 @@ Every exported `.blend` and clean-imported `.fbx` was evaluated in headless Blen
 | **Rest Non-Manifold Edges** | **0** / **0** | **0** / **0** |
 | **Degenerate Faces (Early / Mid / Late)** | **0 / 0 / 0** (both `.blend` & `.fbx`) | **0 / 0 / 0** (both `.blend` & `.fbx`) |
 | **NaN Vertices (Early / Mid / Late)** | **None** | **None** |
-| **Surface Area Ratio — `.blend` (DQS ON)** | `0.9945` / `0.9888` / `0.9904` | `0.9974` / `0.9951` / `0.9951` |
-| **Surface Area Ratio — `.fbx` (LBS default)** | `0.9294` / `0.9299` / `0.9115` | `0.9254` / `0.9139` / `0.8750` |
-| **Edge Stretch p05–p95 (`.blend`, Late f=75)** | `0.872× – 1.235×` | `0.850× – 1.275×` |
+| **Surface Area Ratio — `.blend` (DQS ON)** | `0.9945` / `0.9884` / `0.9937` | `0.9973` / `0.9949` / `0.9977` |
+| **Surface Area Ratio — `.fbx` (LBS default)** | `0.9251` / `0.9236` / `0.9170` | `0.9219` / `0.9042` / `0.8831` |
+| **Edge Stretch p05–p95 (`.blend`, Late f=75)** | `0.882× – 1.235×` | `0.870× – 1.262×` |
 
 ### Visual Inspection Notes & Honest Limitations
 - **What our visual QA caught and fixed:** On our first Cycles render pass, wide flat-topped thigh cylinders protruded slightly outside the pelvis rim during high hip flexion; adding rounded tapered hip-dome rings with blended `Hips`/`UpLeg` weights eliminated that artifact cleanly across all three frames.

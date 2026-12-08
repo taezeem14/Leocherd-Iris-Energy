@@ -14,7 +14,10 @@ from iris.api.routes import assets_router, health_router, jobs_router, uploads_r
 
 app = FastAPI(
     title="Leocherd Iris Energy API",
-    description="Universal AI Video-to-3D Rigging and Motion Reconstruction Engine",
+    description=(
+        "Humanoid Video-to-3D Rigging, Studio Rig Finalization, and Multi-Engine Export Engine "
+        "(template-only partial support for quadruped/avian/serpentine; arbitrary novel creatures unsupported)."
+    ),
     version="0.1.0",
 )
 

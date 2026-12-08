@@ -1,6 +1,6 @@
 # Leocherd Iris Energy — Project Status & Next Testable Milestones
 
-**Last Updated:** 2026-12-07
+**Last Updated:** 2026-12-08
 
 ## 1. Honest Current State Summary
 
@@ -25,42 +25,32 @@ We align with the independent technical assessment of the current prototype:
 
 Each milestone is gated by reproducible CLI commands, committed inputs/outputs, and objective pass/fail verification reports.
 
-### Milestone 1 — End-to-End MP4-to-Rig & Motion Fidelity Benchmark ✅ COMPLETED
-- **Status:** **Completed & Verified** — full reproducible report in [`docs/MILESTONE1_BENCHMARK_REPORT.md`](MILESTONE1_BENCHMARK_REPORT.md), aggregate metrics in [`outputs/benchmark_m1/benchmark_summary.json`](../outputs/benchmark_m1/benchmark_summary.json), and input attribution in [`data/benchmarks/PROVENANCE.md`](../data/benchmarks/PROVENANCE.md).
+### Milestone 1 — End-to-End MP4-to-Rig & Motion Fidelity Benchmark ✅ DELIVERED (THRESHOLDS & OCCLUSION LIMITS QUANTIFIED)
+- **Status:** **Delivered & Re-Verified** (`PARTIAL_OCCLUSION_FAILURE` — clean/dynamic clips `PASSED` strict thresholds; occlusion stress clip honestly `FAILED` strict occlusion limits) — full reproducible report in [`docs/MILESTONE1_BENCHMARK_REPORT.md`](MILESTONE1_BENCHMARK_REPORT.md), aggregate metrics in [`outputs/benchmark_m1/benchmark_summary.json`](../outputs/benchmark_m1/benchmark_summary.json), and input attribution in [`data/benchmarks/PROVENANCE.md`](../data/benchmarks/PROVENANCE.md). Note: metrics measure **agreement with BlazePose detections**, not independent optical mocap ground truth.
 - **Command:** `python scripts/benchmark_motion_fidelity.py --fps 15 --output-dir outputs/benchmark_m1`
-- **Results Across 3 Rights-Cleared Wikimedia Commons CC BY Clips:**
-  - `clip1_clear_walk.mp4` (CC BY 2.0): mean conf `0.875`, 2D pose RMSE `19.95 px` (`4.68%` H), MP4→rig $r = 0.9637$, FK bone drift `0.000%` (raw `80.26%`), jerk `-65.9%`, foot slide `4.38 cm/f`, Khronos `0/0/0/0`.
-  - `clip2_dynamic_turns.mp4` (CC BY 4.0): mean conf `0.825`, 2D pose RMSE `26.77 px` (`7.44%` H), MP4→rig $r = 0.8978$, FK bone drift `0.000%` (raw `166.27%`), jerk `-63.3%`, foot slide `5.05 cm/f`, Khronos `0/0/0/0`.
-  - `clip3_fast_occlusion.mp4` (CC BY 4.0): mean conf `0.672`, 2D pose RMSE `26.13 px` (`7.26%` H, global `48.78 px` under camera pan), MP4→rig $r = 0.8378$, FK bone drift `0.000%` (raw `135.57%`), jerk `-75.5%`, foot slide `9.68 cm/f`, Khronos `0/0/0/0`.
+- **Results Across 3 Rights-Cleared Wikimedia Commons CC BY Clips (After Root-Travel Recovery & Leg IK Foot Locking):**
+  - `clip1_clear_walk.mp4` (CC BY 2.0): **PASSED** — mean conf `0.875`, 2D pose RMSE `21.16 px` (`4.97%` H), MP4→rig $r = 0.9585$, FK bone drift `0.000%`, jerk `-64.0%`, foot slide **`1.38 cm/f`**, horiz root path `0.704 m`, Khronos `0/0/0/0`.
+  - `clip2_dynamic_turns.mp4` (CC BY 4.0): **PASSED** — mean conf `0.825`, 2D pose RMSE `27.40 px` (`7.61%` H), MP4→rig $r = 0.8922$, FK bone drift `0.000%`, jerk `-64.9%`, foot slide **`2.91 cm/f`**, horiz root path **`1.327 m`** (`1.769 m` 3D), Khronos `0/0/0/0`.
+  - `clip3_fast_occlusion.mp4` (CC BY 4.0): **FAILED Strict Gate** — mean conf `0.672 < 0.72` (`20/83` frames `<0.45`), 2D pose RMSE `26.71 px` (`7.42%` H, global `33.97 px`), MP4→rig $r = 0.8258$, jerk `-76.7%`, foot slide **`6.82 cm/f`** (`> 6.0 cm/f`), Khronos `0/0/0/0`.
 
 ### Milestone 2 — Finalized Replaceable Low-Poly Character Rig & Motion Transfer ✅ COMPLETED
-- **Status:** **Completed & Verified (pending reviewer sign-off)** — full reproducible report in [`docs/MILESTONE2_STUDIO_RIG_REPORT.md`](MILESTONE2_STUDIO_RIG_REPORT.md), aggregate metrics in [`outputs/milestone2_studio_rig/m2_studio_rig_report.json`](../outputs/milestone2_studio_rig/m2_studio_rig_report.json), and unit tests in [`tests/unit/test_studio_rig.py`](../tests/unit/test_studio_rig.py).
+- **Status:** **Completed & Verified (Non-Trivial Root Travel & Rig-Finalization Added)** — full reproducible report in [`docs/MILESTONE2_STUDIO_RIG_REPORT.md`](MILESTONE2_STUDIO_RIG_REPORT.md), aggregate metrics in [`outputs/milestone2_studio_rig/m2_studio_rig_report.json`](../outputs/milestone2_studio_rig/m2_studio_rig_report.json), customer Rig Finalizer in [`iris/rigging/finalizer.py`](../iris/rigging/finalizer.py), and tests in [`tests/unit/test_studio_rig.py`](../tests/unit/test_studio_rig.py) & [`tests/unit/test_rig_finalizer.py`](../tests/unit/test_rig_finalizer.py).
 - **Command:** `python scripts/benchmark_m2_studio_rig.py --source-dir outputs/benchmark_m1/clip2_dynamic_turns --output-dir outputs/milestone2_studio_rig`
 - **Results:**
-  - Standalone canonical 19-bone `StudioHeroRig` (`1.86 m` T-pose, `1.0185×` spatial scale vs. M1 rig) retargeted from M1 `clip2_dynamic_turns` (`75 frames @ 15 FPS`, `50.64°` root orientation excursion).
+  - Standalone canonical 19-bone `StudioHeroRig` (`1.86 m` T-pose, `1.0185×` spatial scale vs. M1 rig) retargeted from M1 `clip2_dynamic_turns` (`75 frames @ 15 FPS`, **`1.7692 m -> 1.8020 m`** real 3D root path length, `[219.9, 205.4, 0.2] mm` X/Y/Z excursion, `50.64°` root turn).
   - Two distinct watertight low-poly character meshes swapped onto the identical rig & animation: `studio_athletic_runner` (`452 verts / 868 tris`) and `studio_armored_sentinel` (`380 verts / 692 tris`).
   - Preservation & swap identity: Root RMSE `0.0000 mm`, local joint-angle error `0.0000°` (all 19 joints × 75 frames), cross-mesh FK delta `0.0000000 m` / `0.000000°`.
-  - Exports & deformation: Khronos `glTF-Validator 2.0.0-dev.3.10` (`0/0/0/0`), `.blend` (packed `512×512` textures, DQS area ratio `0.9888–0.9974`, 0 degenerate faces, 0 cubes), clean-import `.fbx` (embedded `512×512` textures, 0 degenerate faces, 0 cubes), and Early/Middle/Late Cycles CPU visual contact sheets.
+  - Exports & deformation: Khronos `glTF-Validator 2.0.0-dev.3.10` (`0/0/0/0`), `.blend` (packed `512×512` textures, DQS area ratio `0.9884–0.9977`, 0 degenerate faces, 0 cubes), clean-import `.fbx` (embedded `512×512` textures, 0 degenerate faces, 0 cubes), and Early/Middle/Late Cycles CPU visual contact sheets.
 
-### Milestone 3 — Cross-Engine Round-Trip Verification (Blender, Unreal Engine 5, Unity) 🔄 BLENDER VERIFIED / UNITY & UE5 HARNESSES READY
-- **Status:** **Blender 4.2.3 LTS Verified Live (`.blend` + clean `.fbx` + clean `.gltf`)**; **Unity & UE5 Pre-Flight Binary/Schema Audits PASSED**; live Unity Editor & UE5 Editor runs **`PENDING_EXTERNAL_EDITOR_HOST`** (neither Unity Editor nor UE5 is installed on this low-storage host).
+### Milestone 3 — Cross-Engine Round-Trip Verification (Blender, Unreal Engine 5, Unity) 🔄 BLENDER & EXTERNAL UNITY PASSED / UE5 LIVE PENDING
+- **Status:** **Blender `4.2.3 LTS` Verified Live**; **Unity 6 Reported Passed Externally by Reviewer** (`19 bones`, `15 FPS`, `4.93s`, `512×512` textures, root curves, Early/Mid/Late deformation; blocking wait + report verification fixed in `engines/unity/verify_unity_roundtrip.ps1`, repo commit pending); **UE5 Live Verification `PENDING_EXTERNAL_EDITOR_HOST`** (blocking `Start-Process -Wait` + report check fixed in `engines/unreal/run_ue5_roundtrip.ps1`).
 - **Report & Guide:** [`docs/ENGINE_IMPORT_GUIDE.md`](ENGINE_IMPORT_GUIDE.md) & [`outputs/milestone3_engine_roundtrips/m3_engine_roundtrip_report.json`](../outputs/milestone3_engine_roundtrips/m3_engine_roundtrip_report.json)
-- **Automated Engine Harnesses:**
-  - Blender live audit: `python scripts/verify_engine_roundtrips.py`
-  - Unity batchmode verifier: `engines/unity/Editor/IrisRoundTripVerifier.cs` + `engines/unity/verify_unity_roundtrip.ps1`
-  - Unreal Engine 5 commandlet verifier: `engines/unreal/verify_ue5_roundtrip.py` + `engines/unreal/run_ue5_roundtrip.ps1`
 
-### Milestone 4 — Creature Workflow Evaluation & Capability Matrix ✅ COMPLETED (HONEST CAPABILITY SCOPE DEFINED)
-- **Status:** **Completed & Verified** — full 5-creature test matrix, visual Cycles CPU contact sheets, and honest PASS/PARTIAL/FAIL classification in [`docs/CREATURE_CAPABILITY_MATRIX.md`](CREATURE_CAPABILITY_MATRIX.md) and [`outputs/milestone4_creature_matrix/m4_creature_matrix_report.json`](../outputs/milestone4_creature_matrix/m4_creature_matrix_report.json).
-- **Command:** `python scripts/benchmark_m4_creature_matrix.py --source-dir outputs/benchmark_m1/clip2_dynamic_turns --output-dir outputs/milestone4_creature_matrix`
-- **Honest Capability Verdicts (all 5 exports pass Khronos `0/0` & Unity Generic Profile):**
-  - `01_stocky_biped`: **PASS** (2D bipedal image proportion scaling + motion transfer + verified exports)
-  - `02_quadruped`, `03_avian`, `04_serpentine`: **PARTIAL** (explicit template + human-motion conjugation retargeting + verified exports pass; no single-image topology discovery or native animal pose tracking)
-  - `05_novel_nonhumanoid`: **FAIL** for arbitrary novel image-to-rig (only hardcoded 6-tentacle `TentacularMorphology` template fallback exists)
+### Milestone 4 — Creature Workflow Evaluation & Capability Matrix ✅ MATRIX DELIVERED (EXPLICIT SCOPE ENFORCED)
+- **Status:** **Matrix Delivered & Scope Explicitly Aligned** — humanoid MP4 -> `StudioHeroRig` and clean front-view bipedal concept images (`01_stocky_biped`) are **SUPPORTED**; `quadruped`, `avian`, `serpentine` (`02..04`) are **PARTIAL (template-only)**; arbitrary novel non-humanoid image-to-rig (`05_novel_nonhumanoid`) **FAILS / UNSUPPORTED** (documented in [`docs/CREATURE_CAPABILITY_MATRIX.md`](CREATURE_CAPABILITY_MATRIX.md)).
 
-### Milestone 5 — Release Candidate State, Customer Workflow & Asset Clearance ✅ COMPLETED (TECHNICAL RELEASE GATE)
-- **Status:** **Completed & Verified** — unified single-command customer CLI (`python main.py studio-pipeline`), customer guide & failure recovery ([`docs/USER_GUIDE_AND_RELEASE_CHECKS.md`](USER_GUIDE_AND_RELEASE_CHECKS.md)), repeatable release check (`python scripts/release_check.py` -> [`outputs/milestone5_release_check/release_check_report.json`](../outputs/milestone5_release_check/release_check_report.json)), and rights-cleared workflows excluding legacy demo fixtures.
-- **Note on Milestone 6 (Commercial Handoff & Rights):** Written ownership, licensing, and commercial transfer terms remain a formal legal/stakeholder step outside code execution (see [`docs/LICENSING.md`](LICENSING.md)).
+### Milestone 5 — Expanded Release Gate & Customer Rig Finalization 🔄 TECHNICAL SUB-GATE PASSED / FULL RELEASE PENDING UE5
+- **Status:** **Expanded Release Gate Implemented** (`python scripts/release_check.py`) distinguishing `technical_subgate_status` vs. `full_product_release_ready`. Full product release readiness remains explicitly `False` while live UE5 checks, repo-committed Unity JSONs, and occlusion stress recovery remain pending. Includes two-stage customer Rig Finalizer CLI (`finalize-rig`, `studio-pipeline --finalize-only` / `--rig-json`), `POST /api/v1/rigs/finalize`, WebGL **Rig Finalizer** inspector in `viewer/index.html`, and commercial asset clearance.
 
 ---
 

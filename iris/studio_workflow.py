@@ -35,6 +35,7 @@ from iris.pose.estimator import PoseEstimationStage
 from iris.retargeting.animation import AnimationGenerationStage, SkeletalAnimation
 from iris.retargeting.mapping import RigMapping, compute_rest_pose_offsets
 from iris.retargeting.retargeter import RetargetingEngine
+from iris.rigging.finalizer import RigAdjustmentSpec, RigFinalizer
 from iris.rigging.joints import JointNode
 from iris.rigging.skeleton import BoneEdge, Skeleton
 from iris.rigging.studio_rig import (
@@ -62,16 +63,18 @@ class StudioWorkflowError(IrisError):
         self.recovery_hint = recovery_hint
 
 
-def _build_image_biped_asset(image_path: Path) -> tuple[Skeleton, StudioMeshAsset]:
-    """Builds a watertight UV-mapped bipedal studio mesh scaled to a 2D character concept image."""
-    profile, cropped_bgr = CreatureImageAnalyzer.analyze_image(image_path)
-    skel = CreatureRigBuilder.build_skeleton(profile)
-
-    # Reuse StudioCharacterMeshLibrary proportions scaled cleanly onto the image-derived biped skeleton
+def _build_image_biped_mesh_for_skeleton(
+    skel: Skeleton,
+    display_name: str,
+    mesh_id: str,
+    is_stocky: bool = False,
+    cropped_bgr: Optional[np.ndarray] = None,
+) -> StudioMeshAsset:
+    """Builds a watertight UV-mapped bipedal studio mesh directly around `skel`."""
     j_names = list(skel.joints.keys())
     j_map = {n: i for i, n in enumerate(j_names)}
     parts = []
-    for b_idx, bone in enumerate(skel.bones.values()):
+    for bone in skel.bones.values():
         p0 = skel.joints[bone.parent_joint].rest_world_pos.astype(np.float32)
         p1 = skel.joints[bone.child_joint].rest_world_pos.astype(np.float32)
         vec = p1 - p0
@@ -80,7 +83,7 @@ def _build_image_biped_asset(image_path: Path) -> tuple[Skeleton, StudioMeshAsse
             continue
         jp, jc = j_map[bone.parent_joint], j_map[bone.child_joint]
         pl, cl = bone.parent_joint.lower(), bone.child_joint.lower()
-        r_base = float(np.clip(length * 0.24, 0.032, 0.11)) * (1.2 if profile.is_stocky else 1.0)
+        r_base = float(np.clip(length * 0.24, 0.032, 0.11)) * (1.2 if is_stocky else 1.0)
         if any(k in pl or k in cl for k in ("hips", "spine", "chest")):
             r_base = max(r_base * 1.45, 0.105)
         elif "head" in cl:
@@ -111,17 +114,16 @@ def _build_image_biped_asset(image_path: Path) -> tuple[Skeleton, StudioMeshAsse
     ji, jw = GltfExporter.sanitize_skin_influences(np.vstack(all_ji), np.vstack(all_jw))
     norms = _compute_vertex_normals(verts, faces)
 
-    # Power-of-two 512x512 RGB texture derived directly from the input character image
     if cropped_bgr is not None and cropped_bgr.size > 0:
         rgb_src = cropped_bgr[:, :, ::-1]
         tex_rgb = np.array(Image.fromarray(rgb_src).resize((512, 512), Image.Resampling.LANCZOS), dtype=np.uint8)
     else:
         tex_rgb = _make_studio_texture((72, 84, 100), (42, 48, 58), (220, 168, 45), panel_style="armored")
 
-    asset = StudioMeshAsset(
-        mesh_id=image_path.stem.lower().replace(" ", "_"),
-        display_name=f"Custom Biped ({image_path.name})",
-        description=f"Image-scaled bipedal character reconstructed from {image_path.name}.",
+    return StudioMeshAsset(
+        mesh_id=mesh_id,
+        display_name=display_name,
+        description=f"Watertight bipedal mesh bound to finalized skeleton '{skel.name}'.",
         vertices=verts,
         normals=norms,
         uvs=uvs,
@@ -133,23 +135,184 @@ def _build_image_biped_asset(image_path: Path) -> tuple[Skeleton, StudioMeshAsse
         metallic_factor=0.15,
         roughness_factor=0.55,
     )
+
+
+def _build_image_biped_asset(image_path: Path) -> tuple[Skeleton, StudioMeshAsset]:
+    """Builds a 19-bone creature skeleton and watertight UV-mapped mesh from a clean biped image."""
+    profile, cropped_bgr = CreatureImageAnalyzer.analyze_image(image_path)
+    skel = CreatureRigBuilder.build_skeleton(profile)
+    mesh_id = image_path.stem.lower().replace(" ", "_")
+    asset = _build_image_biped_mesh_for_skeleton(
+        skel,
+        display_name=f"Custom Biped ({image_path.name})",
+        mesh_id=mesh_id,
+        is_stocky=bool(profile.is_stocky),
+        cropped_bgr=cropped_bgr,
+    )
     return skel, asset
 
 
+def _resolve_character_and_finalize(
+    character: str = "athletic_runner",
+    rig_json_path: Optional[str | Path] = None,
+    adjustment_spec: Optional[RigAdjustmentSpec] = None,
+) -> tuple[Skeleton, StudioMeshAsset, bool, Dict[str, Any]]:
+    """
+    Resolves character preset / concept image / saved rig JSON, applies customer
+    rig-finalization adjustments if provided, and constructs a cleanly bound mesh.
+    Supported character sources: studio humanoid presets (`athletic_runner`, `armored_sentinel`),
+    clean front-view bipedal concept images, or an edited `_rig_data.json`.
+    Arbitrary non-humanoid creatures are explicitly not supported here.
+    """
+    char_key = character.strip()
+    is_stocky = False
+    cropped_bgr: Optional[np.ndarray] = None
+    source_label = char_key
+
+    if rig_json_path is not None:
+        rp = Path(rig_json_path)
+        if not rp.exists():
+            raise StudioWorkflowError(
+                f"Finalized rig JSON not found: {rp}",
+                "Run `python main.py finalize-rig ...` or `studio-pipeline --finalize-only` first to create it.",
+            )
+        base_skel = RigFinalizer.load_rig(rp)
+        use_identity_offsets = False
+        source_label = f"Finalized Rig ({rp.name})"
+    elif char_key.lower() in ("athletic_runner", "runner", "hero", "armored_sentinel", "sentinel", "knight"):
+        base_skel = StudioHumanoidRig.build_skeleton()
+        use_identity_offsets = adjustment_spec is None
+    else:
+        img_p = Path(char_key)
+        if not img_p.exists():
+            raise StudioWorkflowError(
+                f"Unknown character preset or missing bipedal image file: '{char_key}'",
+                "Use `--character athletic_runner`, `--character armored_sentinel`, or a valid .png/.jpg bipedal concept image.",
+            )
+        profile, cropped_bgr = CreatureImageAnalyzer.analyze_image(img_p)
+        base_skel = CreatureRigBuilder.build_skeleton(profile)
+        is_stocky = bool(profile.is_stocky)
+        use_identity_offsets = False
+
+    if adjustment_spec is not None:
+        target_skel, diff_report = RigFinalizer.finalize(base_skel, adjustment_spec)
+        use_identity_offsets = False
+    else:
+        target_skel = base_skel
+        diff_report = {
+            "status": "INSPECTED",
+            "adjustments_applied": RigAdjustmentSpec().model_dump(),
+            "before": RigFinalizer.inspect(base_skel),
+            "after": RigFinalizer.inspect(base_skel),
+        }
+
+    # Build mesh bound to the exact finalized joint rest positions!
+    if char_key.lower() in ("athletic_runner", "runner", "hero"):
+        mesh_asset = StudioCharacterMeshLibrary.build_athletic_runner(target_skel)
+    elif char_key.lower() in ("armored_sentinel", "sentinel", "knight"):
+        mesh_asset = StudioCharacterMeshLibrary.build_armored_sentinel(target_skel)
+    else:
+        img_p = Path(char_key)
+        mesh_id = img_p.stem.lower().replace(" ", "_") if img_p.exists() else "finalized_biped"
+        disp = f"Custom Biped ({img_p.name})" if img_p.exists() else source_label
+        mesh_asset = _build_image_biped_mesh_for_skeleton(
+            target_skel, display_name=disp, mesh_id=mesh_id, is_stocky=is_stocky, cropped_bgr=cropped_bgr
+        )
+
+    return target_skel, mesh_asset, use_identity_offsets, diff_report
+
+
 def run_studio_workflow(
-    video_path: str | Path,
+    video_path: Optional[str | Path] = None,
     character: str = "athletic_runner",
     output_dir: str | Path = "outputs/studio_run",
     fps: int = 15,
     max_frames: Optional[int] = None,
     export_blender_fbx: bool = True,
     verify: bool = True,
+    rig_json: Optional[str | Path] = None,
+    adjustment_spec: Optional[RigAdjustmentSpec] = None,
+    finalize_only: bool = False,
 ) -> Dict[str, Any]:
     """
-    Single-command end-to-end studio workflow:
-      MP4 Video + Character (`athletic_runner`, `armored_sentinel`, or `<image.png>`)
-      -> Pose Extraction -> Studio Rig Retargeting -> glTF / BVH / Blend / FBX + Verification.
+    Single-command end-to-end or two-stage (inspect/adjust -> bake) studio workflow.
+    When `finalize_only=True`, generates, inspects, adjusts, and exports the finalized rest rig
+    (`_rig_data.json`, `_rig_inspection.json`, and `rig_preview.gltf`) for customer review before
+    running motion transfer.
     """
+    out_path = Path(output_dir)
+    out_path.mkdir(parents=True, exist_ok=True)
+
+    # Resolve & optionally finalize target character rig upfront
+    target_skel, mesh_asset, use_identity_offsets, rig_report = _resolve_character_and_finalize(
+        character=character,
+        rig_json_path=rig_json,
+        adjustment_spec=adjustment_spec,
+    )
+    stem = mesh_asset.mesh_id
+    rig_json_out = out_path / f"{stem}_rig_data.json"
+    rig_inspection_out = out_path / f"{stem}_rig_inspection.json"
+    RigFinalizer.save_rig(target_skel, rig_json_out)
+    rig_inspection_out.write_text(json.dumps(rig_report, indent=2), encoding="utf-8")
+
+    if finalize_only:
+        # Emit static 1-frame rest-pose glTF preview so user can visually inspect adjustments in viewer/index.html
+        tex_path = out_path / f"{stem}_diffuse.png"
+        Image.fromarray(mesh_asset.texture_rgb).save(str(tex_path))
+        preview_gltf = out_path / f"{stem}_rig_preview.gltf"
+        rest_anim = SkeletalAnimation(
+            name=f"RestPreview_{stem}",
+            fps=15.0,
+            timestamps=np.array([0.0], dtype=np.float32),
+            root_joint_name=target_skel.root_name,
+            root_translations=np.array([target_skel.joints[target_skel.root_name].rest_world_pos], dtype=np.float32),
+            rotations={j: np.array([[1.0, 0.0, 0.0, 0.0]], dtype=np.float32) for j in target_skel.joints},
+        )
+        GltfExporter().export(
+            skeleton=target_skel,
+            animation=rest_anim,
+            output_path=preview_gltf,
+            mesh=(
+                mesh_asset.vertices,
+                mesh_asset.normals,
+                mesh_asset.uvs,
+                mesh_asset.faces,
+                mesh_asset.joint_indices,
+                mesh_asset.joint_weights,
+            ),
+            material={
+                "name": f"{stem}_PBR_Material",
+                "pbrMetallicRoughness": {
+                    "baseColorFactor": list(mesh_asset.base_color_factor),
+                    "metallicFactor": mesh_asset.metallic_factor,
+                    "roughnessFactor": mesh_asset.roughness_factor,
+                },
+                "doubleSided": True,
+            },
+            texture_path=str(tex_path),
+        )
+        return {
+            "status": "FINALIZED_RIG_READY",
+            "character": mesh_asset.display_name,
+            "frames": 1,
+            "fps": 15.0,
+            "joints": len(target_skel.joints),
+            "rig_inspection": rig_report["after"],
+            "exports": {
+                "rig_json": str(rig_json_out),
+                "rig_inspection": str(rig_inspection_out),
+                "rig_preview_gltf": str(preview_gltf),
+                "texture": str(tex_path),
+            },
+            "verification": {"status": "REST_PREVIEW_READY", "unity_generic_rig_valid": UnityRigProfile.validate(preview_gltf).is_valid},
+        }
+
+    if video_path is None:
+        raise StudioWorkflowError(
+            "Input video is required unless `--finalize-only` is set.",
+            "Pass `<video.mp4>` or add `--finalize-only` to generate and inspect the rest rig first.",
+        )
+
     vid = Path(video_path)
     if not vid.exists():
         raise StudioWorkflowError(
@@ -173,8 +336,6 @@ def run_studio_workflow(
         )
 
     # 2. Extract 3D motion from MP4 via standard Iris pipeline
-    out_path = Path(output_dir)
-    out_path.mkdir(parents=True, exist_ok=True)
     overrides: Dict[str, Any] = {}
     if max_frames:
         overrides["max_frames"] = int(max_frames)
@@ -202,26 +363,6 @@ def run_studio_workflow(
 
     src_skel = result_ctx.skeleton
     src_anim = result_ctx.animation
-
-    # 3. Resolve target character (built-in studio preset OR custom bipedal concept image)
-    char_key = character.strip()
-    if char_key.lower() in ("athletic_runner", "runner", "hero"):
-        target_skel = StudioHumanoidRig.build_skeleton()
-        mesh_asset = StudioCharacterMeshLibrary.build_athletic_runner(target_skel)
-        use_identity_offsets = True
-    elif char_key.lower() in ("armored_sentinel", "sentinel", "knight"):
-        target_skel = StudioHumanoidRig.build_skeleton()
-        mesh_asset = StudioCharacterMeshLibrary.build_armored_sentinel(target_skel)
-        use_identity_offsets = True
-    else:
-        img_p = Path(char_key)
-        if not img_p.exists():
-            raise StudioWorkflowError(
-                f"Unknown character preset or missing image file: '{char_key}'",
-                "Use `--character athletic_runner`, `--character armored_sentinel`, or pass a valid .png/.jpg bipedal concept image.",
-            )
-        target_skel, mesh_asset = _build_image_biped_asset(img_p)
-        use_identity_offsets = False
 
     # 4. Retarget MP4-derived motion onto the finalized target rig
     scale_ratio = RetargetingEngine.normalize_spatial_scale(src_skel, target_skel)

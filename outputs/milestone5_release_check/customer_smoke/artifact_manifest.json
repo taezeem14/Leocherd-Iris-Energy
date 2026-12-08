@@ -22,32 +22,32 @@
     {
       "file": "gltf_validation_report.json",
       "bytes": 1248,
-      "sha256": "7499bca6e24fd0b2fae903116880bc4272eddda075b9b905ad391e619dfa09eb"
+      "sha256": "81f09a7f813ca0bd5fdb3379247d900aef0a0703b69d67eeae764d7d30a0b1bb"
     },
     {
       "file": "studio_athletic_runner.blend",
       "bytes": 663852,
-      "sha256": "bc2f7cd0f3beb5b089d94488c9f66c1c21f9389d49e0a0aab676b583a148e290"
+      "sha256": "81eabc2b1b79d6ae343429b8473bed77e216eb1e9aeb4f139d9f182c51ff63da"
     },
     {
       "file": "studio_athletic_runner.bvh",
-      "bytes": 7313,
-      "sha256": "b29697374b5def80af9eac5fac741735658f83e3af5682aa21ffc1bc5184ea89"
+      "bytes": 7330,
+      "sha256": "b1151884ad454f55ed2f809137c5498d9f3a383cf7b8dd9c036cb05f743b2c1f"
     },
     {
       "file": "studio_athletic_runner.fbx",
-      "bytes": 202364,
-      "sha256": "073fb3edf16627f32f650ea4f738b0ffe3fec0b981fc98474d54dded88666646"
+      "bytes": 202348,
+      "sha256": "1349863525e5ad5752b40454349e802b68bd0ad44355528551b29be9ddb904cf"
     },
     {
       "file": "studio_athletic_runner.gltf",
-      "bytes": 66548,
-      "sha256": "5113125ce12fb6252b9a9e39bccc63d54ab99cfb92533dfe8c299e9c4db9d12f"
+      "bytes": 66561,
+      "sha256": "3128657c7dba281aaffe814f0858aa5b39a580db3352ff6c3eec4d68f7ca45f3"
     },
     {
       "file": "studio_athletic_runner_anim_data.json",
-      "bytes": 30746,
-      "sha256": "b9a70d85bc59796f638c4a99d25d7991a15576b86f32a649d9d1ea63770bb28a"
+      "bytes": 31273,
+      "sha256": "12b023103f3b9cf0982f8cd251571240248f4c4ab16d423e9a955e1fc6a1bef4"
     },
     {
       "file": "studio_athletic_runner_diffuse.png",
@@ -56,8 +56,18 @@
     },
     {
       "file": "studio_athletic_runner_rig_data.json",
-      "bytes": 13984,
-      "sha256": "f27c64d6f76c77e39cd4b526928a23b3e410db941bb79d75fa55e1d0952378dc"
+      "bytes": 13917,
+      "sha256": "1537c97b8cbde75303a66d5d04b2042c664531bac269ebe3dc82b503dcdd3827"
+    },
+    {
+      "file": "studio_athletic_runner_rig_inspection.json",
+      "bytes": 9135,
+      "sha256": "9ed4cd171a1d2c7d69e40163088608d1c337dbc5e894664a206253608d0be86f"
+    },
+    {
+      "file": "studio_athletic_runner_rig_preview.gltf",
+      "bytes": 61722,
+      "sha256": "766838f2149b99cd4281b6cd828a3e173262ff6a5b12c69157a7da1717e4eabc"
     }
   ]
 }

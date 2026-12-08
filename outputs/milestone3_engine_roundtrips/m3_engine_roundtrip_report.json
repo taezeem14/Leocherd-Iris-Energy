@@ -14,20 +14,22 @@
     "unity": {
       "live_editor_installed_on_host": false,
       "live_editor_verified": false,
+      "live_reports_on_disk": [],
       "status": "PENDING_EXTERNAL_EDITOR_HOST",
       "preflight_fbx_and_gltf_profile_passed": true,
       "automated_harness": "engines/unity/Editor/IrisRoundTripVerifier.cs",
       "run_command": ".\\engines\\unity\\verify_unity_roundtrip.ps1 -FbxPath outputs\\milestone2_studio_rig\\studio_athletic_runner\\studio_athletic_runner.fbx",
-      "reason_pending": "Unity Editor is not installed on this low-storage development host (2 GB free on C:); automated C# batchmode verifier is packaged for immediate execution on a Unity workstation."
+      "reason_pending": "Unity Editor is not installed on this low-storage development host; automated C# batchmode verifier (with blocking WaitForExit & report verification) is packaged for execution on a Unity workstation."
     },
     "unreal_engine_5": {
       "live_editor_installed_on_host": false,
       "live_editor_verified": false,
+      "live_reports_on_disk": [],
       "status": "PENDING_EXTERNAL_EDITOR_HOST",
       "preflight_fbx_binary_passed": true,
       "automated_harness": "engines/unreal/verify_ue5_roundtrip.py",
       "run_command": ".\\engines\\unreal\\run_ue5_roundtrip.ps1 -ProjectPath <Path\\To\\UE5Project.uproject> -FbxPath outputs\\milestone2_studio_rig\\studio_athletic_runner\\studio_athletic_runner.fbx",
-      "reason_pending": "Unreal Engine 5 (~50 GB install) is not installed on this low-storage development host; automated UE5 Python commandlet verifier is packaged for immediate execution on a UE5 workstation."
+      "reason_pending": "Unreal Engine 5 (~50 GB install) is not installed on this low-storage development host; automated UE5 Python commandlet verifier is packaged for execution on a UE5 workstation."
     }
   },
   "assets": [
@@ -159,23 +161,23 @@
               "vertex_count": 452,
               "degenerate_faces": 0,
               "surface_area_ratio": 0.9945,
-              "max_vertex_displacement_from_rest_m": 1.1916,
+              "max_vertex_displacement_from_rest_m": 1.2325,
               "has_nan_vertex": false
             },
             "middle": {
               "frame": 38,
               "vertex_count": 452,
               "degenerate_faces": 0,
-              "surface_area_ratio": 0.9888,
-              "max_vertex_displacement_from_rest_m": 0.9944,
+              "surface_area_ratio": 0.9884,
+              "max_vertex_displacement_from_rest_m": 1.0403,
               "has_nan_vertex": false
             },
             "late": {
               "frame": 75,
               "vertex_count": 452,
               "degenerate_faces": 0,
-              "surface_area_ratio": 0.9904,
-              "max_vertex_displacement_from_rest_m": 1.0908,
+              "surface_area_ratio": 0.9937,
+              "max_vertex_displacement_from_rest_m": 1.1642,
               "has_nan_vertex": false
             }
           }
@@ -324,24 +326,24 @@
               "frame": 1,
               "vertex_count": 452,
               "degenerate_faces": 0,
-              "surface_area_ratio": 0.9294,
-              "max_vertex_displacement_from_rest_m": 1.1916,
+              "surface_area_ratio": 0.9251,
+              "max_vertex_displacement_from_rest_m": 1.2325,
               "has_nan_vertex": false
             },
             "middle": {
               "frame": 38,
               "vertex_count": 452,
               "degenerate_faces": 0,
-              "surface_area_ratio": 0.9299,
-              "max_vertex_displacement_from_rest_m": 0.9944,
+              "surface_area_ratio": 0.9236,
+              "max_vertex_displacement_from_rest_m": 1.0403,
               "has_nan_vertex": false
             },
             "late": {
               "frame": 75,
               "vertex_count": 452,
               "degenerate_faces": 0,
-              "surface_area_ratio": 0.9115,
-              "max_vertex_displacement_from_rest_m": 1.0908,
+              "surface_area_ratio": 0.917,
+              "max_vertex_displacement_from_rest_m": 1.1642,
               "has_nan_vertex": false
             }
           }
@@ -469,24 +471,24 @@
               "frame": 0,
               "vertex_count": 452,
               "degenerate_faces": 0,
-              "surface_area_ratio": 0.9294,
-              "max_vertex_displacement_from_rest_m": 1.1916,
+              "surface_area_ratio": 0.9251,
+              "max_vertex_displacement_from_rest_m": 1.2325,
               "has_nan_vertex": false
             },
             "middle": {
               "frame": 37,
               "vertex_count": 452,
               "degenerate_faces": 0,
-              "surface_area_ratio": 0.9302,
-              "max_vertex_displacement_from_rest_m": 0.9881,
+              "surface_area_ratio": 0.9241,
+              "max_vertex_displacement_from_rest_m": 1.0366,
               "has_nan_vertex": false
             },
             "late": {
               "frame": 74,
               "vertex_count": 452,
               "degenerate_faces": 0,
-              "surface_area_ratio": 0.9114,
-              "max_vertex_displacement_from_rest_m": 1.0928,
+              "surface_area_ratio": 0.9164,
+              "max_vertex_displacement_from_rest_m": 1.1654,
               "has_nan_vertex": false
             }
           }
@@ -494,7 +496,7 @@
       },
       "fbx_binary_preflight": {
         "file": "outputs/milestone2_studio_rig/studio_athletic_runner/studio_athletic_runner.fbx",
-        "bytes": 294268,
+        "bytes": 294668,
         "kaydara_fbx_binary_header": true,
         "embedded_png_textures_found": 1,
         "has_animation_stack": true,
@@ -645,24 +647,24 @@
               "frame": 1,
               "vertex_count": 380,
               "degenerate_faces": 0,
-              "surface_area_ratio": 0.9974,
-              "max_vertex_displacement_from_rest_m": 1.2458,
+              "surface_area_ratio": 0.9973,
+              "max_vertex_displacement_from_rest_m": 1.2958,
               "has_nan_vertex": false
             },
             "middle": {
               "frame": 38,
               "vertex_count": 380,
               "degenerate_faces": 0,
-              "surface_area_ratio": 0.9951,
-              "max_vertex_displacement_from_rest_m": 1.0643,
+              "surface_area_ratio": 0.9949,
+              "max_vertex_displacement_from_rest_m": 1.1251,
               "has_nan_vertex": false
             },
             "late": {
               "frame": 75,
               "vertex_count": 380,
               "degenerate_faces": 0,
-              "surface_area_ratio": 0.9951,
-              "max_vertex_displacement_from_rest_m": 1.1634,
+              "surface_area_ratio": 0.9977,
+              "max_vertex_displacement_from_rest_m": 1.228,
               "has_nan_vertex": false
             }
           }
@@ -811,24 +813,24 @@
               "frame": 1,
               "vertex_count": 380,
               "degenerate_faces": 0,
-              "surface_area_ratio": 0.9254,
-              "max_vertex_displacement_from_rest_m": 1.2458,
+              "surface_area_ratio": 0.9219,
+              "max_vertex_displacement_from_rest_m": 1.2958,
               "has_nan_vertex": false
             },
             "middle": {
               "frame": 38,
               "vertex_count": 380,
               "degenerate_faces": 0,
-              "surface_area_ratio": 0.9139,
-              "max_vertex_displacement_from_rest_m": 1.0643,
+              "surface_area_ratio": 0.9042,
+              "max_vertex_displacement_from_rest_m": 1.1251,
               "has_nan_vertex": false
             },
             "late": {
               "frame": 75,
               "vertex_count": 380,
               "degenerate_faces": 0,
-              "surface_area_ratio": 0.875,
-              "max_vertex_displacement_from_rest_m": 1.1634,
+              "surface_area_ratio": 0.8831,
+              "max_vertex_displacement_from_rest_m": 1.228,
               "has_nan_vertex": false
             }
           }
@@ -956,24 +958,24 @@
               "frame": 0,
               "vertex_count": 380,
               "degenerate_faces": 0,
-              "surface_area_ratio": 0.9254,
-              "max_vertex_displacement_from_rest_m": 1.2458,
+              "surface_area_ratio": 0.9219,
+              "max_vertex_displacement_from_rest_m": 1.2958,
               "has_nan_vertex": false
             },
             "middle": {
               "frame": 37,
               "vertex_count": 380,
               "degenerate_faces": 0,
-              "surface_area_ratio": 0.914,
-              "max_vertex_displacement_from_rest_m": 1.0609,
+              "surface_area_ratio": 0.9045,
+              "max_vertex_displacement_from_rest_m": 1.1214,
               "has_nan_vertex": false
             },
             "late": {
               "frame": 74,
               "vertex_count": 380,
               "degenerate_faces": 0,
-              "surface_area_ratio": 0.8747,
-              "max_vertex_displacement_from_rest_m": 1.1661,
+              "surface_area_ratio": 0.8821,
+              "max_vertex_displacement_from_rest_m": 1.2301,
               "has_nan_vertex": false
             }
           }
@@ -981,7 +983,7 @@
       },
       "fbx_binary_preflight": {
         "file": "outputs/milestone2_studio_rig/studio_armored_sentinel/studio_armored_sentinel.fbx",
-        "bytes": 291116,
+        "bytes": 291516,
         "kaydara_fbx_binary_header": true,
         "embedded_png_textures_found": 1,
         "has_animation_stack": true,

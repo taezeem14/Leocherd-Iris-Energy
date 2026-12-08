@@ -1,13 +1,17 @@
 {
   "clip_id": "clip3_fast_occlusion",
   "category": "fast_occlusion",
-  "verification_status": "PASSED",
-  "failures": [],
+  "verification_status": "FAILED",
+  "failures": [
+    "Mean detection confidence 0.672 < 0.72 (heavy occlusion/tracking loss)",
+    "Low-confidence (<0.45) frame share 24.1% > 15.0%",
+    "Mean stance foot slide 6.815 cm/f exceeds 6.0 cm/f"
+  ],
   "commands": {
     "reconstruct": "python main.py reconstruct data/benchmarks/clip3_fast_occlusion.mp4 --morphology human --fps 15 --output-dir outputs/benchmark_m1/clip3_fast_occlusion --formats gltf,bvh,blender",
     "blender_bake": "blender --background --python blender/automate_rig.py -- --mesh outputs/benchmark_m1/clip3_fast_occlusion/clip3_fast_occlusion.gltf --rig outputs/benchmark_m1/clip3_fast_occlusion/clip3_fast_occlusion_rig_data.json --anim outputs/benchmark_m1/clip3_fast_occlusion/clip3_fast_occlusion_anim_data.json --output outputs/benchmark_m1/clip3_fast_occlusion/clip3_fast_occlusion.blend --export-fbx outputs/benchmark_m1/clip3_fast_occlusion/clip3_fast_occlusion.fbx"
   },
-  "runtime_sec": 15.22,
+  "runtime_sec": 44.87,
   "input_provenance": {
     "clip_id": "clip3_fast_occlusion",
     "category": "fast_occlusion",
@@ -84,8 +88,8 @@
         1.0,
         83.0
       ],
-      "motion_delta_start_mid": 11.2319,
-      "motion_delta_mid_end": 9.9032
+      "motion_delta_start_mid": 11.4077,
+      "motion_delta_mid_end": 10.2227
     },
     "fbx": {
       "objects": [
@@ -98,8 +102,8 @@
         1.0,
         83.0
       ],
-      "motion_delta_start_mid": 11.2319,
-      "motion_delta_mid_end": 9.9032
+      "motion_delta_start_mid": 11.4077,
+      "motion_delta_mid_end": 10.2227
     }
   },
   "motion_fidelity": {
@@ -117,15 +121,15 @@
         640,
         360
       ],
-      "pose_aligned_rmse_px": 26.13,
-      "pose_aligned_mae_px": 20.01,
-      "pose_aligned_p95_px": 50.37,
-      "pose_aligned_rmse_pct_height": 7.26,
-      "global_camera_rmse_px": 48.78,
-      "global_camera_mae_px": 40.43,
-      "global_camera_p95_px": 97.92,
-      "global_camera_rmse_pct_height": 13.55,
-      "mp4_to_rig_motion_pearson_r": 0.8378
+      "pose_aligned_rmse_px": 26.71,
+      "pose_aligned_mae_px": 20.35,
+      "pose_aligned_p95_px": 53.03,
+      "pose_aligned_rmse_pct_height": 7.42,
+      "global_camera_rmse_px": 33.97,
+      "global_camera_mae_px": 27.7,
+      "global_camera_p95_px": 61.88,
+      "global_camera_rmse_pct_height": 9.44,
+      "mp4_to_rig_motion_pearson_r": 0.8258
     },
     "bone_length_drift": {
       "exported_fk_max_drift_pct": 0.0,
@@ -154,30 +158,41 @@
       }
     },
     "temporal_jitter": {
-      "exported_fk_mean_jerk_m_s3": 610.69,
-      "exported_fk_p95_jerk_m_s3": 1370.53,
+      "exported_fk_mean_jerk_m_s3": 581.18,
+      "exported_fk_p95_jerk_m_s3": 1338.19,
       "raw_blazepose_mean_jerk_m_s3": 2490.69,
-      "jerk_reduction_pct": 75.5,
-      "mean_joint_angular_vel_deg_per_frame": 23.421,
-      "p95_joint_angular_vel_deg_per_frame": 97.319
+      "jerk_reduction_pct": 76.7,
+      "mean_joint_angular_vel_deg_per_frame": 23.112,
+      "p95_joint_angular_vel_deg_per_frame": 97.13
     },
     "foot_sliding": {
-      "combined_mean_cm_per_frame": 9.675,
-      "combined_max_cm_per_frame": 31.038,
+      "combined_mean_cm_per_frame": 6.815,
+      "combined_max_cm_per_frame": 14.591,
       "per_foot": {
         "LeftFoot": {
-          "stance_frames": 8,
-          "mean_slide_cm_per_frame": 12.181,
-          "max_slide_cm_per_frame": 31.038,
-          "mean_slide_m_per_sec": 1.826
+          "stance_frames": 3,
+          "mean_slide_cm_per_frame": 5.049,
+          "max_slide_cm_per_frame": 11.937,
+          "mean_slide_m_per_sec": 0.757
         },
         "RightFoot": {
-          "stance_frames": 6,
-          "mean_slide_cm_per_frame": 6.334,
-          "max_slide_cm_per_frame": 9.926,
-          "mean_slide_m_per_sec": 0.95
+          "stance_frames": 8,
+          "mean_slide_cm_per_frame": 7.477,
+          "max_slide_cm_per_frame": 14.591,
+          "mean_slide_m_per_sec": 1.121
         }
       }
+    },
+    "root_travel": {
+      "span_xyz_m": [
+        0.7728,
+        0.2458,
+        0.0004
+      ],
+      "horizontal_path_length_m": 2.5152,
+      "total_3d_path_length_m": 2.7324,
+      "net_start_end_displacement_m": 0.284,
+      "vertical_excursion_m": 0.2458
     },
     "degradation_diagnostics": {
       "lowest_confidence_frame": 23,
@@ -185,9 +200,19 @@
       "lowest_confidence_value": 0.0,
       "worst_reprojection_frame": 57,
       "worst_reprojection_timestamp_sec": 3.804,
-      "worst_reprojection_rmse_px": 53.8,
+      "worst_reprojection_rmse_px": 53.93,
       "peak_jitter_frame": 17,
       "peak_jitter_timestamp_sec": 1.135
-    }
+    },
+    "acceptance_thresholds": {
+      "min_blazepose_agreement_pearson_r": 0.75,
+      "max_pose_aligned_rmse_pct_height": 8.5,
+      "max_fk_bone_length_drift_pct": 0.05,
+      "max_stance_foot_slide_mean_cm_per_frame": 6.0,
+      "min_root_3d_path_length_m": 0.35,
+      "min_mean_detection_confidence": 0.72,
+      "max_low_confidence_frame_pct": 15.0
+    },
+    "metric_scope": "Agreement between exported FK rig and BlazePose detections from the same pipeline (not independent motion-capture ground-truth accuracy)."
   }
 }

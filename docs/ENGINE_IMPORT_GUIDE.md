@@ -1,6 +1,6 @@
 # Milestone 3 — Cross-Engine Import Guide & Round-Trip Verification Report (Blender, Unity, Unreal Engine 5)
 
-**Date:** 2026-12-07  
+**Date:** 2026-12-08  
 **Aggregate Machine Report:** [`outputs/milestone3_engine_roundtrips/m3_engine_roundtrip_report.json`](../outputs/milestone3_engine_roundtrips/m3_engine_roundtrip_report.json)  
 **Reproduction Command:**
 ```bash
@@ -14,10 +14,10 @@ python scripts/verify_engine_roundtrips.py
 | Engine | Pre-Flight Binary / Profile Audit | Live Engine Editor Execution | Automated Verification Harness | Evidence & Honest Notes |
 | :--- | :---: | :---: | :--- | :--- |
 | **Blender `4.2.3 LTS`** | **PASSED** | **PASSED (Live Verified)** | `scripts/verify_engine_roundtrips.py` | Verified live across **native `.blend`**, **clean factory-empty `.fbx`**, and **clean factory-empty `.gltf`** on both Milestone 2 studio rig assets (`studio_athletic_runner` & `studio_armored_sentinel`). |
-| **Unity (`2022.3 LTS` / `Unity 6`)** | **PASSED** (`UnityRigProfile` + FBX binary AST) | **PENDING** *(External Unity Host Required)* | [`engines/unity/Editor/IrisRoundTripVerifier.cs`](../engines/unity/Editor/IrisRoundTripVerifier.cs) + [`engines/unity/verify_unity_roundtrip.ps1`](../engines/unity/verify_unity_roundtrip.ps1) | Unity Editor is not installed on this low-storage development machine (`2.0 GB` free on `C:`). The automated batchmode C# verifier is packaged and ready to run in 1 command on any Unity workstation. |
-| **Unreal Engine 5 (`5.3+`)** | **PASSED** (FBX binary AST + embedded PNG + TimeSpan) | **PENDING** *(External UE5 Host Required)* | [`engines/unreal/verify_ue5_roundtrip.py`](../engines/unreal/verify_ue5_roundtrip.py) + [`engines/unreal/run_ue5_roundtrip.ps1`](../engines/unreal/run_ue5_roundtrip.ps1) | Unreal Engine 5 (`~50 GB` install) is not installed on this development host. The automated UE5 Python commandlet verifier is packaged and ready to run in 1 command on any UE5 workstation. |
+| **Unity (`2022.3 LTS` / `Unity 6`)** | **PASSED** (`UnityRigProfile` + FBX binary AST) | **EXTERNAL PASS REPORTED / PENDING REPO COMMIT** | [`engines/unity/Editor/IrisRoundTripVerifier.cs`](../engines/unity/Editor/IrisRoundTripVerifier.cs) + [`engines/unity/verify_unity_roundtrip.ps1`](../engines/unity/verify_unity_roundtrip.ps1) | Reviewer independently verified both Studio FBXs live on Unity 6 (`19 bones`, `15 FPS`, `4.93s`, `512×512` textures, root curves, E/M/L deformation) locally. **Harness wait fix:** `verify_unity_roundtrip.ps1` now uses `Start-Process` + `WaitForExit()` + JSON `status -eq "PASSED"` checks so Windows GUI batchmode no longer returns early with a blank exit code before the report writes. |
+| **Unreal Engine 5 (`5.3+`)** | **PASSED** (FBX binary AST + embedded PNG + TimeSpan) | **PENDING** *(UE5 Workstation Required)* | [`engines/unreal/verify_ue5_roundtrip.py`](../engines/unreal/verify_ue5_roundtrip.py) + [`engines/unreal/run_ue5_roundtrip.ps1`](../engines/unreal/run_ue5_roundtrip.ps1) | Unreal Engine 5 is not installed on this development host. `run_ue5_roundtrip.ps1` has been upgraded with matching blocking `Start-Process -Wait -PassThru` + JSON `status -eq "PASSED"` validation and is ready to run across both FBXs on a UE5 workstation. |
 
-> **Transparency Commitment:** We do **not** mark Unity or Unreal Engine live playback as verified until `unity_roundtrip_report.json` and `ue5_roundtrip_report.json` are produced by an actual Unity Editor and Unreal Engine 5 installation.
+> **Transparency Commitment:** Local Unity/UE5 repo sign-off remains marked pending in `release_check.py` until `unity_*report.json` and `ue5_*report.json` outputs are committed in `outputs/milestone3_engine_roundtrips/` after live workstation runs.
 
 ---
 
@@ -56,7 +56,7 @@ blender --python blender/import_fbx_clean.py -- outputs/milestone2_studio_rig/st
     -FbxPath outputs\milestone2_studio_rig\studio_athletic_runner\studio_athletic_runner.fbx `
     -ReportPath outputs\milestone3_engine_roundtrips\unity_roundtrip_report.json
 ```
-This script creates a clean scratch Unity project, copies `engines/unity/Editor/IrisRoundTripVerifier.cs`, runs Unity in `-batchmode -nographics -quit`, verifies bone hierarchy, clip FPS/duration, root curves, extracted textures, and `SkinnedMeshRenderer.BakeMesh()` vertex displacement at early/middle/late timestamps, and emits `unity_roundtrip_report.json`.
+This script clears any stale output JSON, creates a clean scratch Unity project, copies `engines/unity/Editor/IrisRoundTripVerifier.cs`, blocks cleanly via `Start-Process` (`WaitForExit`) until Unity exits, verifies zero exit code + JSON `status == "PASSED"` (bone hierarchy, clip FPS/duration, root curves, extracted textures, and `SkinnedMeshRenderer.BakeMesh()` displacement at early/middle/late timestamps), and fails non-zero on timeout or invalid reports.
 
 ---
 

@@ -7,7 +7,7 @@
     "reconstruct": "python main.py reconstruct data/benchmarks/clip2_dynamic_turns.mp4 --morphology human --fps 15 --output-dir outputs/benchmark_m1/clip2_dynamic_turns --formats gltf,bvh,blender",
     "blender_bake": "blender --background --python blender/automate_rig.py -- --mesh outputs/benchmark_m1/clip2_dynamic_turns/clip2_dynamic_turns.gltf --rig outputs/benchmark_m1/clip2_dynamic_turns/clip2_dynamic_turns_rig_data.json --anim outputs/benchmark_m1/clip2_dynamic_turns/clip2_dynamic_turns_anim_data.json --output outputs/benchmark_m1/clip2_dynamic_turns/clip2_dynamic_turns.blend --export-fbx outputs/benchmark_m1/clip2_dynamic_turns/clip2_dynamic_turns.fbx"
   },
-  "runtime_sec": 10.63,
+  "runtime_sec": 46.98,
   "input_provenance": {
     "clip_id": "clip2_dynamic_turns",
     "category": "turns_dynamic",
@@ -84,8 +84,8 @@
         1.0,
         75.0
       ],
-      "motion_delta_start_mid": 6.3356,
-      "motion_delta_mid_end": 7.3502
+      "motion_delta_start_mid": 6.7661,
+      "motion_delta_mid_end": 6.6418
     },
     "fbx": {
       "objects": [
@@ -98,8 +98,8 @@
         1.0,
         75.0
       ],
-      "motion_delta_start_mid": 6.3356,
-      "motion_delta_mid_end": 7.3502
+      "motion_delta_start_mid": 6.7661,
+      "motion_delta_mid_end": 6.6418
     }
   },
   "motion_fidelity": {
@@ -117,15 +117,15 @@
         640,
         360
       ],
-      "pose_aligned_rmse_px": 26.77,
-      "pose_aligned_mae_px": 20.63,
-      "pose_aligned_p95_px": 54.19,
-      "pose_aligned_rmse_pct_height": 7.44,
-      "global_camera_rmse_px": 27.67,
-      "global_camera_mae_px": 22.74,
-      "global_camera_p95_px": 53.04,
-      "global_camera_rmse_pct_height": 7.69,
-      "mp4_to_rig_motion_pearson_r": 0.8978
+      "pose_aligned_rmse_px": 27.4,
+      "pose_aligned_mae_px": 21.08,
+      "pose_aligned_p95_px": 55.16,
+      "pose_aligned_rmse_pct_height": 7.61,
+      "global_camera_rmse_px": 26.39,
+      "global_camera_mae_px": 20.96,
+      "global_camera_p95_px": 52.31,
+      "global_camera_rmse_pct_height": 7.33,
+      "mp4_to_rig_motion_pearson_r": 0.8922
     },
     "bone_length_drift": {
       "exported_fk_max_drift_pct": 0.0,
@@ -154,30 +154,41 @@
       }
     },
     "temporal_jitter": {
-      "exported_fk_mean_jerk_m_s3": 510.51,
-      "exported_fk_p95_jerk_m_s3": 788.29,
+      "exported_fk_mean_jerk_m_s3": 488.39,
+      "exported_fk_p95_jerk_m_s3": 787.6,
       "raw_blazepose_mean_jerk_m_s3": 1391.94,
-      "jerk_reduction_pct": 63.3,
-      "mean_joint_angular_vel_deg_per_frame": 22.014,
-      "p95_joint_angular_vel_deg_per_frame": 86.258
+      "jerk_reduction_pct": 64.9,
+      "mean_joint_angular_vel_deg_per_frame": 20.635,
+      "p95_joint_angular_vel_deg_per_frame": 77.311
     },
     "foot_sliding": {
-      "combined_mean_cm_per_frame": 5.051,
-      "combined_max_cm_per_frame": 11.443,
+      "combined_mean_cm_per_frame": 2.912,
+      "combined_max_cm_per_frame": 11.065,
       "per_foot": {
         "LeftFoot": {
-          "stance_frames": 6,
-          "mean_slide_cm_per_frame": 4.561,
-          "max_slide_cm_per_frame": 6.92,
-          "mean_slide_m_per_sec": 0.684
+          "stance_frames": 13,
+          "mean_slide_cm_per_frame": 3.262,
+          "max_slide_cm_per_frame": 11.065,
+          "mean_slide_m_per_sec": 0.489
         },
         "RightFoot": {
-          "stance_frames": 14,
-          "mean_slide_cm_per_frame": 5.261,
-          "max_slide_cm_per_frame": 11.443,
-          "mean_slide_m_per_sec": 0.789
+          "stance_frames": 23,
+          "mean_slide_cm_per_frame": 2.715,
+          "max_slide_cm_per_frame": 8.369,
+          "mean_slide_m_per_sec": 0.407
         }
       }
+    },
+    "root_travel": {
+      "span_xyz_m": [
+        0.2159,
+        0.2017,
+        0.0002
+      ],
+      "horizontal_path_length_m": 1.327,
+      "total_3d_path_length_m": 1.7692,
+      "net_start_end_displacement_m": 0.0875,
+      "vertical_excursion_m": 0.2017
     },
     "degradation_diagnostics": {
       "lowest_confidence_frame": 48,
@@ -185,9 +196,19 @@
       "lowest_confidence_value": 0.1311,
       "worst_reprojection_frame": 57,
       "worst_reprojection_timestamp_sec": 3.804,
-      "worst_reprojection_rmse_px": 47.26,
+      "worst_reprojection_rmse_px": 46.59,
       "peak_jitter_frame": 4,
       "peak_jitter_timestamp_sec": 0.267
-    }
+    },
+    "acceptance_thresholds": {
+      "min_blazepose_agreement_pearson_r": 0.75,
+      "max_pose_aligned_rmse_pct_height": 8.5,
+      "max_fk_bone_length_drift_pct": 0.05,
+      "max_stance_foot_slide_mean_cm_per_frame": 3.0,
+      "min_root_3d_path_length_m": 0.35,
+      "min_mean_detection_confidence": 0.72,
+      "max_low_confidence_frame_pct": 15.0
+    },
+    "metric_scope": "Agreement between exported FK rig and BlazePose detections from the same pipeline (not independent motion-capture ground-truth accuracy)."
   }
 }

@@ -274,19 +274,88 @@ def cmd_diagnostics(args: argparse.Namespace) -> None:
     print_report(profile)
 
 
+def _load_adjustment_spec(args: argparse.Namespace):
+    import json
+    from iris.rigging.finalizer import RigAdjustmentSpec
+
+    raw: dict = {}
+    if getattr(args, "adjust_json", None):
+        raw = json.loads(Path(args.adjust_json).read_text(encoding="utf-8"))
+    if getattr(args, "target_height", None) is not None:
+        raw["target_height_m"] = float(args.target_height)
+    if getattr(args, "enforce_symmetry", False):
+        raw["enforce_symmetry"] = True
+    if getattr(args, "ground_snap", True) is False:
+        raw["ground_snap"] = False
+    for attr, key in [
+        ("shoulder_scale", "shoulder_width_scale"),
+        ("hip_scale", "hip_width_scale"),
+        ("arm_scale", "arm_length_scale"),
+        ("leg_scale", "leg_length_scale"),
+    ]:
+        val = getattr(args, attr, None)
+        if val is not None and abs(float(val) - 1.0) > 1e-6:
+            raw[key] = float(val)
+    return RigAdjustmentSpec(**raw) if raw else None
+
+
+def cmd_finalize_rig(args: argparse.Namespace) -> None:
+    """Customer rig-finalization workflow: inspect and adjust a generated rig before motion transfer."""
+    import json
+    from iris.mesh.creature_rig import CreatureImageAnalyzer, CreatureRigBuilder
+    from iris.rigging.finalizer import RigAdjustmentSpec, RigFinalizer
+    from iris.rigging.studio_rig import StudioHumanoidRig
+
+    src = args.rig_source
+    out_dir = Path(args.output_dir)
+    out_dir.mkdir(parents=True, exist_ok=True)
+
+    if src.lower() in ("studio_hero", "athletic_runner", "armored_sentinel"):
+        skel = StudioHumanoidRig.build_skeleton()
+    elif src.lower().endswith(".json"):
+        skel = RigFinalizer.load_rig(src)
+    else:
+        profile, _ = CreatureImageAnalyzer.analyze_image(src)
+        skel = CreatureRigBuilder.build_skeleton(profile)
+
+    spec = _load_adjustment_spec(args) or RigAdjustmentSpec()
+    final_skel, diff = RigFinalizer.finalize(skel, spec)
+    out_rig = out_dir / "finalized_rig_data.json"
+    out_report = out_dir / "finalized_rig_inspection.json"
+    RigFinalizer.save_rig(final_skel, out_rig)
+    out_report.write_text(json.dumps(diff, indent=2), encoding="utf-8")
+
+    b, a = diff["before"], diff["after"]
+    print("=" * 70)
+    print(" LEOCHERD IRIS ENERGY - RIG FINALIZATION REPORT")
+    print("=" * 70)
+    print(f" Rig Name             : {a['rig_name']} ({a['joint_count']} joints / {a['bone_count']} bones)")
+    print(f" Height Span (m)      : {b['joint_height_span_m']:.3f}m -> {a['joint_height_span_m']:.3f}m")
+    print(f" Ground Min Y (m)     : {b['ground_min_y_m']:.4f}m -> {a['ground_min_y_m']:.4f}m")
+    print(f" Shoulder / Hip (m)   : {a['shoulder_span_m']}m / {a['hip_span_m']}m")
+    print(f" Bilateral Asym Max   : {b['max_bilateral_asymmetry_m']:.4f}m -> {a['max_bilateral_asymmetry_m']:.4f}m")
+    print(f" Saved Finalized Rig  : {out_rig}")
+    print(f" Saved Inspection Log : {out_report}")
+    if a["warnings"]:
+        for w in a["warnings"]:
+            print(f" [WARN] {w}")
+    print("=" * 70)
+
+
 def cmd_studio_pipeline(args: argparse.Namespace) -> None:
-    """Single-command customer workflow: MP4 + character -> verified studio exports."""
+    """Single-command customer workflow: MP4 + character -> optional rig finalization -> verified studio exports."""
     from iris.studio_workflow import StudioWorkflowError, run_studio_workflow
 
+    spec = _load_adjustment_spec(args)
     print("=" * 70)
     print(" LEOCHERD IRIS ENERGY - UNIFIED STUDIO PIPELINE")
     print("=" * 70)
-    print(f" Input Video            : {args.video_path}")
+    print(f" Input Video            : {args.video_path or 'N/A (--finalize-only)'}")
     print(f" Character Target       : {args.character}")
-    print(f" Sampling FPS           : {args.fps}")
+    if getattr(args, "rig_json", None):
+        print(f" Finalized Rig JSON     : {args.rig_json}")
+    print(f" Mode                   : {'Inspect & Finalize Rest Rig' if args.finalize_only else 'Full MP4 Motion + Export'}")
     print(f" Output Directory       : {args.output_dir}")
-    print(f" Export Blend/FBX       : {not args.skip_blender}")
-    print(f" Automated QA Verify    : {not args.no_verify}")
     print("-" * 70)
     try:
         res = run_studio_workflow(
@@ -297,10 +366,13 @@ def cmd_studio_pipeline(args: argparse.Namespace) -> None:
             max_frames=args.max_frames,
             export_blender_fbx=not args.skip_blender,
             verify=not args.no_verify,
+            rig_json=getattr(args, "rig_json", None),
+            adjustment_spec=spec,
+            finalize_only=args.finalize_only,
         )
         print(f" [OK] {res['character']} ({res['joints']} joints, {res['frames']} frames @ {res['fps']:.1f} FPS)")
         for k, v in res["exports"].items():
-            print(f"   [{k.upper():<9}] -> {v}")
+            print(f"   [{k.upper():<16}] -> {v}")
         print(f" Verification Status    : {res['verification']['status']}")
         print("=" * 70)
     except StudioWorkflowError as exc:
@@ -347,7 +419,10 @@ def cmd_verify_exports(args: argparse.Namespace) -> None:
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="iris",
-        description="Leocherd Iris Energy - Python-First Universal AI Video-to-3D Rigging Engine",
+        description=(
+            "Leocherd Iris Energy - Humanoid MP4 Motion Capture, Replaceable Studio Rig, "
+            "and Multi-Engine Export Engine (template-only partial support for quadruped/avian/serpentine)."
+        ),
     )
     subparsers = parser.add_subparsers(dest="command", required=True)
 
@@ -434,18 +509,44 @@ def build_parser() -> argparse.ArgumentParser:
     p_diag = subparsers.add_parser("diagnostics", help="Run system hardware and environment diagnostics")
     p_diag.set_defaults(func=cmd_diagnostics)
 
+    # finalize-rig (Customer Rig-Finalization Workflow)
+    p_fin = subparsers.add_parser(
+        "finalize-rig",
+        help="Inspect and adjust a generated rig JSON, studio preset, or bipedal concept image before motion transfer",
+    )
+    p_fin.add_argument("rig_source", help="Path to `_rig_data.json`, bipedal image, or `studio_hero`")
+    p_fin.add_argument("--output-dir", "-o", default="outputs/finalized_rig", help="Output directory")
+    p_fin.add_argument("--adjust-json", default=None, help="Optional JSON file matching RigAdjustmentSpec")
+    p_fin.add_argument("--target-height", type=float, default=None, help="Normalize skeleton height in meters")
+    p_fin.add_argument("--shoulder-scale", type=float, default=1.0, help="Scale shoulder width cleanly across arm chains")
+    p_fin.add_argument("--hip-scale", type=float, default=1.0, help="Scale hip width cleanly across leg chains")
+    p_fin.add_argument("--arm-scale", type=float, default=1.0, help="Scale arm segment lengths")
+    p_fin.add_argument("--leg-scale", type=float, default=1.0, help="Scale leg segment lengths")
+    p_fin.add_argument("--enforce-symmetry", action="store_true", help="Mirror paired L/R joints cleanly across X=0")
+    p_fin.add_argument("--no-ground-snap", dest="ground_snap", action="store_false", help="Keep original vertical elevation")
+    p_fin.set_defaults(func=cmd_finalize_rig, ground_snap=True)
+
     # studio-pipeline (Unified Milestone 5 customer CLI)
     p_studio = subparsers.add_parser(
         "studio-pipeline",
-        help="Single-command workflow: MP4 + character preset/image -> verified glTF, BVH, .blend, .fbx",
+        help="Single-command workflow: MP4 + bipedal/studio character -> optional rig finalization -> verified glTF, BVH, .blend, .fbx",
     )
-    p_studio.add_argument("video_path", help="Path to input MP4/MOV video (full body visible head-to-toe)")
+    p_studio.add_argument("video_path", nargs="?", default=None, help="Path to input MP4/MOV video (optional if --finalize-only)")
     p_studio.add_argument(
         "--character",
         "-c",
         default="athletic_runner",
-        help="Target character: 'athletic_runner', 'armored_sentinel', or path to a bipedal concept image (.png/.jpg)",
+        help="Supported target character: 'athletic_runner', 'armored_sentinel', or a front-view bipedal concept image (.png/.jpg)",
     )
+    p_studio.add_argument("--rig-json", default=None, help="Path to a previously inspected/finalized `_rig_data.json`")
+    p_studio.add_argument("--finalize-only", action="store_true", help="Inspect/adjust & preview rest rig without baking animation")
+    p_studio.add_argument("--adjust-json", default=None, help="Optional JSON file with RigAdjustmentSpec edits")
+    p_studio.add_argument("--target-height", type=float, default=None, help="Scale target rig height in meters")
+    p_studio.add_argument("--shoulder-scale", type=float, default=1.0, help="Scale shoulder width")
+    p_studio.add_argument("--hip-scale", type=float, default=1.0, help="Scale hip width")
+    p_studio.add_argument("--arm-scale", type=float, default=1.0, help="Scale arm length")
+    p_studio.add_argument("--leg-scale", type=float, default=1.0, help="Scale leg length")
+    p_studio.add_argument("--enforce-symmetry", action="store_true", help="Snap paired L/R joints to exact X symmetry")
     p_studio.add_argument("--fps", type=int, default=15, help="Sampling frame rate (default: 15)")
     p_studio.add_argument("--max-frames", type=int, default=None, help="Optional frame cap for quick preview runs")
     p_studio.add_argument("--output-dir", "-o", default="outputs/studio_run", help="Output directory")

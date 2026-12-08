@@ -39,19 +39,21 @@
     "spatial_scale_ratio": 1.0185,
     "root_trajectory_preservation": {
       "rmse_mm": 0.0,
-      "max_error_mm": 0.0,
+      "max_error_mm": 0.0001,
       "per_axis_pearson_r": {
         "X": 1.0,
         "Y": 1.0,
         "Z": 1.0
       },
       "root_translation_span_mm_xyz": [
-        0.2037,
-        0.2036,
+        219.8981,
+        205.4352,
         0.2037
       ],
+      "source_root_3d_path_length_m": 1.7692,
+      "studio_root_3d_path_length_m": 1.802,
       "root_orientation_excursion_deg": 50.64,
-      "note": "M1 BlazePose world landmarks are hip-centered (<1mm root translation span); full 3D root turns are carried in Hips orientation."
+      "note": "Source M1 root travel now recovers camera-plane XY translation scaled by torso height alongside 3D Hips orientation (Z depth translation remains unrecoverable from monocular BlazePose world landmarks)."
     },
     "joint_angle_preservation": {
       "overall_mean_deg": 0.0,
@@ -225,15 +227,15 @@
             "frame": 1,
             "vertex_count": 380,
             "degenerate_faces": 0,
-            "surface_area_ratio": 0.9974,
+            "surface_area_ratio": 0.9973,
             "edge_stretch_p05": 0.9087,
-            "edge_stretch_p95": 1.2181,
-            "edge_stretch_min": 0.5038,
+            "edge_stretch_p95": 1.2271,
+            "edge_stretch_min": 0.5039,
             "edge_stretch_max": 1.6046,
             "bbox_dims_m": [
               0.7911,
-              0.9178,
-              1.8739
+              0.9227,
+              1.874
             ],
             "has_nan_vertex": false
           },
@@ -241,15 +243,15 @@
             "frame": 38,
             "vertex_count": 380,
             "degenerate_faces": 0,
-            "surface_area_ratio": 0.9951,
-            "edge_stretch_p05": 0.9105,
-            "edge_stretch_p95": 1.1944,
-            "edge_stretch_min": 0.6458,
-            "edge_stretch_max": 1.4594,
+            "surface_area_ratio": 0.9949,
+            "edge_stretch_p05": 0.9047,
+            "edge_stretch_p95": 1.2159,
+            "edge_stretch_min": 0.5879,
+            "edge_stretch_max": 1.4613,
             "bbox_dims_m": [
-              0.6845,
-              0.6003,
-              1.8946
+              0.6919,
+              0.6312,
+              1.9011
             ],
             "has_nan_vertex": false
           },
@@ -257,15 +259,15 @@
             "frame": 75,
             "vertex_count": 380,
             "degenerate_faces": 0,
-            "surface_area_ratio": 0.9951,
-            "edge_stretch_p05": 0.8503,
-            "edge_stretch_p95": 1.2753,
-            "edge_stretch_min": 0.5331,
+            "surface_area_ratio": 0.9977,
+            "edge_stretch_p05": 0.87,
+            "edge_stretch_p95": 1.2617,
+            "edge_stretch_min": 0.5346,
             "edge_stretch_max": 1.5389,
             "bbox_dims_m": [
-              0.5681,
-              0.6984,
-              1.6901
+              0.5674,
+              0.7275,
+              1.691
             ],
             "has_nan_vertex": false
           }
@@ -309,15 +311,15 @@
             "frame": 1,
             "vertex_count": 380,
             "degenerate_faces": 0,
-            "surface_area_ratio": 0.9254,
-            "edge_stretch_p05": 0.6178,
-            "edge_stretch_p95": 1.1525,
+            "surface_area_ratio": 0.9219,
+            "edge_stretch_p05": 0.5411,
+            "edge_stretch_p95": 1.1602,
             "edge_stretch_min": 0.3026,
             "edge_stretch_max": 1.5407,
             "bbox_dims_m": [
               0.7328,
-              0.9178,
-              1.8739
+              0.9227,
+              1.874
             ],
             "has_nan_vertex": false
           },
@@ -325,15 +327,15 @@
             "frame": 38,
             "vertex_count": 380,
             "degenerate_faces": 0,
-            "surface_area_ratio": 0.9139,
-            "edge_stretch_p05": 0.6316,
-            "edge_stretch_p95": 1.1647,
-            "edge_stretch_min": 0.4166,
-            "edge_stretch_max": 1.3727,
+            "surface_area_ratio": 0.9042,
+            "edge_stretch_p05": 0.5818,
+            "edge_stretch_p95": 1.1813,
+            "edge_stretch_min": 0.3903,
+            "edge_stretch_max": 1.375,
             "bbox_dims_m": [
-              0.6697,
-              0.578,
-              1.8946
+              0.6747,
+              0.6165,
+              1.9011
             ],
             "has_nan_vertex": false
           },
@@ -341,15 +343,15 @@
             "frame": 75,
             "vertex_count": 380,
             "degenerate_faces": 0,
-            "surface_area_ratio": 0.875,
-            "edge_stretch_p05": 0.531,
-            "edge_stretch_p95": 1.2244,
-            "edge_stretch_min": 0.3513,
-            "edge_stretch_max": 1.4646,
+            "surface_area_ratio": 0.8831,
+            "edge_stretch_p05": 0.5294,
+            "edge_stretch_p95": 1.2095,
+            "edge_stretch_min": 0.3191,
+            "edge_stretch_max": 1.458,
             "bbox_dims_m": [
-              0.5091,
-              0.6823,
-              1.6901
+              0.5092,
+              0.7135,
+              1.691
             ],
             "has_nan_vertex": false
           }
@@ -360,38 +362,38 @@
   "artifacts": [
     {
       "file": "deformation_contact_sheet.png",
-      "bytes": 266712,
-      "sha256": "4c3634031a7407ef7253581efdd4dbb54f5d3ea60c8ed105ee56e8d013d5355f"
+      "bytes": 263456,
+      "sha256": "c1a2bfcd91986005d61606547afc7f46c893675583a81049ccf77edf6d94e995"
     },
     {
       "file": "gltf_validation_report.json",
       "bytes": 1250,
-      "sha256": "7effe07bc3220991f2fd9533fbf8ca00c1e61ae5c398cf9521d461c24852eb1c"
+      "sha256": "082cab5a3d02c1bdd9ab815c4069f6a1b0ca3778af1b1008a156e862c73fada6"
     },
     {
       "file": "studio_armored_sentinel.blend",
       "bytes": 1003348,
-      "sha256": "5d6baf93195a035e94e96a71194b59a93966da7c5721d79a10079ea40a85de14"
+      "sha256": "ae55697fc846da5e75312e59a3f24dacaf7233b5555e51563f3b748e699aad9c"
     },
     {
       "file": "studio_armored_sentinel.bvh",
-      "bytes": 31068,
-      "sha256": "7d3a6d530687d21eaa5117a4a5b4d8950d47f4dfc99e040da2e8f01322b2bae0"
+      "bytes": 30997,
+      "sha256": "d209dcbebf6b10a82b8ec239ef9e92672b27198cad0175339649d8b1bfad2827"
     },
     {
       "file": "studio_armored_sentinel.fbx",
-      "bytes": 291116,
-      "sha256": "747d00911bb00afd8f25ae212ad2efb95fc90bf8770af3439b48ab451da4be9e"
+      "bytes": 291516,
+      "sha256": "5e2cfbaf7dafa44d950b8bb3d366a9cd5d11272951a768edc47b1f6dfb65d089"
     },
     {
       "file": "studio_armored_sentinel.gltf",
-      "bytes": 86671,
-      "sha256": "27a8fadd43edad18d9c3aa279965fc43273ef7850a648c5355adf28c69ce710a"
+      "bytes": 86684,
+      "sha256": "2b5bfd7a1d4b8923b3ad679c6931d5e87fcfe1ee86211557e427e01e72784081"
     },
     {
       "file": "studio_armored_sentinel_anim_data.json",
-      "bytes": 188673,
-      "sha256": "b20797dc4090014257714f35f00c47f746669a5693fed22d50e3cdd0ed3f0c6f"
+      "bytes": 189179,
+      "sha256": "45b175d1763b4e05d3506805d51a6ef98852268de01e984ee2f6ae5ee778c708"
     },
     {
       "file": "studio_armored_sentinel_diffuse.png",

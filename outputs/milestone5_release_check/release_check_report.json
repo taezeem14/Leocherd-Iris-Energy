@@ -1,27 +1,61 @@
 {
-  "release_gate": "Milestone 5 \u2014 Repeatable Release Check",
+  "release_gate": "Milestone 5 \u2014 Expanded Release Gate & Readiness Audit",
   "command": "python scripts/release_check.py",
-  "status": "PASSED",
+  "status": "RELEASE_GATE_PASSED_PENDING_LIVE_ENGINES",
+  "technical_subgate_status": "PASSED",
+  "full_product_release_ready": false,
   "failures": [],
+  "release_blockers": [
+    "M1 occlusion stress clip (`clip3_fast_occlusion`) fails strict threshold: ['Mean detection confidence 0.672 < 0.72 (heavy occlusion/tracking loss)', 'Low-confidence (<0.45) frame share 24.1% > 15.0%', 'Mean stance foot slide 6.815 cm/f exceeds 6.0 cm/f']",
+    "Unity 6 live JSON reports (`unity_roundtrip_report.json`, `unity_armored_sentinel_report.json`) are not present/committed in outputs/milestone3_engine_roundtrips/ (externally reported as passed by reviewer on Windows workstation; harness wait bug fixed in engines/unity/verify_unity_roundtrip.ps1).",
+    "Unreal Engine 5 live round-trip reports (`ue5_roundtrip_report.json`, `ue5_armored_sentinel_report.json`) are not yet executed/present in outputs/milestone3_engine_roundtrips/."
+  ],
+  "product_claims_scope": {
+    "human_mp4_to_studio_rig": "SUPPORTED (clean & dynamic clips pass strict thresholds)",
+    "bipedal_creature_image_to_rig": "SUPPORTED (clean front-view biped)",
+    "quadruped_avian_serpentine": "PARTIAL_TEMPLATE_ONLY",
+    "arbitrary_novel_nonhumanoid_image": "UNSUPPORTED",
+    "live_engine_verification": {
+      "blender_4_2_3_lts_live": true,
+      "unity_6_live_reports_in_repo": false,
+      "ue5_live_reports_in_repo": false
+    }
+  },
   "environment": {
     "os": "Windows 10",
     "python": "3.13.14",
     "blender_configured": true,
     "blender_path": "D:\\blender\\blender-4.2.3-windows-x64\\blender.exe",
-    "khronos_validator_present": true
+    "khronos_validator_present": true,
+    "unity_harness_present": true,
+    "ue5_harness_present": true
   },
   "unit_tests": {
-    "command": "C:\\Users\\Matta\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe -m pytest tests/unit/test_studio_rig.py tests/unit/test_studio_workflow.py tests/unit/test_retargeting.py tests/unit/test_skeleton.py -q",
+    "command": "C:\\Users\\Matta\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe -m pytest tests/unit/test_studio_rig.py tests/unit/test_studio_workflow.py tests/unit/test_bug_audit_fixes.py tests/unit/test_retargeting.py tests/unit/test_skeleton.py tests/unit/test_motion.py tests/unit/test_rig_finalizer.py -q",
     "returncode": 0,
-    "stdout_tail": "..................................                                       [100%]\n34 passed in 13.31s\n",
+    "stdout_tail": "................................................                         [100%]\n48 passed in 32.75s\n",
     "stderr_tail": "",
     "passed": true
   },
-  "customer_cli_smoke": {
-    "result": {
-      "command": "C:\\Users\\Matta\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe main.py studio-pipeline data/benchmarks/clip2_dynamic_turns.mp4 --character athletic_runner --max-frames 12 --fps 15 --output-dir outputs\\milestone5_release_check\\customer_smoke",
+  "customer_rig_finalizer_and_cli_smoke": {
+    "finalize_only_result": {
+      "command": "C:\\Users\\Matta\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe main.py studio-pipeline data/benchmarks/clip2_dynamic_turns.mp4 --character athletic_runner --finalize-only --shoulder-scale 1.05 --enforce-symmetry --output-dir outputs\\milestone5_release_check\\customer_smoke",
       "returncode": 0,
-      "stdout_tail": "_rig_data.json\n   [ANIM_JSON] -> outputs\\milestone5_release_check\\customer_smoke\\studio_athletic_runner_anim_data.json\n   [BLEND    ] -> outputs\\milestone5_release_check\\customer_smoke\\studio_athletic_runner.blend\n   [FBX      ] -> outputs\\milestone5_release_check\\customer_smoke\\studio_athletic_runner.fbx\n   [MANIFEST ] -> outputs\\milestone5_release_check\\customer_smoke\\artifact_manifest.json\n Verification Status    : PASSED\n======================================================================\n",
+      "stdout_tail": "mer_smoke\\studio_athletic_runner_rig_data.json\n   [RIG_INSPECTION  ] -> outputs\\milestone5_release_check\\customer_smoke\\studio_athletic_runner_rig_inspection.json\n   [RIG_PREVIEW_GLTF] -> outputs\\milestone5_release_check\\customer_smoke\\studio_athletic_runner_rig_preview.gltf\n   [TEXTURE         ] -> outputs\\milestone5_release_check\\customer_smoke\\studio_athletic_runner_diffuse.png\n Verification Status    : REST_PREVIEW_READY\n======================================================================\n",
+      "stderr_tail": "",
+      "passed": true
+    },
+    "cli_finalize_rig_result": {
+      "command": "C:\\Users\\Matta\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe main.py finalize-rig outputs\\milestone5_release_check\\customer_smoke\\studio_athletic_runner_rig_data.json --output-dir outputs\\milestone5_release_check\\customer_smoke\\rig_finalizer_step --hip-scale 1.04 --enforce-symmetry",
+      "returncode": 0,
+      "stdout_tail": "ig (19 joints / 18 bones)\n Height Span (m)      : 1.650m -> 1.650m\n Ground Min Y (m)     : 0.0000m -> 0.0000m\n Shoulder / Hip (m)   : 0.45m / 0.2288m\n Bilateral Asym Max   : 0.0000m -> 0.0000m\n Saved Finalized Rig  : outputs\\milestone5_release_check\\customer_smoke\\rig_finalizer_step\\finalized_rig_data.json\n Saved Inspection Log : outputs\\milestone5_release_check\\customer_smoke\\rig_finalizer_step\\finalized_rig_inspection.json\n======================================================================\n",
+      "stderr_tail": "",
+      "passed": true
+    },
+    "full_transfer_result": {
+      "command": "C:\\Users\\Matta\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe main.py studio-pipeline data/benchmarks/clip2_dynamic_turns.mp4 --character athletic_runner --rig-json outputs\\milestone5_release_check\\customer_smoke\\rig_finalizer_step\\finalized_rig_data.json --max-frames 12 --fps 15 --output-dir outputs\\milestone5_release_check\\customer_smoke",
+      "returncode": 0,
+      "stdout_tail": "       ] -> outputs\\milestone5_release_check\\customer_smoke\\studio_athletic_runner_anim_data.json\n   [BLEND           ] -> outputs\\milestone5_release_check\\customer_smoke\\studio_athletic_runner.blend\n   [FBX             ] -> outputs\\milestone5_release_check\\customer_smoke\\studio_athletic_runner.fbx\n   [MANIFEST        ] -> outputs\\milestone5_release_check\\customer_smoke\\artifact_manifest.json\n Verification Status    : PASSED\n======================================================================\n",
       "stderr_tail": "",
       "passed": true
     },
@@ -31,7 +65,9 @@
     "m1_benchmark": {
       "present": true,
       "path": "outputs/benchmark_m1/benchmark_summary.json",
-      "status": "PASSED"
+      "status": "PARTIAL_OCCLUSION_FAILURE",
+      "clean_and_dynamic_clips_status": "PASSED",
+      "occlusion_stress_status": "FAILED"
     },
     "m2_studio_rig": {
       "present": true,
@@ -41,12 +77,12 @@
     "m3_engine_roundtrips": {
       "present": true,
       "path": "outputs/milestone3_engine_roundtrips/m3_engine_roundtrip_report.json",
-      "status": "PASSED"
+      "status": "RECORDED"
     },
     "m4_creature_matrix": {
       "present": true,
       "path": "outputs/milestone4_creature_matrix/m4_creature_matrix_report.json",
-      "status": "RECORDED"
+      "status": "DELIVERED (PASS=1, PARTIAL=3, FAIL=1)"
     }
   },
   "asset_clearance": {

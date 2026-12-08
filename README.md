@@ -7,7 +7,7 @@
 [![Blender Rig Ready](https://img.shields.io/badge/Blender-Rig%20%26%20NLA%20Verified-orange.svg)](https://www.blender.org/)
 [![Unity Generic Avatar](https://img.shields.io/badge/Unity-Generic%20Avatar%20Ready-black.svg)](https://unity.com/)
 [![Kaggle GPU Acceleration](https://img.shields.io/badge/Kaggle-GPU%20Acceleration-blueviolet.svg)](experiments/kaggle/)
-[![Tests Passing](https://img.shields.io/badge/Tests-396%20Passed%20(100%25)-success.svg)](tests/)
+[![Tests Passing](https://img.shields.io/badge/Tests-401%20Passed%20(100%25)-success.svg)](tests/)
 
 **Leocherd Iris Energy** is an end-to-end, Python-first 3D computer vision and rigging platform that reconstructs articulated skeletal hierarchies, biomechanically regularized kinematics, watertight proxy meshes, and production-ready 3D character animations directly from standard monocular video footage (`.mp4`, `.mov`).
 
@@ -43,11 +43,13 @@ Designed for high-end animation in **Blender**, **Maya**, **Unity**, **Unreal En
 
 ## 🌟 Key Technical Capabilities
 
-### 1. 🧬 Universal Morphology Understanding
-Distinguishes anatomical and non-humanoid morphologies (**Humans**, **Quadrupeds**, **Avians**, **Serpentines**, and **Tentaculars**) directly from kinematic motion patterns, spine inclination angles, ground contact clustering, and wave propagation metrics.
+### 1. 🧬 Explicit Morphology & Creature Support Scope
+- **Supported Production Workflows:** Humanoid monocular video (`.mp4`/`.mov`) onto `StudioHeroRig` presets (`athletic_runner`, `armored_sentinel`) and clean front-view bipedal concept images (`01_stocky_biped`).
+- **Template-Only Partial Support:** `Quadruped`, `Avian`, and `Serpentine` morphologies via explicit template conjugation flags (`--retarget-to`); does not infer arbitrary anatomy from scratch.
+- **Unsupported:** Arbitrary novel non-humanoid creatures from images or video (tracked explicitly in [`docs/CREATURE_CAPABILITY_MATRIX.md`](docs/CREATURE_CAPABILITY_MATRIX.md)).
 
-### 2. 🔍 Unsupervised Automatic Skeleton Discovery
-Discovers articulated 3D kinematic hierarchies from unlabelled point clouds or arbitrary motion trajectories without requiring predefined bone templates. Uses **pairwise Euclidean rigid-distance variance**, **kinematic center-of-mass acceleration variance minimization** for root joint selection, **Kruskal Minimum Spanning Trees (MST)**, and **bilateral reflection symmetry plane detection** ($n \cdot x + d = 0$).
+### 2. 🛠️ Interactive Customer Rig Finalizer & WebGL Studio
+Customers can inspect and adjust generated 3D rest rigs before baking final motion via `python main.py finalize-rig`, `python main.py studio-pipeline --finalize-only` / `--rig-json`, `POST /api/v1/rigs/finalize`, or the **🛠️ Rig Finalizer** inspector drawer inside [`viewer/index.html`](viewer/index.html) (proportion sliders, bilateral X symmetry snapping, target height, ground snapping, and `rig_adjustment_spec.json` export).
 
 ### 3. 🛡️ Dual Quaternion Skinning (Anti-Twist Deformation)
 Eliminates the notorious "candy-wrapper" joint twisting collapse inherent in standard Linear Blend Skinning (LBS). Dual Quaternion Skinning (DQS) with Dual Linear Blending (DLB) maintains **99.65% volume retention** at extreme $175^\circ$ joint rotations (compared to $33.45\%$ volume collapse under standard LBS). Supports **Heat Diffusion**, **Geodesic**, and **Volumetric** skin weighting.
@@ -544,7 +546,7 @@ Iris Energy maintains a 100% green, strict automated testing suite with **396 pa
 
 ### Running the Test & Verification Suite
 ```bash
-# Run all 396 unit and E2E tests
+# Run all 401 unit and E2E tests
 pytest tests/unit/ tests/e2e/ -v
 
 # Run complete multi-format QA verification (Khronos glTF-Validator + Blender .blend + FBX + OBJ/MTL + BVH)
@@ -591,7 +593,7 @@ pytest tests/unit/test_skinning_dqs.py -k test_dqs_volume_preservation -v
 
 ## 📋 Governance, Roadmap & Artifact Provenance
 
-- **Milestone 5 Unified Customer CLI & Release Gate:** [`docs/USER_GUIDE_AND_RELEASE_CHECKS.md`](docs/USER_GUIDE_AND_RELEASE_CHECKS.md) (`python main.py studio-pipeline <video.mp4> --character athletic_runner` & `python scripts/release_check.py`)
+- **Milestone 5 Two-Stage Rig Finalizer, Customer CLI & Release Gate:** [`docs/USER_GUIDE_AND_RELEASE_CHECKS.md`](docs/USER_GUIDE_AND_RELEASE_CHECKS.md) (`python main.py finalize-rig`, `python main.py studio-pipeline --finalize-only`, and `python scripts/release_check.py`)
 - **Milestone 4 Five-Creature Capability Matrix:** [`docs/CREATURE_CAPABILITY_MATRIX.md`](docs/CREATURE_CAPABILITY_MATRIX.md) (`python scripts/benchmark_m4_creature_matrix.py`)
 - **Milestone 3 Cross-Engine Import Guide & Harnesses (Blender / Unity / UE5):** [`docs/ENGINE_IMPORT_GUIDE.md`](docs/ENGINE_IMPORT_GUIDE.md) (`python scripts/verify_engine_roundtrips.py`, `engines/unity/`, `engines/unreal/`)
 - **Milestone 2 Finalized Replaceable Studio Rig Report:** [`docs/MILESTONE2_STUDIO_RIG_REPORT.md`](docs/MILESTONE2_STUDIO_RIG_REPORT.md) (`python scripts/benchmark_m2_studio_rig.py --source-dir outputs/benchmark_m1/clip2_dynamic_turns --output-dir outputs/milestone2_studio_rig`)
