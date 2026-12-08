@@ -793,6 +793,12 @@ class ProxyMeshGenerator:
         Internal procedural mesh generator producing vertices, normals, faces,
         joint_indices, and sanitized joint_weights.
         """
+        from iris.rigging.quadruped_mesh import QuadrupedCowMeshBuilder
+
+        if QuadrupedCowMeshBuilder.is_quadruped_skeleton(skeleton):
+            v, n, _uv, f, ji, jw = QuadrupedCowMeshBuilder.build_cow_mesh(skeleton)
+            return v, n, f.astype(np.uint32), ji, jw
+
         joint_names = list(skeleton.joints.keys())
         joint_to_idx = {name: i for i, name in enumerate(joint_names)}
 

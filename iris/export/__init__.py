@@ -49,6 +49,33 @@ class AssetExportStage(PipelineStage):
 
         exported: Dict[str, str] = {}
 
+        # Optional sculpted bovine studio texture for quadruped reconstructions
+        extra_gltf_kwargs: Dict[str, object] = {}
+        from iris.rigging.quadruped_mesh import QuadrupedCowMeshBuilder, generate_cow_studio_texture
+
+        if QuadrupedCowMeshBuilder.is_quadruped_skeleton(context.skeleton):
+            from PIL import Image
+
+            tex_path = out_dir / f"{base_name}_diffuse.png"
+            Image.fromarray(generate_cow_studio_texture(512)).save(str(tex_path))
+            extra_gltf_kwargs["texture_path"] = str(tex_path)
+            extra_gltf_kwargs["material"] = {
+                "name": "QuadrupedCowStudioMaterial",
+                "pbrMetallicRoughness": {
+                    "baseColorFactor": [0.78, 0.80, 0.84, 1.0],
+                    "metallicFactor": 0.05,
+                    "roughnessFactor": 0.72,
+                },
+                "doubleSided": True,
+            }
+
+        quad_diag = (context.config_overrides or {}).get("quadruped_tracking_diagnostics")
+        if quad_diag:
+            import json
+            diag_path = out_dir / "quadruped_tracking_report.json"
+            diag_path.write_text(json.dumps(quad_diag, indent=2), encoding="utf-8")
+            exported["tracking_report"] = str(diag_path)
+
         for fmt in self.formats:
             exporter = self.exporters.get(fmt)
             if not exporter:
@@ -57,10 +84,12 @@ class AssetExportStage(PipelineStage):
 
             target_path = out_dir / f"{base_name}{exporter.extension}"
             try:
+                fmt_kwargs = dict(extra_gltf_kwargs) if fmt == "gltf" else {}
                 res_path = exporter.export(
                     skeleton=context.skeleton,
                     animation=context.animation,
                     output_path=target_path,
+                    **fmt_kwargs,
                 )
                 exported[fmt] = str(res_path)
                 logger.info(f"Exported {fmt.upper()} to: {res_path}")

@@ -540,6 +540,12 @@ def main():
     except Exception:
         pass
 
+    # Ensure armature bones render visibly overlaid over mesh in Blender viewport (b.png style)
+    if armature_obj is not None:
+        armature_obj.show_in_front = True
+        if getattr(armature_obj, "data", None) is not None:
+            armature_obj.data.display_type = "OCTAHEDRAL"
+
     # 6. Save Output .blend (with packed texture, no .blend1 backup clutter)
     out_blend = Path(args.output).resolve()
     out_blend.parent.mkdir(parents=True, exist_ok=True)

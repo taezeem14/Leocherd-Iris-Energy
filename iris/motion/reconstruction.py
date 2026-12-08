@@ -350,7 +350,7 @@ class MotionProcessingStage(PipelineStage):
             for p in poses
             for j in p.joints.values()
         )
-        impute_conf = 0.42 if has_screen else 0.35
+        impute_conf = 0.15 if morphology_name == "quadruped" else (0.42 if has_screen else 0.35)
 
         for j_name in all_joint_names:
             raw_pos = np.zeros((T, 3), dtype=np.float32)

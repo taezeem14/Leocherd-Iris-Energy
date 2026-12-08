@@ -53,6 +53,32 @@ class PoseEstimationStage(PipelineStage):
 
         frames = context.frame_sequence
         total_frames = len(frames)
+        morph = (context.morphology_name or "human").lower()
+
+        if morph == "quadruped":
+            from iris.pose.quadruped import QuadrupedVideoPoseEstimator
+
+            quad_est = QuadrupedVideoPoseEstimator()
+            logger.info(
+                f"Starting quadruped silhouette & optical-flow 3D pose estimation on {total_frames} frames using {quad_est.name}..."
+            )
+            batch = [(f.rgb_image, f.index, f.timestamp_sec) for f in frames]
+            pose_sequence = quad_est.estimate_batch(batch, subject_id=1)
+            context.config_overrides["quadruped_tracking_diagnostics"] = quad_est.last_diagnostics
+            context.pose_sequence = self.filter.filter_sequence(pose_sequence)
+            logger.info(f"Quadruped pose estimation complete. Reconstructed {len(context.pose_sequence)} pose frames.")
+            if event_bus:
+                event_bus.emit(
+                    PipelineEvent(
+                        event_type=EventType.STAGE_PROGRESS,
+                        stage_name=self.name,
+                        progress=1.0,
+                        message=f"Processed {total_frames} quadruped pose frames",
+                        payload={"frame_index": frames[-1].index if frames else 0},
+                    )
+                )
+            return context
+
         logger.info(f"Starting 3D pose estimation on {total_frames} frames using {self.estimator.name}...")
 
         pose_sequence: List[PoseFrame] = []

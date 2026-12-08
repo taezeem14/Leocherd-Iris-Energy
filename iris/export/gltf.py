@@ -332,8 +332,15 @@ class GltfExporter(BaseAssetExporter):
             else:
                 norms = np.asarray(norms, dtype=np.float32)
         else:
-            from iris.rigging.proxy_mesh import ProxyMeshGenerator
-            verts, norms, tri_indices, j_indices, j_weights = ProxyMeshGenerator.create_skinned_mannequin(skeleton)
+            from iris.rigging.quadruped_mesh import QuadrupedCowMeshBuilder
+
+            if QuadrupedCowMeshBuilder.is_quadruped_skeleton(skeleton):
+                verts, norms, cow_uvs, tri_indices, j_indices, j_weights = QuadrupedCowMeshBuilder.build_cow_mesh(skeleton)
+                if uvs is None:
+                    uvs = cow_uvs
+            else:
+                from iris.rigging.proxy_mesh import ProxyMeshGenerator
+                verts, norms, tri_indices, j_indices, j_weights = ProxyMeshGenerator.create_skinned_mannequin(skeleton)
 
         # Sanitize weights and indices for strict glTF 2.0 conformance (Khronos glTF-Validator clean):
         # 1. Merge duplicate joint indices per vertex (sum their weights).

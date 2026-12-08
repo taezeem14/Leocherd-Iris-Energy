@@ -321,12 +321,45 @@ class Skeleton:
             b_cur = QuaternionMath.build_orthonormal_basis(y_cur, z_cur)
             q_world = QuaternionMath.rotation_between_bases(b_rest, b_cur)
 
+        elif name_lower == "spine_thoracic" and "Neck" in self.joints and "FrontLeft_Scapula" in self.joints and "FrontRight_Scapula" in self.joints:
+            p_neck = self.joints["Neck"]
+            p_l = self.joints["FrontLeft_Scapula"]
+            p_r = self.joints["FrontRight_Scapula"]
+            z_rest = p_neck.rest_world_pos - node.rest_world_pos
+            lat_rest = p_r.rest_world_pos - p_l.rest_world_pos
+            y_rest = np.cross(z_rest, lat_rest)
+            b_rest = QuaternionMath.build_orthonormal_basis(y_rest, z_rest)
+
+            z_cur = p_neck.world_pos - node.world_pos
+            lat_cur = p_r.world_pos - p_l.world_pos
+            y_cur = np.cross(z_cur, lat_cur)
+            b_cur = QuaternionMath.build_orthonormal_basis(y_cur, z_cur)
+            q_world = QuaternionMath.rotation_between_bases(b_rest, b_cur)
+
+        elif name_lower == "spine_lumbar" and "Spine_Thoracic" in self.joints and "BackLeft_Hip" in self.joints and "BackRight_Hip" in self.joints:
+            p_thor = self.joints["Spine_Thoracic"]
+            p_l = self.joints["BackLeft_Hip"]
+            p_r = self.joints["BackRight_Hip"]
+            z_rest = p_thor.rest_world_pos - node.rest_world_pos
+            lat_rest = p_r.rest_world_pos - p_l.rest_world_pos
+            y_rest = np.cross(z_rest, lat_rest)
+            b_rest = QuaternionMath.build_orthonormal_basis(y_rest, z_rest)
+
+            z_cur = p_thor.world_pos - node.world_pos
+            lat_cur = p_r.world_pos - p_l.world_pos
+            y_cur = np.cross(z_cur, lat_cur)
+            b_cur = QuaternionMath.build_orthonormal_basis(y_cur, z_cur)
+            q_world = QuaternionMath.rotation_between_bases(b_rest, b_cur)
+
         elif name_lower == "neck" and "Head" in self.joints:
             p_head = self.joints["Head"]
             y_rest = p_head.rest_world_pos - node.rest_world_pos
             if "LeftShoulder" in self.joints and "RightShoulder" in self.joints:
                 lat_rest = self.joints["RightShoulder"].rest_world_pos - self.joints["LeftShoulder"].rest_world_pos
                 lat_cur = self.joints["RightShoulder"].world_pos - self.joints["LeftShoulder"].world_pos
+            elif "FrontLeft_Scapula" in self.joints and "FrontRight_Scapula" in self.joints:
+                lat_rest = self.joints["FrontRight_Scapula"].rest_world_pos - self.joints["FrontLeft_Scapula"].rest_world_pos
+                lat_cur = self.joints["FrontRight_Scapula"].world_pos - self.joints["FrontLeft_Scapula"].world_pos
             else:
                 lat_rest = np.array([1.0, 0.0, 0.0], dtype=np.float32)
                 lat_cur = np.array([1.0, 0.0, 0.0], dtype=np.float32)
@@ -345,6 +378,9 @@ class Skeleton:
             if "LeftShoulder" in self.joints and "RightShoulder" in self.joints:
                 lat_rest = self.joints["RightShoulder"].rest_world_pos - self.joints["LeftShoulder"].rest_world_pos
                 lat_cur = self.joints["RightShoulder"].world_pos - self.joints["LeftShoulder"].world_pos
+            elif "FrontLeft_Scapula" in self.joints and "FrontRight_Scapula" in self.joints:
+                lat_rest = self.joints["FrontRight_Scapula"].rest_world_pos - self.joints["FrontLeft_Scapula"].rest_world_pos
+                lat_cur = self.joints["FrontRight_Scapula"].world_pos - self.joints["FrontLeft_Scapula"].world_pos
             else:
                 lat_rest = np.array([1.0, 0.0, 0.0], dtype=np.float32)
                 lat_cur = np.array([1.0, 0.0, 0.0], dtype=np.float32)
