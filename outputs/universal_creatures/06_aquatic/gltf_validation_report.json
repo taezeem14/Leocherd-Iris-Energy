@@ -1,8 +1,8 @@
 {
-  "uri": "reconstruction_39fdc628.gltf",
+  "uri": "reconstruction_4167755d.gltf",
   "mimeType": "model/gltf+json",
   "validatorVersion": "2.0.0-dev.3.10",
-  "validatedAt": "2026-12-10T09:43:30.598Z",
+  "validatedAt": "2026-12-10T11:08:03.135Z",
   "issues": {
     "numErrors": 0,
     "numWarnings": 0,
@@ -25,7 +25,7 @@
         "pointer": "/images/0",
         "mimeType": "image/png",
         "storage": "external",
-        "uri": "reconstruction_39fdc628_diffuse.png",
+        "uri": "reconstruction_4167755d_diffuse.png",
         "image": {
           "width": 512,
           "height": 512,

@@ -35,16 +35,16 @@
   "motion_checks": {
     "frames": 45,
     "root_max_axis_travel_m": 0.1489,
-    "rotating_joints_gt_1deg": 15,
+    "rotating_joints_gt_1deg": 14,
     "top_joint_rotations_deg": {
-      "Chest": 179.71,
-      "LeftArm": 179.08,
-      "LeftShoulder": 174.24,
-      "RightArm": 170.63,
-      "LeftForeArm": 166.91,
-      "RightShoulder": 149.31,
-      "Neck": 97.18,
-      "Head": 85.75
+      "Hips": 70.18,
+      "LeftArm": 69.85,
+      "LeftUpLeg": 58.95,
+      "RightUpLeg": 51.54,
+      "RightLeg": 47.62,
+      "RightForeArm": 46.35,
+      "RightArm": 38.81,
+      "LeftForeArm": 35.5
     }
   },
   "deformation_and_engine_checks": {
@@ -58,7 +58,7 @@
     },
     "unity_rig_profile_valid": true,
     "fbx_binary_audit": {
-      "bytes": 260764,
+      "bytes": 260556,
       "kaydara_fbx_binary_header": true,
       "embedded_png_present": false,
       "embedded_png_count": 0,
@@ -89,14 +89,14 @@
         "middle": {
           "frame": 23,
           "degenerate_faces": 0,
-          "max_vertex_displacement_from_f1_m": 0.64742,
-          "mean_vertex_displacement_from_f1_m": 0.28864
+          "max_vertex_displacement_from_f1_m": 0.39516,
+          "mean_vertex_displacement_from_f1_m": 0.21598
         },
         "late": {
           "frame": 45,
           "degenerate_faces": 0,
-          "max_vertex_displacement_from_f1_m": 0.63843,
-          "mean_vertex_displacement_from_f1_m": 0.31198
+          "max_vertex_displacement_from_f1_m": 0.44027,
+          "mean_vertex_displacement_from_f1_m": 0.22483
         }
       }
     }
@@ -104,9 +104,9 @@
   "visibility_and_limitations": {},
   "preview_contact_sheet": "outputs\\universal_creatures\\01_human\\preview_contact_sheet.png",
   "exported_files": {
-    "blend": "outputs\\universal_creatures\\01_human\\reconstruction_418b26a9.blend",
-    "fbx": "outputs\\universal_creatures\\01_human\\reconstruction_418b26a9.fbx",
-    "gltf": "outputs\\universal_creatures\\01_human\\reconstruction_418b26a9.gltf",
-    "bvh": "outputs\\universal_creatures\\01_human\\reconstruction_418b26a9.bvh"
+    "blend": "outputs\\universal_creatures\\01_human\\reconstruction_b3db2ef7.blend",
+    "fbx": "outputs\\universal_creatures\\01_human\\reconstruction_b3db2ef7.fbx",
+    "gltf": "outputs\\universal_creatures\\01_human\\reconstruction_b3db2ef7.gltf",
+    "bvh": "outputs\\universal_creatures\\01_human\\reconstruction_b3db2ef7.bvh"
   }
 }

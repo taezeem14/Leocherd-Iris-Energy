@@ -104,6 +104,48 @@ class SubjectDetector:
                     )
                 )
 
+        # Merge fragmented motion regions (e.g. moving legs while upper torso stays stationary)
+        if len(boxes) > 1:
+            ux1 = min(b.xmin for b in boxes)
+            uy1 = min(b.ymin for b in boxes)
+            ux2 = max(b.xmax for b in boxes)
+            uy2 = max(b.ymax for b in boxes)
+            u_area = max(1.0, (ux2 - ux1) * (uy2 - uy1))
+            if u_area <= float(w * h) * 0.72:
+                boxes = [
+                    BoundingBox(
+                        xmin=ux1,
+                        ymin=uy1,
+                        xmax=ux2,
+                        ymax=uy2,
+                        confidence=max(b.confidence for b in boxes),
+                    )
+                ]
+
+        # Guard against leg-only MOG2 crops amputating a stationary torso/head
+        padded_boxes: List[BoundingBox] = []
+        for b in boxes:
+            pad_x = b.width * 0.18
+            pad_y = b.height * 0.22
+            nx1 = max(0.0, b.xmin - pad_x)
+            nx2 = min(float(w), b.xmax + pad_x)
+            ny1 = max(0.0, b.ymin - pad_y)
+            ny2 = min(float(h), b.ymax + pad_y)
+            if (ny2 - ny1) < float(h) * 0.65 and ny1 > float(h) * 0.14:
+                ny1 = 0.0
+            padded_boxes.append(
+                BoundingBox(
+                    xmin=nx1,
+                    ymin=ny1,
+                    xmax=nx2,
+                    ymax=ny2,
+                    confidence=b.confidence,
+                    class_id=b.class_id,
+                    class_name=b.class_name,
+                )
+            )
+        boxes = padded_boxes
+
         # Fallback to full frame centered crop if no significant motion detected (e.g. static start)
         if not boxes:
             pad_w = w * 0.1

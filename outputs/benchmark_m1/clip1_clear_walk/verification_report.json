@@ -7,7 +7,7 @@
     "reconstruct": "python main.py reconstruct data/benchmarks/clip1_clear_walk.mp4 --morphology human --fps 15 --output-dir outputs/benchmark_m1/clip1_clear_walk --formats gltf,bvh,blender",
     "blender_bake": "blender --background --python blender/automate_rig.py -- --mesh outputs/benchmark_m1/clip1_clear_walk/clip1_clear_walk.gltf --rig outputs/benchmark_m1/clip1_clear_walk/clip1_clear_walk_rig_data.json --anim outputs/benchmark_m1/clip1_clear_walk/clip1_clear_walk_anim_data.json --output outputs/benchmark_m1/clip1_clear_walk/clip1_clear_walk.blend --export-fbx outputs/benchmark_m1/clip1_clear_walk/clip1_clear_walk.fbx"
   },
-  "runtime_sec": 43.05,
+  "runtime_sec": 8.75,
   "input_provenance": {
     "clip_id": "clip1_clear_walk",
     "category": "clear_walk",
@@ -84,8 +84,8 @@
         1.0,
         68.0
       ],
-      "motion_delta_start_mid": 8.0923,
-      "motion_delta_mid_end": 5.8389
+      "motion_delta_start_mid": 6.5805,
+      "motion_delta_mid_end": 8.6453
     },
     "fbx": {
       "objects": [
@@ -98,17 +98,17 @@
         1.0,
         68.0
       ],
-      "motion_delta_start_mid": 8.0923,
-      "motion_delta_mid_end": 5.8389
+      "motion_delta_start_mid": 6.5805,
+      "motion_delta_mid_end": 8.6453
     }
   },
   "motion_fidelity": {
     "frames_evaluated": 68,
     "dt_sec": 0.0667,
     "detection_confidence": {
-      "mean": 0.8752,
-      "min": 0.1896,
-      "max": 0.9806,
+      "mean": 0.822,
+      "min": 0.256,
+      "max": 0.8928,
       "frames_below_0_45": 3,
       "pct_frames_tracked_ge_0_45": 95.59
     },
@@ -117,21 +117,21 @@
         640,
         426
       ],
-      "pose_aligned_rmse_px": 21.16,
-      "pose_aligned_mae_px": 17.09,
-      "pose_aligned_p95_px": 38.67,
-      "pose_aligned_rmse_pct_height": 4.97,
-      "global_camera_rmse_px": 19.21,
-      "global_camera_mae_px": 15.82,
-      "global_camera_p95_px": 35.11,
-      "global_camera_rmse_pct_height": 4.51,
-      "mp4_to_rig_motion_pearson_r": 0.9585
+      "pose_aligned_rmse_px": 20.21,
+      "pose_aligned_mae_px": 15.84,
+      "pose_aligned_p95_px": 37.24,
+      "pose_aligned_rmse_pct_height": 4.75,
+      "global_camera_rmse_px": 18.31,
+      "global_camera_mae_px": 14.57,
+      "global_camera_p95_px": 34.63,
+      "global_camera_rmse_pct_height": 4.3,
+      "mp4_to_rig_motion_pearson_r": 0.9477
     },
     "bone_length_drift": {
       "exported_fk_max_drift_pct": 0.0,
       "exported_fk_mean_drift_pct": 0.0,
       "raw_blazepose_max_drift_pct": 80.26,
-      "raw_blazepose_mean_drift_pct": 53.98,
+      "raw_blazepose_mean_drift_pct": 53.81,
       "per_bone_fk_drift_pct": {
         "Spine->Chest": 0.0,
         "Neck->Head": 0.0,
@@ -154,28 +154,28 @@
       }
     },
     "temporal_jitter": {
-      "exported_fk_mean_jerk_m_s3": 292.73,
-      "exported_fk_p95_jerk_m_s3": 595.79,
-      "raw_blazepose_mean_jerk_m_s3": 814.19,
-      "jerk_reduction_pct": 64.0,
-      "mean_joint_angular_vel_deg_per_frame": 16.887,
-      "p95_joint_angular_vel_deg_per_frame": 85.784
+      "exported_fk_mean_jerk_m_s3": 157.28,
+      "exported_fk_p95_jerk_m_s3": 291.51,
+      "raw_blazepose_mean_jerk_m_s3": 826.51,
+      "jerk_reduction_pct": 81.0,
+      "mean_joint_angular_vel_deg_per_frame": 4.598,
+      "p95_joint_angular_vel_deg_per_frame": 18.567
     },
     "foot_sliding": {
-      "combined_mean_cm_per_frame": 1.377,
-      "combined_max_cm_per_frame": 15.572,
+      "combined_mean_cm_per_frame": 1.397,
+      "combined_max_cm_per_frame": 11.035,
       "per_foot": {
         "LeftFoot": {
           "stance_frames": 51,
-          "mean_slide_cm_per_frame": 1.528,
-          "max_slide_cm_per_frame": 15.572,
-          "mean_slide_m_per_sec": 0.229
+          "mean_slide_cm_per_frame": 1.421,
+          "max_slide_cm_per_frame": 11.035,
+          "mean_slide_m_per_sec": 0.213
         },
         "RightFoot": {
-          "stance_frames": 42,
-          "mean_slide_cm_per_frame": 1.194,
-          "max_slide_cm_per_frame": 7.605,
-          "mean_slide_m_per_sec": 0.179
+          "stance_frames": 46,
+          "mean_slide_cm_per_frame": 1.371,
+          "max_slide_cm_per_frame": 5.113,
+          "mean_slide_m_per_sec": 0.206
         }
       }
     },
@@ -193,10 +193,10 @@
     "degradation_diagnostics": {
       "lowest_confidence_frame": 64,
       "lowest_confidence_timestamp_sec": 4.271,
-      "lowest_confidence_value": 0.1896,
-      "worst_reprojection_frame": 67,
-      "worst_reprojection_timestamp_sec": 4.471,
-      "worst_reprojection_rmse_px": 28.87,
+      "lowest_confidence_value": 0.256,
+      "worst_reprojection_frame": 66,
+      "worst_reprojection_timestamp_sec": 4.404,
+      "worst_reprojection_rmse_px": 41.83,
       "peak_jitter_frame": 42,
       "peak_jitter_timestamp_sec": 2.803
     },

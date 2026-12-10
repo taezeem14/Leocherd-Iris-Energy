@@ -7,7 +7,7 @@
 [![Blender Rig Ready](https://img.shields.io/badge/Blender-Rig%20%26%20NLA%20Verified-orange.svg)](https://www.blender.org/)
 [![Unity Generic Avatar](https://img.shields.io/badge/Unity-Generic%20Avatar%20Ready-black.svg)](https://unity.com/)
 [![Kaggle GPU Acceleration](https://img.shields.io/badge/Kaggle-GPU%20Acceleration-blueviolet.svg)](experiments/kaggle/)
-[![Tests Passing](https://img.shields.io/badge/Tests-410%20Passed%20(100%25)-success.svg)](tests/)
+[![Tests Passing](https://img.shields.io/badge/Tests-411%20Passed%20(100%25)-success.svg)](tests/)
 
 **Leocherd Iris Energy** is an end-to-end, Python-first 3D computer vision and rigging platform that reconstructs articulated skeletal hierarchies, biomechanically regularized kinematics, watertight proxy meshes, and production-ready 3D character animations directly from standard monocular video footage (`.mp4`, `.mov`).
 
@@ -536,7 +536,7 @@ Commands:
 
 ## 🧪 Automated Testing & Verification
 
-Iris Energy maintains a 100% green, strict automated testing suite with **410 passing tests** across unit and multi-tier E2E suites (including `tests/unit/test_quadruped_pipeline.py` and `tests/unit/test_universal_creatures.py`):
+Iris Energy maintains a 100% green, strict automated testing suite with **411 passing tests** across unit and multi-tier E2E suites (including `tests/unit/test_quadruped_pipeline.py` and `tests/unit/test_universal_creatures.py`):
 - **149 Unit Tests**: Mathematical correctness of quaternions, dual quaternions, kinematics, morphology classifiers, studio rigs, FastAPI security/CORS, and skinning algorithms.
 - **247 Multi-Tier E2E Tests**:
   - *Tier 1*: 110 Feature tests (IK convergence, DQS volume retention, Khronos matrix normalization).
@@ -546,7 +546,7 @@ Iris Energy maintains a 100% green, strict automated testing suite with **410 pa
 
 ### Running the Test & Verification Suite
 ```bash
-# Run all 410 unit and E2E tests
+# Run all 411 unit and E2E tests
 pytest tests/unit/ tests/e2e/ -v
 
 # Run 7-morphology universal creature video-to-rig verification suite

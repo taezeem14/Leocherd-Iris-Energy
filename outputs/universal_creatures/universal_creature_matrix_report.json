@@ -45,16 +45,16 @@
       "motion_checks": {
         "frames": 45,
         "root_max_axis_travel_m": 0.1489,
-        "rotating_joints_gt_1deg": 15,
+        "rotating_joints_gt_1deg": 14,
         "top_joint_rotations_deg": {
-          "Chest": 179.71,
-          "LeftArm": 179.08,
-          "LeftShoulder": 174.24,
-          "RightArm": 170.63,
-          "LeftForeArm": 166.91,
-          "RightShoulder": 149.31,
-          "Neck": 97.18,
-          "Head": 85.75
+          "Hips": 70.18,
+          "LeftArm": 69.85,
+          "LeftUpLeg": 58.95,
+          "RightUpLeg": 51.54,
+          "RightLeg": 47.62,
+          "RightForeArm": 46.35,
+          "RightArm": 38.81,
+          "LeftForeArm": 35.5
         }
       },
       "deformation_and_engine_checks": {
@@ -68,7 +68,7 @@
         },
         "unity_rig_profile_valid": true,
         "fbx_binary_audit": {
-          "bytes": 260764,
+          "bytes": 260556,
           "kaydara_fbx_binary_header": true,
           "embedded_png_present": false,
           "embedded_png_count": 0,
@@ -99,14 +99,14 @@
             "middle": {
               "frame": 23,
               "degenerate_faces": 0,
-              "max_vertex_displacement_from_f1_m": 0.64742,
-              "mean_vertex_displacement_from_f1_m": 0.28864
+              "max_vertex_displacement_from_f1_m": 0.39516,
+              "mean_vertex_displacement_from_f1_m": 0.21598
             },
             "late": {
               "frame": 45,
               "degenerate_faces": 0,
-              "max_vertex_displacement_from_f1_m": 0.63843,
-              "mean_vertex_displacement_from_f1_m": 0.31198
+              "max_vertex_displacement_from_f1_m": 0.44027,
+              "mean_vertex_displacement_from_f1_m": 0.22483
             }
           }
         }
@@ -114,10 +114,10 @@
       "visibility_and_limitations": {},
       "preview_contact_sheet": "outputs\\universal_creatures\\01_human\\preview_contact_sheet.png",
       "exported_files": {
-        "blend": "outputs\\universal_creatures\\01_human\\reconstruction_418b26a9.blend",
-        "fbx": "outputs\\universal_creatures\\01_human\\reconstruction_418b26a9.fbx",
-        "gltf": "outputs\\universal_creatures\\01_human\\reconstruction_418b26a9.gltf",
-        "bvh": "outputs\\universal_creatures\\01_human\\reconstruction_418b26a9.bvh"
+        "blend": "outputs\\universal_creatures\\01_human\\reconstruction_b3db2ef7.blend",
+        "fbx": "outputs\\universal_creatures\\01_human\\reconstruction_b3db2ef7.fbx",
+        "gltf": "outputs\\universal_creatures\\01_human\\reconstruction_b3db2ef7.gltf",
+        "bvh": "outputs\\universal_creatures\\01_human\\reconstruction_b3db2ef7.bvh"
       }
     },
     {
@@ -162,16 +162,16 @@
       "motion_checks": {
         "frames": 36,
         "root_max_axis_travel_m": 0.0634,
-        "rotating_joints_gt_1deg": 17,
+        "rotating_joints_gt_1deg": 18,
         "top_joint_rotations_deg": {
-          "FrontLeft_Knee": 58.26,
-          "FrontRight_Knee": 56.51,
-          "BackRight_Hock": 50.85,
-          "BackLeft_Knee": 43.24,
-          "BackRight_Knee": 43.22,
-          "BackLeft_Hock": 41.5,
-          "FrontLeft_Scapula": 38.53,
-          "FrontRight_Scapula": 28.86
+          "FrontLeft_Knee": 55.69,
+          "FrontRight_Knee": 51.89,
+          "BackRight_Hock": 48.45,
+          "BackRight_Knee": 41.09,
+          "BackLeft_Knee": 41.07,
+          "BackLeft_Hock": 38.83,
+          "FrontLeft_Scapula": 36.53,
+          "FrontRight_Scapula": 26.22
         }
       },
       "deformation_and_engine_checks": {
@@ -185,7 +185,7 @@
         },
         "unity_rig_profile_valid": true,
         "fbx_binary_audit": {
-          "bytes": 303996,
+          "bytes": 304204,
           "kaydara_fbx_binary_header": true,
           "embedded_png_present": true,
           "embedded_png_count": 1,
@@ -216,14 +216,14 @@
             "middle": {
               "frame": 18,
               "degenerate_faces": 0,
-              "max_vertex_displacement_from_f1_m": 0.18911,
-              "mean_vertex_displacement_from_f1_m": 0.03661
+              "max_vertex_displacement_from_f1_m": 0.1077,
+              "mean_vertex_displacement_from_f1_m": 0.03381
             },
             "late": {
               "frame": 36,
               "degenerate_faces": 0,
-              "max_vertex_displacement_from_f1_m": 0.20078,
-              "mean_vertex_displacement_from_f1_m": 0.07524
+              "max_vertex_displacement_from_f1_m": 0.19124,
+              "mean_vertex_displacement_from_f1_m": 0.07378
             }
           }
         }
@@ -395,10 +395,10 @@
       },
       "preview_contact_sheet": "outputs\\universal_creatures\\02_quadruped\\preview_contact_sheet.png",
       "exported_files": {
-        "blend": "outputs\\universal_creatures\\02_quadruped\\reconstruction_7383c359.blend",
-        "fbx": "outputs\\universal_creatures\\02_quadruped\\reconstruction_7383c359.fbx",
-        "gltf": "outputs\\universal_creatures\\02_quadruped\\reconstruction_7383c359.gltf",
-        "bvh": "outputs\\universal_creatures\\02_quadruped\\reconstruction_7383c359.bvh"
+        "blend": "outputs\\universal_creatures\\02_quadruped\\reconstruction_61869827.blend",
+        "fbx": "outputs\\universal_creatures\\02_quadruped\\reconstruction_61869827.fbx",
+        "gltf": "outputs\\universal_creatures\\02_quadruped\\reconstruction_61869827.gltf",
+        "bvh": "outputs\\universal_creatures\\02_quadruped\\reconstruction_61869827.bvh"
       }
     },
     {
@@ -443,14 +443,14 @@
         "root_max_axis_travel_m": 0.3316,
         "rotating_joints_gt_1deg": 13,
         "top_joint_rotations_deg": {
-          "RightAnkle": 40.35,
-          "LeftAnkle": 39.15,
-          "RightWing_Base": 37.8,
-          "LeftWing_Base": 37.7,
-          "Neck": 29.52,
-          "RightWing_Mid": 26.78,
-          "LeftWing_Mid": 26.2,
-          "RightKnee": 18.88
+          "RightAnkle": 38.75,
+          "LeftAnkle": 36.13,
+          "RightWing_Base": 33.8,
+          "LeftWing_Base": 33.34,
+          "Neck": 27.49,
+          "RightWing_Mid": 24.33,
+          "LeftWing_Mid": 22.4,
+          "RightKnee": 17.95
         }
       },
       "deformation_and_engine_checks": {
@@ -464,7 +464,7 @@
         },
         "unity_rig_profile_valid": true,
         "fbx_binary_audit": {
-          "bytes": 271820,
+          "bytes": 272044,
           "kaydara_fbx_binary_header": true,
           "embedded_png_present": true,
           "embedded_png_count": 1,
@@ -495,14 +495,14 @@
             "middle": {
               "frame": 18,
               "degenerate_faces": 0,
-              "max_vertex_displacement_from_f1_m": 0.38927,
-              "mean_vertex_displacement_from_f1_m": 0.14468
+              "max_vertex_displacement_from_f1_m": 0.3656,
+              "mean_vertex_displacement_from_f1_m": 0.13987
             },
             "late": {
               "frame": 36,
               "degenerate_faces": 0,
-              "max_vertex_displacement_from_f1_m": 0.28864,
-              "mean_vertex_displacement_from_f1_m": 0.13566
+              "max_vertex_displacement_from_f1_m": 0.28563,
+              "mean_vertex_displacement_from_f1_m": 0.13604
             }
           }
         }
@@ -552,10 +552,10 @@
       },
       "preview_contact_sheet": "outputs\\universal_creatures\\03_avian\\preview_contact_sheet.png",
       "exported_files": {
-        "blend": "outputs\\universal_creatures\\03_avian\\reconstruction_10c3cf14.blend",
-        "fbx": "outputs\\universal_creatures\\03_avian\\reconstruction_10c3cf14.fbx",
-        "gltf": "outputs\\universal_creatures\\03_avian\\reconstruction_10c3cf14.gltf",
-        "bvh": "outputs\\universal_creatures\\03_avian\\reconstruction_10c3cf14.bvh"
+        "blend": "outputs\\universal_creatures\\03_avian\\reconstruction_599e472f.blend",
+        "fbx": "outputs\\universal_creatures\\03_avian\\reconstruction_599e472f.fbx",
+        "gltf": "outputs\\universal_creatures\\03_avian\\reconstruction_599e472f.gltf",
+        "bvh": "outputs\\universal_creatures\\03_avian\\reconstruction_599e472f.bvh"
       }
     },
     {
@@ -587,17 +587,17 @@
       },
       "motion_checks": {
         "frames": 36,
-        "root_max_axis_travel_m": 0.3145,
+        "root_max_axis_travel_m": 0.3085,
         "rotating_joints_gt_1deg": 11,
         "top_joint_rotations_deg": {
-          "Vertebra_1": 179.97,
-          "Vertebra_0": 179.96,
-          "Vertebra_3": 173.53,
-          "Vertebra_7": 171.68,
-          "Vertebra_2": 170.74,
-          "Vertebra_4": 167.88,
-          "Vertebra_10": 164.86,
-          "Vertebra_8": 154.52
+          "Vertebra_3": 84.54,
+          "Vertebra_8": 73.51,
+          "Vertebra_0": 63.54,
+          "Vertebra_7": 59.98,
+          "Vertebra_10": 52.57,
+          "Vertebra_2": 41.37,
+          "Vertebra_9": 36.15,
+          "Vertebra_6": 35.72
         }
       },
       "deformation_and_engine_checks": {
@@ -611,7 +611,7 @@
         },
         "unity_rig_profile_valid": true,
         "fbx_binary_audit": {
-          "bytes": 170284,
+          "bytes": 169100,
           "kaydara_fbx_binary_header": true,
           "embedded_png_present": true,
           "embedded_png_count": 1,
@@ -642,14 +642,14 @@
             "middle": {
               "frame": 18,
               "degenerate_faces": 0,
-              "max_vertex_displacement_from_f1_m": 0.45507,
-              "mean_vertex_displacement_from_f1_m": 0.23489
+              "max_vertex_displacement_from_f1_m": 0.26636,
+              "mean_vertex_displacement_from_f1_m": 0.17931
             },
             "late": {
               "frame": 36,
               "degenerate_faces": 0,
-              "max_vertex_displacement_from_f1_m": 1.1595,
-              "mean_vertex_displacement_from_f1_m": 0.44302
+              "max_vertex_displacement_from_f1_m": 0.62873,
+              "mean_vertex_displacement_from_f1_m": 0.335
             }
           }
         }
@@ -688,10 +688,10 @@
       },
       "preview_contact_sheet": "outputs\\universal_creatures\\04_serpentine\\preview_contact_sheet.png",
       "exported_files": {
-        "blend": "outputs\\universal_creatures\\04_serpentine\\reconstruction_aff97be1.blend",
-        "fbx": "outputs\\universal_creatures\\04_serpentine\\reconstruction_aff97be1.fbx",
-        "gltf": "outputs\\universal_creatures\\04_serpentine\\reconstruction_aff97be1.gltf",
-        "bvh": "outputs\\universal_creatures\\04_serpentine\\reconstruction_aff97be1.bvh"
+        "blend": "outputs\\universal_creatures\\04_serpentine\\reconstruction_d0ff7378.blend",
+        "fbx": "outputs\\universal_creatures\\04_serpentine\\reconstruction_d0ff7378.fbx",
+        "gltf": "outputs\\universal_creatures\\04_serpentine\\reconstruction_d0ff7378.gltf",
+        "bvh": "outputs\\universal_creatures\\04_serpentine\\reconstruction_d0ff7378.bvh"
       }
     },
     {
@@ -738,14 +738,14 @@
         "root_max_axis_travel_m": 0.0679,
         "rotating_joints_gt_1deg": 15,
         "top_joint_rotations_deg": {
-          "Thorax": 44.9,
-          "Head": 29.26,
-          "MidLeft_Coxa": 27.68,
-          "MidLeft_Knee": 26.52,
-          "MidRight_Coxa": 25.92,
-          "FrontLeft_Coxa": 24.4,
-          "HindLeft_Knee": 22.35,
-          "FrontRight_Knee": 18.26
+          "Thorax": 42.21,
+          "Head": 27.67,
+          "MidLeft_Coxa": 26.77,
+          "MidRight_Coxa": 25.08,
+          "MidLeft_Knee": 24.71,
+          "FrontLeft_Coxa": 22.96,
+          "HindLeft_Knee": 21.46,
+          "FrontRight_Knee": 17.14
         }
       },
       "deformation_and_engine_checks": {
@@ -759,7 +759,7 @@
         },
         "unity_rig_profile_valid": true,
         "fbx_binary_audit": {
-          "bytes": 292220,
+          "bytes": 292236,
           "kaydara_fbx_binary_header": true,
           "embedded_png_present": true,
           "embedded_png_count": 1,
@@ -790,14 +790,14 @@
             "middle": {
               "frame": 18,
               "degenerate_faces": 0,
-              "max_vertex_displacement_from_f1_m": 0.2152,
-              "mean_vertex_displacement_from_f1_m": 0.11174
+              "max_vertex_displacement_from_f1_m": 0.18883,
+              "mean_vertex_displacement_from_f1_m": 0.09862
             },
             "late": {
               "frame": 36,
               "degenerate_faces": 0,
-              "max_vertex_displacement_from_f1_m": 0.44443,
-              "mean_vertex_displacement_from_f1_m": 0.22692
+              "max_vertex_displacement_from_f1_m": 0.41937,
+              "mean_vertex_displacement_from_f1_m": 0.21422
             }
           }
         }
@@ -838,10 +838,10 @@
       },
       "preview_contact_sheet": "outputs\\universal_creatures\\05_insect\\preview_contact_sheet.png",
       "exported_files": {
-        "blend": "outputs\\universal_creatures\\05_insect\\reconstruction_a8798c4b.blend",
-        "fbx": "outputs\\universal_creatures\\05_insect\\reconstruction_a8798c4b.fbx",
-        "gltf": "outputs\\universal_creatures\\05_insect\\reconstruction_a8798c4b.gltf",
-        "bvh": "outputs\\universal_creatures\\05_insect\\reconstruction_a8798c4b.bvh"
+        "blend": "outputs\\universal_creatures\\05_insect\\reconstruction_7f091f84.blend",
+        "fbx": "outputs\\universal_creatures\\05_insect\\reconstruction_7f091f84.fbx",
+        "gltf": "outputs\\universal_creatures\\05_insect\\reconstruction_7f091f84.gltf",
+        "bvh": "outputs\\universal_creatures\\05_insect\\reconstruction_7f091f84.bvh"
       }
     },
     {
@@ -878,13 +878,13 @@
         "root_max_axis_travel_m": 0.0275,
         "rotating_joints_gt_1deg": 7,
         "top_joint_rotations_deg": {
-          "Spine_1": 48.7,
-          "Spine_2": 48.7,
-          "RightPectoral_Base": 15.98,
-          "LeftPectoral_Base": 11.97,
-          "Tail_Peduncle": 9.98,
-          "Head": 6.6,
-          "Body_Core": 2.39,
+          "Spine_1": 27.25,
+          "RightPectoral_Base": 15.55,
+          "LeftPectoral_Base": 11.7,
+          "Tail_Peduncle": 8.84,
+          "Head": 6.48,
+          "Spine_2": 3.77,
+          "Body_Core": 2.12,
           "Dorsal_Fin": 0.0
         }
       },
@@ -899,7 +899,7 @@
         },
         "unity_rig_profile_valid": true,
         "fbx_binary_audit": {
-          "bytes": 189916,
+          "bytes": 190108,
           "kaydara_fbx_binary_header": true,
           "embedded_png_present": true,
           "embedded_png_count": 1,
@@ -930,14 +930,14 @@
             "middle": {
               "frame": 18,
               "degenerate_faces": 0,
-              "max_vertex_displacement_from_f1_m": 0.24737,
-              "mean_vertex_displacement_from_f1_m": 0.08714
+              "max_vertex_displacement_from_f1_m": 0.2067,
+              "mean_vertex_displacement_from_f1_m": 0.06775
             },
             "late": {
               "frame": 36,
               "degenerate_faces": 0,
-              "max_vertex_displacement_from_f1_m": 0.25514,
-              "mean_vertex_displacement_from_f1_m": 0.10446
+              "max_vertex_displacement_from_f1_m": 0.24451,
+              "mean_vertex_displacement_from_f1_m": 0.09577
             }
           }
         }
@@ -978,10 +978,10 @@
       },
       "preview_contact_sheet": "outputs\\universal_creatures\\06_aquatic\\preview_contact_sheet.png",
       "exported_files": {
-        "blend": "outputs\\universal_creatures\\06_aquatic\\reconstruction_39fdc628.blend",
-        "fbx": "outputs\\universal_creatures\\06_aquatic\\reconstruction_39fdc628.fbx",
-        "gltf": "outputs\\universal_creatures\\06_aquatic\\reconstruction_39fdc628.gltf",
-        "bvh": "outputs\\universal_creatures\\06_aquatic\\reconstruction_39fdc628.bvh"
+        "blend": "outputs\\universal_creatures\\06_aquatic\\reconstruction_4167755d.blend",
+        "fbx": "outputs\\universal_creatures\\06_aquatic\\reconstruction_4167755d.fbx",
+        "gltf": "outputs\\universal_creatures\\06_aquatic\\reconstruction_4167755d.gltf",
+        "bvh": "outputs\\universal_creatures\\06_aquatic\\reconstruction_4167755d.bvh"
       }
     },
     {
@@ -1025,14 +1025,14 @@
         "root_max_axis_travel_m": 0.0547,
         "rotating_joints_gt_1deg": 16,
         "top_joint_rotations_deg": {
-          "Tentacle_2_Seg_0": 44.18,
-          "Tentacle_4_Seg_0": 39.91,
-          "Tentacle_2_Seg_1": 37.25,
-          "Tentacle_4_Seg_1": 34.56,
-          "Tentacle_3_Seg_1": 33.01,
-          "Tentacle_3_Seg_0": 31.51,
-          "Tentacle_1_Seg_0": 30.97,
-          "Tentacle_1_Seg_1": 29.94
+          "Tentacle_2_Seg_0": 42.93,
+          "Tentacle_4_Seg_0": 39.5,
+          "Tentacle_2_Seg_1": 35.35,
+          "Tentacle_3_Seg_0": 34.13,
+          "Tentacle_4_Seg_1": 32.99,
+          "Tentacle_3_Seg_1": 32.4,
+          "Tentacle_1_Seg_0": 31.75,
+          "Tentacle_1_Seg_1": 29.09
         }
       },
       "deformation_and_engine_checks": {
@@ -1046,7 +1046,7 @@
         },
         "unity_rig_profile_valid": true,
         "fbx_binary_audit": {
-          "bytes": 261548,
+          "bytes": 261532,
           "kaydara_fbx_binary_header": true,
           "embedded_png_present": true,
           "embedded_png_count": 1,
@@ -1077,14 +1077,14 @@
             "middle": {
               "frame": 18,
               "degenerate_faces": 0,
-              "max_vertex_displacement_from_f1_m": 0.12327,
-              "mean_vertex_displacement_from_f1_m": 0.04023
+              "max_vertex_displacement_from_f1_m": 0.11646,
+              "mean_vertex_displacement_from_f1_m": 0.03789
             },
             "late": {
               "frame": 36,
               "degenerate_faces": 0,
-              "max_vertex_displacement_from_f1_m": 0.3582,
-              "mean_vertex_displacement_from_f1_m": 0.12326
+              "max_vertex_displacement_from_f1_m": 0.30171,
+              "mean_vertex_displacement_from_f1_m": 0.10486
             }
           }
         }
@@ -1134,10 +1134,10 @@
       },
       "preview_contact_sheet": "outputs\\universal_creatures\\07_novel_tentacular\\preview_contact_sheet.png",
       "exported_files": {
-        "blend": "outputs\\universal_creatures\\07_novel_tentacular\\reconstruction_945cdd63.blend",
-        "fbx": "outputs\\universal_creatures\\07_novel_tentacular\\reconstruction_945cdd63.fbx",
-        "gltf": "outputs\\universal_creatures\\07_novel_tentacular\\reconstruction_945cdd63.gltf",
-        "bvh": "outputs\\universal_creatures\\07_novel_tentacular\\reconstruction_945cdd63.bvh"
+        "blend": "outputs\\universal_creatures\\07_novel_tentacular\\reconstruction_d9d92174.blend",
+        "fbx": "outputs\\universal_creatures\\07_novel_tentacular\\reconstruction_d9d92174.fbx",
+        "gltf": "outputs\\universal_creatures\\07_novel_tentacular\\reconstruction_d9d92174.gltf",
+        "bvh": "outputs\\universal_creatures\\07_novel_tentacular\\reconstruction_d9d92174.bvh"
       }
     }
   ],

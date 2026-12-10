@@ -12,7 +12,7 @@ We align with the independent technical assessment of the current prototype:
   - **Khronos glTF-Validator `2.0.0-dev.3.10`**: `0 errors, 0 warnings, 0 infos, 0 hints` across benchmark, M2, M4, and universal creature exports.
   - Self-contained `.blend` (packed `512×512` diffuse texture) and self-contained `.fbx` (embedded `512×512` diffuse texture linked directly to `Principled BSDF.Base Color`, 0 stray cubes, synchronized `GlobalSettings.TimeSpanStop`).
   - Automated multi-format QA CLI (`python main.py verify-exports outputs/creature_dwarf`) emitting `verification_report.json` and `artifact_manifest.json`.
-  - Interactive WebGL inspection viewer (`viewer/index.html`) and **410 passing unit/E2E tests** (`pytest tests/unit/ tests/e2e/`).
+  - Interactive WebGL inspection viewer (`viewer/index.html`) and **411 passing unit/E2E tests** (`pytest tests/unit/ tests/e2e/`).
 
 - **Not Yet Fully Demonstrated (Gaps to Close Ahead of Full Release):**
   - Independent optical motion-capture ground-truth benchmarking and reduced occlusion foot sliding (M1 metrics measure agreement with BlazePose detections, not independent ground truth).

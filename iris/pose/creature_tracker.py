@@ -119,6 +119,7 @@ def _extract_centerline_points(mask: np.ndarray, num_pts: int = 12) -> Tuple[np.
     # Consistent orientation: head left->right or top->bottom
     if abs(major[0]) >= abs(major[1]) and major[0] < 0:
         major = -major
+        minor = np.array([-major[1], major[0]], dtype=np.float32)
     elif abs(major[1]) > abs(major[0]) and major[1] < 0:
         major = -major
         minor = np.array([-major[1], major[0]], dtype=np.float32)
@@ -544,6 +545,15 @@ class UniversalCreaturePoseEstimator:
         N = len(vert_names)
         cl_arr = np.stack([_extract_centerline_points(m, num_pts=N)[0] for m in info["masks"]], axis=0)  # (T, N, 2)
 
+        # Temporal & spatial centerline smoothing eliminates single-pixel tail PCA jitter
+        for k in range(N):
+            cl_arr[:, k, 0] = _smooth_1d(cl_arr[:, k, 0], 5)
+            cl_arr[:, k, 1] = _smooth_1d(cl_arr[:, k, 1], 5)
+        if N >= 4:
+            cl_sp = cl_arr.copy()
+            cl_sp[:, 1:-1, :] = 0.25 * cl_arr[:, :-2, :] + 0.50 * cl_arr[:, 1:-1, :] + 0.25 * cl_arr[:, 2:, :]
+            cl_arr = cl_sp
+
         # Anchor scale to total rest length (2.0 m)
         total_len = float(np.linalg.norm(rest[vert_names[-1]] - rest[vert_names[0]]))
         c0_x = float(cl_arr[0, 0, 0])
@@ -555,7 +565,7 @@ class UniversalCreaturePoseEstimator:
             p_span = max(0.15, float(np.linalg.norm(pts2d[-1] - pts2d[0])))
             scale = total_len / p_span
 
-            # Map 2D image centerline points (X horizontal, Y lateral-or-vertical wave) directly onto XZ ground plane
+            # Map 2D image centerline points smoothly onto XZ slither plane without hairline/hairpin tail zigzags
             joints_d: Dict[str, Joint3D] = {}
             cur_pt = np.array(
                 [(pts2d[0, 0] - c0_x) * scale, float(rest[vert_names[0]][1]), 0.0],
@@ -565,13 +575,11 @@ class UniversalCreaturePoseEstimator:
                 if k > 0:
                     d2 = pts2d[k] - pts2d[k - 1]
                     seg_len = float(np.linalg.norm(rest[vert_names[k]] - rest[vert_names[k - 1]]))
-                    # Convert normalized image delta -> 3D XZ slither vector with fixed anatomical segment length
-                    step_vec = np.array([d2[1] * scale * 2.4, -d2[1] * 0.08, max(0.04, abs(d2[0]) * scale)], dtype=np.float32)
+                    fwd_z = max(0.08 * seg_len, abs(float(d2[0])) * scale)
+                    lat_x = float(np.clip(d2[1] * scale * 1.15, -0.75 * fwd_z, 0.75 * fwd_z))
+                    step_vec = np.array([lat_x, 0.0, fwd_z], dtype=np.float32)
                     n_sv = float(np.linalg.norm(step_vec))
-                    if n_sv < 1e-5:
-                        step_vec = np.array([0.0, 0.0, 1.0], dtype=np.float32)
-                    else:
-                        step_vec = step_vec / n_sv
+                    step_vec = step_vec / max(1e-5, n_sv)
                     cur_pt = cur_pt + step_vec * seg_len
                 joints_d[jn] = Joint3D(
                     name=jn,

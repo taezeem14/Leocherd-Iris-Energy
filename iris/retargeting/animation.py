@@ -12,6 +12,7 @@ from iris.core.events import EventBus, EventType, PipelineEvent
 from iris.core.exceptions import MotionError
 from iris.core.logging import get_logger
 from iris.core.pipeline import ExecutionContext, PipelineStage
+from iris.motion.smoothing import QuaternionSmoother
 from iris.rigging.skeleton import Skeleton
 
 logger = get_logger("iris.retargeting.animation")
@@ -76,6 +77,21 @@ class AnimationGenerationStage(PipelineStage):
             # Record local rotations for all joints
             for j_name, node in skel.joints.items():
                 joint_rotations[j_name][t] = node.local_rotation
+
+        # Enforce antipodal quaternion continuity & smooth high-frequency tracking jitter on sequences >= 12 frames
+        for j_name, q_seq in joint_rotations.items():
+            for t in range(T):
+                nq = float(np.linalg.norm(q_seq[t]))
+                q_seq[t] = q_seq[t] / nq if nq > 1e-8 else np.array([1.0, 0.0, 0.0, 0.0], dtype=np.float32)
+                if t > 0 and float(np.dot(q_seq[t], q_seq[t - 1])) < 0.0:
+                    q_seq[t] = -q_seq[t]
+
+            if T >= 12:
+                q_sm = QuaternionSmoother(cutoff_hz=5.5).smooth(q_seq, timestamps)
+                for t in range(1, T):
+                    if float(np.dot(q_sm[t], q_sm[t - 1])) < 0.0:
+                        q_sm[t] = -q_sm[t]
+                joint_rotations[j_name] = q_sm
 
         # Reset skeleton to canonical rest pose for downstream asset exporters
         skel.reset_to_rest()

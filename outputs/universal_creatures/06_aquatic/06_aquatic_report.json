@@ -32,13 +32,13 @@
     "root_max_axis_travel_m": 0.0275,
     "rotating_joints_gt_1deg": 7,
     "top_joint_rotations_deg": {
-      "Spine_1": 48.7,
-      "Spine_2": 48.7,
-      "RightPectoral_Base": 15.98,
-      "LeftPectoral_Base": 11.97,
-      "Tail_Peduncle": 9.98,
-      "Head": 6.6,
-      "Body_Core": 2.39,
+      "Spine_1": 27.25,
+      "RightPectoral_Base": 15.55,
+      "LeftPectoral_Base": 11.7,
+      "Tail_Peduncle": 8.84,
+      "Head": 6.48,
+      "Spine_2": 3.77,
+      "Body_Core": 2.12,
       "Dorsal_Fin": 0.0
     }
   },
@@ -53,7 +53,7 @@
     },
     "unity_rig_profile_valid": true,
     "fbx_binary_audit": {
-      "bytes": 189916,
+      "bytes": 190108,
       "kaydara_fbx_binary_header": true,
       "embedded_png_present": true,
       "embedded_png_count": 1,
@@ -84,14 +84,14 @@
         "middle": {
           "frame": 18,
           "degenerate_faces": 0,
-          "max_vertex_displacement_from_f1_m": 0.24737,
-          "mean_vertex_displacement_from_f1_m": 0.08714
+          "max_vertex_displacement_from_f1_m": 0.2067,
+          "mean_vertex_displacement_from_f1_m": 0.06775
         },
         "late": {
           "frame": 36,
           "degenerate_faces": 0,
-          "max_vertex_displacement_from_f1_m": 0.25514,
-          "mean_vertex_displacement_from_f1_m": 0.10446
+          "max_vertex_displacement_from_f1_m": 0.24451,
+          "mean_vertex_displacement_from_f1_m": 0.09577
         }
       }
     }
@@ -132,9 +132,9 @@
   },
   "preview_contact_sheet": "outputs\\universal_creatures\\06_aquatic\\preview_contact_sheet.png",
   "exported_files": {
-    "blend": "outputs\\universal_creatures\\06_aquatic\\reconstruction_39fdc628.blend",
-    "fbx": "outputs\\universal_creatures\\06_aquatic\\reconstruction_39fdc628.fbx",
-    "gltf": "outputs\\universal_creatures\\06_aquatic\\reconstruction_39fdc628.gltf",
-    "bvh": "outputs\\universal_creatures\\06_aquatic\\reconstruction_39fdc628.bvh"
+    "blend": "outputs\\universal_creatures\\06_aquatic\\reconstruction_4167755d.blend",
+    "fbx": "outputs\\universal_creatures\\06_aquatic\\reconstruction_4167755d.fbx",
+    "gltf": "outputs\\universal_creatures\\06_aquatic\\reconstruction_4167755d.gltf",
+    "bvh": "outputs\\universal_creatures\\06_aquatic\\reconstruction_4167755d.bvh"
   }
 }

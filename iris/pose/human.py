@@ -163,10 +163,17 @@ class HumanPoseSynthesizer:
         spine_pos = hips_pos * 0.5 + chest_pos * 0.5
         rig["Spine"] = make_joint("Spine", spine_pos, min(hips_conf, chest_conf), mix_screen(hips_s, chest_s, 0.5, 0.5))
 
-        # 4. Head & Neck
-        head_ref = get_pos("nose") if "nose" in raw_joints else chest_pos + np.array([0, 0.25, 0], dtype=np.float32)
-        head_s = get_screen("nose")
-        neck_pos = chest_pos * 0.7 + head_ref * 0.3
+        # 4. Head & Neck (prevent collapsed/cropped head from folding Neck/Head down inside Chest)
+        raw_head_ref = get_pos("nose") if "nose" in raw_joints else chest_pos + np.array([0, 0.25, 0], dtype=np.float32)
+        head_collapsed = ("nose" in raw_joints) and (float(raw_head_ref[1]) < float(chest_pos[1]) + 0.135)
+        head_ref = raw_head_ref
+        if float(raw_head_ref[1]) < float(chest_pos[1]) + 0.08:
+            spine_up = chest_pos - hips_pos
+            up_n = float(np.linalg.norm(spine_up))
+            up_u = (spine_up / up_n) if up_n > 1e-4 else np.array([0.0, 1.0, 0.0], dtype=np.float32)
+            head_ref = chest_pos + up_u * 0.27
+        head_s = None if (float(raw_head_ref[1]) < float(chest_pos[1]) + 0.08) else get_screen("nose")
+        neck_pos = chest_pos * 0.65 + head_ref * 0.35
         rig["Neck"] = make_joint("Neck", neck_pos, min(chest_conf, get_conf("nose")), mix_screen(chest_s, head_s, 0.7, 0.3))
         rig["Head"] = make_joint("Head", head_ref, get_conf("nose"), head_s)
 
@@ -175,15 +182,49 @@ class HumanPoseSynthesizer:
         left_clavicle = chest_pos * 0.4 + ls_pos * 0.6
         right_clavicle = chest_pos * 0.4 + rs_pos * 0.6
 
+        # Guard per-arm against BlazePose inverted overhead-arm hallucinations on top-cropped/head-missing videos
+        lw_raw = get_pos("left_wrist")
+        rw_raw = get_pos("right_wrist")
+        lw_s = get_screen("left_wrist")
+        rw_s = get_screen("right_wrist")
+        ankle_dz = float(get_pos("right_ankle")[2] - get_pos("left_ankle")[2])
+        ankle_dx = float(get_pos("right_ankle")[0] - get_pos("left_ankle")[0])
+        stride_swing = float(np.clip(ankle_dz * 0.55 + ankle_dx * 0.35, -0.14, 0.14))
+
+        def _is_cropped_overhead_arm(w_pos: np.ndarray, w_s: Optional[np.ndarray], present: bool) -> bool:
+            if not (present and head_collapsed):
+                return False
+            above_head = float(w_pos[1]) > float(raw_head_ref[1]) + 0.10
+            at_top = (w_s is not None and float(w_s[1]) < 0.12) and float(w_pos[1]) > float(chest_pos[1]) + 0.18
+            return above_head or at_top
+
+        if _is_cropped_overhead_arm(lw_raw, lw_s, "nose" in raw_joints and "left_wrist" in raw_joints):
+            l_el_pos = ls_pos + np.array([-0.03, -0.26, 0.45 * stride_swing], dtype=np.float32)
+            l_hd_pos = l_el_pos + np.array([-0.01, -0.25, 0.85 * stride_swing + 0.05], dtype=np.float32)
+            l_el_conf, l_hd_conf, l_el_s, l_hd_s = 0.50, 0.50, None, None
+        else:
+            l_el_pos, l_hd_pos = get_pos("left_elbow"), lw_raw
+            l_el_conf, l_hd_conf = get_conf("left_elbow"), get_conf("left_wrist")
+            l_el_s, l_hd_s = get_screen("left_elbow"), lw_s
+
+        if _is_cropped_overhead_arm(rw_raw, rw_s, "nose" in raw_joints and "right_wrist" in raw_joints):
+            r_el_pos = rs_pos + np.array([0.03, -0.26, -0.45 * stride_swing], dtype=np.float32)
+            r_hd_pos = r_el_pos + np.array([0.01, -0.25, -0.85 * stride_swing + 0.05], dtype=np.float32)
+            r_el_conf, r_hd_conf, r_el_s, r_hd_s = 0.50, 0.50, None, None
+        else:
+            r_el_pos, r_hd_pos = get_pos("right_elbow"), rw_raw
+            r_el_conf, r_hd_conf = get_conf("right_elbow"), get_conf("right_wrist")
+            r_el_s, r_hd_s = get_screen("right_elbow"), rw_s
+
         rig["LeftShoulder"] = make_joint("LeftShoulder", left_clavicle, min(chest_conf, get_conf("left_shoulder")), mix_screen(chest_s, ls_s, 0.4, 0.6))
         rig["LeftArm"] = make_joint("LeftArm", ls_pos, get_conf("left_shoulder"), ls_s)
-        rig["LeftForeArm"] = make_joint("LeftForeArm", get_pos("left_elbow"), get_conf("left_elbow"), get_screen("left_elbow"))
-        rig["LeftHand"] = make_joint("LeftHand", get_pos("left_wrist"), get_conf("left_wrist"), get_screen("left_wrist"))
+        rig["LeftForeArm"] = make_joint("LeftForeArm", l_el_pos, l_el_conf, l_el_s)
+        rig["LeftHand"] = make_joint("LeftHand", l_hd_pos, l_hd_conf, l_hd_s)
 
         rig["RightShoulder"] = make_joint("RightShoulder", right_clavicle, min(chest_conf, get_conf("right_shoulder")), mix_screen(chest_s, rs_s, 0.4, 0.6))
         rig["RightArm"] = make_joint("RightArm", rs_pos, get_conf("right_shoulder"), rs_s)
-        rig["RightForeArm"] = make_joint("RightForeArm", get_pos("right_elbow"), get_conf("right_elbow"), get_screen("right_elbow"))
-        rig["RightHand"] = make_joint("RightHand", get_pos("right_wrist"), get_conf("right_wrist"), get_screen("right_wrist"))
+        rig["RightForeArm"] = make_joint("RightForeArm", r_el_pos, r_el_conf, r_el_s)
+        rig["RightHand"] = make_joint("RightHand", r_hd_pos, r_hd_conf, r_hd_s)
 
         # 6. Lower Limbs
         rig["LeftUpLeg"] = make_joint("LeftUpLeg", lh_pos, get_conf("left_hip"), lh_s)

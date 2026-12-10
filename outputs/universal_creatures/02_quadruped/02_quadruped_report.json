@@ -40,16 +40,16 @@
   "motion_checks": {
     "frames": 36,
     "root_max_axis_travel_m": 0.0634,
-    "rotating_joints_gt_1deg": 17,
+    "rotating_joints_gt_1deg": 18,
     "top_joint_rotations_deg": {
-      "FrontLeft_Knee": 58.26,
-      "FrontRight_Knee": 56.51,
-      "BackRight_Hock": 50.85,
-      "BackLeft_Knee": 43.24,
-      "BackRight_Knee": 43.22,
-      "BackLeft_Hock": 41.5,
-      "FrontLeft_Scapula": 38.53,
-      "FrontRight_Scapula": 28.86
+      "FrontLeft_Knee": 55.69,
+      "FrontRight_Knee": 51.89,
+      "BackRight_Hock": 48.45,
+      "BackRight_Knee": 41.09,
+      "BackLeft_Knee": 41.07,
+      "BackLeft_Hock": 38.83,
+      "FrontLeft_Scapula": 36.53,
+      "FrontRight_Scapula": 26.22
     }
   },
   "deformation_and_engine_checks": {
@@ -63,7 +63,7 @@
     },
     "unity_rig_profile_valid": true,
     "fbx_binary_audit": {
-      "bytes": 303996,
+      "bytes": 304204,
       "kaydara_fbx_binary_header": true,
       "embedded_png_present": true,
       "embedded_png_count": 1,
@@ -94,14 +94,14 @@
         "middle": {
           "frame": 18,
           "degenerate_faces": 0,
-          "max_vertex_displacement_from_f1_m": 0.18911,
-          "mean_vertex_displacement_from_f1_m": 0.03661
+          "max_vertex_displacement_from_f1_m": 0.1077,
+          "mean_vertex_displacement_from_f1_m": 0.03381
         },
         "late": {
           "frame": 36,
           "degenerate_faces": 0,
-          "max_vertex_displacement_from_f1_m": 0.20078,
-          "mean_vertex_displacement_from_f1_m": 0.07524
+          "max_vertex_displacement_from_f1_m": 0.19124,
+          "mean_vertex_displacement_from_f1_m": 0.07378
         }
       }
     }
@@ -273,9 +273,9 @@
   },
   "preview_contact_sheet": "outputs\\universal_creatures\\02_quadruped\\preview_contact_sheet.png",
   "exported_files": {
-    "blend": "outputs\\universal_creatures\\02_quadruped\\reconstruction_7383c359.blend",
-    "fbx": "outputs\\universal_creatures\\02_quadruped\\reconstruction_7383c359.fbx",
-    "gltf": "outputs\\universal_creatures\\02_quadruped\\reconstruction_7383c359.gltf",
-    "bvh": "outputs\\universal_creatures\\02_quadruped\\reconstruction_7383c359.bvh"
+    "blend": "outputs\\universal_creatures\\02_quadruped\\reconstruction_61869827.blend",
+    "fbx": "outputs\\universal_creatures\\02_quadruped\\reconstruction_61869827.fbx",
+    "gltf": "outputs\\universal_creatures\\02_quadruped\\reconstruction_61869827.gltf",
+    "bvh": "outputs\\universal_creatures\\02_quadruped\\reconstruction_61869827.bvh"
   }
 }

@@ -178,12 +178,11 @@ class QuaternionMath:
         ref = reference_sec_vec.astype(np.float32)
         dot_ref_y = float(np.dot(ref, y))
         z_proj = ref - dot_ref_y * y
-        z = QuaternionMath.normalize_vector(z_proj)
-        if np.linalg.norm(z) < 1e-4:
+        if np.linalg.norm(z_proj) < 1e-4:
             # Fallback if primary and reference are collinear
             alt_ref = np.array([0.0, 0.0, 1.0], dtype=np.float32) if abs(y[2]) < 0.85 else np.array([1.0, 0.0, 0.0], dtype=np.float32)
             z_proj = alt_ref - float(np.dot(alt_ref, y)) * y
-            z = QuaternionMath.normalize_vector(z_proj)
+        z = QuaternionMath.normalize_vector(z_proj)
 
         x = QuaternionMath.normalize_vector(np.cross(y, z))
         z = QuaternionMath.normalize_vector(np.cross(x, y))  # Re-orthogonalize

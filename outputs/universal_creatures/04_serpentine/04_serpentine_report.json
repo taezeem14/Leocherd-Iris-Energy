@@ -27,17 +27,17 @@
   },
   "motion_checks": {
     "frames": 36,
-    "root_max_axis_travel_m": 0.3145,
+    "root_max_axis_travel_m": 0.3085,
     "rotating_joints_gt_1deg": 11,
     "top_joint_rotations_deg": {
-      "Vertebra_1": 179.97,
-      "Vertebra_0": 179.96,
-      "Vertebra_3": 173.53,
-      "Vertebra_7": 171.68,
-      "Vertebra_2": 170.74,
-      "Vertebra_4": 167.88,
-      "Vertebra_10": 164.86,
-      "Vertebra_8": 154.52
+      "Vertebra_3": 84.54,
+      "Vertebra_8": 73.51,
+      "Vertebra_0": 63.54,
+      "Vertebra_7": 59.98,
+      "Vertebra_10": 52.57,
+      "Vertebra_2": 41.37,
+      "Vertebra_9": 36.15,
+      "Vertebra_6": 35.72
     }
   },
   "deformation_and_engine_checks": {
@@ -51,7 +51,7 @@
     },
     "unity_rig_profile_valid": true,
     "fbx_binary_audit": {
-      "bytes": 170284,
+      "bytes": 169100,
       "kaydara_fbx_binary_header": true,
       "embedded_png_present": true,
       "embedded_png_count": 1,
@@ -82,14 +82,14 @@
         "middle": {
           "frame": 18,
           "degenerate_faces": 0,
-          "max_vertex_displacement_from_f1_m": 0.45507,
-          "mean_vertex_displacement_from_f1_m": 0.23489
+          "max_vertex_displacement_from_f1_m": 0.26636,
+          "mean_vertex_displacement_from_f1_m": 0.17931
         },
         "late": {
           "frame": 36,
           "degenerate_faces": 0,
-          "max_vertex_displacement_from_f1_m": 1.1595,
-          "mean_vertex_displacement_from_f1_m": 0.44302
+          "max_vertex_displacement_from_f1_m": 0.62873,
+          "mean_vertex_displacement_from_f1_m": 0.335
         }
       }
     }
@@ -128,9 +128,9 @@
   },
   "preview_contact_sheet": "outputs\\universal_creatures\\04_serpentine\\preview_contact_sheet.png",
   "exported_files": {
-    "blend": "outputs\\universal_creatures\\04_serpentine\\reconstruction_aff97be1.blend",
-    "fbx": "outputs\\universal_creatures\\04_serpentine\\reconstruction_aff97be1.fbx",
-    "gltf": "outputs\\universal_creatures\\04_serpentine\\reconstruction_aff97be1.gltf",
-    "bvh": "outputs\\universal_creatures\\04_serpentine\\reconstruction_aff97be1.bvh"
+    "blend": "outputs\\universal_creatures\\04_serpentine\\reconstruction_d0ff7378.blend",
+    "fbx": "outputs\\universal_creatures\\04_serpentine\\reconstruction_d0ff7378.fbx",
+    "gltf": "outputs\\universal_creatures\\04_serpentine\\reconstruction_d0ff7378.gltf",
+    "bvh": "outputs\\universal_creatures\\04_serpentine\\reconstruction_d0ff7378.bvh"
   }
 }

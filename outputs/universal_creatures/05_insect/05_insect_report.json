@@ -42,14 +42,14 @@
     "root_max_axis_travel_m": 0.0679,
     "rotating_joints_gt_1deg": 15,
     "top_joint_rotations_deg": {
-      "Thorax": 44.9,
-      "Head": 29.26,
-      "MidLeft_Coxa": 27.68,
-      "MidLeft_Knee": 26.52,
-      "MidRight_Coxa": 25.92,
-      "FrontLeft_Coxa": 24.4,
-      "HindLeft_Knee": 22.35,
-      "FrontRight_Knee": 18.26
+      "Thorax": 42.21,
+      "Head": 27.67,
+      "MidLeft_Coxa": 26.77,
+      "MidRight_Coxa": 25.08,
+      "MidLeft_Knee": 24.71,
+      "FrontLeft_Coxa": 22.96,
+      "HindLeft_Knee": 21.46,
+      "FrontRight_Knee": 17.14
     }
   },
   "deformation_and_engine_checks": {
@@ -63,7 +63,7 @@
     },
     "unity_rig_profile_valid": true,
     "fbx_binary_audit": {
-      "bytes": 292220,
+      "bytes": 292236,
       "kaydara_fbx_binary_header": true,
       "embedded_png_present": true,
       "embedded_png_count": 1,
@@ -94,14 +94,14 @@
         "middle": {
           "frame": 18,
           "degenerate_faces": 0,
-          "max_vertex_displacement_from_f1_m": 0.2152,
-          "mean_vertex_displacement_from_f1_m": 0.11174
+          "max_vertex_displacement_from_f1_m": 0.18883,
+          "mean_vertex_displacement_from_f1_m": 0.09862
         },
         "late": {
           "frame": 36,
           "degenerate_faces": 0,
-          "max_vertex_displacement_from_f1_m": 0.44443,
-          "mean_vertex_displacement_from_f1_m": 0.22692
+          "max_vertex_displacement_from_f1_m": 0.41937,
+          "mean_vertex_displacement_from_f1_m": 0.21422
         }
       }
     }
@@ -142,9 +142,9 @@
   },
   "preview_contact_sheet": "outputs\\universal_creatures\\05_insect\\preview_contact_sheet.png",
   "exported_files": {
-    "blend": "outputs\\universal_creatures\\05_insect\\reconstruction_a8798c4b.blend",
-    "fbx": "outputs\\universal_creatures\\05_insect\\reconstruction_a8798c4b.fbx",
-    "gltf": "outputs\\universal_creatures\\05_insect\\reconstruction_a8798c4b.gltf",
-    "bvh": "outputs\\universal_creatures\\05_insect\\reconstruction_a8798c4b.bvh"
+    "blend": "outputs\\universal_creatures\\05_insect\\reconstruction_7f091f84.blend",
+    "fbx": "outputs\\universal_creatures\\05_insect\\reconstruction_7f091f84.fbx",
+    "gltf": "outputs\\universal_creatures\\05_insect\\reconstruction_7f091f84.gltf",
+    "bvh": "outputs\\universal_creatures\\05_insect\\reconstruction_7f091f84.bvh"
   }
 }

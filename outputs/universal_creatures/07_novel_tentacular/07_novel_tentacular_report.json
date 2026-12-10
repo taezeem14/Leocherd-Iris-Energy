@@ -39,14 +39,14 @@
     "root_max_axis_travel_m": 0.0547,
     "rotating_joints_gt_1deg": 16,
     "top_joint_rotations_deg": {
-      "Tentacle_2_Seg_0": 44.18,
-      "Tentacle_4_Seg_0": 39.91,
-      "Tentacle_2_Seg_1": 37.25,
-      "Tentacle_4_Seg_1": 34.56,
-      "Tentacle_3_Seg_1": 33.01,
-      "Tentacle_3_Seg_0": 31.51,
-      "Tentacle_1_Seg_0": 30.97,
-      "Tentacle_1_Seg_1": 29.94
+      "Tentacle_2_Seg_0": 42.93,
+      "Tentacle_4_Seg_0": 39.5,
+      "Tentacle_2_Seg_1": 35.35,
+      "Tentacle_3_Seg_0": 34.13,
+      "Tentacle_4_Seg_1": 32.99,
+      "Tentacle_3_Seg_1": 32.4,
+      "Tentacle_1_Seg_0": 31.75,
+      "Tentacle_1_Seg_1": 29.09
     }
   },
   "deformation_and_engine_checks": {
@@ -60,7 +60,7 @@
     },
     "unity_rig_profile_valid": true,
     "fbx_binary_audit": {
-      "bytes": 261548,
+      "bytes": 261532,
       "kaydara_fbx_binary_header": true,
       "embedded_png_present": true,
       "embedded_png_count": 1,
@@ -91,14 +91,14 @@
         "middle": {
           "frame": 18,
           "degenerate_faces": 0,
-          "max_vertex_displacement_from_f1_m": 0.12327,
-          "mean_vertex_displacement_from_f1_m": 0.04023
+          "max_vertex_displacement_from_f1_m": 0.11646,
+          "mean_vertex_displacement_from_f1_m": 0.03789
         },
         "late": {
           "frame": 36,
           "degenerate_faces": 0,
-          "max_vertex_displacement_from_f1_m": 0.3582,
-          "mean_vertex_displacement_from_f1_m": 0.12326
+          "max_vertex_displacement_from_f1_m": 0.30171,
+          "mean_vertex_displacement_from_f1_m": 0.10486
         }
       }
     }
@@ -148,9 +148,9 @@
   },
   "preview_contact_sheet": "outputs\\universal_creatures\\07_novel_tentacular\\preview_contact_sheet.png",
   "exported_files": {
-    "blend": "outputs\\universal_creatures\\07_novel_tentacular\\reconstruction_945cdd63.blend",
-    "fbx": "outputs\\universal_creatures\\07_novel_tentacular\\reconstruction_945cdd63.fbx",
-    "gltf": "outputs\\universal_creatures\\07_novel_tentacular\\reconstruction_945cdd63.gltf",
-    "bvh": "outputs\\universal_creatures\\07_novel_tentacular\\reconstruction_945cdd63.bvh"
+    "blend": "outputs\\universal_creatures\\07_novel_tentacular\\reconstruction_d9d92174.blend",
+    "fbx": "outputs\\universal_creatures\\07_novel_tentacular\\reconstruction_d9d92174.fbx",
+    "gltf": "outputs\\universal_creatures\\07_novel_tentacular\\reconstruction_d9d92174.gltf",
+    "bvh": "outputs\\universal_creatures\\07_novel_tentacular\\reconstruction_d9d92174.bvh"
   }
 }
