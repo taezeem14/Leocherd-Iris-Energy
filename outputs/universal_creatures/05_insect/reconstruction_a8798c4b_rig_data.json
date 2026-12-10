@@ -1,0 +1,930 @@
+{
+  "name": "insect",
+  "root_name": "Thorax",
+  "joints": {
+    "Abdomen_Mid": {
+      "parent": "Thorax",
+      "children": [
+        "Abdomen_Tip"
+      ],
+      "rest_world_pos": [
+        0.0,
+        0.28999999165534973,
+        -0.23999999463558197
+      ],
+      "world_pos": [
+        0.0,
+        0.28999999165534973,
+        -0.23999999463558197
+      ],
+      "local_pos": [
+        0.0,
+        0.009999990463256836,
+        -0.25999999046325684
+      ],
+      "world_rotation": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "local_rotation": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Abdomen_Tip": {
+      "parent": "Abdomen_Mid",
+      "children": [],
+      "rest_world_pos": [
+        0.0,
+        0.23999999463558197,
+        -0.5199999809265137
+      ],
+      "world_pos": [
+        0.0,
+        0.23999999463558197,
+        -0.5199999809265137
+      ],
+      "local_pos": [
+        0.0,
+        -0.04999999701976776,
+        -0.2799999713897705
+      ],
+      "world_rotation": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "local_rotation": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "FrontLeft_Coxa": {
+      "parent": "Thorax",
+      "children": [
+        "FrontLeft_Knee"
+      ],
+      "rest_world_pos": [
+        -0.09000000357627869,
+        0.25999999046325684,
+        0.14000000059604645
+      ],
+      "world_pos": [
+        -0.09000000357627869,
+        0.25999999046325684,
+        0.14000000059604645
+      ],
+      "local_pos": [
+        -0.09000000357627869,
+        -0.02000001072883606,
+        0.12000000476837158
+      ],
+      "world_rotation": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "local_rotation": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "FrontLeft_Foot": {
+      "parent": "FrontLeft_Knee",
+      "children": [],
+      "rest_world_pos": [
+        -0.3400000035762787,
+        0.019999999552965164,
+        0.30000001192092896
+      ],
+      "world_pos": [
+        -0.3400000035762787,
+        0.019999999552965164,
+        0.30000001192092896
+      ],
+      "local_pos": [
+        -0.10000000894069672,
+        -0.2800000011920929,
+        0.060000017285346985
+      ],
+      "world_rotation": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "local_rotation": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "FrontLeft_Knee": {
+      "parent": "FrontLeft_Coxa",
+      "children": [
+        "FrontLeft_Foot"
+      ],
+      "rest_world_pos": [
+        -0.23999999463558197,
+        0.30000001192092896,
+        0.23999999463558197
+      ],
+      "world_pos": [
+        -0.23999999463558197,
+        0.30000001192092896,
+        0.23999999463558197
+      ],
+      "local_pos": [
+        -0.14999999105930328,
+        0.04000002145767212,
+        0.09999999403953552
+      ],
+      "world_rotation": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "local_rotation": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "FrontRight_Coxa": {
+      "parent": "Thorax",
+      "children": [
+        "FrontRight_Knee"
+      ],
+      "rest_world_pos": [
+        0.09000000357627869,
+        0.25999999046325684,
+        0.14000000059604645
+      ],
+      "world_pos": [
+        0.09000000357627869,
+        0.25999999046325684,
+        0.14000000059604645
+      ],
+      "local_pos": [
+        0.09000000357627869,
+        -0.02000001072883606,
+        0.12000000476837158
+      ],
+      "world_rotation": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "local_rotation": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "FrontRight_Foot": {
+      "parent": "FrontRight_Knee",
+      "children": [],
+      "rest_world_pos": [
+        0.3400000035762787,
+        0.019999999552965164,
+        0.30000001192092896
+      ],
+      "world_pos": [
+        0.3400000035762787,
+        0.019999999552965164,
+        0.30000001192092896
+      ],
+      "local_pos": [
+        0.10000000894069672,
+        -0.2800000011920929,
+        0.060000017285346985
+      ],
+      "world_rotation": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "local_rotation": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "FrontRight_Knee": {
+      "parent": "FrontRight_Coxa",
+      "children": [
+        "FrontRight_Foot"
+      ],
+      "rest_world_pos": [
+        0.23999999463558197,
+        0.30000001192092896,
+        0.23999999463558197
+      ],
+      "world_pos": [
+        0.23999999463558197,
+        0.30000001192092896,
+        0.23999999463558197
+      ],
+      "local_pos": [
+        0.14999999105930328,
+        0.04000002145767212,
+        0.09999999403953552
+      ],
+      "world_rotation": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "local_rotation": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Head": {
+      "parent": "Thorax",
+      "children": [
+        "LeftAntenna",
+        "RightAntenna"
+      ],
+      "rest_world_pos": [
+        0.0,
+        0.30000001192092896,
+        0.25999999046325684
+      ],
+      "world_pos": [
+        0.0,
+        0.30000001192092896,
+        0.25999999046325684
+      ],
+      "local_pos": [
+        0.0,
+        0.02000001072883606,
+        0.23999999463558197
+      ],
+      "world_rotation": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "local_rotation": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "HindLeft_Coxa": {
+      "parent": "Thorax",
+      "children": [
+        "HindLeft_Knee"
+      ],
+      "rest_world_pos": [
+        -0.09000000357627869,
+        0.25,
+        -0.14000000059604645
+      ],
+      "world_pos": [
+        -0.09000000357627869,
+        0.25,
+        -0.14000000059604645
+      ],
+      "local_pos": [
+        -0.09000000357627869,
+        -0.030000001192092896,
+        -0.1599999964237213
+      ],
+      "world_rotation": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "local_rotation": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "HindLeft_Foot": {
+      "parent": "HindLeft_Knee",
+      "children": [],
+      "rest_world_pos": [
+        -0.36000001430511475,
+        0.019999999552965164,
+        -0.4399999976158142
+      ],
+      "world_pos": [
+        -0.36000001430511475,
+        0.019999999552965164,
+        -0.4399999976158142
+      ],
+      "local_pos": [
+        -0.10000002384185791,
+        -0.3400000035762787,
+        -0.13999998569488525
+      ],
+      "world_rotation": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "local_rotation": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "HindLeft_Knee": {
+      "parent": "HindLeft_Coxa",
+      "children": [
+        "HindLeft_Foot"
+      ],
+      "rest_world_pos": [
+        -0.25999999046325684,
+        0.36000001430511475,
+        -0.30000001192092896
+      ],
+      "world_pos": [
+        -0.25999999046325684,
+        0.36000001430511475,
+        -0.30000001192092896
+      ],
+      "local_pos": [
+        -0.16999998688697815,
+        0.11000001430511475,
+        -0.1600000113248825
+      ],
+      "world_rotation": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "local_rotation": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "HindRight_Coxa": {
+      "parent": "Thorax",
+      "children": [
+        "HindRight_Knee"
+      ],
+      "rest_world_pos": [
+        0.09000000357627869,
+        0.25,
+        -0.14000000059604645
+      ],
+      "world_pos": [
+        0.09000000357627869,
+        0.25,
+        -0.14000000059604645
+      ],
+      "local_pos": [
+        0.09000000357627869,
+        -0.030000001192092896,
+        -0.1599999964237213
+      ],
+      "world_rotation": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "local_rotation": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "HindRight_Foot": {
+      "parent": "HindRight_Knee",
+      "children": [],
+      "rest_world_pos": [
+        0.36000001430511475,
+        0.019999999552965164,
+        -0.4399999976158142
+      ],
+      "world_pos": [
+        0.36000001430511475,
+        0.019999999552965164,
+        -0.4399999976158142
+      ],
+      "local_pos": [
+        0.10000002384185791,
+        -0.3400000035762787,
+        -0.13999998569488525
+      ],
+      "world_rotation": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "local_rotation": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "HindRight_Knee": {
+      "parent": "HindRight_Coxa",
+      "children": [
+        "HindRight_Foot"
+      ],
+      "rest_world_pos": [
+        0.25999999046325684,
+        0.36000001430511475,
+        -0.30000001192092896
+      ],
+      "world_pos": [
+        0.25999999046325684,
+        0.36000001430511475,
+        -0.30000001192092896
+      ],
+      "local_pos": [
+        0.16999998688697815,
+        0.11000001430511475,
+        -0.1600000113248825
+      ],
+      "world_rotation": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "local_rotation": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "LeftAntenna": {
+      "parent": "Head",
+      "children": [],
+      "rest_world_pos": [
+        -0.10000000149011612,
+        0.4000000059604645,
+        0.4399999976158142
+      ],
+      "world_pos": [
+        -0.10000000149011612,
+        0.4000000059604645,
+        0.4399999976158142
+      ],
+      "local_pos": [
+        -0.10000000149011612,
+        0.09999999403953552,
+        0.18000000715255737
+      ],
+      "world_rotation": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "local_rotation": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "MidLeft_Coxa": {
+      "parent": "Thorax",
+      "children": [
+        "MidLeft_Knee"
+      ],
+      "rest_world_pos": [
+        -0.10000000149011612,
+        0.25,
+        0.0
+      ],
+      "world_pos": [
+        -0.10000000149011612,
+        0.25,
+        0.0
+      ],
+      "local_pos": [
+        -0.10000000149011612,
+        -0.030000001192092896,
+        -0.019999999552965164
+      ],
+      "world_rotation": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "local_rotation": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "MidLeft_Foot": {
+      "parent": "MidLeft_Knee",
+      "children": [],
+      "rest_world_pos": [
+        -0.38999998569488525,
+        0.019999999552965164,
+        -0.03999999910593033
+      ],
+      "world_pos": [
+        -0.38999998569488525,
+        0.019999999552965164,
+        -0.03999999910593033
+      ],
+      "local_pos": [
+        -0.10999998450279236,
+        -0.28999999165534973,
+        -0.019999999552965164
+      ],
+      "world_rotation": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "local_rotation": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "MidLeft_Knee": {
+      "parent": "MidLeft_Coxa",
+      "children": [
+        "MidLeft_Foot"
+      ],
+      "rest_world_pos": [
+        -0.2800000011920929,
+        0.3100000023841858,
+        -0.019999999552965164
+      ],
+      "world_pos": [
+        -0.2800000011920929,
+        0.3100000023841858,
+        -0.019999999552965164
+      ],
+      "local_pos": [
+        -0.18000000715255737,
+        0.06000000238418579,
+        -0.019999999552965164
+      ],
+      "world_rotation": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "local_rotation": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "MidRight_Coxa": {
+      "parent": "Thorax",
+      "children": [
+        "MidRight_Knee"
+      ],
+      "rest_world_pos": [
+        0.10000000149011612,
+        0.25,
+        0.0
+      ],
+      "world_pos": [
+        0.10000000149011612,
+        0.25,
+        0.0
+      ],
+      "local_pos": [
+        0.10000000149011612,
+        -0.030000001192092896,
+        -0.019999999552965164
+      ],
+      "world_rotation": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "local_rotation": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "MidRight_Foot": {
+      "parent": "MidRight_Knee",
+      "children": [],
+      "rest_world_pos": [
+        0.38999998569488525,
+        0.019999999552965164,
+        -0.03999999910593033
+      ],
+      "world_pos": [
+        0.38999998569488525,
+        0.019999999552965164,
+        -0.03999999910593033
+      ],
+      "local_pos": [
+        0.10999998450279236,
+        -0.28999999165534973,
+        -0.019999999552965164
+      ],
+      "world_rotation": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "local_rotation": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "MidRight_Knee": {
+      "parent": "MidRight_Coxa",
+      "children": [
+        "MidRight_Foot"
+      ],
+      "rest_world_pos": [
+        0.2800000011920929,
+        0.3100000023841858,
+        -0.019999999552965164
+      ],
+      "world_pos": [
+        0.2800000011920929,
+        0.3100000023841858,
+        -0.019999999552965164
+      ],
+      "local_pos": [
+        0.18000000715255737,
+        0.06000000238418579,
+        -0.019999999552965164
+      ],
+      "world_rotation": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "local_rotation": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "RightAntenna": {
+      "parent": "Head",
+      "children": [],
+      "rest_world_pos": [
+        0.10000000149011612,
+        0.4000000059604645,
+        0.4399999976158142
+      ],
+      "world_pos": [
+        0.10000000149011612,
+        0.4000000059604645,
+        0.4399999976158142
+      ],
+      "local_pos": [
+        0.10000000149011612,
+        0.09999999403953552,
+        0.18000000715255737
+      ],
+      "world_rotation": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "local_rotation": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Thorax": {
+      "parent": null,
+      "children": [
+        "Head",
+        "Abdomen_Mid",
+        "FrontLeft_Coxa",
+        "FrontRight_Coxa",
+        "MidLeft_Coxa",
+        "MidRight_Coxa",
+        "HindLeft_Coxa",
+        "HindRight_Coxa"
+      ],
+      "rest_world_pos": [
+        0.0,
+        0.2800000011920929,
+        0.019999999552965164
+      ],
+      "world_pos": [
+        0.0,
+        0.2800000011920929,
+        0.019999999552965164
+      ],
+      "local_pos": [
+        0.0,
+        0.2800000011920929,
+        0.019999999552965164
+      ],
+      "world_rotation": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "local_rotation": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "bones": [
+    {
+      "name": "Bone_Thorax_Head",
+      "parent": "Thorax",
+      "child": "Head",
+      "rest_length": 0.2408318817615509
+    },
+    {
+      "name": "Bone_Head_LAnt",
+      "parent": "Head",
+      "child": "LeftAntenna",
+      "rest_length": 0.22891046106815338
+    },
+    {
+      "name": "Bone_Head_RAnt",
+      "parent": "Head",
+      "child": "RightAntenna",
+      "rest_length": 0.22891046106815338
+    },
+    {
+      "name": "Bone_Thorax_AbdMid",
+      "parent": "Thorax",
+      "child": "Abdomen_Mid",
+      "rest_length": 0.26019224524497986
+    },
+    {
+      "name": "Bone_AbdMid_AbdTip",
+      "parent": "Abdomen_Mid",
+      "child": "Abdomen_Tip",
+      "rest_length": 0.2844292223453522
+    },
+    {
+      "name": "Bone_Thorax_FrontLeft_Coxa",
+      "parent": "Thorax",
+      "child": "FrontLeft_Coxa",
+      "rest_length": 0.1513274610042572
+    },
+    {
+      "name": "Bone_FrontLeft_Coxa_FrontLeft_Knee",
+      "parent": "FrontLeft_Coxa",
+      "child": "FrontLeft_Knee",
+      "rest_length": 0.1846618354320526
+    },
+    {
+      "name": "Bone_FrontLeft_Knee_FrontLeft_Foot",
+      "parent": "FrontLeft_Knee",
+      "child": "FrontLeft_Foot",
+      "rest_length": 0.30331504344940186
+    },
+    {
+      "name": "Bone_Thorax_FrontRight_Coxa",
+      "parent": "Thorax",
+      "child": "FrontRight_Coxa",
+      "rest_length": 0.1513274610042572
+    },
+    {
+      "name": "Bone_FrontRight_Coxa_FrontRight_Knee",
+      "parent": "FrontRight_Coxa",
+      "child": "FrontRight_Knee",
+      "rest_length": 0.1846618354320526
+    },
+    {
+      "name": "Bone_FrontRight_Knee_FrontRight_Foot",
+      "parent": "FrontRight_Knee",
+      "child": "FrontRight_Foot",
+      "rest_length": 0.30331504344940186
+    },
+    {
+      "name": "Bone_Thorax_MidLeft_Coxa",
+      "parent": "Thorax",
+      "child": "MidLeft_Coxa",
+      "rest_length": 0.1063014566898346
+    },
+    {
+      "name": "Bone_MidLeft_Coxa_MidLeft_Knee",
+      "parent": "MidLeft_Coxa",
+      "child": "MidLeft_Knee",
+      "rest_length": 0.19078783690929413
+    },
+    {
+      "name": "Bone_MidLeft_Knee_MidLeft_Foot",
+      "parent": "MidLeft_Knee",
+      "child": "MidLeft_Foot",
+      "rest_length": 0.31080538034439087
+    },
+    {
+      "name": "Bone_Thorax_MidRight_Coxa",
+      "parent": "Thorax",
+      "child": "MidRight_Coxa",
+      "rest_length": 0.1063014566898346
+    },
+    {
+      "name": "Bone_MidRight_Coxa_MidRight_Knee",
+      "parent": "MidRight_Coxa",
+      "child": "MidRight_Knee",
+      "rest_length": 0.19078783690929413
+    },
+    {
+      "name": "Bone_MidRight_Knee_MidRight_Foot",
+      "parent": "MidRight_Knee",
+      "child": "MidRight_Foot",
+      "rest_length": 0.31080538034439087
+    },
+    {
+      "name": "Bone_Thorax_HindLeft_Coxa",
+      "parent": "Thorax",
+      "child": "HindLeft_Coxa",
+      "rest_length": 0.18601074814796448
+    },
+    {
+      "name": "Bone_HindLeft_Coxa_HindLeft_Knee",
+      "parent": "HindLeft_Coxa",
+      "child": "HindLeft_Knee",
+      "rest_length": 0.2580697536468506
+    },
+    {
+      "name": "Bone_HindLeft_Knee_HindLeft_Foot",
+      "parent": "HindLeft_Knee",
+      "child": "HindLeft_Foot",
+      "rest_length": 0.3810511827468872
+    },
+    {
+      "name": "Bone_Thorax_HindRight_Coxa",
+      "parent": "Thorax",
+      "child": "HindRight_Coxa",
+      "rest_length": 0.18601074814796448
+    },
+    {
+      "name": "Bone_HindRight_Coxa_HindRight_Knee",
+      "parent": "HindRight_Coxa",
+      "child": "HindRight_Knee",
+      "rest_length": 0.2580697536468506
+    },
+    {
+      "name": "Bone_HindRight_Knee_HindRight_Foot",
+      "parent": "HindRight_Knee",
+      "child": "HindRight_Foot",
+      "rest_length": 0.3810511827468872
+    }
+  ],
+  "use_deform_preserve_volume": true,
+  "skinning_method": "dqs"
+}

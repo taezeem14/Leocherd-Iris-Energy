@@ -1,0 +1,817 @@
+{
+  "name": "tentacular",
+  "root_name": "CentralBody",
+  "joints": {
+    "CentralBody": {
+      "parent": null,
+      "children": [
+        "Tentacle_0_Seg_0",
+        "Tentacle_1_Seg_0",
+        "Tentacle_2_Seg_0",
+        "Tentacle_3_Seg_0",
+        "Tentacle_4_Seg_0"
+      ],
+      "rest_world_pos": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "world_pos": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "local_pos": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "world_rotation": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "local_rotation": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Tentacle_0_Seg_0": {
+      "parent": "CentralBody",
+      "children": [
+        "Tentacle_0_Seg_1"
+      ],
+      "rest_world_pos": [
+        0.25,
+        1.0,
+        0.0
+      ],
+      "world_pos": [
+        0.25,
+        1.0,
+        0.0
+      ],
+      "local_pos": [
+        0.25,
+        0.0,
+        0.0
+      ],
+      "world_rotation": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "local_rotation": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Tentacle_0_Seg_1": {
+      "parent": "Tentacle_0_Seg_0",
+      "children": [
+        "Tentacle_0_Seg_2"
+      ],
+      "rest_world_pos": [
+        0.5,
+        0.8999999761581421,
+        0.0
+      ],
+      "world_pos": [
+        0.5,
+        0.8999999761581421,
+        0.0
+      ],
+      "local_pos": [
+        0.25,
+        -0.10000002384185791,
+        0.0
+      ],
+      "world_rotation": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "local_rotation": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Tentacle_0_Seg_2": {
+      "parent": "Tentacle_0_Seg_1",
+      "children": [
+        "Tentacle_0_Seg_3"
+      ],
+      "rest_world_pos": [
+        0.75,
+        0.800000011920929,
+        0.0
+      ],
+      "world_pos": [
+        0.75,
+        0.800000011920929,
+        0.0
+      ],
+      "local_pos": [
+        0.25,
+        -0.09999996423721313,
+        0.0
+      ],
+      "world_rotation": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "local_rotation": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Tentacle_0_Seg_3": {
+      "parent": "Tentacle_0_Seg_2",
+      "children": [],
+      "rest_world_pos": [
+        1.0,
+        0.699999988079071,
+        0.0
+      ],
+      "world_pos": [
+        1.0,
+        0.699999988079071,
+        0.0
+      ],
+      "local_pos": [
+        0.25,
+        -0.10000002384185791,
+        0.0
+      ],
+      "world_rotation": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "local_rotation": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Tentacle_1_Seg_0": {
+      "parent": "CentralBody",
+      "children": [
+        "Tentacle_1_Seg_1"
+      ],
+      "rest_world_pos": [
+        0.07725425064563751,
+        1.0,
+        0.2377641350030899
+      ],
+      "world_pos": [
+        0.07725425064563751,
+        1.0,
+        0.2377641350030899
+      ],
+      "local_pos": [
+        0.07725425064563751,
+        0.0,
+        0.2377641350030899
+      ],
+      "world_rotation": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "local_rotation": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Tentacle_1_Seg_1": {
+      "parent": "Tentacle_1_Seg_0",
+      "children": [
+        "Tentacle_1_Seg_2"
+      ],
+      "rest_world_pos": [
+        0.15450850129127502,
+        0.8999999761581421,
+        0.4755282700061798
+      ],
+      "world_pos": [
+        0.15450850129127502,
+        0.8999999761581421,
+        0.4755282700061798
+      ],
+      "local_pos": [
+        0.07725425064563751,
+        -0.10000002384185791,
+        0.2377641350030899
+      ],
+      "world_rotation": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "local_rotation": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Tentacle_1_Seg_2": {
+      "parent": "Tentacle_1_Seg_1",
+      "children": [
+        "Tentacle_1_Seg_3"
+      ],
+      "rest_world_pos": [
+        0.23176275193691254,
+        0.800000011920929,
+        0.7132923603057861
+      ],
+      "world_pos": [
+        0.23176275193691254,
+        0.800000011920929,
+        0.7132923603057861
+      ],
+      "local_pos": [
+        0.07725425064563751,
+        -0.09999996423721313,
+        0.23776409029960632
+      ],
+      "world_rotation": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "local_rotation": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Tentacle_1_Seg_3": {
+      "parent": "Tentacle_1_Seg_2",
+      "children": [],
+      "rest_world_pos": [
+        0.30901700258255005,
+        0.699999988079071,
+        0.9510565400123596
+      ],
+      "world_pos": [
+        0.30901700258255005,
+        0.699999988079071,
+        0.9510565400123596
+      ],
+      "local_pos": [
+        0.07725425064563751,
+        -0.10000002384185791,
+        0.2377641797065735
+      ],
+      "world_rotation": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "local_rotation": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Tentacle_2_Seg_0": {
+      "parent": "CentralBody",
+      "children": [
+        "Tentacle_2_Seg_1"
+      ],
+      "rest_world_pos": [
+        -0.2022542506456375,
+        1.0,
+        0.14694631099700928
+      ],
+      "world_pos": [
+        -0.2022542506456375,
+        1.0,
+        0.14694631099700928
+      ],
+      "local_pos": [
+        -0.2022542506456375,
+        0.0,
+        0.14694631099700928
+      ],
+      "world_rotation": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "local_rotation": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Tentacle_2_Seg_1": {
+      "parent": "Tentacle_2_Seg_0",
+      "children": [
+        "Tentacle_2_Seg_2"
+      ],
+      "rest_world_pos": [
+        -0.404508501291275,
+        0.8999999761581421,
+        0.29389262199401855
+      ],
+      "world_pos": [
+        -0.404508501291275,
+        0.8999999761581421,
+        0.29389262199401855
+      ],
+      "local_pos": [
+        -0.2022542506456375,
+        -0.10000002384185791,
+        0.14694631099700928
+      ],
+      "world_rotation": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "local_rotation": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Tentacle_2_Seg_2": {
+      "parent": "Tentacle_2_Seg_1",
+      "children": [
+        "Tentacle_2_Seg_3"
+      ],
+      "rest_world_pos": [
+        -0.6067627668380737,
+        0.800000011920929,
+        0.44083893299102783
+      ],
+      "world_pos": [
+        -0.6067627668380737,
+        0.800000011920929,
+        0.44083893299102783
+      ],
+      "local_pos": [
+        -0.2022542655467987,
+        -0.09999996423721313,
+        0.14694631099700928
+      ],
+      "world_rotation": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "local_rotation": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Tentacle_2_Seg_3": {
+      "parent": "Tentacle_2_Seg_2",
+      "children": [],
+      "rest_world_pos": [
+        -0.80901700258255,
+        0.699999988079071,
+        0.5877852439880371
+      ],
+      "world_pos": [
+        -0.80901700258255,
+        0.699999988079071,
+        0.5877852439880371
+      ],
+      "local_pos": [
+        -0.20225423574447632,
+        -0.10000002384185791,
+        0.14694631099700928
+      ],
+      "world_rotation": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "local_rotation": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Tentacle_3_Seg_0": {
+      "parent": "CentralBody",
+      "children": [
+        "Tentacle_3_Seg_1"
+      ],
+      "rest_world_pos": [
+        -0.2022542506456375,
+        1.0,
+        -0.14694631099700928
+      ],
+      "world_pos": [
+        -0.2022542506456375,
+        1.0,
+        -0.14694631099700928
+      ],
+      "local_pos": [
+        -0.2022542506456375,
+        0.0,
+        -0.14694631099700928
+      ],
+      "world_rotation": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "local_rotation": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Tentacle_3_Seg_1": {
+      "parent": "Tentacle_3_Seg_0",
+      "children": [
+        "Tentacle_3_Seg_2"
+      ],
+      "rest_world_pos": [
+        -0.404508501291275,
+        0.8999999761581421,
+        -0.29389262199401855
+      ],
+      "world_pos": [
+        -0.404508501291275,
+        0.8999999761581421,
+        -0.29389262199401855
+      ],
+      "local_pos": [
+        -0.2022542506456375,
+        -0.10000002384185791,
+        -0.14694631099700928
+      ],
+      "world_rotation": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "local_rotation": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Tentacle_3_Seg_2": {
+      "parent": "Tentacle_3_Seg_1",
+      "children": [
+        "Tentacle_3_Seg_3"
+      ],
+      "rest_world_pos": [
+        -0.6067627668380737,
+        0.800000011920929,
+        -0.44083893299102783
+      ],
+      "world_pos": [
+        -0.6067627668380737,
+        0.800000011920929,
+        -0.44083893299102783
+      ],
+      "local_pos": [
+        -0.2022542655467987,
+        -0.09999996423721313,
+        -0.14694631099700928
+      ],
+      "world_rotation": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "local_rotation": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Tentacle_3_Seg_3": {
+      "parent": "Tentacle_3_Seg_2",
+      "children": [],
+      "rest_world_pos": [
+        -0.80901700258255,
+        0.699999988079071,
+        -0.5877852439880371
+      ],
+      "world_pos": [
+        -0.80901700258255,
+        0.699999988079071,
+        -0.5877852439880371
+      ],
+      "local_pos": [
+        -0.20225423574447632,
+        -0.10000002384185791,
+        -0.14694631099700928
+      ],
+      "world_rotation": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "local_rotation": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Tentacle_4_Seg_0": {
+      "parent": "CentralBody",
+      "children": [
+        "Tentacle_4_Seg_1"
+      ],
+      "rest_world_pos": [
+        0.07725425064563751,
+        1.0,
+        -0.2377641350030899
+      ],
+      "world_pos": [
+        0.07725425064563751,
+        1.0,
+        -0.2377641350030899
+      ],
+      "local_pos": [
+        0.07725425064563751,
+        0.0,
+        -0.2377641350030899
+      ],
+      "world_rotation": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "local_rotation": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Tentacle_4_Seg_1": {
+      "parent": "Tentacle_4_Seg_0",
+      "children": [
+        "Tentacle_4_Seg_2"
+      ],
+      "rest_world_pos": [
+        0.15450850129127502,
+        0.8999999761581421,
+        -0.4755282700061798
+      ],
+      "world_pos": [
+        0.15450850129127502,
+        0.8999999761581421,
+        -0.4755282700061798
+      ],
+      "local_pos": [
+        0.07725425064563751,
+        -0.10000002384185791,
+        -0.2377641350030899
+      ],
+      "world_rotation": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "local_rotation": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Tentacle_4_Seg_2": {
+      "parent": "Tentacle_4_Seg_1",
+      "children": [
+        "Tentacle_4_Seg_3"
+      ],
+      "rest_world_pos": [
+        0.23176275193691254,
+        0.800000011920929,
+        -0.7132923603057861
+      ],
+      "world_pos": [
+        0.23176275193691254,
+        0.800000011920929,
+        -0.7132923603057861
+      ],
+      "local_pos": [
+        0.07725425064563751,
+        -0.09999996423721313,
+        -0.23776409029960632
+      ],
+      "world_rotation": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "local_rotation": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Tentacle_4_Seg_3": {
+      "parent": "Tentacle_4_Seg_2",
+      "children": [],
+      "rest_world_pos": [
+        0.30901700258255005,
+        0.699999988079071,
+        -0.9510565400123596
+      ],
+      "world_pos": [
+        0.30901700258255005,
+        0.699999988079071,
+        -0.9510565400123596
+      ],
+      "local_pos": [
+        0.07725425064563751,
+        -0.10000002384185791,
+        -0.2377641797065735
+      ],
+      "world_rotation": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "local_rotation": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "bones": [
+    {
+      "name": "Bone_T0_S0",
+      "parent": "CentralBody",
+      "child": "Tentacle_0_Seg_0",
+      "rest_length": 0.25
+    },
+    {
+      "name": "Bone_T0_S1",
+      "parent": "Tentacle_0_Seg_0",
+      "child": "Tentacle_0_Seg_1",
+      "rest_length": 0.2692582607269287
+    },
+    {
+      "name": "Bone_T0_S2",
+      "parent": "Tentacle_0_Seg_1",
+      "child": "Tentacle_0_Seg_2",
+      "rest_length": 0.2692582309246063
+    },
+    {
+      "name": "Bone_T0_S3",
+      "parent": "Tentacle_0_Seg_2",
+      "child": "Tentacle_0_Seg_3",
+      "rest_length": 0.2692582607269287
+    },
+    {
+      "name": "Bone_T1_S0",
+      "parent": "CentralBody",
+      "child": "Tentacle_1_Seg_0",
+      "rest_length": 0.25
+    },
+    {
+      "name": "Bone_T1_S1",
+      "parent": "Tentacle_1_Seg_0",
+      "child": "Tentacle_1_Seg_1",
+      "rest_length": 0.2692582607269287
+    },
+    {
+      "name": "Bone_T1_S2",
+      "parent": "Tentacle_1_Seg_1",
+      "child": "Tentacle_1_Seg_2",
+      "rest_length": 0.26925820112228394
+    },
+    {
+      "name": "Bone_T1_S3",
+      "parent": "Tentacle_1_Seg_2",
+      "child": "Tentacle_1_Seg_3",
+      "rest_length": 0.2692582905292511
+    },
+    {
+      "name": "Bone_T2_S0",
+      "parent": "CentralBody",
+      "child": "Tentacle_2_Seg_0",
+      "rest_length": 0.25
+    },
+    {
+      "name": "Bone_T2_S1",
+      "parent": "Tentacle_2_Seg_0",
+      "child": "Tentacle_2_Seg_1",
+      "rest_length": 0.2692582607269287
+    },
+    {
+      "name": "Bone_T2_S2",
+      "parent": "Tentacle_2_Seg_1",
+      "child": "Tentacle_2_Seg_2",
+      "rest_length": 0.2692582309246063
+    },
+    {
+      "name": "Bone_T2_S3",
+      "parent": "Tentacle_2_Seg_2",
+      "child": "Tentacle_2_Seg_3",
+      "rest_length": 0.2692582309246063
+    },
+    {
+      "name": "Bone_T3_S0",
+      "parent": "CentralBody",
+      "child": "Tentacle_3_Seg_0",
+      "rest_length": 0.25
+    },
+    {
+      "name": "Bone_T3_S1",
+      "parent": "Tentacle_3_Seg_0",
+      "child": "Tentacle_3_Seg_1",
+      "rest_length": 0.2692582607269287
+    },
+    {
+      "name": "Bone_T3_S2",
+      "parent": "Tentacle_3_Seg_1",
+      "child": "Tentacle_3_Seg_2",
+      "rest_length": 0.2692582309246063
+    },
+    {
+      "name": "Bone_T3_S3",
+      "parent": "Tentacle_3_Seg_2",
+      "child": "Tentacle_3_Seg_3",
+      "rest_length": 0.2692582309246063
+    },
+    {
+      "name": "Bone_T4_S0",
+      "parent": "CentralBody",
+      "child": "Tentacle_4_Seg_0",
+      "rest_length": 0.25
+    },
+    {
+      "name": "Bone_T4_S1",
+      "parent": "Tentacle_4_Seg_0",
+      "child": "Tentacle_4_Seg_1",
+      "rest_length": 0.2692582607269287
+    },
+    {
+      "name": "Bone_T4_S2",
+      "parent": "Tentacle_4_Seg_1",
+      "child": "Tentacle_4_Seg_2",
+      "rest_length": 0.26925820112228394
+    },
+    {
+      "name": "Bone_T4_S3",
+      "parent": "Tentacle_4_Seg_2",
+      "child": "Tentacle_4_Seg_3",
+      "rest_length": 0.2692582905292511
+    }
+  ],
+  "use_deform_preserve_volume": true,
+  "skinning_method": "dqs"
+}

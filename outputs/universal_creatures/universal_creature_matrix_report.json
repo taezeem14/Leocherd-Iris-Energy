@@ -1,0 +1,1150 @@
+{
+  "suite": "Universal Creature Video-to-Rig Verification Suite",
+  "overall_status": "PASSED",
+  "total_morphologies_verified": 7,
+  "unsupported_probe": {
+    "case_id": "08_unsupported_blank",
+    "rejected_cleanly": true,
+    "error": "Pipeline failed at stage 'PoseEstimationStage': Unsupported or blank input video: zero visual contrast detected (cannot classify creature)."
+  },
+  "cases": [
+    {
+      "case_id": "01_human",
+      "requested_mode": "human",
+      "resolved_morphology": "human",
+      "expected_morphology": "human",
+      "source_type": "REAL_CC_BY_2_0_VIDEO",
+      "status": "PASSED",
+      "skeleton": {
+        "name": "human",
+        "root_joint": "Hips",
+        "joint_count": 19,
+        "bone_count": 18,
+        "joints": [
+          "Chest",
+          "Head",
+          "Hips",
+          "LeftArm",
+          "LeftFoot",
+          "LeftForeArm",
+          "LeftHand",
+          "LeftLeg",
+          "LeftShoulder",
+          "LeftUpLeg",
+          "Neck",
+          "RightArm",
+          "RightFoot",
+          "RightForeArm",
+          "RightHand",
+          "RightLeg",
+          "RightShoulder",
+          "RightUpLeg",
+          "Spine"
+        ]
+      },
+      "motion_checks": {
+        "frames": 45,
+        "root_max_axis_travel_m": 0.1489,
+        "rotating_joints_gt_1deg": 15,
+        "top_joint_rotations_deg": {
+          "Chest": 179.71,
+          "LeftArm": 179.08,
+          "LeftShoulder": 174.24,
+          "RightArm": 170.63,
+          "LeftForeArm": 166.91,
+          "RightShoulder": 149.31,
+          "Neck": 97.18,
+          "Head": 85.75
+        }
+      },
+      "deformation_and_engine_checks": {
+        "khronos_gltf": {
+          "numErrors": 0,
+          "numWarnings": 0,
+          "numInfos": 0,
+          "numHints": 0,
+          "messages": [],
+          "truncated": false
+        },
+        "unity_rig_profile_valid": true,
+        "fbx_binary_audit": {
+          "bytes": 260764,
+          "kaydara_fbx_binary_header": true,
+          "embedded_png_present": false,
+          "embedded_png_count": 0,
+          "has_animation_stack": true,
+          "has_timespan_stop": true,
+          "has_skin_cluster_deformer": true,
+          "has_limb_nodes": true,
+          "stray_cube_marker_found": false
+        },
+        "blender_deformation": {
+          "blend_bone_count": 19,
+          "fbx_bone_count": 19,
+          "fbx_mesh_present": true,
+          "mesh_vertices": 1008,
+          "mesh_polygons": 1642,
+          "fps": 15,
+          "frame_range": [
+            1,
+            45
+          ],
+          "deformation": {
+            "early": {
+              "frame": 1,
+              "degenerate_faces": 0,
+              "max_vertex_displacement_from_f1_m": 0.0,
+              "mean_vertex_displacement_from_f1_m": 0.0
+            },
+            "middle": {
+              "frame": 23,
+              "degenerate_faces": 0,
+              "max_vertex_displacement_from_f1_m": 0.64742,
+              "mean_vertex_displacement_from_f1_m": 0.28864
+            },
+            "late": {
+              "frame": 45,
+              "degenerate_faces": 0,
+              "max_vertex_displacement_from_f1_m": 0.63843,
+              "mean_vertex_displacement_from_f1_m": 0.31198
+            }
+          }
+        }
+      },
+      "visibility_and_limitations": {},
+      "preview_contact_sheet": "outputs\\universal_creatures\\01_human\\preview_contact_sheet.png",
+      "exported_files": {
+        "blend": "outputs\\universal_creatures\\01_human\\reconstruction_418b26a9.blend",
+        "fbx": "outputs\\universal_creatures\\01_human\\reconstruction_418b26a9.fbx",
+        "gltf": "outputs\\universal_creatures\\01_human\\reconstruction_418b26a9.gltf",
+        "bvh": "outputs\\universal_creatures\\01_human\\reconstruction_418b26a9.bvh"
+      }
+    },
+    {
+      "case_id": "02_quadruped",
+      "requested_mode": "auto",
+      "resolved_morphology": "quadruped",
+      "expected_morphology": "quadruped",
+      "source_type": "SYNTHETIC_STUDIO_TEST",
+      "status": "PASSED",
+      "skeleton": {
+        "name": "quadruped",
+        "root_joint": "Pelvis",
+        "joint_count": 24,
+        "bone_count": 23,
+        "joints": [
+          "BackLeft_Hip",
+          "BackLeft_Hock",
+          "BackLeft_Knee",
+          "BackLeft_Paw",
+          "BackRight_Hip",
+          "BackRight_Hock",
+          "BackRight_Knee",
+          "BackRight_Paw",
+          "FrontLeft_Ankle",
+          "FrontLeft_Knee",
+          "FrontLeft_Paw",
+          "FrontLeft_Scapula",
+          "FrontRight_Ankle",
+          "FrontRight_Knee",
+          "FrontRight_Paw",
+          "FrontRight_Scapula",
+          "Head",
+          "Neck",
+          "Pelvis",
+          "Spine_Lumbar",
+          "Spine_Thoracic",
+          "Tail_Base",
+          "Tail_Mid",
+          "Tail_Tip"
+        ]
+      },
+      "motion_checks": {
+        "frames": 36,
+        "root_max_axis_travel_m": 0.0634,
+        "rotating_joints_gt_1deg": 17,
+        "top_joint_rotations_deg": {
+          "FrontLeft_Knee": 58.26,
+          "FrontRight_Knee": 56.51,
+          "BackRight_Hock": 50.85,
+          "BackLeft_Knee": 43.24,
+          "BackRight_Knee": 43.22,
+          "BackLeft_Hock": 41.5,
+          "FrontLeft_Scapula": 38.53,
+          "FrontRight_Scapula": 28.86
+        }
+      },
+      "deformation_and_engine_checks": {
+        "khronos_gltf": {
+          "numErrors": 0,
+          "numWarnings": 0,
+          "numInfos": 0,
+          "numHints": 0,
+          "messages": [],
+          "truncated": false
+        },
+        "unity_rig_profile_valid": true,
+        "fbx_binary_audit": {
+          "bytes": 303996,
+          "kaydara_fbx_binary_header": true,
+          "embedded_png_present": true,
+          "embedded_png_count": 1,
+          "has_animation_stack": true,
+          "has_timespan_stop": true,
+          "has_skin_cluster_deformer": true,
+          "has_limb_nodes": true,
+          "stray_cube_marker_found": false
+        },
+        "blender_deformation": {
+          "blend_bone_count": 24,
+          "fbx_bone_count": 24,
+          "fbx_mesh_present": true,
+          "mesh_vertices": 528,
+          "mesh_polygons": 1012,
+          "fps": 15,
+          "frame_range": [
+            1,
+            36
+          ],
+          "deformation": {
+            "early": {
+              "frame": 1,
+              "degenerate_faces": 0,
+              "max_vertex_displacement_from_f1_m": 0.0,
+              "mean_vertex_displacement_from_f1_m": 0.0
+            },
+            "middle": {
+              "frame": 18,
+              "degenerate_faces": 0,
+              "max_vertex_displacement_from_f1_m": 0.18911,
+              "mean_vertex_displacement_from_f1_m": 0.03661
+            },
+            "late": {
+              "frame": 36,
+              "degenerate_faces": 0,
+              "max_vertex_displacement_from_f1_m": 0.20078,
+              "mean_vertex_displacement_from_f1_m": 0.07524
+            }
+          }
+        }
+      },
+      "visibility_and_limitations": {
+        "estimator": "QuadrupedVideoPoseEstimator",
+        "frames_processed": 36,
+        "dominant_viewpoint": "front_facing",
+        "front_left_hoof_lift_span": 0.951,
+        "front_right_hoof_lift_span": 0.9674,
+        "front_left_right_asymmetry_corr": -0.7233,
+        "directly_observed_joints": [
+          "FrontLeft_Ankle",
+          "FrontLeft_Knee",
+          "FrontLeft_Paw",
+          "FrontLeft_Scapula",
+          "FrontRight_Ankle",
+          "FrontRight_Knee",
+          "FrontRight_Paw",
+          "FrontRight_Scapula",
+          "Head",
+          "Neck",
+          "Spine_Thoracic"
+        ],
+        "partially_observed_joints": [
+          "BackLeft_Hip",
+          "BackLeft_Hock",
+          "BackLeft_Knee",
+          "BackLeft_Paw",
+          "BackRight_Hip",
+          "BackRight_Hock",
+          "BackRight_Knee",
+          "BackRight_Paw",
+          "Pelvis",
+          "Spine_Lumbar"
+        ],
+        "occluded_inferred_joints": [
+          "Tail_Base",
+          "Tail_Mid",
+          "Tail_Tip"
+        ],
+        "per_joint_visibility": {
+          "BackLeft_Hip": {
+            "classification": "PARTIALLY_OBSERVED_PERIPHERAL",
+            "max_3d_excursion_m": 0.0763,
+            "note": "Upper hip occluded behind chest; lower hock/hoof intermittently peeks in outer silhouette margin."
+          },
+          "BackLeft_Hock": {
+            "classification": "PARTIALLY_OBSERVED_PERIPHERAL",
+            "max_3d_excursion_m": 0.2812,
+            "note": "Upper hip occluded behind chest; lower hock/hoof intermittently peeks in outer silhouette margin."
+          },
+          "BackLeft_Knee": {
+            "classification": "PARTIALLY_OBSERVED_PERIPHERAL",
+            "max_3d_excursion_m": 0.0864,
+            "note": "Upper hip occluded behind chest; lower hock/hoof intermittently peeks in outer silhouette margin."
+          },
+          "BackLeft_Paw": {
+            "classification": "PARTIALLY_OBSERVED_PERIPHERAL",
+            "max_3d_excursion_m": 0.2745,
+            "note": "Upper hip occluded behind chest; lower hock/hoof intermittently peeks in outer silhouette margin."
+          },
+          "BackRight_Hip": {
+            "classification": "PARTIALLY_OBSERVED_PERIPHERAL",
+            "max_3d_excursion_m": 0.0761,
+            "note": "Upper hip occluded behind chest; lower hock/hoof intermittently peeks in outer silhouette margin."
+          },
+          "BackRight_Hock": {
+            "classification": "PARTIALLY_OBSERVED_PERIPHERAL",
+            "max_3d_excursion_m": 0.2608,
+            "note": "Upper hip occluded behind chest; lower hock/hoof intermittently peeks in outer silhouette margin."
+          },
+          "BackRight_Knee": {
+            "classification": "PARTIALLY_OBSERVED_PERIPHERAL",
+            "max_3d_excursion_m": 0.0866,
+            "note": "Upper hip occluded behind chest; lower hock/hoof intermittently peeks in outer silhouette margin."
+          },
+          "BackRight_Paw": {
+            "classification": "PARTIALLY_OBSERVED_PERIPHERAL",
+            "max_3d_excursion_m": 0.2567,
+            "note": "Upper hip occluded behind chest; lower hock/hoof intermittently peeks in outer silhouette margin."
+          },
+          "FrontLeft_Ankle": {
+            "classification": "DIRECTLY_OBSERVED",
+            "max_3d_excursion_m": 0.3077,
+            "note": "Directly tracked from silhouette ROI & optical flow."
+          },
+          "FrontLeft_Knee": {
+            "classification": "DIRECTLY_OBSERVED",
+            "max_3d_excursion_m": 0.3832,
+            "note": "Directly tracked from silhouette ROI & optical flow."
+          },
+          "FrontLeft_Paw": {
+            "classification": "DIRECTLY_OBSERVED",
+            "max_3d_excursion_m": 0.3058,
+            "note": "Directly tracked from silhouette ROI & optical flow."
+          },
+          "FrontLeft_Scapula": {
+            "classification": "DIRECTLY_OBSERVED",
+            "max_3d_excursion_m": 0.099,
+            "note": "Directly tracked from silhouette ROI & optical flow."
+          },
+          "FrontRight_Ankle": {
+            "classification": "DIRECTLY_OBSERVED",
+            "max_3d_excursion_m": 0.2916,
+            "note": "Directly tracked from silhouette ROI & optical flow."
+          },
+          "FrontRight_Knee": {
+            "classification": "DIRECTLY_OBSERVED",
+            "max_3d_excursion_m": 0.3652,
+            "note": "Directly tracked from silhouette ROI & optical flow."
+          },
+          "FrontRight_Paw": {
+            "classification": "DIRECTLY_OBSERVED",
+            "max_3d_excursion_m": 0.2872,
+            "note": "Directly tracked from silhouette ROI & optical flow."
+          },
+          "FrontRight_Scapula": {
+            "classification": "DIRECTLY_OBSERVED",
+            "max_3d_excursion_m": 0.0962,
+            "note": "Directly tracked from silhouette ROI & optical flow."
+          },
+          "Head": {
+            "classification": "DIRECTLY_OBSERVED",
+            "max_3d_excursion_m": 0.0825,
+            "note": "Directly tracked from silhouette ROI & optical flow."
+          },
+          "Neck": {
+            "classification": "DIRECTLY_OBSERVED",
+            "max_3d_excursion_m": 0.0762,
+            "note": "Directly tracked from silhouette ROI & optical flow."
+          },
+          "Pelvis": {
+            "classification": "PARTIALLY_OBSERVED_2D_WITH_SCALE_DEPTH",
+            "max_3d_excursion_m": 0.0737,
+            "note": "Lateral/vertical sway tracked directly; forward Z depth inferred from apparent silhouette scale."
+          },
+          "Spine_Lumbar": {
+            "classification": "PARTIALLY_OBSERVED_2D_WITH_SCALE_DEPTH",
+            "max_3d_excursion_m": 0.081,
+            "note": "Lateral/vertical sway tracked directly; forward Z depth inferred from apparent silhouette scale."
+          },
+          "Spine_Thoracic": {
+            "classification": "DIRECTLY_OBSERVED",
+            "max_3d_excursion_m": 0.0843,
+            "note": "Directly tracked from silhouette ROI & optical flow."
+          },
+          "Tail_Base": {
+            "classification": "OCCLUDED_INFERRED_FROM_GAIT_AND_SYMMETRY",
+            "max_3d_excursion_m": 0.0737,
+            "note": "Occluded behind torso/forelegs on front-facing view; driven by gait-phase coupling & anatomical symmetry."
+          },
+          "Tail_Mid": {
+            "classification": "OCCLUDED_INFERRED_FROM_GAIT_AND_SYMMETRY",
+            "max_3d_excursion_m": 0.0757,
+            "note": "Occluded behind torso/forelegs on front-facing view; driven by gait-phase coupling & anatomical symmetry."
+          },
+          "Tail_Tip": {
+            "classification": "OCCLUDED_INFERRED_FROM_GAIT_AND_SYMMETRY",
+            "max_3d_excursion_m": 0.1105,
+            "note": "Occluded behind torso/forelegs on front-facing view; driven by gait-phase coupling & anatomical symmetry."
+          }
+        },
+        "selected_morphology": "quadruped",
+        "limitations": [
+          "Monocular camera cannot measure true forward/backward Z translation directly (estimated from apparent scale).",
+          "On front-facing views, far-side hind legs and tail are occluded behind chest/forelegs and inferred from gait phase."
+        ]
+      },
+      "preview_contact_sheet": "outputs\\universal_creatures\\02_quadruped\\preview_contact_sheet.png",
+      "exported_files": {
+        "blend": "outputs\\universal_creatures\\02_quadruped\\reconstruction_7383c359.blend",
+        "fbx": "outputs\\universal_creatures\\02_quadruped\\reconstruction_7383c359.fbx",
+        "gltf": "outputs\\universal_creatures\\02_quadruped\\reconstruction_7383c359.gltf",
+        "bvh": "outputs\\universal_creatures\\02_quadruped\\reconstruction_7383c359.bvh"
+      }
+    },
+    {
+      "case_id": "03_avian",
+      "requested_mode": "auto",
+      "resolved_morphology": "avian",
+      "expected_morphology": "avian",
+      "source_type": "SYNTHETIC_STUDIO_TEST",
+      "status": "PASSED",
+      "skeleton": {
+        "name": "biped",
+        "root_joint": "Hips",
+        "joint_count": 22,
+        "bone_count": 21,
+        "joints": [
+          "Chest",
+          "Head",
+          "Hips",
+          "LeftAnkle",
+          "LeftFoot",
+          "LeftKnee",
+          "LeftThigh",
+          "LeftWing_Base",
+          "LeftWing_Mid",
+          "LeftWing_Tip",
+          "Neck",
+          "RightAnkle",
+          "RightFoot",
+          "RightKnee",
+          "RightThigh",
+          "RightWing_Base",
+          "RightWing_Mid",
+          "RightWing_Tip",
+          "Spine",
+          "Tail_1",
+          "Tail_2",
+          "Tail_3"
+        ]
+      },
+      "motion_checks": {
+        "frames": 36,
+        "root_max_axis_travel_m": 0.3316,
+        "rotating_joints_gt_1deg": 13,
+        "top_joint_rotations_deg": {
+          "RightAnkle": 40.35,
+          "LeftAnkle": 39.15,
+          "RightWing_Base": 37.8,
+          "LeftWing_Base": 37.7,
+          "Neck": 29.52,
+          "RightWing_Mid": 26.78,
+          "LeftWing_Mid": 26.2,
+          "RightKnee": 18.88
+        }
+      },
+      "deformation_and_engine_checks": {
+        "khronos_gltf": {
+          "numErrors": 0,
+          "numWarnings": 0,
+          "numInfos": 0,
+          "numHints": 0,
+          "messages": [],
+          "truncated": false
+        },
+        "unity_rig_profile_valid": true,
+        "fbx_binary_audit": {
+          "bytes": 271820,
+          "kaydara_fbx_binary_header": true,
+          "embedded_png_present": true,
+          "embedded_png_count": 1,
+          "has_animation_stack": true,
+          "has_timespan_stop": true,
+          "has_skin_cluster_deformer": true,
+          "has_limb_nodes": true,
+          "stray_cube_marker_found": false
+        },
+        "blender_deformation": {
+          "blend_bone_count": 22,
+          "fbx_bone_count": 22,
+          "fbx_mesh_present": true,
+          "mesh_vertices": 292,
+          "mesh_polygons": 560,
+          "fps": 15,
+          "frame_range": [
+            1,
+            36
+          ],
+          "deformation": {
+            "early": {
+              "frame": 1,
+              "degenerate_faces": 0,
+              "max_vertex_displacement_from_f1_m": 0.0,
+              "mean_vertex_displacement_from_f1_m": 0.0
+            },
+            "middle": {
+              "frame": 18,
+              "degenerate_faces": 0,
+              "max_vertex_displacement_from_f1_m": 0.38927,
+              "mean_vertex_displacement_from_f1_m": 0.14468
+            },
+            "late": {
+              "frame": 36,
+              "degenerate_faces": 0,
+              "max_vertex_displacement_from_f1_m": 0.28864,
+              "mean_vertex_displacement_from_f1_m": 0.13566
+            }
+          }
+        }
+      },
+      "visibility_and_limitations": {
+        "estimator": "UniversalCreaturePoseEstimator (avian)",
+        "viewpoint": "frontal_or_soaring",
+        "directly_observed_joints": [
+          "Spine",
+          "Chest",
+          "Neck",
+          "Head",
+          "LeftWing_Base",
+          "LeftWing_Mid",
+          "LeftWing_Tip",
+          "RightWing_Base",
+          "RightWing_Mid",
+          "RightWing_Tip"
+        ],
+        "partially_observed_joints": [
+          "Hips",
+          "LeftAnkle",
+          "LeftFoot",
+          "RightAnkle",
+          "RightFoot"
+        ],
+        "occluded_or_inferred_joints": [
+          "LeftThigh",
+          "LeftKnee",
+          "RightThigh",
+          "RightKnee",
+          "Tail_1",
+          "Tail_2",
+          "Tail_3"
+        ],
+        "limitations": [
+          "Monocular depth along flight vector Z is approximated from silhouette bounding-box scale.",
+          "Tucked talons and rear tail feathers behind body are inferred from wingbeat phase counterbalance."
+        ],
+        "auto_classification": {
+          "predicted_morphology": "avian",
+          "reasons": [
+            "Explicit morphology 'avian' requested."
+          ]
+        },
+        "selected_morphology": "avian"
+      },
+      "preview_contact_sheet": "outputs\\universal_creatures\\03_avian\\preview_contact_sheet.png",
+      "exported_files": {
+        "blend": "outputs\\universal_creatures\\03_avian\\reconstruction_10c3cf14.blend",
+        "fbx": "outputs\\universal_creatures\\03_avian\\reconstruction_10c3cf14.fbx",
+        "gltf": "outputs\\universal_creatures\\03_avian\\reconstruction_10c3cf14.gltf",
+        "bvh": "outputs\\universal_creatures\\03_avian\\reconstruction_10c3cf14.bvh"
+      }
+    },
+    {
+      "case_id": "04_serpentine",
+      "requested_mode": "auto",
+      "resolved_morphology": "serpentine",
+      "expected_morphology": "serpentine",
+      "source_type": "SYNTHETIC_STUDIO_TEST",
+      "status": "PASSED",
+      "skeleton": {
+        "name": "serpentine",
+        "root_joint": "Vertebra_0",
+        "joint_count": 12,
+        "bone_count": 11,
+        "joints": [
+          "Vertebra_0",
+          "Vertebra_1",
+          "Vertebra_10",
+          "Vertebra_11",
+          "Vertebra_2",
+          "Vertebra_3",
+          "Vertebra_4",
+          "Vertebra_5",
+          "Vertebra_6",
+          "Vertebra_7",
+          "Vertebra_8",
+          "Vertebra_9"
+        ]
+      },
+      "motion_checks": {
+        "frames": 36,
+        "root_max_axis_travel_m": 0.3145,
+        "rotating_joints_gt_1deg": 11,
+        "top_joint_rotations_deg": {
+          "Vertebra_1": 179.97,
+          "Vertebra_0": 179.96,
+          "Vertebra_3": 173.53,
+          "Vertebra_7": 171.68,
+          "Vertebra_2": 170.74,
+          "Vertebra_4": 167.88,
+          "Vertebra_10": 164.86,
+          "Vertebra_8": 154.52
+        }
+      },
+      "deformation_and_engine_checks": {
+        "khronos_gltf": {
+          "numErrors": 0,
+          "numWarnings": 0,
+          "numInfos": 0,
+          "numHints": 0,
+          "messages": [],
+          "truncated": false
+        },
+        "unity_rig_profile_valid": true,
+        "fbx_binary_audit": {
+          "bytes": 170284,
+          "kaydara_fbx_binary_header": true,
+          "embedded_png_present": true,
+          "embedded_png_count": 1,
+          "has_animation_stack": true,
+          "has_timespan_stop": true,
+          "has_skin_cluster_deformer": true,
+          "has_limb_nodes": true,
+          "stray_cube_marker_found": false
+        },
+        "blender_deformation": {
+          "blend_bone_count": 12,
+          "fbx_bone_count": 12,
+          "fbx_mesh_present": true,
+          "mesh_vertices": 142,
+          "mesh_polygons": 280,
+          "fps": 15,
+          "frame_range": [
+            1,
+            36
+          ],
+          "deformation": {
+            "early": {
+              "frame": 1,
+              "degenerate_faces": 0,
+              "max_vertex_displacement_from_f1_m": 0.0,
+              "mean_vertex_displacement_from_f1_m": 0.0
+            },
+            "middle": {
+              "frame": 18,
+              "degenerate_faces": 0,
+              "max_vertex_displacement_from_f1_m": 0.45507,
+              "mean_vertex_displacement_from_f1_m": 0.23489
+            },
+            "late": {
+              "frame": 36,
+              "degenerate_faces": 0,
+              "max_vertex_displacement_from_f1_m": 1.1595,
+              "mean_vertex_displacement_from_f1_m": 0.44302
+            }
+          }
+        }
+      },
+      "visibility_and_limitations": {
+        "estimator": "UniversalCreaturePoseEstimator (serpentine centerline)",
+        "viewpoint": "lateral_or_top_down_planar",
+        "directly_observed_joints": [
+          "Vertebra_0",
+          "Vertebra_1",
+          "Vertebra_2",
+          "Vertebra_3",
+          "Vertebra_4",
+          "Vertebra_5",
+          "Vertebra_6",
+          "Vertebra_7",
+          "Vertebra_8",
+          "Vertebra_9",
+          "Vertebra_10",
+          "Vertebra_11"
+        ],
+        "partially_observed_joints": [],
+        "occluded_or_inferred_joints": [
+          "(All vertebrae track 2D silhouette centerline; vertical Y/depth Z normal axis is planarly inferred)"
+        ],
+        "limitations": [
+          "Monocular serpentine tracking maps 2D centerline wave onto horizontal XZ slither plane; vertical rearing requires side-elevation depth cues."
+        ],
+        "auto_classification": {
+          "predicted_morphology": "serpentine",
+          "reasons": [
+            "Explicit morphology 'serpentine' requested."
+          ]
+        },
+        "selected_morphology": "serpentine"
+      },
+      "preview_contact_sheet": "outputs\\universal_creatures\\04_serpentine\\preview_contact_sheet.png",
+      "exported_files": {
+        "blend": "outputs\\universal_creatures\\04_serpentine\\reconstruction_aff97be1.blend",
+        "fbx": "outputs\\universal_creatures\\04_serpentine\\reconstruction_aff97be1.fbx",
+        "gltf": "outputs\\universal_creatures\\04_serpentine\\reconstruction_aff97be1.gltf",
+        "bvh": "outputs\\universal_creatures\\04_serpentine\\reconstruction_aff97be1.bvh"
+      }
+    },
+    {
+      "case_id": "05_insect",
+      "requested_mode": "auto",
+      "resolved_morphology": "insect",
+      "expected_morphology": "insect",
+      "source_type": "SYNTHETIC_STUDIO_TEST",
+      "status": "PASSED",
+      "skeleton": {
+        "name": "insect",
+        "root_joint": "Thorax",
+        "joint_count": 24,
+        "bone_count": 23,
+        "joints": [
+          "Abdomen_Mid",
+          "Abdomen_Tip",
+          "FrontLeft_Coxa",
+          "FrontLeft_Foot",
+          "FrontLeft_Knee",
+          "FrontRight_Coxa",
+          "FrontRight_Foot",
+          "FrontRight_Knee",
+          "Head",
+          "HindLeft_Coxa",
+          "HindLeft_Foot",
+          "HindLeft_Knee",
+          "HindRight_Coxa",
+          "HindRight_Foot",
+          "HindRight_Knee",
+          "LeftAntenna",
+          "MidLeft_Coxa",
+          "MidLeft_Foot",
+          "MidLeft_Knee",
+          "MidRight_Coxa",
+          "MidRight_Foot",
+          "MidRight_Knee",
+          "RightAntenna",
+          "Thorax"
+        ]
+      },
+      "motion_checks": {
+        "frames": 36,
+        "root_max_axis_travel_m": 0.0679,
+        "rotating_joints_gt_1deg": 15,
+        "top_joint_rotations_deg": {
+          "Thorax": 44.9,
+          "Head": 29.26,
+          "MidLeft_Coxa": 27.68,
+          "MidLeft_Knee": 26.52,
+          "MidRight_Coxa": 25.92,
+          "FrontLeft_Coxa": 24.4,
+          "HindLeft_Knee": 22.35,
+          "FrontRight_Knee": 18.26
+        }
+      },
+      "deformation_and_engine_checks": {
+        "khronos_gltf": {
+          "numErrors": 0,
+          "numWarnings": 0,
+          "numInfos": 0,
+          "numHints": 0,
+          "messages": [],
+          "truncated": false
+        },
+        "unity_rig_profile_valid": true,
+        "fbx_binary_audit": {
+          "bytes": 292220,
+          "kaydara_fbx_binary_header": true,
+          "embedded_png_present": true,
+          "embedded_png_count": 1,
+          "has_animation_stack": true,
+          "has_timespan_stop": true,
+          "has_skin_cluster_deformer": true,
+          "has_limb_nodes": true,
+          "stray_cube_marker_found": false
+        },
+        "blender_deformation": {
+          "blend_bone_count": 24,
+          "fbx_bone_count": 24,
+          "fbx_mesh_present": true,
+          "mesh_vertices": 290,
+          "mesh_polygons": 544,
+          "fps": 15,
+          "frame_range": [
+            1,
+            36
+          ],
+          "deformation": {
+            "early": {
+              "frame": 1,
+              "degenerate_faces": 0,
+              "max_vertex_displacement_from_f1_m": 0.0,
+              "mean_vertex_displacement_from_f1_m": 0.0
+            },
+            "middle": {
+              "frame": 18,
+              "degenerate_faces": 0,
+              "max_vertex_displacement_from_f1_m": 0.2152,
+              "mean_vertex_displacement_from_f1_m": 0.11174
+            },
+            "late": {
+              "frame": 36,
+              "degenerate_faces": 0,
+              "max_vertex_displacement_from_f1_m": 0.44443,
+              "mean_vertex_displacement_from_f1_m": 0.22692
+            }
+          }
+        }
+      },
+      "visibility_and_limitations": {
+        "estimator": "UniversalCreaturePoseEstimator (insect hexapod)",
+        "viewpoint": "dorsal_oblique_or_lateral",
+        "directly_observed_joints": [
+          "Thorax",
+          "Head",
+          "Abdomen_Mid",
+          "Abdomen_Tip"
+        ],
+        "partially_observed_joints": [
+          "LeftAntenna",
+          "RightAntenna",
+          "FrontLeft_Coxa",
+          "FrontRight_Coxa",
+          "MidLeft_Coxa",
+          "MidRight_Coxa",
+          "HindLeft_Coxa",
+          "HindRight_Coxa"
+        ],
+        "occluded_or_inferred_joints": [
+          "*_Knee",
+          "*_Foot (driven by hexapod tripod gait phase coupled to body velocity when fine leg segments sub-pixel or occluded)"
+        ],
+        "limitations": [
+          "Individual chitinous tarsus tips below ~8px height are phase-coupled via alternating tripod locomotion rather than tracked independently."
+        ],
+        "auto_classification": {
+          "predicted_morphology": "insect",
+          "reasons": [
+            "Explicit morphology 'insect' requested."
+          ]
+        },
+        "selected_morphology": "insect"
+      },
+      "preview_contact_sheet": "outputs\\universal_creatures\\05_insect\\preview_contact_sheet.png",
+      "exported_files": {
+        "blend": "outputs\\universal_creatures\\05_insect\\reconstruction_a8798c4b.blend",
+        "fbx": "outputs\\universal_creatures\\05_insect\\reconstruction_a8798c4b.fbx",
+        "gltf": "outputs\\universal_creatures\\05_insect\\reconstruction_a8798c4b.gltf",
+        "bvh": "outputs\\universal_creatures\\05_insect\\reconstruction_a8798c4b.bvh"
+      }
+    },
+    {
+      "case_id": "06_aquatic",
+      "requested_mode": "auto",
+      "resolved_morphology": "aquatic",
+      "expected_morphology": "aquatic",
+      "source_type": "SYNTHETIC_STUDIO_TEST",
+      "status": "PASSED",
+      "skeleton": {
+        "name": "aquatic",
+        "root_joint": "Body_Core",
+        "joint_count": 14,
+        "bone_count": 13,
+        "joints": [
+          "Body_Core",
+          "Dorsal_Fin",
+          "Head",
+          "LeftPectoral_Base",
+          "LeftPectoral_Tip",
+          "Pelvic_Fin",
+          "RightPectoral_Base",
+          "RightPectoral_Tip",
+          "Snout",
+          "Spine_1",
+          "Spine_2",
+          "Tail_Fluke_Bot",
+          "Tail_Fluke_Top",
+          "Tail_Peduncle"
+        ]
+      },
+      "motion_checks": {
+        "frames": 36,
+        "root_max_axis_travel_m": 0.0275,
+        "rotating_joints_gt_1deg": 7,
+        "top_joint_rotations_deg": {
+          "Spine_1": 48.7,
+          "Spine_2": 48.7,
+          "RightPectoral_Base": 15.98,
+          "LeftPectoral_Base": 11.97,
+          "Tail_Peduncle": 9.98,
+          "Head": 6.6,
+          "Body_Core": 2.39,
+          "Dorsal_Fin": 0.0
+        }
+      },
+      "deformation_and_engine_checks": {
+        "khronos_gltf": {
+          "numErrors": 0,
+          "numWarnings": 0,
+          "numInfos": 0,
+          "numHints": 0,
+          "messages": [],
+          "truncated": false
+        },
+        "unity_rig_profile_valid": true,
+        "fbx_binary_audit": {
+          "bytes": 189916,
+          "kaydara_fbx_binary_header": true,
+          "embedded_png_present": true,
+          "embedded_png_count": 1,
+          "has_animation_stack": true,
+          "has_timespan_stop": true,
+          "has_skin_cluster_deformer": true,
+          "has_limb_nodes": true,
+          "stray_cube_marker_found": false
+        },
+        "blender_deformation": {
+          "blend_bone_count": 14,
+          "fbx_bone_count": 14,
+          "fbx_mesh_present": true,
+          "mesh_vertices": 176,
+          "mesh_polygons": 324,
+          "fps": 15,
+          "frame_range": [
+            1,
+            36
+          ],
+          "deformation": {
+            "early": {
+              "frame": 1,
+              "degenerate_faces": 0,
+              "max_vertex_displacement_from_f1_m": 0.0,
+              "mean_vertex_displacement_from_f1_m": 0.0
+            },
+            "middle": {
+              "frame": 18,
+              "degenerate_faces": 0,
+              "max_vertex_displacement_from_f1_m": 0.24737,
+              "mean_vertex_displacement_from_f1_m": 0.08714
+            },
+            "late": {
+              "frame": 36,
+              "degenerate_faces": 0,
+              "max_vertex_displacement_from_f1_m": 0.25514,
+              "mean_vertex_displacement_from_f1_m": 0.10446
+            }
+          }
+        }
+      },
+      "visibility_and_limitations": {
+        "estimator": "UniversalCreaturePoseEstimator (aquatic swimming)",
+        "viewpoint": "lateral_profile_swimming",
+        "directly_observed_joints": [
+          "Snout",
+          "Head",
+          "Body_Core",
+          "Dorsal_Fin",
+          "Spine_1",
+          "Spine_2",
+          "Tail_Peduncle",
+          "Tail_Fluke_Top",
+          "Tail_Fluke_Bot"
+        ],
+        "partially_observed_joints": [
+          "LeftPectoral_Base",
+          "LeftPectoral_Tip",
+          "Pelvic_Fin"
+        ],
+        "occluded_or_inferred_joints": [
+          "RightPectoral_Base",
+          "RightPectoral_Tip (far-side flipper inferred from lateral mirror symmetry)"
+        ],
+        "limitations": [
+          "On side-swimming views, lateral body undulation is mapped from vertical/silhouette tail oscillation + far-side pectoral flipper is inferred."
+        ],
+        "auto_classification": {
+          "predicted_morphology": "aquatic",
+          "reasons": [
+            "Explicit morphology 'aquatic' requested."
+          ]
+        },
+        "selected_morphology": "aquatic"
+      },
+      "preview_contact_sheet": "outputs\\universal_creatures\\06_aquatic\\preview_contact_sheet.png",
+      "exported_files": {
+        "blend": "outputs\\universal_creatures\\06_aquatic\\reconstruction_39fdc628.blend",
+        "fbx": "outputs\\universal_creatures\\06_aquatic\\reconstruction_39fdc628.fbx",
+        "gltf": "outputs\\universal_creatures\\06_aquatic\\reconstruction_39fdc628.gltf",
+        "bvh": "outputs\\universal_creatures\\06_aquatic\\reconstruction_39fdc628.bvh"
+      }
+    },
+    {
+      "case_id": "07_novel_tentacular",
+      "requested_mode": "auto",
+      "resolved_morphology": "tentacular",
+      "expected_morphology": "tentacular",
+      "source_type": "SYNTHETIC_STUDIO_TEST",
+      "status": "PASSED",
+      "skeleton": {
+        "name": "tentacular",
+        "root_joint": "CentralBody",
+        "joint_count": 21,
+        "bone_count": 20,
+        "joints": [
+          "CentralBody",
+          "Tentacle_0_Seg_0",
+          "Tentacle_0_Seg_1",
+          "Tentacle_0_Seg_2",
+          "Tentacle_0_Seg_3",
+          "Tentacle_1_Seg_0",
+          "Tentacle_1_Seg_1",
+          "Tentacle_1_Seg_2",
+          "Tentacle_1_Seg_3",
+          "Tentacle_2_Seg_0",
+          "Tentacle_2_Seg_1",
+          "Tentacle_2_Seg_2",
+          "Tentacle_2_Seg_3",
+          "Tentacle_3_Seg_0",
+          "Tentacle_3_Seg_1",
+          "Tentacle_3_Seg_2",
+          "Tentacle_3_Seg_3",
+          "Tentacle_4_Seg_0",
+          "Tentacle_4_Seg_1",
+          "Tentacle_4_Seg_2",
+          "Tentacle_4_Seg_3"
+        ]
+      },
+      "motion_checks": {
+        "frames": 36,
+        "root_max_axis_travel_m": 0.0547,
+        "rotating_joints_gt_1deg": 16,
+        "top_joint_rotations_deg": {
+          "Tentacle_2_Seg_0": 44.18,
+          "Tentacle_4_Seg_0": 39.91,
+          "Tentacle_2_Seg_1": 37.25,
+          "Tentacle_4_Seg_1": 34.56,
+          "Tentacle_3_Seg_1": 33.01,
+          "Tentacle_3_Seg_0": 31.51,
+          "Tentacle_1_Seg_0": 30.97,
+          "Tentacle_1_Seg_1": 29.94
+        }
+      },
+      "deformation_and_engine_checks": {
+        "khronos_gltf": {
+          "numErrors": 0,
+          "numWarnings": 0,
+          "numInfos": 0,
+          "numHints": 0,
+          "messages": [],
+          "truncated": false
+        },
+        "unity_rig_profile_valid": true,
+        "fbx_binary_audit": {
+          "bytes": 261548,
+          "kaydara_fbx_binary_header": true,
+          "embedded_png_present": true,
+          "embedded_png_count": 1,
+          "has_animation_stack": true,
+          "has_timespan_stop": true,
+          "has_skin_cluster_deformer": true,
+          "has_limb_nodes": true,
+          "stray_cube_marker_found": false
+        },
+        "blender_deformation": {
+          "blend_bone_count": 21,
+          "fbx_bone_count": 21,
+          "fbx_mesh_present": true,
+          "mesh_vertices": 252,
+          "mesh_polygons": 480,
+          "fps": 15,
+          "frame_range": [
+            1,
+            36
+          ],
+          "deformation": {
+            "early": {
+              "frame": 1,
+              "degenerate_faces": 0,
+              "max_vertex_displacement_from_f1_m": 0.0,
+              "mean_vertex_displacement_from_f1_m": 0.0
+            },
+            "middle": {
+              "frame": 18,
+              "degenerate_faces": 0,
+              "max_vertex_displacement_from_f1_m": 0.12327,
+              "mean_vertex_displacement_from_f1_m": 0.04023
+            },
+            "late": {
+              "frame": 36,
+              "degenerate_faces": 0,
+              "max_vertex_displacement_from_f1_m": 0.3582,
+              "mean_vertex_displacement_from_f1_m": 0.12326
+            }
+          }
+        }
+      },
+      "visibility_and_limitations": {
+        "estimator": "UniversalCreaturePoseEstimator (adaptive multi-limbed: 5 arms)",
+        "viewpoint": "radial_or_novel_contour",
+        "adapted_limb_count": 5,
+        "directly_observed_joints": [
+          "CentralBody",
+          "Tentacle_0_Seg_3",
+          "Tentacle_1_Seg_3",
+          "Tentacle_2_Seg_3",
+          "Tentacle_3_Seg_3",
+          "Tentacle_4_Seg_3"
+        ],
+        "partially_observed_joints": [
+          "Tentacle_0_Seg_0",
+          "Tentacle_0_Seg_1",
+          "Tentacle_0_Seg_2",
+          "Tentacle_1_Seg_0",
+          "Tentacle_1_Seg_1",
+          "Tentacle_1_Seg_2",
+          "Tentacle_2_Seg_0",
+          "Tentacle_2_Seg_1",
+          "Tentacle_2_Seg_2",
+          "Tentacle_3_Seg_0",
+          "Tentacle_3_Seg_1",
+          "Tentacle_3_Seg_2",
+          "Tentacle_4_Seg_0",
+          "Tentacle_4_Seg_1",
+          "Tentacle_4_Seg_2"
+        ],
+        "occluded_or_inferred_joints": [
+          "Inner tentacle curl depth Z/Y waves inferred from 2D radial contour tip oscillations"
+        ],
+        "limitations": [
+          "Adapted radial skeleton to 5 detected contour limbs; truly arbitrary asymmetric non-hub topologies without clean foreground segmentation cannot yet be reliably separated."
+        ],
+        "auto_classification": {
+          "predicted_morphology": "tentacular",
+          "reasons": [
+            "Explicit morphology 'tentacular' requested."
+          ]
+        },
+        "selected_morphology": "tentacular"
+      },
+      "preview_contact_sheet": "outputs\\universal_creatures\\07_novel_tentacular\\preview_contact_sheet.png",
+      "exported_files": {
+        "blend": "outputs\\universal_creatures\\07_novel_tentacular\\reconstruction_945cdd63.blend",
+        "fbx": "outputs\\universal_creatures\\07_novel_tentacular\\reconstruction_945cdd63.fbx",
+        "gltf": "outputs\\universal_creatures\\07_novel_tentacular\\reconstruction_945cdd63.gltf",
+        "bvh": "outputs\\universal_creatures\\07_novel_tentacular\\reconstruction_945cdd63.bvh"
+      }
+    }
+  ],
+  "every_creature_honest_limitations": [
+    "Silhouette segmentation requires contrasting studio or green-screen backdrops; noisy cluttered wild backgrounds or overlapping crowds degrade contour extraction.",
+    "Monocular video cannot observe occluded far-side limbs/tails (flagged in creature_tracking_report.json) or absolute camera-axis Z translation without scale heuristics.",
+    "Unknown multi-limbed creatures map to an adaptive radial hub topology matched to contour protrusion count rather than recovering arbitrary asymmetrical internal organ/rib skeletons from scratch.",
+    "Live Unity and Unreal Engine Editor batchmode execution requires an engine workstation (current host verified binary FBX, UnityRigProfile, Khronos glTF, and live Blender 4.2.3 LTS)."
+  ]
+}

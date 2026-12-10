@@ -5,6 +5,7 @@ Biological and procedural morphology subsystem.
 from typing import Any, Dict, List, Optional, Type
 
 from iris.core.exceptions import MorphologyError
+from iris.morphology.aquatic import AquaticMorphology
 from iris.morphology.base import BaseMorphology, BoneDefinition, JointLimit
 from iris.morphology.biped import BipedMorphology
 from iris.morphology.classifier import (
@@ -16,6 +17,7 @@ from iris.morphology.classifier import (
 )
 from iris.morphology.custom import CustomMorphology
 from iris.morphology.human import HumanMorphology
+from iris.morphology.insect import InsectMorphology
 from iris.morphology.quadruped import QuadrupedMorphology
 from iris.morphology.serpentine import SerpentineMorphology
 from iris.morphology.tentacular import TentacularMorphology
@@ -31,6 +33,8 @@ class MorphologyRegistry:
         "serpentine": SerpentineMorphology,
         "tentacular": TentacularMorphology,
         "avian": BipedMorphology,
+        "insect": InsectMorphology,
+        "aquatic": AquaticMorphology,
     }
 
     @classmethod
@@ -61,6 +65,8 @@ __all__ = [
     "AvianMorphology",
     "SerpentineMorphology",
     "TentacularMorphology",
+    "InsectMorphology",
+    "AquaticMorphology",
     "CustomMorphology",
     "MorphologyRegistry",
     "MorphologyType",

@@ -1,0 +1,32 @@
+{
+  "estimator": "UniversalCreaturePoseEstimator (serpentine centerline)",
+  "viewpoint": "lateral_or_top_down_planar",
+  "directly_observed_joints": [
+    "Vertebra_0",
+    "Vertebra_1",
+    "Vertebra_2",
+    "Vertebra_3",
+    "Vertebra_4",
+    "Vertebra_5",
+    "Vertebra_6",
+    "Vertebra_7",
+    "Vertebra_8",
+    "Vertebra_9",
+    "Vertebra_10",
+    "Vertebra_11"
+  ],
+  "partially_observed_joints": [],
+  "occluded_or_inferred_joints": [
+    "(All vertebrae track 2D silhouette centerline; vertical Y/depth Z normal axis is planarly inferred)"
+  ],
+  "limitations": [
+    "Monocular serpentine tracking maps 2D centerline wave onto horizontal XZ slither plane; vertical rearing requires side-elevation depth cues."
+  ],
+  "auto_classification": {
+    "predicted_morphology": "serpentine",
+    "reasons": [
+      "Explicit morphology 'serpentine' requested."
+    ]
+  },
+  "selected_morphology": "serpentine"
+}

@@ -1,0 +1,156 @@
+{
+  "case_id": "07_novel_tentacular",
+  "requested_mode": "auto",
+  "resolved_morphology": "tentacular",
+  "expected_morphology": "tentacular",
+  "source_type": "SYNTHETIC_STUDIO_TEST",
+  "status": "PASSED",
+  "skeleton": {
+    "name": "tentacular",
+    "root_joint": "CentralBody",
+    "joint_count": 21,
+    "bone_count": 20,
+    "joints": [
+      "CentralBody",
+      "Tentacle_0_Seg_0",
+      "Tentacle_0_Seg_1",
+      "Tentacle_0_Seg_2",
+      "Tentacle_0_Seg_3",
+      "Tentacle_1_Seg_0",
+      "Tentacle_1_Seg_1",
+      "Tentacle_1_Seg_2",
+      "Tentacle_1_Seg_3",
+      "Tentacle_2_Seg_0",
+      "Tentacle_2_Seg_1",
+      "Tentacle_2_Seg_2",
+      "Tentacle_2_Seg_3",
+      "Tentacle_3_Seg_0",
+      "Tentacle_3_Seg_1",
+      "Tentacle_3_Seg_2",
+      "Tentacle_3_Seg_3",
+      "Tentacle_4_Seg_0",
+      "Tentacle_4_Seg_1",
+      "Tentacle_4_Seg_2",
+      "Tentacle_4_Seg_3"
+    ]
+  },
+  "motion_checks": {
+    "frames": 36,
+    "root_max_axis_travel_m": 0.0547,
+    "rotating_joints_gt_1deg": 16,
+    "top_joint_rotations_deg": {
+      "Tentacle_2_Seg_0": 44.18,
+      "Tentacle_4_Seg_0": 39.91,
+      "Tentacle_2_Seg_1": 37.25,
+      "Tentacle_4_Seg_1": 34.56,
+      "Tentacle_3_Seg_1": 33.01,
+      "Tentacle_3_Seg_0": 31.51,
+      "Tentacle_1_Seg_0": 30.97,
+      "Tentacle_1_Seg_1": 29.94
+    }
+  },
+  "deformation_and_engine_checks": {
+    "khronos_gltf": {
+      "numErrors": 0,
+      "numWarnings": 0,
+      "numInfos": 0,
+      "numHints": 0,
+      "messages": [],
+      "truncated": false
+    },
+    "unity_rig_profile_valid": true,
+    "fbx_binary_audit": {
+      "bytes": 261548,
+      "kaydara_fbx_binary_header": true,
+      "embedded_png_present": true,
+      "embedded_png_count": 1,
+      "has_animation_stack": true,
+      "has_timespan_stop": true,
+      "has_skin_cluster_deformer": true,
+      "has_limb_nodes": true,
+      "stray_cube_marker_found": false
+    },
+    "blender_deformation": {
+      "blend_bone_count": 21,
+      "fbx_bone_count": 21,
+      "fbx_mesh_present": true,
+      "mesh_vertices": 252,
+      "mesh_polygons": 480,
+      "fps": 15,
+      "frame_range": [
+        1,
+        36
+      ],
+      "deformation": {
+        "early": {
+          "frame": 1,
+          "degenerate_faces": 0,
+          "max_vertex_displacement_from_f1_m": 0.0,
+          "mean_vertex_displacement_from_f1_m": 0.0
+        },
+        "middle": {
+          "frame": 18,
+          "degenerate_faces": 0,
+          "max_vertex_displacement_from_f1_m": 0.12327,
+          "mean_vertex_displacement_from_f1_m": 0.04023
+        },
+        "late": {
+          "frame": 36,
+          "degenerate_faces": 0,
+          "max_vertex_displacement_from_f1_m": 0.3582,
+          "mean_vertex_displacement_from_f1_m": 0.12326
+        }
+      }
+    }
+  },
+  "visibility_and_limitations": {
+    "estimator": "UniversalCreaturePoseEstimator (adaptive multi-limbed: 5 arms)",
+    "viewpoint": "radial_or_novel_contour",
+    "adapted_limb_count": 5,
+    "directly_observed_joints": [
+      "CentralBody",
+      "Tentacle_0_Seg_3",
+      "Tentacle_1_Seg_3",
+      "Tentacle_2_Seg_3",
+      "Tentacle_3_Seg_3",
+      "Tentacle_4_Seg_3"
+    ],
+    "partially_observed_joints": [
+      "Tentacle_0_Seg_0",
+      "Tentacle_0_Seg_1",
+      "Tentacle_0_Seg_2",
+      "Tentacle_1_Seg_0",
+      "Tentacle_1_Seg_1",
+      "Tentacle_1_Seg_2",
+      "Tentacle_2_Seg_0",
+      "Tentacle_2_Seg_1",
+      "Tentacle_2_Seg_2",
+      "Tentacle_3_Seg_0",
+      "Tentacle_3_Seg_1",
+      "Tentacle_3_Seg_2",
+      "Tentacle_4_Seg_0",
+      "Tentacle_4_Seg_1",
+      "Tentacle_4_Seg_2"
+    ],
+    "occluded_or_inferred_joints": [
+      "Inner tentacle curl depth Z/Y waves inferred from 2D radial contour tip oscillations"
+    ],
+    "limitations": [
+      "Adapted radial skeleton to 5 detected contour limbs; truly arbitrary asymmetric non-hub topologies without clean foreground segmentation cannot yet be reliably separated."
+    ],
+    "auto_classification": {
+      "predicted_morphology": "tentacular",
+      "reasons": [
+        "Explicit morphology 'tentacular' requested."
+      ]
+    },
+    "selected_morphology": "tentacular"
+  },
+  "preview_contact_sheet": "outputs\\universal_creatures\\07_novel_tentacular\\preview_contact_sheet.png",
+  "exported_files": {
+    "blend": "outputs\\universal_creatures\\07_novel_tentacular\\reconstruction_945cdd63.blend",
+    "fbx": "outputs\\universal_creatures\\07_novel_tentacular\\reconstruction_945cdd63.fbx",
+    "gltf": "outputs\\universal_creatures\\07_novel_tentacular\\reconstruction_945cdd63.gltf",
+    "bvh": "outputs\\universal_creatures\\07_novel_tentacular\\reconstruction_945cdd63.bvh"
+  }
+}

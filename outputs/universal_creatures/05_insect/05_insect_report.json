@@ -1,0 +1,150 @@
+{
+  "case_id": "05_insect",
+  "requested_mode": "auto",
+  "resolved_morphology": "insect",
+  "expected_morphology": "insect",
+  "source_type": "SYNTHETIC_STUDIO_TEST",
+  "status": "PASSED",
+  "skeleton": {
+    "name": "insect",
+    "root_joint": "Thorax",
+    "joint_count": 24,
+    "bone_count": 23,
+    "joints": [
+      "Abdomen_Mid",
+      "Abdomen_Tip",
+      "FrontLeft_Coxa",
+      "FrontLeft_Foot",
+      "FrontLeft_Knee",
+      "FrontRight_Coxa",
+      "FrontRight_Foot",
+      "FrontRight_Knee",
+      "Head",
+      "HindLeft_Coxa",
+      "HindLeft_Foot",
+      "HindLeft_Knee",
+      "HindRight_Coxa",
+      "HindRight_Foot",
+      "HindRight_Knee",
+      "LeftAntenna",
+      "MidLeft_Coxa",
+      "MidLeft_Foot",
+      "MidLeft_Knee",
+      "MidRight_Coxa",
+      "MidRight_Foot",
+      "MidRight_Knee",
+      "RightAntenna",
+      "Thorax"
+    ]
+  },
+  "motion_checks": {
+    "frames": 36,
+    "root_max_axis_travel_m": 0.0679,
+    "rotating_joints_gt_1deg": 15,
+    "top_joint_rotations_deg": {
+      "Thorax": 44.9,
+      "Head": 29.26,
+      "MidLeft_Coxa": 27.68,
+      "MidLeft_Knee": 26.52,
+      "MidRight_Coxa": 25.92,
+      "FrontLeft_Coxa": 24.4,
+      "HindLeft_Knee": 22.35,
+      "FrontRight_Knee": 18.26
+    }
+  },
+  "deformation_and_engine_checks": {
+    "khronos_gltf": {
+      "numErrors": 0,
+      "numWarnings": 0,
+      "numInfos": 0,
+      "numHints": 0,
+      "messages": [],
+      "truncated": false
+    },
+    "unity_rig_profile_valid": true,
+    "fbx_binary_audit": {
+      "bytes": 292220,
+      "kaydara_fbx_binary_header": true,
+      "embedded_png_present": true,
+      "embedded_png_count": 1,
+      "has_animation_stack": true,
+      "has_timespan_stop": true,
+      "has_skin_cluster_deformer": true,
+      "has_limb_nodes": true,
+      "stray_cube_marker_found": false
+    },
+    "blender_deformation": {
+      "blend_bone_count": 24,
+      "fbx_bone_count": 24,
+      "fbx_mesh_present": true,
+      "mesh_vertices": 290,
+      "mesh_polygons": 544,
+      "fps": 15,
+      "frame_range": [
+        1,
+        36
+      ],
+      "deformation": {
+        "early": {
+          "frame": 1,
+          "degenerate_faces": 0,
+          "max_vertex_displacement_from_f1_m": 0.0,
+          "mean_vertex_displacement_from_f1_m": 0.0
+        },
+        "middle": {
+          "frame": 18,
+          "degenerate_faces": 0,
+          "max_vertex_displacement_from_f1_m": 0.2152,
+          "mean_vertex_displacement_from_f1_m": 0.11174
+        },
+        "late": {
+          "frame": 36,
+          "degenerate_faces": 0,
+          "max_vertex_displacement_from_f1_m": 0.44443,
+          "mean_vertex_displacement_from_f1_m": 0.22692
+        }
+      }
+    }
+  },
+  "visibility_and_limitations": {
+    "estimator": "UniversalCreaturePoseEstimator (insect hexapod)",
+    "viewpoint": "dorsal_oblique_or_lateral",
+    "directly_observed_joints": [
+      "Thorax",
+      "Head",
+      "Abdomen_Mid",
+      "Abdomen_Tip"
+    ],
+    "partially_observed_joints": [
+      "LeftAntenna",
+      "RightAntenna",
+      "FrontLeft_Coxa",
+      "FrontRight_Coxa",
+      "MidLeft_Coxa",
+      "MidRight_Coxa",
+      "HindLeft_Coxa",
+      "HindRight_Coxa"
+    ],
+    "occluded_or_inferred_joints": [
+      "*_Knee",
+      "*_Foot (driven by hexapod tripod gait phase coupled to body velocity when fine leg segments sub-pixel or occluded)"
+    ],
+    "limitations": [
+      "Individual chitinous tarsus tips below ~8px height are phase-coupled via alternating tripod locomotion rather than tracked independently."
+    ],
+    "auto_classification": {
+      "predicted_morphology": "insect",
+      "reasons": [
+        "Explicit morphology 'insect' requested."
+      ]
+    },
+    "selected_morphology": "insect"
+  },
+  "preview_contact_sheet": "outputs\\universal_creatures\\05_insect\\preview_contact_sheet.png",
+  "exported_files": {
+    "blend": "outputs\\universal_creatures\\05_insect\\reconstruction_a8798c4b.blend",
+    "fbx": "outputs\\universal_creatures\\05_insect\\reconstruction_a8798c4b.fbx",
+    "gltf": "outputs\\universal_creatures\\05_insect\\reconstruction_a8798c4b.gltf",
+    "bvh": "outputs\\universal_creatures\\05_insect\\reconstruction_a8798c4b.bvh"
+  }
+}

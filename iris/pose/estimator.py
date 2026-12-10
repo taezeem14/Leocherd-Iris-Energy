@@ -6,6 +6,8 @@ from __future__ import annotations
 
 from typing import List, Optional
 
+import numpy as np
+
 from iris.core.config import get_settings
 from iris.core.events import EventBus, EventType, PipelineEvent
 from iris.core.exceptions import PoseEstimationError
@@ -54,30 +56,48 @@ class PoseEstimationStage(PipelineStage):
         frames = context.frame_sequence
         total_frames = len(frames)
         morph = (context.morphology_name or "human").lower()
+        batch = [(f.rgb_image, f.index, f.timestamp_sec) for f in frames]
 
-        if morph == "quadruped":
-            from iris.pose.quadruped import QuadrupedVideoPoseEstimator
+        creature_morphs = ("quadruped", "avian", "serpentine", "insect", "aquatic", "tentacular")
+        if morph in creature_morphs or (morph == "auto" and total_frames > 0):
+            from iris.pose.creature_tracker import UniversalCreaturePoseEstimator
 
-            quad_est = QuadrupedVideoPoseEstimator()
-            logger.info(
-                f"Starting quadruped silhouette & optical-flow 3D pose estimation on {total_frames} frames using {quad_est.name}..."
-            )
-            batch = [(f.rgb_image, f.index, f.timestamp_sec) for f in frames]
-            pose_sequence = quad_est.estimate_batch(batch, subject_id=1)
-            context.config_overrides["quadruped_tracking_diagnostics"] = quad_est.last_diagnostics
-            context.pose_sequence = self.filter.filter_sequence(pose_sequence)
-            logger.info(f"Quadruped pose estimation complete. Reconstructed {len(context.pose_sequence)} pose frames.")
-            if event_bus:
-                event_bus.emit(
-                    PipelineEvent(
-                        event_type=EventType.STAGE_PROGRESS,
-                        stage_name=self.name,
-                        progress=1.0,
-                        message=f"Processed {total_frames} quadruped pose frames",
-                        payload={"frame_index": frames[-1].index if frames else 0},
+            tracker = UniversalCreaturePoseEstimator()
+            target_morph = morph
+            if morph == "auto":
+                rgb0 = frames[0].rgb_image
+                spatial_std = float(np.max(np.std(rgb0.astype(np.float32), axis=(0, 1))))
+                spatial_ptp = int(np.max(np.ptp(rgb0, axis=(0, 1))))
+                if spatial_std < 5.0 or spatial_ptp < 24:
+                    raise PoseEstimationError(
+                        "Unsupported or blank input video: zero visual contrast detected (cannot classify creature)."
                     )
+                sil_info = tracker.inspect_video_silhouettes(batch)
+                target_morph, auto_meta = tracker.classify_video_morphology(batch, silhouette_info=sil_info)
+                context.config_overrides["auto_morphology_metadata"] = auto_meta
+                logger.info(f"Auto-classified video body plan as '{target_morph}' ({auto_meta.get('reasons', [])}).")
+                context.morphology_name = target_morph
+
+            if target_morph in creature_morphs:
+                logger.info(
+                    f"Starting creature silhouette & optical-flow 3D pose estimation ({target_morph}) on {total_frames} frames..."
                 )
-            return context
+                pose_sequence, adapted_skel, diag = tracker.estimate_for_morphology(batch, target_morph)
+                context.skeleton = adapted_skel
+                context.config_overrides["creature_tracking_diagnostics"] = diag
+                context.pose_sequence = self.filter.filter_sequence(pose_sequence)
+                logger.info(f"Creature pose estimation ({target_morph}) complete: {len(context.pose_sequence)} frames.")
+                if event_bus:
+                    event_bus.emit(
+                        PipelineEvent(
+                            event_type=EventType.STAGE_PROGRESS,
+                            stage_name=self.name,
+                            progress=1.0,
+                            message=f"Processed {total_frames} {target_morph} pose frames",
+                            payload={"frame_index": frames[-1].index if frames else 0},
+                        )
+                    )
+                return context
 
         logger.info(f"Starting 3D pose estimation on {total_frames} frames using {self.estimator.name}...")
 

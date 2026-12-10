@@ -49,18 +49,19 @@ class AssetExportStage(PipelineStage):
 
         exported: Dict[str, str] = {}
 
-        # Optional sculpted bovine studio texture for quadruped reconstructions
+        # Optional sculpted studio texture for any sculpted creature morphology
         extra_gltf_kwargs: Dict[str, object] = {}
-        from iris.rigging.quadruped_mesh import QuadrupedCowMeshBuilder, generate_cow_studio_texture
+        from iris.rigging.creature_meshes import CreatureMeshDispatcher
+        from iris.rigging.quadruped_mesh import generate_cow_studio_texture
 
-        if QuadrupedCowMeshBuilder.is_quadruped_skeleton(context.skeleton):
+        if CreatureMeshDispatcher.is_sculpted_creature(context.skeleton):
             from PIL import Image
 
             tex_path = out_dir / f"{base_name}_diffuse.png"
             Image.fromarray(generate_cow_studio_texture(512)).save(str(tex_path))
             extra_gltf_kwargs["texture_path"] = str(tex_path)
             extra_gltf_kwargs["material"] = {
-                "name": "QuadrupedCowStudioMaterial",
+                "name": f"CreatureStudioMaterial_{context.skeleton.name}",
                 "pbrMetallicRoughness": {
                     "baseColorFactor": [0.78, 0.80, 0.84, 1.0],
                     "metallicFactor": 0.05,
@@ -69,11 +70,13 @@ class AssetExportStage(PipelineStage):
                 "doubleSided": True,
             }
 
-        quad_diag = (context.config_overrides or {}).get("quadruped_tracking_diagnostics")
-        if quad_diag:
+        creature_diag = (context.config_overrides or {}).get("creature_tracking_diagnostics") or (
+            context.config_overrides or {}
+        ).get("quadruped_tracking_diagnostics")
+        if creature_diag:
             import json
-            diag_path = out_dir / "quadruped_tracking_report.json"
-            diag_path.write_text(json.dumps(quad_diag, indent=2), encoding="utf-8")
+            diag_path = out_dir / "creature_tracking_report.json"
+            diag_path.write_text(json.dumps(creature_diag, indent=2), encoding="utf-8")
             exported["tracking_report"] = str(diag_path)
 
         for fmt in self.formats:

@@ -1,0 +1,43 @@
+{
+  "estimator": "UniversalCreaturePoseEstimator (adaptive multi-limbed: 5 arms)",
+  "viewpoint": "radial_or_novel_contour",
+  "adapted_limb_count": 5,
+  "directly_observed_joints": [
+    "CentralBody",
+    "Tentacle_0_Seg_3",
+    "Tentacle_1_Seg_3",
+    "Tentacle_2_Seg_3",
+    "Tentacle_3_Seg_3",
+    "Tentacle_4_Seg_3"
+  ],
+  "partially_observed_joints": [
+    "Tentacle_0_Seg_0",
+    "Tentacle_0_Seg_1",
+    "Tentacle_0_Seg_2",
+    "Tentacle_1_Seg_0",
+    "Tentacle_1_Seg_1",
+    "Tentacle_1_Seg_2",
+    "Tentacle_2_Seg_0",
+    "Tentacle_2_Seg_1",
+    "Tentacle_2_Seg_2",
+    "Tentacle_3_Seg_0",
+    "Tentacle_3_Seg_1",
+    "Tentacle_3_Seg_2",
+    "Tentacle_4_Seg_0",
+    "Tentacle_4_Seg_1",
+    "Tentacle_4_Seg_2"
+  ],
+  "occluded_or_inferred_joints": [
+    "Inner tentacle curl depth Z/Y waves inferred from 2D radial contour tip oscillations"
+  ],
+  "limitations": [
+    "Adapted radial skeleton to 5 detected contour limbs; truly arbitrary asymmetric non-hub topologies without clean foreground segmentation cannot yet be reliably separated."
+  ],
+  "auto_classification": {
+    "predicted_morphology": "tentacular",
+    "reasons": [
+      "Explicit morphology 'tentacular' requested."
+    ]
+  },
+  "selected_morphology": "tentacular"
+}

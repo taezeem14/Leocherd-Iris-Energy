@@ -68,7 +68,7 @@ def test_quadruped_video_pipeline_produces_real_motion_not_zero_degrees(tmp_path
 
     gltf_path = Path(res.exported_assets["gltf"])
     assert gltf_path.exists()
-    assert (out_dir / "quadruped_tracking_report.json").exists()
+    assert (out_dir / "creature_tracking_report.json").exists()
 
     # Strict glTF verification
     strict = validate_gltf_strict(gltf_path, check_ibms=True)
@@ -95,7 +95,7 @@ def test_quadruped_video_pipeline_produces_real_motion_not_zero_degrees(tmp_path
     assert len(active_joints) >= 8, f"Expected >= 8 rotating quadruped joints, got {active_joints}"
 
     # Verify visibility provenance tags distinguish observed forelegs/head from occluded hind/tail joints
-    diag = (res.config_overrides or {}).get("quadruped_tracking_diagnostics", {})
+    diag = (res.config_overrides or {}).get("creature_tracking_diagnostics", {})
     pvis = diag.get("per_joint_visibility", {})
     assert pvis["Head"]["classification"] == VIS_DIRECT
     assert pvis["FrontLeft_Paw"]["classification"] == VIS_DIRECT

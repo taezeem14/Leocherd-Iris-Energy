@@ -35,6 +35,8 @@ class MorphologyType(str, Enum):
     QUADRUPED = "quadruped"
     AVIAN = "avian"
     SERPENTINE = "serpentine"
+    INSECT = "insect"
+    AQUATIC = "aquatic"
     TENTACULAR = "tentacular"
     CUSTOM = "custom"
 

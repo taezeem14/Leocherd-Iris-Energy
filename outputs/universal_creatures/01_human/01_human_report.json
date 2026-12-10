@@ -1,0 +1,112 @@
+{
+  "case_id": "01_human",
+  "requested_mode": "human",
+  "resolved_morphology": "human",
+  "expected_morphology": "human",
+  "source_type": "REAL_CC_BY_2_0_VIDEO",
+  "status": "PASSED",
+  "skeleton": {
+    "name": "human",
+    "root_joint": "Hips",
+    "joint_count": 19,
+    "bone_count": 18,
+    "joints": [
+      "Chest",
+      "Head",
+      "Hips",
+      "LeftArm",
+      "LeftFoot",
+      "LeftForeArm",
+      "LeftHand",
+      "LeftLeg",
+      "LeftShoulder",
+      "LeftUpLeg",
+      "Neck",
+      "RightArm",
+      "RightFoot",
+      "RightForeArm",
+      "RightHand",
+      "RightLeg",
+      "RightShoulder",
+      "RightUpLeg",
+      "Spine"
+    ]
+  },
+  "motion_checks": {
+    "frames": 45,
+    "root_max_axis_travel_m": 0.1489,
+    "rotating_joints_gt_1deg": 15,
+    "top_joint_rotations_deg": {
+      "Chest": 179.71,
+      "LeftArm": 179.08,
+      "LeftShoulder": 174.24,
+      "RightArm": 170.63,
+      "LeftForeArm": 166.91,
+      "RightShoulder": 149.31,
+      "Neck": 97.18,
+      "Head": 85.75
+    }
+  },
+  "deformation_and_engine_checks": {
+    "khronos_gltf": {
+      "numErrors": 0,
+      "numWarnings": 0,
+      "numInfos": 0,
+      "numHints": 0,
+      "messages": [],
+      "truncated": false
+    },
+    "unity_rig_profile_valid": true,
+    "fbx_binary_audit": {
+      "bytes": 260764,
+      "kaydara_fbx_binary_header": true,
+      "embedded_png_present": false,
+      "embedded_png_count": 0,
+      "has_animation_stack": true,
+      "has_timespan_stop": true,
+      "has_skin_cluster_deformer": true,
+      "has_limb_nodes": true,
+      "stray_cube_marker_found": false
+    },
+    "blender_deformation": {
+      "blend_bone_count": 19,
+      "fbx_bone_count": 19,
+      "fbx_mesh_present": true,
+      "mesh_vertices": 1008,
+      "mesh_polygons": 1642,
+      "fps": 15,
+      "frame_range": [
+        1,
+        45
+      ],
+      "deformation": {
+        "early": {
+          "frame": 1,
+          "degenerate_faces": 0,
+          "max_vertex_displacement_from_f1_m": 0.0,
+          "mean_vertex_displacement_from_f1_m": 0.0
+        },
+        "middle": {
+          "frame": 23,
+          "degenerate_faces": 0,
+          "max_vertex_displacement_from_f1_m": 0.64742,
+          "mean_vertex_displacement_from_f1_m": 0.28864
+        },
+        "late": {
+          "frame": 45,
+          "degenerate_faces": 0,
+          "max_vertex_displacement_from_f1_m": 0.63843,
+          "mean_vertex_displacement_from_f1_m": 0.31198
+        }
+      }
+    }
+  },
+  "visibility_and_limitations": {},
+  "preview_contact_sheet": "outputs\\universal_creatures\\01_human\\preview_contact_sheet.png",
+  "exported_files": {
+    "blend": "outputs\\universal_creatures\\01_human\\reconstruction_418b26a9.blend",
+    "fbx": "outputs\\universal_creatures\\01_human\\reconstruction_418b26a9.fbx",
+    "gltf": "outputs\\universal_creatures\\01_human\\reconstruction_418b26a9.gltf",
+    "bvh": "outputs\\universal_creatures\\01_human\\reconstruction_418b26a9.bvh"
+  }
+}

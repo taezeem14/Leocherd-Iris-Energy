@@ -1,6 +1,6 @@
 # Leocherd Iris Energy — Project Status & Next Testable Milestones
 
-**Last Updated:** 2026-12-08
+**Last Updated:** 2026-12-10
 
 ## 1. Honest Current State Summary
 
@@ -8,16 +8,17 @@ We align with the independent technical assessment of the current prototype:
 
 - **Demonstrated & Independently Verified Today:**
   - 19-bone humanoid skeletal hierarchy (including `LeftShoulder` and `RightShoulder`), 412-frame @ 30 FPS (13.7s) animation baking, and live bone deformation verified through the final keyframe in both `.blend` and `.fbx`.
-  - **Khronos glTF-Validator `2.0.0-dev.3.10`**: `0 errors, 0 warnings, 0 infos, 0 hints` (`outputs/creature_dwarf/gltf_validation_report.json`).
+  - **Universal Adaptive Creature Video-to-Rig (`verify_all_creatures.py`)**: Native body-plan auto-classification (`--morphology auto`), creature-specific optical-flow/silhouette animation, watertight anatomical skinned meshes, `creature_tracking_report.json` visibility/occlusion tagging, and Blender 4.2.3 LTS + Khronos `0/0` + `UnityRigProfile` + FBX binary AST verification across **all 7 morphologies** (`human` real CC BY 2.0, `quadruped`, `avian`, `serpentine`, `insect`, `aquatic`, adaptive 5-arm `tentacular`) plus clean `PoseEstimationError` rejection on blank uniform video ([`docs/UNIVERSAL_CREATURE_REPORT.md`](UNIVERSAL_CREATURE_REPORT.md)).
+  - **Khronos glTF-Validator `2.0.0-dev.3.10`**: `0 errors, 0 warnings, 0 infos, 0 hints` across benchmark, M2, M4, and universal creature exports.
   - Self-contained `.blend` (packed `512×512` diffuse texture) and self-contained `.fbx` (embedded `512×512` diffuse texture linked directly to `Principled BSDF.Base Color`, 0 stray cubes, synchronized `GlobalSettings.TimeSpanStop`).
   - Automated multi-format QA CLI (`python main.py verify-exports outputs/creature_dwarf`) emitting `verification_report.json` and `artifact_manifest.json`.
-  - Interactive WebGL inspection viewer (`viewer/index.html`) and 384 passing unit/E2E tests.
+  - Interactive WebGL inspection viewer (`viewer/index.html`) and **410 passing unit/E2E tests** (`pytest tests/unit/ tests/e2e/`).
 
-- **Not Yet Fully Demonstrated (Gaps to Close in Upcoming Milestones):**
-  - Independent optical motion-capture ground-truth benchmarking and reduced foot sliding (M1 metrics measure agreement with BlazePose detections, not independent ground truth).
-  - Verified **Unreal Engine 5** and **Unity** engine-side round-trip imports (screenshots/logs of hierarchy, animation timing, materials, and deformation inside actual UE5 and Unity projects — Milestone 3).
-  - Real-world multi-species **creature rigging validation** (documenting exact supported morphologies vs. concrete failure modes on quadrupeds, avians, and novel creatures — Milestone 4).
-  - One-command consumer packaging, self-collision avoidance, and written commercial handoff/IP clearance (Milestones 5–6).
+- **Not Yet Fully Demonstrated (Gaps to Close Ahead of Full Release):**
+  - Independent optical motion-capture ground-truth benchmarking and reduced occlusion foot sliding (M1 metrics measure agreement with BlazePose detections, not independent ground truth).
+  - Live **Unreal Engine 5** round-trip execution and repo-committed **Unity** JSON reports (`unity_roundtrip_report.json` externally verified by Mateen, pending commit).
+  - Wild / cluttered natural-background non-humanoid animal clips (the 6 animal cases in `verify_all_creatures.py` are verified on clean synthetic studio videos) and arbitrary topological bone discovery beyond radial `4–8` limb adaptation.
+  - Written commercial handoff/IP clearance and full M6 legal sign-off.
 
 ---
 

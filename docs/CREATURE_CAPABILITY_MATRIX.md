@@ -1,23 +1,32 @@
 # Milestone 4 — Creature Capability Matrix & Honest Supported Scope Report
 
-**Date:** 2026-12-07  
-**Aggregate Machine Report:** [`outputs/milestone4_creature_matrix/m4_creature_matrix_report.json`](../outputs/milestone4_creature_matrix/m4_creature_matrix_report.json)  
-**Reproduction Command:**
+**Last Updated:** 2026-12-10  
+**Latest Universal Video-to-Rig Suite Report:** [`docs/UNIVERSAL_CREATURE_REPORT.md`](UNIVERSAL_CREATURE_REPORT.md) (`outputs/universal_creatures/universal_creature_matrix_report.json`)  
+**M4 Image+Retarget Matrix Report:** [`outputs/milestone4_creature_matrix/m4_creature_matrix_report.json`](../outputs/milestone4_creature_matrix/m4_creature_matrix_report.json)  
+**Reproduction Commands:**
 ```bash
+# Universal 7-morphology video-to-rig & adaptive skeleton suite (Human, Cow, Avian, Snake, Insect, Aquatic, Novel 5-arm + Unsupported blank check)
+python scripts/verify_all_creatures.py
+
+# Original M4 2D concept image + human motion transfer matrix
 python scripts/benchmark_m4_creature_matrix.py --source-dir outputs/benchmark_m1/clip2_dynamic_turns --output-dir outputs/milestone4_creature_matrix
 ```
 
 ---
 
-## 1. Clear Definition of Supported Creature Scope
+## 1. Clear Definition of Supported Creature Scope (Updated Post-Universal Creature Tracker)
 
-Before describing Leocherd Iris Energy as working for *"any creature"*, this matrix defines exactly what is reliably supported today versus what is partial or unsupported:
+Before describing Leocherd Iris Energy as working for *"any creature"*, this matrix defines both **native video-to-rig support** (`UniversalCreaturePoseEstimator` + `CreatureMeshDispatcher`) and **single-image concept rigging** (`CreatureImageAnalyzer`):
 
-- **Reliably Supported Today (`PASS`):** **Humanoid & Stocky Biped characters** — full end-to-end MP4 human pose extraction, 2D front-view bipedal silhouette proportion scaling (`CreatureImageAnalyzer`), replaceable canonical studio rig retargeting (`StudioHeroRig`), and verified `.gltf` / `.blend` / `.fbx` / `.bvh` export.
-- **Partially Supported — Template & Motion Transfer / Quadruped Silhouette Tracking (`PARTIAL`):** **Quadruped**, **Avian (Winged Biped)**, and **Serpentine** creatures:
-  - **`Quadruped` (`QuadrupedMorphology`, 24 joints / 23 bones)** now uses `QuadrupedCowMeshBuilder` (sculpted watertight cow-shaped low-poly mesh with horns, ears, muzzle, barrel ribcage, udder, 4 leg chains + hooves, and tail) plus `QuadrupedVideoPoseEstimator` (silhouette & optical-flow tracker replacing human BlazePose landmarks so `--morphology quadruped` drives non-zero pelvis/head/limb animation with explicit far-side occlusion tagging on front-facing clips — verified via `scripts/verify_quadruped_cow.py`). However, arbitrary wild backgrounds, occluded rear legs, and single-image topology discovery remain limited compared to full multi-view optical mocap.
-  - **`Avian` (`BipedMorphology(with_tail=True)`)** & **`Serpentine` (`SerpentineMorphology`)** remain template-only kinematic retargeting (`--retarget-to`) without native animal video trackers or single-image bone discovery.
-- **Not Supported for Arbitrary Image-to-Rig (`FAIL`):** **Novel / Arbitrary Non-Humanoid designs** (e.g., 6-tentacle radial cephalopods, multi-limbed alien creatures) — the system cannot invent custom arbitrary bone graphs or semantic locomotion from an arbitrary concept image. Only a hardcoded `TentacularMorphology` procedural template fallback exists.
+- **Supported Video-to-Rig Morphologies (`PASS` in `verify_all_creatures.py` across contrasting/green-screen studio video):**
+  - **`Human`** (`19J / 18B`): Full end-to-end monocular MP4 pose extraction (ONNX BlazePose), `StudioHeroRig` retargeting, and verified real CC BY 2.0 video (`clip1_clear_walk.mp4`).
+  - **`Quadruped`** (`24J / 23B`): Native `QuadrupedVideoPoseEstimator` + sculpted watertight `QuadrupedCowMeshBuilder` driving non-zero spine, head, neck, and 4-leg motion (`17` rotating joints `>1°`).
+  - **`Avian`** (`22J / 21B`), **`Serpentine`** (`12J / 11B`), **`Insect`** (`24J / 23B`), **`Aquatic`** (`14J / 13B`): Native video silhouette & centerline/optical-flow trackers (`UniversalCreaturePoseEstimator`) + sculpted watertight anatomy meshes (`CreatureMeshDispatcher`) auto-selected via `--morphology auto`.
+  - **Adaptive Radial Multi-Limbed (`tentacular`, `4–8` limbs detected dynamically)**: Dynamically adapts tentacle branch count from contour peaks (`21J / 20B` verified for a 5-arm novel input) without hardcoding 6 arms.
+- **What Remains `PARTIAL` or `UNSUPPORTED`:**
+  - **Cluttered Wild Videos & Far-Side Occlusion:** Silhouette segmentation degrades on noisy natural backgrounds or overlapping herds; monocular front/side views infer occluded far-side limbs/tails (`creature_tracking_report.json`). Real non-synthetic wild animal test clips beyond synthetic studio validations still need field benchmarking.
+  - **2D Concept Image-to-Rig (`Track A` below):** Still reliable only for front-view bipedal characters (`01_stocky_biped`); single-image skeleton discovery for arbitrary non-humanoids from a single static drawing remains partial/unsupported without video motion cues.
+  - **Truly Arbitrary Chimera/Exotic Topologies:** Creatures outside the 7 classes + radial multi-limbed family (e.g., 40-leg centipedes or 6-limbed winged dragons) cannot yet synthesize custom arbitrary bone graphs from scratch. Uniform/unsegmentable blank videos cleanly raise `PoseEstimationError`.
 
 ---
 

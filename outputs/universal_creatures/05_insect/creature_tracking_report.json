@@ -1,0 +1,34 @@
+{
+  "estimator": "UniversalCreaturePoseEstimator (insect hexapod)",
+  "viewpoint": "dorsal_oblique_or_lateral",
+  "directly_observed_joints": [
+    "Thorax",
+    "Head",
+    "Abdomen_Mid",
+    "Abdomen_Tip"
+  ],
+  "partially_observed_joints": [
+    "LeftAntenna",
+    "RightAntenna",
+    "FrontLeft_Coxa",
+    "FrontRight_Coxa",
+    "MidLeft_Coxa",
+    "MidRight_Coxa",
+    "HindLeft_Coxa",
+    "HindRight_Coxa"
+  ],
+  "occluded_or_inferred_joints": [
+    "*_Knee",
+    "*_Foot (driven by hexapod tripod gait phase coupled to body velocity when fine leg segments sub-pixel or occluded)"
+  ],
+  "limitations": [
+    "Individual chitinous tarsus tips below ~8px height are phase-coupled via alternating tripod locomotion rather than tracked independently."
+  ],
+  "auto_classification": {
+    "predicted_morphology": "insect",
+    "reasons": [
+      "Explicit morphology 'insect' requested."
+    ]
+  },
+  "selected_morphology": "insect"
+}

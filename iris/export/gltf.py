@@ -332,12 +332,13 @@ class GltfExporter(BaseAssetExporter):
             else:
                 norms = np.asarray(norms, dtype=np.float32)
         else:
-            from iris.rigging.quadruped_mesh import QuadrupedCowMeshBuilder
+            from iris.rigging.creature_meshes import CreatureMeshDispatcher
 
-            if QuadrupedCowMeshBuilder.is_quadruped_skeleton(skeleton):
-                verts, norms, cow_uvs, tri_indices, j_indices, j_weights = QuadrupedCowMeshBuilder.build_cow_mesh(skeleton)
+            creature_built = CreatureMeshDispatcher.build_creature_mesh(skeleton)
+            if creature_built is not None:
+                verts, norms, creature_uvs, tri_indices, j_indices, j_weights = creature_built
                 if uvs is None:
-                    uvs = cow_uvs
+                    uvs = creature_uvs
             else:
                 from iris.rigging.proxy_mesh import ProxyMeshGenerator
                 verts, norms, tri_indices, j_indices, j_weights = ProxyMeshGenerator.create_skinned_mannequin(skeleton)

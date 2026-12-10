@@ -1,0 +1,34 @@
+{
+  "estimator": "UniversalCreaturePoseEstimator (aquatic swimming)",
+  "viewpoint": "lateral_profile_swimming",
+  "directly_observed_joints": [
+    "Snout",
+    "Head",
+    "Body_Core",
+    "Dorsal_Fin",
+    "Spine_1",
+    "Spine_2",
+    "Tail_Peduncle",
+    "Tail_Fluke_Top",
+    "Tail_Fluke_Bot"
+  ],
+  "partially_observed_joints": [
+    "LeftPectoral_Base",
+    "LeftPectoral_Tip",
+    "Pelvic_Fin"
+  ],
+  "occluded_or_inferred_joints": [
+    "RightPectoral_Base",
+    "RightPectoral_Tip (far-side flipper inferred from lateral mirror symmetry)"
+  ],
+  "limitations": [
+    "On side-swimming views, lateral body undulation is mapped from vertical/silhouette tail oscillation + far-side pectoral flipper is inferred."
+  ],
+  "auto_classification": {
+    "predicted_morphology": "aquatic",
+    "reasons": [
+      "Explicit morphology 'aquatic' requested."
+    ]
+  },
+  "selected_morphology": "aquatic"
+}

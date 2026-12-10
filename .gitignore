@@ -22,6 +22,8 @@ outputs/*
 !outputs/milestone3_engine_roundtrips/
 !outputs/milestone4_creature_matrix/
 !outputs/milestone5_release_check/
+!outputs/universal_creatures/
+outputs/universal_creatures/*/reconstruction_skinned_walking.*
 !outputs/dance_fixed/
 outputs/dance_fixed/*
 !outputs/dance_fixed/reconstruction_77bd452d_anim_data.json

@@ -337,6 +337,9 @@ class MotionProcessingStage(PipelineStage):
                 morphology = MorphologyRegistry.get(inferred)
                 context.morphology = morphology
                 relaxed_dict = morphology.relaxed_pose if hasattr(morphology, "relaxed_pose") else morphology.rest_pose
+        elif morphology_name == "tentacular" and context.skeleton is not None:
+            morphology = context.morphology
+            relaxed_dict = {j: n.rest_world_pos for j, n in context.skeleton.joints.items()}
         else:
             from iris.morphology import MorphologyRegistry
             morphology = context.morphology or MorphologyRegistry.get(morphology_name)
@@ -350,7 +353,8 @@ class MotionProcessingStage(PipelineStage):
             for p in poses
             for j in p.joints.values()
         )
-        impute_conf = 0.15 if morphology_name == "quadruped" else (0.42 if has_screen else 0.35)
+        creature_morphs = ("quadruped", "avian", "serpentine", "insect", "aquatic", "tentacular")
+        impute_conf = 0.15 if morphology_name in creature_morphs else (0.42 if has_screen else 0.35)
 
         for j_name in all_joint_names:
             raw_pos = np.zeros((T, 3), dtype=np.float32)

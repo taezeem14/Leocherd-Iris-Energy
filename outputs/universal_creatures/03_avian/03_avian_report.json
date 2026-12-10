@@ -1,0 +1,157 @@
+{
+  "case_id": "03_avian",
+  "requested_mode": "auto",
+  "resolved_morphology": "avian",
+  "expected_morphology": "avian",
+  "source_type": "SYNTHETIC_STUDIO_TEST",
+  "status": "PASSED",
+  "skeleton": {
+    "name": "biped",
+    "root_joint": "Hips",
+    "joint_count": 22,
+    "bone_count": 21,
+    "joints": [
+      "Chest",
+      "Head",
+      "Hips",
+      "LeftAnkle",
+      "LeftFoot",
+      "LeftKnee",
+      "LeftThigh",
+      "LeftWing_Base",
+      "LeftWing_Mid",
+      "LeftWing_Tip",
+      "Neck",
+      "RightAnkle",
+      "RightFoot",
+      "RightKnee",
+      "RightThigh",
+      "RightWing_Base",
+      "RightWing_Mid",
+      "RightWing_Tip",
+      "Spine",
+      "Tail_1",
+      "Tail_2",
+      "Tail_3"
+    ]
+  },
+  "motion_checks": {
+    "frames": 36,
+    "root_max_axis_travel_m": 0.3316,
+    "rotating_joints_gt_1deg": 13,
+    "top_joint_rotations_deg": {
+      "RightAnkle": 40.35,
+      "LeftAnkle": 39.15,
+      "RightWing_Base": 37.8,
+      "LeftWing_Base": 37.7,
+      "Neck": 29.52,
+      "RightWing_Mid": 26.78,
+      "LeftWing_Mid": 26.2,
+      "RightKnee": 18.88
+    }
+  },
+  "deformation_and_engine_checks": {
+    "khronos_gltf": {
+      "numErrors": 0,
+      "numWarnings": 0,
+      "numInfos": 0,
+      "numHints": 0,
+      "messages": [],
+      "truncated": false
+    },
+    "unity_rig_profile_valid": true,
+    "fbx_binary_audit": {
+      "bytes": 271820,
+      "kaydara_fbx_binary_header": true,
+      "embedded_png_present": true,
+      "embedded_png_count": 1,
+      "has_animation_stack": true,
+      "has_timespan_stop": true,
+      "has_skin_cluster_deformer": true,
+      "has_limb_nodes": true,
+      "stray_cube_marker_found": false
+    },
+    "blender_deformation": {
+      "blend_bone_count": 22,
+      "fbx_bone_count": 22,
+      "fbx_mesh_present": true,
+      "mesh_vertices": 292,
+      "mesh_polygons": 560,
+      "fps": 15,
+      "frame_range": [
+        1,
+        36
+      ],
+      "deformation": {
+        "early": {
+          "frame": 1,
+          "degenerate_faces": 0,
+          "max_vertex_displacement_from_f1_m": 0.0,
+          "mean_vertex_displacement_from_f1_m": 0.0
+        },
+        "middle": {
+          "frame": 18,
+          "degenerate_faces": 0,
+          "max_vertex_displacement_from_f1_m": 0.38927,
+          "mean_vertex_displacement_from_f1_m": 0.14468
+        },
+        "late": {
+          "frame": 36,
+          "degenerate_faces": 0,
+          "max_vertex_displacement_from_f1_m": 0.28864,
+          "mean_vertex_displacement_from_f1_m": 0.13566
+        }
+      }
+    }
+  },
+  "visibility_and_limitations": {
+    "estimator": "UniversalCreaturePoseEstimator (avian)",
+    "viewpoint": "frontal_or_soaring",
+    "directly_observed_joints": [
+      "Spine",
+      "Chest",
+      "Neck",
+      "Head",
+      "LeftWing_Base",
+      "LeftWing_Mid",
+      "LeftWing_Tip",
+      "RightWing_Base",
+      "RightWing_Mid",
+      "RightWing_Tip"
+    ],
+    "partially_observed_joints": [
+      "Hips",
+      "LeftAnkle",
+      "LeftFoot",
+      "RightAnkle",
+      "RightFoot"
+    ],
+    "occluded_or_inferred_joints": [
+      "LeftThigh",
+      "LeftKnee",
+      "RightThigh",
+      "RightKnee",
+      "Tail_1",
+      "Tail_2",
+      "Tail_3"
+    ],
+    "limitations": [
+      "Monocular depth along flight vector Z is approximated from silhouette bounding-box scale.",
+      "Tucked talons and rear tail feathers behind body are inferred from wingbeat phase counterbalance."
+    ],
+    "auto_classification": {
+      "predicted_morphology": "avian",
+      "reasons": [
+        "Explicit morphology 'avian' requested."
+      ]
+    },
+    "selected_morphology": "avian"
+  },
+  "preview_contact_sheet": "outputs\\universal_creatures\\03_avian\\preview_contact_sheet.png",
+  "exported_files": {
+    "blend": "outputs\\universal_creatures\\03_avian\\reconstruction_10c3cf14.blend",
+    "fbx": "outputs\\universal_creatures\\03_avian\\reconstruction_10c3cf14.fbx",
+    "gltf": "outputs\\universal_creatures\\03_avian\\reconstruction_10c3cf14.gltf",
+    "bvh": "outputs\\universal_creatures\\03_avian\\reconstruction_10c3cf14.bvh"
+  }
+}

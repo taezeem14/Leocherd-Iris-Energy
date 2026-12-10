@@ -1,0 +1,43 @@
+{
+  "estimator": "UniversalCreaturePoseEstimator (avian)",
+  "viewpoint": "frontal_or_soaring",
+  "directly_observed_joints": [
+    "Spine",
+    "Chest",
+    "Neck",
+    "Head",
+    "LeftWing_Base",
+    "LeftWing_Mid",
+    "LeftWing_Tip",
+    "RightWing_Base",
+    "RightWing_Mid",
+    "RightWing_Tip"
+  ],
+  "partially_observed_joints": [
+    "Hips",
+    "LeftAnkle",
+    "LeftFoot",
+    "RightAnkle",
+    "RightFoot"
+  ],
+  "occluded_or_inferred_joints": [
+    "LeftThigh",
+    "LeftKnee",
+    "RightThigh",
+    "RightKnee",
+    "Tail_1",
+    "Tail_2",
+    "Tail_3"
+  ],
+  "limitations": [
+    "Monocular depth along flight vector Z is approximated from silhouette bounding-box scale.",
+    "Tucked talons and rear tail feathers behind body are inferred from wingbeat phase counterbalance."
+  ],
+  "auto_classification": {
+    "predicted_morphology": "avian",
+    "reasons": [
+      "Explicit morphology 'avian' requested."
+    ]
+  },
+  "selected_morphology": "avian"
+}

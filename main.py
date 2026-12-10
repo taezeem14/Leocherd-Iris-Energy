@@ -438,7 +438,7 @@ def build_parser() -> argparse.ArgumentParser:
         "--morphology",
         "-m",
         default="human",
-        help="Creature morphology: human, quadruped, avian, serpentine, tentacular, auto, discover (default: human)",
+        help="Creature morphology: auto, human, quadruped, avian, serpentine, insect, aquatic, tentacular, discover (default: human)",
     )
     p_recon.add_argument("--fps", type=int, default=15, help="Sampling frame rate (default: 15)")
     p_recon.add_argument("--max-frames", type=int, default=None, help="Maximum number of frames to extract and process")
@@ -453,7 +453,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_recon.add_argument(
         "--retarget-to",
         default=None,
-        help="Cross-morphology retargeting target: human, quadruped, avian, serpentine, tentacular (default: None)",
+        help="Cross-morphology retargeting target: human, quadruped, avian, serpentine, insect, aquatic, tentacular (default: None)",
     )
     p_recon.set_defaults(func=cmd_reconstruct)
 
@@ -464,7 +464,7 @@ def build_parser() -> argparse.ArgumentParser:
         "--morphology",
         "-m",
         default="human",
-        help="Creature morphology: human, quadruped, avian, serpentine, tentacular, auto, discover (default: human)",
+        help="Creature morphology: auto, human, quadruped, avian, serpentine, insect, aquatic, tentacular, discover (default: human)",
     )
     p_kaggle.add_argument("--output-dir", "-o", default="outputs/kaggle_export", help="Output directory")
     p_kaggle.add_argument("--formats", default="gltf,bvh,blender", help="Comma-separated export formats")

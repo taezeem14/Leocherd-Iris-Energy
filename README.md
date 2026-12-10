@@ -7,7 +7,7 @@
 [![Blender Rig Ready](https://img.shields.io/badge/Blender-Rig%20%26%20NLA%20Verified-orange.svg)](https://www.blender.org/)
 [![Unity Generic Avatar](https://img.shields.io/badge/Unity-Generic%20Avatar%20Ready-black.svg)](https://unity.com/)
 [![Kaggle GPU Acceleration](https://img.shields.io/badge/Kaggle-GPU%20Acceleration-blueviolet.svg)](experiments/kaggle/)
-[![Tests Passing](https://img.shields.io/badge/Tests-403%20Passed%20(100%25)-success.svg)](tests/)
+[![Tests Passing](https://img.shields.io/badge/Tests-410%20Passed%20(100%25)-success.svg)](tests/)
 
 **Leocherd Iris Energy** is an end-to-end, Python-first 3D computer vision and rigging platform that reconstructs articulated skeletal hierarchies, biomechanically regularized kinematics, watertight proxy meshes, and production-ready 3D character animations directly from standard monocular video footage (`.mp4`, `.mov`).
 
@@ -43,11 +43,10 @@ Designed for high-end animation in **Blender**, **Maya**, **Unity**, **Unreal En
 
 ## 🌟 Key Technical Capabilities
 
-### 1. 🧬 Explicit Morphology & Creature Support Scope
-- **Supported Production Workflows:** Humanoid monocular video (`.mp4`/`.mov`) onto `StudioHeroRig` presets (`athletic_runner`, `armored_sentinel`) and clean front-view bipedal concept images (`01_stocky_biped`).
-- **Quadruped Video & Sculpted Cow Rig (`PARTIAL` — Front/Contrasting-Background Quadrupeds):** `reconstruct <video.mp4> --morphology quadruped` uses `QuadrupedVideoPoseEstimator` (`iris/pose/quadruped.py`, replacing human BlazePose landmarks with quadruped silhouette + optical-flow tracking and explicit far-side occlusion tags) and `QuadrupedCowMeshBuilder` (`iris/rigging/quadruped_mesh.py`, watertight cow-shaped mesh skinned to all 24 quadruped joints). Audited via `python scripts/verify_quadruped_cow.py`.
-- **Template-Only Partial Support:** `Avian` and `Serpentine` morphologies via explicit template conjugation flags (`--retarget-to`).
-- **Unsupported:** Arbitrary novel non-humanoid creatures from images or video (tracked explicitly in [`docs/CREATURE_CAPABILITY_MATRIX.md`](docs/CREATURE_CAPABILITY_MATRIX.md)).
+### 1. 🧬 Universal Adaptive Creature Video-to-Rig Scope (`7 Morphologies + Explicit Limits`)
+- **Universal Video-to-Rig Workflow (`--morphology auto`):** `UniversalCreaturePoseEstimator` (`iris/pose/creature_tracker.py`) + `CreatureMeshDispatcher` (`iris/rigging/creature_meshes.py`) classifies body plans from video silhouettes and drives native creature skeletons, watertight sculpted proxy meshes, and `creature_tracking_report.json` occlusion/visibility provenance across **7 morphologies**: `human` (`19J/18B`, real CC BY 2.0 video), `quadruped` (`24J/23B`), `avian` (`22J/21B`), `serpentine` (`12J/11B`), `insect` (`24J/23B`), `aquatic` (`14J/13B`), and **adaptive multi-limbed `tentacular`** (`4–8` limbs matched to silhouette protrusion count). Audited via `python scripts/verify_all_creatures.py` in [`docs/UNIVERSAL_CREATURE_REPORT.md`](docs/UNIVERSAL_CREATURE_REPORT.md).
+- **2D Concept Image Workflow (`creature-reconstruct`):** Reliable for clean front-view bipedal character concept art (`01_stocky_biped`); arbitrary 2D concept bone discovery remains partial/unsupported without video motion (see [`docs/CREATURE_CAPABILITY_MATRIX.md`](docs/CREATURE_CAPABILITY_MATRIX.md)).
+- **Explicit Honest Limits:** Clean studio/contrasting backdrops are required for animal segmentation; far-side occluded joints are inferred from gait/symmetry; zero-contrast blank videos raise explicit `PoseEstimationError` instead of silent static tracks.
 
 ### 2. 🛠️ Interactive Customer Rig Finalizer & WebGL Studio
 Customers can inspect and adjust generated 3D rest rigs before baking final motion via `python main.py finalize-rig`, `python main.py studio-pipeline --finalize-only` / `--rig-json`, `POST /api/v1/rigs/finalize`, or the **🛠️ Rig Finalizer** inspector drawer inside [`viewer/index.html`](viewer/index.html) (proportion sliders, bilateral X symmetry snapping, target height, ground snapping, and `rig_adjustment_spec.json` export).
@@ -525,7 +524,7 @@ Commands:
 ### Options for `reconstruct`:
 | Flag | Short | Default | Description |
 | :--- | :--- | :--- | :--- |
-| `--morphology` | `-m` | `human` | Creature morphology: `human`, `quadruped`, `avian`, `serpentine`, `tentacular`, `auto`, `discover`. |
+| `--morphology` | `-m` | `human` | Creature morphology: `human`, `quadruped`, `avian`, `serpentine`, `insect`, `aquatic`, `tentacular`, `auto`, `discover`. |
 | `--skinning-method` | | `heat_diffusion` | Skinning algorithm: `heat_diffusion`, `volumetric`, `geodesic`, `lbs`. |
 | `--retarget-to` | | `None` | Cross-morphology target: `human`, `quadruped`, `avian`, `serpentine`, `tentacular`. |
 | `--fps` | | `15` | Target processing frame rate. |
@@ -537,7 +536,7 @@ Commands:
 
 ## 🧪 Automated Testing & Verification
 
-Iris Energy maintains a 100% green, strict automated testing suite with **396 passing tests**:
+Iris Energy maintains a 100% green, strict automated testing suite with **410 passing tests** across unit and multi-tier E2E suites (including `tests/unit/test_quadruped_pipeline.py` and `tests/unit/test_universal_creatures.py`):
 - **149 Unit Tests**: Mathematical correctness of quaternions, dual quaternions, kinematics, morphology classifiers, studio rigs, FastAPI security/CORS, and skinning algorithms.
 - **247 Multi-Tier E2E Tests**:
   - *Tier 1*: 110 Feature tests (IK convergence, DQS volume retention, Khronos matrix normalization).
@@ -547,8 +546,11 @@ Iris Energy maintains a 100% green, strict automated testing suite with **396 pa
 
 ### Running the Test & Verification Suite
 ```bash
-# Run all 403 unit and E2E tests
+# Run all 410 unit and E2E tests
 pytest tests/unit/ tests/e2e/ -v
+
+# Run 7-morphology universal creature video-to-rig verification suite
+python scripts/verify_all_creatures.py
 
 # Run complete multi-format QA verification (Khronos glTF-Validator + Blender .blend + FBX + OBJ/MTL + BVH)
 python main.py verify-exports outputs/creature_dwarf

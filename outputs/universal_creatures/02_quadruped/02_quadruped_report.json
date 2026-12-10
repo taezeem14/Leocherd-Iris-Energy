@@ -1,0 +1,281 @@
+{
+  "case_id": "02_quadruped",
+  "requested_mode": "auto",
+  "resolved_morphology": "quadruped",
+  "expected_morphology": "quadruped",
+  "source_type": "SYNTHETIC_STUDIO_TEST",
+  "status": "PASSED",
+  "skeleton": {
+    "name": "quadruped",
+    "root_joint": "Pelvis",
+    "joint_count": 24,
+    "bone_count": 23,
+    "joints": [
+      "BackLeft_Hip",
+      "BackLeft_Hock",
+      "BackLeft_Knee",
+      "BackLeft_Paw",
+      "BackRight_Hip",
+      "BackRight_Hock",
+      "BackRight_Knee",
+      "BackRight_Paw",
+      "FrontLeft_Ankle",
+      "FrontLeft_Knee",
+      "FrontLeft_Paw",
+      "FrontLeft_Scapula",
+      "FrontRight_Ankle",
+      "FrontRight_Knee",
+      "FrontRight_Paw",
+      "FrontRight_Scapula",
+      "Head",
+      "Neck",
+      "Pelvis",
+      "Spine_Lumbar",
+      "Spine_Thoracic",
+      "Tail_Base",
+      "Tail_Mid",
+      "Tail_Tip"
+    ]
+  },
+  "motion_checks": {
+    "frames": 36,
+    "root_max_axis_travel_m": 0.0634,
+    "rotating_joints_gt_1deg": 17,
+    "top_joint_rotations_deg": {
+      "FrontLeft_Knee": 58.26,
+      "FrontRight_Knee": 56.51,
+      "BackRight_Hock": 50.85,
+      "BackLeft_Knee": 43.24,
+      "BackRight_Knee": 43.22,
+      "BackLeft_Hock": 41.5,
+      "FrontLeft_Scapula": 38.53,
+      "FrontRight_Scapula": 28.86
+    }
+  },
+  "deformation_and_engine_checks": {
+    "khronos_gltf": {
+      "numErrors": 0,
+      "numWarnings": 0,
+      "numInfos": 0,
+      "numHints": 0,
+      "messages": [],
+      "truncated": false
+    },
+    "unity_rig_profile_valid": true,
+    "fbx_binary_audit": {
+      "bytes": 303996,
+      "kaydara_fbx_binary_header": true,
+      "embedded_png_present": true,
+      "embedded_png_count": 1,
+      "has_animation_stack": true,
+      "has_timespan_stop": true,
+      "has_skin_cluster_deformer": true,
+      "has_limb_nodes": true,
+      "stray_cube_marker_found": false
+    },
+    "blender_deformation": {
+      "blend_bone_count": 24,
+      "fbx_bone_count": 24,
+      "fbx_mesh_present": true,
+      "mesh_vertices": 528,
+      "mesh_polygons": 1012,
+      "fps": 15,
+      "frame_range": [
+        1,
+        36
+      ],
+      "deformation": {
+        "early": {
+          "frame": 1,
+          "degenerate_faces": 0,
+          "max_vertex_displacement_from_f1_m": 0.0,
+          "mean_vertex_displacement_from_f1_m": 0.0
+        },
+        "middle": {
+          "frame": 18,
+          "degenerate_faces": 0,
+          "max_vertex_displacement_from_f1_m": 0.18911,
+          "mean_vertex_displacement_from_f1_m": 0.03661
+        },
+        "late": {
+          "frame": 36,
+          "degenerate_faces": 0,
+          "max_vertex_displacement_from_f1_m": 0.20078,
+          "mean_vertex_displacement_from_f1_m": 0.07524
+        }
+      }
+    }
+  },
+  "visibility_and_limitations": {
+    "estimator": "QuadrupedVideoPoseEstimator",
+    "frames_processed": 36,
+    "dominant_viewpoint": "front_facing",
+    "front_left_hoof_lift_span": 0.951,
+    "front_right_hoof_lift_span": 0.9674,
+    "front_left_right_asymmetry_corr": -0.7233,
+    "directly_observed_joints": [
+      "FrontLeft_Ankle",
+      "FrontLeft_Knee",
+      "FrontLeft_Paw",
+      "FrontLeft_Scapula",
+      "FrontRight_Ankle",
+      "FrontRight_Knee",
+      "FrontRight_Paw",
+      "FrontRight_Scapula",
+      "Head",
+      "Neck",
+      "Spine_Thoracic"
+    ],
+    "partially_observed_joints": [
+      "BackLeft_Hip",
+      "BackLeft_Hock",
+      "BackLeft_Knee",
+      "BackLeft_Paw",
+      "BackRight_Hip",
+      "BackRight_Hock",
+      "BackRight_Knee",
+      "BackRight_Paw",
+      "Pelvis",
+      "Spine_Lumbar"
+    ],
+    "occluded_inferred_joints": [
+      "Tail_Base",
+      "Tail_Mid",
+      "Tail_Tip"
+    ],
+    "per_joint_visibility": {
+      "BackLeft_Hip": {
+        "classification": "PARTIALLY_OBSERVED_PERIPHERAL",
+        "max_3d_excursion_m": 0.0763,
+        "note": "Upper hip occluded behind chest; lower hock/hoof intermittently peeks in outer silhouette margin."
+      },
+      "BackLeft_Hock": {
+        "classification": "PARTIALLY_OBSERVED_PERIPHERAL",
+        "max_3d_excursion_m": 0.2812,
+        "note": "Upper hip occluded behind chest; lower hock/hoof intermittently peeks in outer silhouette margin."
+      },
+      "BackLeft_Knee": {
+        "classification": "PARTIALLY_OBSERVED_PERIPHERAL",
+        "max_3d_excursion_m": 0.0864,
+        "note": "Upper hip occluded behind chest; lower hock/hoof intermittently peeks in outer silhouette margin."
+      },
+      "BackLeft_Paw": {
+        "classification": "PARTIALLY_OBSERVED_PERIPHERAL",
+        "max_3d_excursion_m": 0.2745,
+        "note": "Upper hip occluded behind chest; lower hock/hoof intermittently peeks in outer silhouette margin."
+      },
+      "BackRight_Hip": {
+        "classification": "PARTIALLY_OBSERVED_PERIPHERAL",
+        "max_3d_excursion_m": 0.0761,
+        "note": "Upper hip occluded behind chest; lower hock/hoof intermittently peeks in outer silhouette margin."
+      },
+      "BackRight_Hock": {
+        "classification": "PARTIALLY_OBSERVED_PERIPHERAL",
+        "max_3d_excursion_m": 0.2608,
+        "note": "Upper hip occluded behind chest; lower hock/hoof intermittently peeks in outer silhouette margin."
+      },
+      "BackRight_Knee": {
+        "classification": "PARTIALLY_OBSERVED_PERIPHERAL",
+        "max_3d_excursion_m": 0.0866,
+        "note": "Upper hip occluded behind chest; lower hock/hoof intermittently peeks in outer silhouette margin."
+      },
+      "BackRight_Paw": {
+        "classification": "PARTIALLY_OBSERVED_PERIPHERAL",
+        "max_3d_excursion_m": 0.2567,
+        "note": "Upper hip occluded behind chest; lower hock/hoof intermittently peeks in outer silhouette margin."
+      },
+      "FrontLeft_Ankle": {
+        "classification": "DIRECTLY_OBSERVED",
+        "max_3d_excursion_m": 0.3077,
+        "note": "Directly tracked from silhouette ROI & optical flow."
+      },
+      "FrontLeft_Knee": {
+        "classification": "DIRECTLY_OBSERVED",
+        "max_3d_excursion_m": 0.3832,
+        "note": "Directly tracked from silhouette ROI & optical flow."
+      },
+      "FrontLeft_Paw": {
+        "classification": "DIRECTLY_OBSERVED",
+        "max_3d_excursion_m": 0.3058,
+        "note": "Directly tracked from silhouette ROI & optical flow."
+      },
+      "FrontLeft_Scapula": {
+        "classification": "DIRECTLY_OBSERVED",
+        "max_3d_excursion_m": 0.099,
+        "note": "Directly tracked from silhouette ROI & optical flow."
+      },
+      "FrontRight_Ankle": {
+        "classification": "DIRECTLY_OBSERVED",
+        "max_3d_excursion_m": 0.2916,
+        "note": "Directly tracked from silhouette ROI & optical flow."
+      },
+      "FrontRight_Knee": {
+        "classification": "DIRECTLY_OBSERVED",
+        "max_3d_excursion_m": 0.3652,
+        "note": "Directly tracked from silhouette ROI & optical flow."
+      },
+      "FrontRight_Paw": {
+        "classification": "DIRECTLY_OBSERVED",
+        "max_3d_excursion_m": 0.2872,
+        "note": "Directly tracked from silhouette ROI & optical flow."
+      },
+      "FrontRight_Scapula": {
+        "classification": "DIRECTLY_OBSERVED",
+        "max_3d_excursion_m": 0.0962,
+        "note": "Directly tracked from silhouette ROI & optical flow."
+      },
+      "Head": {
+        "classification": "DIRECTLY_OBSERVED",
+        "max_3d_excursion_m": 0.0825,
+        "note": "Directly tracked from silhouette ROI & optical flow."
+      },
+      "Neck": {
+        "classification": "DIRECTLY_OBSERVED",
+        "max_3d_excursion_m": 0.0762,
+        "note": "Directly tracked from silhouette ROI & optical flow."
+      },
+      "Pelvis": {
+        "classification": "PARTIALLY_OBSERVED_2D_WITH_SCALE_DEPTH",
+        "max_3d_excursion_m": 0.0737,
+        "note": "Lateral/vertical sway tracked directly; forward Z depth inferred from apparent silhouette scale."
+      },
+      "Spine_Lumbar": {
+        "classification": "PARTIALLY_OBSERVED_2D_WITH_SCALE_DEPTH",
+        "max_3d_excursion_m": 0.081,
+        "note": "Lateral/vertical sway tracked directly; forward Z depth inferred from apparent silhouette scale."
+      },
+      "Spine_Thoracic": {
+        "classification": "DIRECTLY_OBSERVED",
+        "max_3d_excursion_m": 0.0843,
+        "note": "Directly tracked from silhouette ROI & optical flow."
+      },
+      "Tail_Base": {
+        "classification": "OCCLUDED_INFERRED_FROM_GAIT_AND_SYMMETRY",
+        "max_3d_excursion_m": 0.0737,
+        "note": "Occluded behind torso/forelegs on front-facing view; driven by gait-phase coupling & anatomical symmetry."
+      },
+      "Tail_Mid": {
+        "classification": "OCCLUDED_INFERRED_FROM_GAIT_AND_SYMMETRY",
+        "max_3d_excursion_m": 0.0757,
+        "note": "Occluded behind torso/forelegs on front-facing view; driven by gait-phase coupling & anatomical symmetry."
+      },
+      "Tail_Tip": {
+        "classification": "OCCLUDED_INFERRED_FROM_GAIT_AND_SYMMETRY",
+        "max_3d_excursion_m": 0.1105,
+        "note": "Occluded behind torso/forelegs on front-facing view; driven by gait-phase coupling & anatomical symmetry."
+      }
+    },
+    "selected_morphology": "quadruped",
+    "limitations": [
+      "Monocular camera cannot measure true forward/backward Z translation directly (estimated from apparent scale).",
+      "On front-facing views, far-side hind legs and tail are occluded behind chest/forelegs and inferred from gait phase."
+    ]
+  },
+  "preview_contact_sheet": "outputs\\universal_creatures\\02_quadruped\\preview_contact_sheet.png",
+  "exported_files": {
+    "blend": "outputs\\universal_creatures\\02_quadruped\\reconstruction_7383c359.blend",
+    "fbx": "outputs\\universal_creatures\\02_quadruped\\reconstruction_7383c359.fbx",
+    "gltf": "outputs\\universal_creatures\\02_quadruped\\reconstruction_7383c359.gltf",
+    "bvh": "outputs\\universal_creatures\\02_quadruped\\reconstruction_7383c359.bvh"
+  }
+}
