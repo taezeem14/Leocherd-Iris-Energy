@@ -1,0 +1,138 @@
+[
+  {
+    "file": "real_cow_front.mp4",
+    "morphology": "quadruped",
+    "viewpoint": "front_facing_turn",
+    "frames": 63,
+    "fps": 15.0,
+    "resolution": [
+      640,
+      480
+    ],
+    "bytes": 2767861,
+    "sha256_prefix": "ea239b76e34378eb",
+    "wikimedia_file": "File:Farm Sanctuary cow munching.webm",
+    "license": "CC BY 2.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Farm_Sanctuary_cow_munching.webm",
+    "notes": "Holstein cow turning head-on toward camera on grassy pasture; far-side hind limbs/tail occluded by torso."
+  },
+  {
+    "file": "real_cow_side.mp4",
+    "morphology": "quadruped",
+    "viewpoint": "lateral_profile",
+    "frames": 75,
+    "fps": 15.0,
+    "resolution": [
+      640,
+      480
+    ],
+    "bytes": 3185632,
+    "sha256_prefix": "cf38e1b65afe1ca3",
+    "wikimedia_file": "File:Farm Sanctuary cow munching.webm",
+    "license": "CC BY 2.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Farm_Sanctuary_cow_munching.webm",
+    "notes": "Holstein cow lateral profile grazing and stepping in bright sunlight."
+  },
+  {
+    "file": "real_cow_occluded.mp4",
+    "morphology": "quadruped",
+    "viewpoint": "lateral_with_fence_occlusion_and_herd",
+    "frames": 75,
+    "fps": 15.0,
+    "resolution": [
+      640,
+      480
+    ],
+    "bytes": 1583951,
+    "sha256_prefix": "1f2e659b291273d8",
+    "wikimedia_file": "File:Weidende K\u00fche zwischen Wilthen und Tautewalde.webm",
+    "license": "CC BY-SA 3.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Weidende_K%C3%BChe_zwischen_Wilthen_und_Tautewalde.webm",
+    "notes": "Holstein cow partially occluded by wooden fence post with background cattle."
+  },
+  {
+    "file": "real_avian_kite.mp4",
+    "morphology": "avian",
+    "viewpoint": "ventral_oblique_flight",
+    "frames": 75,
+    "fps": 15.0,
+    "resolution": [
+      640,
+      360
+    ],
+    "bytes": 725495,
+    "sha256_prefix": "5df91b4f4c803c26",
+    "wikimedia_file": "File:Kite eagle flying.webm",
+    "license": "CC BY-SA 2.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Kite_eagle_flying.webm",
+    "notes": "Raptor (kite/eagle) flapping and soaring in open sky."
+  },
+  {
+    "file": "real_serpentine_garter.mp4",
+    "morphology": "serpentine",
+    "viewpoint": "dorsal_oblique_outdoor_rock",
+    "frames": 75,
+    "fps": 15.0,
+    "resolution": [
+      640,
+      480
+    ],
+    "bytes": 2228820,
+    "sha256_prefix": "2283224ae115834c",
+    "wikimedia_file": "File:Blackneck garter snake (Thamnophis cyrtopsis).webm",
+    "license": "CC BY 2.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Blackneck_garter_snake_(Thamnophis_cyrtopsis).webm",
+    "notes": "Wild Blackneck garter snake crawling over textured natural rock & brush."
+  },
+  {
+    "file": "real_insect_weevil.mp4",
+    "morphology": "insect",
+    "viewpoint": "oblique_macro_walk",
+    "frames": 75,
+    "fps": 15.0,
+    "resolution": [
+      480,
+      272
+    ],
+    "bytes": 341797,
+    "sha256_prefix": "905f1f2e5ee8c4a3",
+    "wikimedia_file": "File:Black curculionidae.ogv",
+    "license": "CC0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Black_curculionidae.ogv",
+    "notes": "Six-legged weevil/beetle walking cleanly across dark textured surface."
+  },
+  {
+    "file": "real_insect_beetle.mp4",
+    "morphology": "insect",
+    "viewpoint": "outdoor_mulch_walk",
+    "frames": 75,
+    "fps": 15.0,
+    "resolution": [
+      640,
+      360
+    ],
+    "bytes": 3407551,
+    "sha256_prefix": "0bfaceb1ea0c5373",
+    "wikimedia_file": "File:Stag Beetle (Lucanus cervus).webm",
+    "license": "CC BY-SA 2.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Stag_Beetle_(Lucanus_cervus).webm",
+    "notes": "Female stag beetle crawling on cluttered bark mulch (natural background stress test)."
+  },
+  {
+    "file": "real_aquatic_shark.mp4",
+    "morphology": "aquatic",
+    "viewpoint": "lateral_underwater_reef",
+    "frames": 75,
+    "fps": 15.0,
+    "resolution": [
+      640,
+      480
+    ],
+    "bytes": 1831477,
+    "sha256_prefix": "cc2d4e33cde1d2eb",
+    "wikimedia_file": "File:Blacktip Shark Redang Malaysia Aug 2009.theora.ogv",
+    "license": "CC BY-SA 3.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Blacktip_Shark_Redang_Malaysia_Aug_2009.theora.ogv",
+    "notes": "Wild Blacktip reef shark swimming over underwater coral rubble with water caustics."
+  }
+]

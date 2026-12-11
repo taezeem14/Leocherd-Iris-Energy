@@ -1,0 +1,70 @@
+{
+  "source": "African-Robotics-Unit/AcinoSet (4_cam_scene_static_sba.json + Ex1Cam3/Ex1Cam4 synced DLC detections)",
+  "camera_count_in_json": 2,
+  "matched_calib_indices": [
+    0,
+    1
+  ],
+  "camera_model": "fisheye",
+  "frames_evaluated": 200,
+  "triangulated_joint_observations": 2765,
+  "mean_2d_reprojection_error_px": 0.979,
+  "median_2d_reprojection_error_px": 0.882,
+  "mean_3d_bone_length_cv_pct": 11.69,
+  "bone_length_stats_3d": {
+    "hip1->knee1": {
+      "mean_m": 0.4516,
+      "std_m": 0.0297,
+      "cv_pct": 6.57,
+      "valid_frames": 200
+    },
+    "knee1->ankle1": {
+      "mean_m": 0.3912,
+      "std_m": 0.0359,
+      "cv_pct": 9.18,
+      "valid_frames": 200
+    },
+    "hip2->knee2": {
+      "mean_m": 0.467,
+      "std_m": 0.0196,
+      "cv_pct": 4.2,
+      "valid_frames": 200
+    },
+    "knee2->ankle2": {
+      "mean_m": 0.3869,
+      "std_m": 0.0133,
+      "cv_pct": 3.44,
+      "valid_frames": 200
+    },
+    "shoulder1->elbow1": {
+      "mean_m": 0.3052,
+      "std_m": 0.0469,
+      "cv_pct": 15.37,
+      "valid_frames": 200
+    },
+    "elbow1->wrist1": {
+      "mean_m": 0.3005,
+      "std_m": 0.0762,
+      "cv_pct": 25.36,
+      "valid_frames": 192
+    },
+    "shoulder2->elbow2": {
+      "mean_m": 0.2702,
+      "std_m": 0.024,
+      "cv_pct": 8.87,
+      "valid_frames": 200
+    },
+    "elbow2->wrist2": {
+      "mean_m": 0.3212,
+      "std_m": 0.0794,
+      "cv_pct": 24.73,
+      "valid_frames": 174
+    },
+    "forehead->chin": {
+      "mean_m": 0.3099,
+      "std_m": 0.0232,
+      "cv_pct": 7.48,
+      "valid_frames": 199
+    }
+  }
+}

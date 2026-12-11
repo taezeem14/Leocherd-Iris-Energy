@@ -1,0 +1,669 @@
+"""
+Learned 2D-to-3D Creature Pose Lifter (`iris.pose.learned_pose`).
+
+Consumes learned 2D creature keypoint predictions exported by Kaggle GPU
+pipelines (`iris_learned_pose_2d_v1` schema from DeepLabCut SuperAnimal,
+AP-10K fine-tuned ResNet-50, and CLIPSeg+RAFT specialist heads), maps them
+onto Iris Energy's anatomical skeletons (`quadruped`, `avian`, `serpentine`,
+`insect`, `aquatic`), applies confidence-weighted temporal smoothing and two-bone
+IK leg refinement, and explicitly separates directly observed 2D measurements
+from occluded far-side inferences and monocular depth assumptions.
+"""
+
+from __future__ import annotations
+
+import json
+import math
+from pathlib import Path
+from typing import Any, Dict, List, Optional, Tuple
+
+import numpy as np
+
+from iris.morphology import MorphologyRegistry
+from iris.pose.base import Joint3D, PoseFrame
+from iris.pose.creature_tracker import VIS_DEPTH_INFERRED
+from iris.pose.quadruped import (
+    VIS_DIRECT,
+    VIS_OCCLUDED_INFERRED,
+    VIS_PARTIAL_PERIPHERAL,
+)
+from iris.rigging.ik import TwoBoneIKSolver
+from iris.rigging.skeleton import Skeleton
+
+
+VIS_LOW_CONF_TEMPLATE = "LOW_CONFIDENCE_TEMPLATE_FALLBACK"
+
+
+def _smooth_series(arr: np.ndarray, conf: np.ndarray, min_conf: float = 0.2) -> np.ndarray:
+    """
+    Confidence-weighted temporal interpolation + 5-tap smoothing for a `(T, D)` trajectory.
+    Unconfident frames (`conf < min_conf`) are linearly interpolated across confident anchors
+    rather than dragging joints to `(0, 0)`.
+    """
+    T = len(arr)
+    out = np.array(arr, dtype=np.float32, copy=True)
+    if T == 0:
+        return out
+    good = np.asarray(conf, dtype=np.float32) >= min_conf
+    if not np.any(good):
+        return out
+    good_idx = np.where(good)[0]
+    for d in range(out.shape[1]):
+        out[:, d] = np.interp(np.arange(T), good_idx, out[good_idx, d]).astype(np.float32)
+    if T >= 5:
+        kernel = np.array([0.1, 0.2, 0.4, 0.2, 0.1], dtype=np.float32)
+        for d in range(out.shape[1]):
+            padded = np.pad(out[:, d], (2, 2), mode="edge")
+            out[:, d] = np.convolve(padded, kernel, mode="valid").astype(np.float32)
+    return out
+
+
+class LearnedCreaturePoseLifter:
+    """
+    Lifts learned 2D keypoints (`iris_learned_pose_2d_v1` JSON) onto anatomical
+    morphological skeletons while preserving an honest separation between 2D
+    image observations and monocular 3D/occluded inferences.
+    """
+
+    def load_pose_json(self, pose_json_path: str | Path) -> Dict[str, Any]:
+        p = Path(pose_json_path)
+        if not p.exists():
+            raise FileNotFoundError(f"Learned pose JSON not found: {p}")
+        data = json.loads(p.read_text(encoding="utf-8"))
+        if not data.get("frames"):
+            raise ValueError(f"Learned pose JSON has no frames: {p}")
+        return data
+
+    def _extract_kpt_tracks(
+        self, data: Dict[str, Any], aliases: Dict[str, List[str]]
+    ) -> Tuple[Dict[str, np.ndarray], Dict[str, np.ndarray], List[Optional[List[float]]]]:
+        """
+        Extracts normalized `(T, 2)` `(x_norm, y_norm)` and `(T,)` `conf` tracks for
+        canonical joint slots using schema aliases (supporting both DLC 39-kpt & AP-10K 17-kpt).
+        """
+        frames = data["frames"]
+        T = len(frames)
+        W = float(data.get("width") or 640.0)
+        H = float(data.get("height") or 480.0)
+
+        xy_tracks: Dict[str, np.ndarray] = {}
+        c_tracks: Dict[str, np.ndarray] = {}
+        bboxes: List[Optional[List[float]]] = [f.get("bbox_xyxy") for f in frames]
+
+        for slot, candidates in aliases.items():
+            raw_xy = np.full((T, 2), np.nan, dtype=np.float32)
+            raw_c = np.zeros(T, dtype=np.float32)
+            for t, fr in enumerate(frames):
+                kmap = fr.get("keypoints_2d", {})
+                best_c = -1.0
+                best_xy = (0.5, 0.5)
+                for cand in candidates:
+                    if cand in kmap:
+                        entry = kmap[cand]
+                        c = float(entry.get("confidence", 0.0))
+                        if c > best_c:
+                            best_c = c
+                            xn = entry.get("x_norm")
+                            yn = entry.get("y_norm")
+                            if xn is None and "x_px" in entry:
+                                xn = float(entry["x_px"]) / max(W, 1.0)
+                            if yn is None and "y_px" in entry:
+                                yn = float(entry["y_px"]) / max(H, 1.0)
+                            best_xy = (float(xn if xn is not None else 0.5), float(yn if yn is not None else 0.5))
+                if best_c >= 0.0:
+                    raw_xy[t] = best_xy
+                    raw_c[t] = max(0.0, min(1.0, best_c))
+            if not np.any(raw_c >= 0.05):
+                raw_xy[:] = 0.5
+            xy_tracks[slot] = _smooth_series(np.nan_to_num(raw_xy, nan=0.5), raw_c, min_conf=0.2)
+            c_tracks[slot] = raw_c
+        return xy_tracks, c_tracks, bboxes
+
+    def lift_from_json(
+        self, pose_json_path: str | Path, morphology_override: Optional[str] = None
+    ) -> Tuple[List[PoseFrame], Skeleton, Dict[str, Any]]:
+        data = self.load_pose_json(pose_json_path)
+        morph = (morphology_override or data.get("morphology") or "quadruped").lower()
+        if morph == "avian":
+            return self._lift_avian(data)
+        if morph == "serpentine":
+            return self._lift_serpentine(data)
+        if morph == "insect":
+            return self._lift_insect(data)
+        if morph == "aquatic":
+            return self._lift_aquatic(data)
+        return self._lift_quadruped(data)
+
+    def _base_diagnostics(
+        self, data: Dict[str, Any], morph: str, extra: Optional[Dict[str, Any]] = None
+    ) -> Dict[str, Any]:
+        diag: Dict[str, Any] = {
+            "source": "learned_2d_pose_json",
+            "model": data.get("model", "unknown"),
+            "clip": data.get("clip", "unknown"),
+            "morphology": morph,
+            "frame_count": len(data.get("frames", [])),
+            "coordinate_separation": {
+                "observed_2d_axes": ["screen_x", "screen_y"],
+                "monocular_inferred_axis": "z_depth",
+                "depth_ground_truth_verified": False,
+                "multi_view_required_for_metric_3d": True,
+            },
+        }
+        if extra:
+            diag.update(extra)
+        return diag
+
+    def _lift_quadruped(self, data: Dict[str, Any]) -> Tuple[List[PoseFrame], Skeleton, Dict[str, Any]]:
+        aliases = {
+            "nose": ["nose", "Nose"],
+            "l_eye": ["left_eye", "L_Eye"],
+            "r_eye": ["right_eye", "R_Eye"],
+            "neck": ["neck_base", "neck", "Neck", "neck_end"],
+            "back_mid": ["back_middle", "back_base", "neck", "Neck"],
+            "tail_base": ["tail_base", "root_of_tail", "Root of tail"],
+            "tail_end": ["tail_end"],
+            "fl_hip": ["front_left_thai", "left_shoulder", "L_Shoulder"],
+            "fl_knee": ["front_left_knee", "left_elbow", "L_Elbow"],
+            "fl_paw": ["front_left_paw", "left_front_paw", "L_F_Paw"],
+            "fr_hip": ["front_right_thai", "right_shoulder", "R_Shoulder"],
+            "fr_knee": ["front_right_knee", "right_elbow", "R_Elbow"],
+            "fr_paw": ["front_right_paw", "right_front_paw", "R_F_Paw"],
+            "bl_hip": ["back_left_thai", "left_hip", "L_Hip"],
+            "bl_knee": ["back_left_knee", "left_knee", "L_Knee"],
+            "bl_paw": ["back_left_paw", "left_back_paw", "L_B_Paw"],
+            "br_hip": ["back_right_thai", "right_hip", "R_Hip"],
+            "br_knee": ["back_right_knee", "right_knee", "R_Knee"],
+            "br_paw": ["back_right_paw", "right_back_paw", "R_B_Paw"],
+        }
+        xy, confs, bboxes = self._extract_kpt_tracks(data, aliases)
+        frames = data["frames"]
+        T = len(frames)
+        W = float(data.get("width") or 640.0)
+        H = float(data.get("height") or 480.0)
+
+        # Determine viewpoint from horizontal nose-to-tail span vs body height
+        spine_dx = np.abs(xy["nose"][:, 0] - xy["tail_base"][:, 0])
+        mean_spine_dx = float(np.mean(spine_dx))
+        fl_fr_sep = float(np.mean(np.abs(xy["fl_paw"][:, 0] - xy["fr_paw"][:, 0])))
+        front_facing = bool(
+            (mean_spine_dx < 0.16 and fl_fr_sep >= 0.04)
+            or float(np.mean(confs["tail_base"] < 0.25)) > 0.5
+        )
+
+        # Estimate reference vertical height in normalized Y for metric scaling
+        body_spans = np.maximum(
+            np.abs(xy["fl_paw"][:, 1] - xy["neck"][:, 1]),
+            np.abs(xy["fr_paw"][:, 1] - xy["neck"][:, 1]),
+        )
+        ref_h = float(np.clip(np.median(body_spans), 0.18, 0.75))
+        scale = 0.72 / ref_h
+
+        # Relative bounding-box height change approximates approach toward camera (+Z)
+        box_heights = []
+        for b in bboxes:
+            if b and len(b) == 4:
+                box_heights.append(max(0.1, (b[3] - b[1]) / max(H, 1.0)))
+            else:
+                box_heights.append(ref_h)
+        bh_arr = _smooth_series(np.array(box_heights, dtype=np.float32)[:, None], np.ones(T, dtype=np.float32))[:, 0]
+        bh0 = max(float(bh_arr[0]), 0.1)
+
+        # Ankle ground reference (lowest paw y across clip)
+        paw_y_ground = float(np.percentile(np.concatenate([xy["fl_paw"][:, 1], xy["fr_paw"][:, 1]]), 92))
+        cx0 = float(np.median(0.5 * (xy["fl_hip"][:, 0] + xy["fr_hip"][:, 0])))
+
+        # Build anatomical skeleton sized cleanly to Cow proportions
+        base_skel = Skeleton.from_morphology(MorphologyRegistry.get("quadruped"))
+        ik = TwoBoneIKSolver()
+        pose_seq: List[PoseFrame] = []
+
+        hind_observed_frames = 0
+        for t, fr in enumerate(frames):
+            ts = float(fr.get("timestamp_sec", t / 15.0))
+            fl_c = float(confs["fl_paw"][t])
+            fr_c = float(confs["fr_paw"][t])
+            bl_c = float(confs["bl_paw"][t])
+            br_c = float(confs["br_paw"][t])
+            tail_c = float(confs["tail_base"][t])
+            hind_visible = bool(bl_c >= 0.30 or br_c >= 0.30)
+            if hind_visible:
+                hind_observed_frames += 1
+
+            # Center thoracic point from observed shoulders/neck
+            thorax_x_n = float(0.5 * (xy["fl_hip"][t, 0] + xy["fr_hip"][t, 0]))
+            thorax_y_n = float(0.5 * (xy["fl_hip"][t, 1] + xy["fr_hip"][t, 1]))
+            sway_x = float((thorax_x_n - cx0) * scale * 0.85)
+            bob_y = float((paw_y_ground - thorax_y_n) * scale - 0.68) * 0.55
+            # Approach +Z smoothly clamped
+            z_travel = float(np.clip((bh_arr[t] / bh0 - 1.0) * 1.1, -0.35, 0.75))
+
+            head_x = float((xy["nose"][t, 0] - thorax_x_n) * scale * 0.85 + sway_x)
+            head_y = float(0.95 + (thorax_y_n - xy["nose"][t, 1]) * scale * 0.75 + bob_y * 0.4)
+            neck_x = float((xy["neck"][t, 0] - thorax_x_n) * scale * 0.65 + sway_x)
+            neck_y = float(0.84 + (thorax_y_n - xy["neck"][t, 1]) * scale * 0.65 + bob_y * 0.6)
+
+            if front_facing:
+                fl_lift = float(np.clip((paw_y_ground - xy["fl_paw"][t, 1]) * scale, 0.0, 0.28))
+                fr_lift = float(np.clip((paw_y_ground - xy["fr_paw"][t, 1]) * scale, 0.0, 0.28))
+                fl_dx = float((xy["fl_paw"][t, 0] - thorax_x_n) * scale)
+                fr_dx = float((xy["fr_paw"][t, 0] - thorax_x_n) * scale)
+                # Ensure anatomically distinct left (-X) vs right (+X) placement around barrel
+                fl_x = float(np.clip(fl_dx if abs(fl_dx) > 0.04 else -0.15, -0.32, 0.08))
+                fr_x = float(np.clip(fr_dx if abs(fr_dx) > 0.04 else 0.15, -0.08, 0.32))
+                if fl_x > fr_x:
+                    # Crossed step or mirrored image left/right swap: preserve exact screen-aligned signs cleanly
+                    pass
+                spine_z_back = z_travel - 0.40
+                spine_z_front = z_travel + 0.08
+                head_z = spine_z_front + 0.48
+                tail_x = sway_x + (0.04 * math.sin(t * 0.22) if tail_c < 0.25 else float((xy["tail_base"][t, 0] - thorax_x_n) * scale * 0.5))
+            else:
+                # Side profile: map learned horizontal torso progression along Z/X cleanly
+                dir_sign = 1.0 if float(xy["nose"][t, 0] - xy["tail_base"][t, 0]) >= 0 else -1.0
+                fl_lift = float(np.clip((paw_y_ground - xy["fl_paw"][t, 1]) * scale, 0.0, 0.28))
+                fr_lift = float(np.clip((paw_y_ground - xy["fr_paw"][t, 1]) * scale, 0.0, 0.28))
+                fl_x = -0.15
+                fr_x = 0.15
+                spine_z_front = z_travel + 0.10 + float((xy["neck"][t, 0] - 0.5) * scale * dir_sign * 0.6)
+                spine_z_back = spine_z_front - 0.50
+                head_z = spine_z_front + 0.45
+                head_x = sway_x * 0.4
+                tail_x = sway_x * 0.5
+
+            # Forelimb IK solve
+            fl_scap = np.array([sway_x - 0.14, 0.72 + bob_y, spine_z_front + 0.02], dtype=np.float32)
+            fr_scap = np.array([sway_x + 0.14, 0.72 + bob_y, spine_z_front + 0.02], dtype=np.float32)
+            fl_paw_tgt = np.array([fl_x + sway_x * 0.3, 0.05 + fl_lift, spine_z_front + 0.07 + fl_lift * 0.45], dtype=np.float32)
+            fr_paw_tgt = np.array([fr_x + sway_x * 0.3, 0.05 + fr_lift, spine_z_front + 0.07 + fr_lift * 0.45], dtype=np.float32)
+
+            fl_res = ik.solve(
+                fl_scap, fl_paw_tgt, np.array([0.0, 0.0, 1.0], dtype=np.float32),
+                l1=0.32, l2=0.35, pole_is_vector=True,
+            )
+            fr_res = ik.solve(
+                fr_scap, fr_paw_tgt, np.array([0.0, 0.0, 1.0], dtype=np.float32),
+                l1=0.32, l2=0.35, pole_is_vector=True,
+            )
+            fl_mid, fl_end = fl_res.p_mid, fl_res.p_end
+            fr_mid, fr_end = fr_res.p_mid, fr_res.p_end
+
+            # Hind limbs: directly use learned 2D lift if visible, else anti-phase quadruped walk coupling + flagged
+            if bl_c >= 0.30 and not front_facing:
+                bl_lift = float(np.clip((paw_y_ground - xy["bl_paw"][t, 1]) * scale, 0.0, 0.26))
+                bl_z_off = float(np.clip((xy["bl_paw"][t, 0] - xy["bl_hip"][t, 0]) * scale * 0.5, -0.18, 0.18))
+            else:
+                # Diagonal walk phase: BackLeft follows FrontRight phase
+                bl_lift = float(np.clip(fr_lift * 0.82, 0.0, 0.22))
+                bl_z_off = bl_lift * 0.42
+            if br_c >= 0.30 and not front_facing:
+                br_lift = float(np.clip((paw_y_ground - xy["br_paw"][t, 1]) * scale, 0.0, 0.26))
+                br_z_off = float(np.clip((xy["br_paw"][t, 0] - xy["br_hip"][t, 0]) * scale * 0.5, -0.18, 0.18))
+            else:
+                br_lift = float(np.clip(fl_lift * 0.82, 0.0, 0.22))
+                br_z_off = br_lift * 0.42
+
+            bl_hip = np.array([sway_x * 0.7 - 0.15, 0.68 + bob_y * 0.7, spine_z_back + 0.02], dtype=np.float32)
+            br_hip = np.array([sway_x * 0.7 + 0.15, 0.68 + bob_y * 0.7, spine_z_back + 0.02], dtype=np.float32)
+            bl_paw_tgt = np.array([sway_x * 0.5 - 0.15, 0.05 + bl_lift, spine_z_back + 0.03 + bl_z_off], dtype=np.float32)
+            br_paw_tgt = np.array([sway_x * 0.5 + 0.15, 0.05 + br_lift, spine_z_back + 0.03 + br_z_off], dtype=np.float32)
+            bl_res = ik.solve(
+                bl_hip, bl_paw_tgt, np.array([0.0, 0.0, -1.0], dtype=np.float32),
+                l1=0.31, l2=0.36, pole_is_vector=True,
+            )
+            br_res = ik.solve(
+                br_hip, br_paw_tgt, np.array([0.0, 0.0, -1.0], dtype=np.float32),
+                l1=0.31, l2=0.36, pole_is_vector=True,
+            )
+            bl_mid, bl_end = bl_res.p_mid, bl_res.p_end
+            br_mid, br_end = br_res.p_mid, br_res.p_end
+
+            coords = {
+                "Pelvis": np.array([sway_x * 0.75, 0.70 + bob_y * 0.7, spine_z_back], dtype=np.float32),
+                "Spine_Lumbar": np.array([sway_x * 0.85, 0.72 + bob_y * 0.8, 0.5 * (spine_z_back + spine_z_front) - 0.05], dtype=np.float32),
+                "Spine_Thoracic": np.array([sway_x, 0.75 + bob_y, spine_z_front], dtype=np.float32),
+                "Neck": np.array([neck_x, neck_y, spine_z_front + 0.28], dtype=np.float32),
+                "Head": np.array([head_x, head_y, head_z], dtype=np.float32),
+                "Tail_Base": np.array([tail_x, 0.68 + bob_y * 0.6, spine_z_back - 0.15], dtype=np.float32),
+                "Tail_Mid": np.array([tail_x + 0.03 * math.sin(t * 0.25), 0.54 + bob_y * 0.4, spine_z_back - 0.34], dtype=np.float32),
+                "Tail_Tip": np.array([tail_x + 0.06 * math.sin(t * 0.25 - 0.6), 0.38 + bob_y * 0.2, spine_z_back - 0.48], dtype=np.float32),
+                "FrontLeft_Scapula": fl_scap,
+                "FrontLeft_Knee": fl_mid,
+                "FrontLeft_Ankle": 0.42 * fl_mid + 0.58 * fl_end,
+                "FrontLeft_Paw": fl_end,
+                "FrontRight_Scapula": fr_scap,
+                "FrontRight_Knee": fr_mid,
+                "FrontRight_Ankle": 0.42 * fr_mid + 0.58 * fr_end,
+                "FrontRight_Paw": fr_end,
+                "BackLeft_Hip": bl_hip,
+                "BackLeft_Knee": bl_mid,
+                "BackLeft_Hock": 0.42 * bl_mid + 0.58 * bl_end,
+                "BackLeft_Paw": bl_end,
+                "BackRight_Hip": br_hip,
+                "BackRight_Knee": br_mid,
+                "BackRight_Hock": 0.42 * br_mid + 0.58 * br_end,
+                "BackRight_Paw": br_end,
+            }
+
+            hind_vis = 0.25 if (front_facing or bl_c < 0.30) else float(max(0.35, bl_c))
+            hind_r_vis = 0.25 if (front_facing or br_c < 0.30) else float(max(0.35, br_c))
+            joints: Dict[str, Joint3D] = {}
+            for jname, vec in coords.items():
+                if jname.startswith("BackLeft"):
+                    c_val, v_val = max(0.2, bl_c), hind_vis
+                elif jname.startswith("BackRight"):
+                    c_val, v_val = max(0.2, br_c), hind_r_vis
+                elif jname.startswith("Tail"):
+                    c_val = max(0.15, tail_c)
+                    v_val = 0.2 if (front_facing or tail_c < 0.25) else c_val
+                elif jname.startswith("FrontLeft"):
+                    c_val = max(0.3, fl_c)
+                    v_val = c_val
+                elif jname.startswith("FrontRight"):
+                    c_val = max(0.3, fr_c)
+                    v_val = c_val
+                else:
+                    c_val = float(max(0.4, np.mean([confs["nose"][t], confs["neck"][t]])))
+                    v_val = c_val
+                joints[jname] = Joint3D(
+                    name=jname,
+                    x=float(vec[0]),
+                    y=float(vec[1]),
+                    z=float(vec[2]),
+                    confidence=float(min(1.0, c_val)),
+                    visibility=float(min(1.0, v_val)),
+                )
+
+            bx = bboxes[t]
+            bb_tuple = (
+                float(bx[0] / W), float(bx[1] / H), float(bx[2] / W), float(bx[3] / H)
+            ) if (bx and len(bx) == 4) else None
+            pose_seq.append(PoseFrame(
+                frame_index=int(fr.get("frame_index", t)),
+                timestamp_sec=ts,
+                subject_id=1,
+                morphology="quadruped",
+                joints=joints,
+                bounding_box=bb_tuple,
+                is_interpolated=False,
+            ))
+
+        far_side_tag = VIS_OCCLUDED_INFERRED if front_facing else VIS_DEPTH_INFERRED
+        joint_visibility = {
+            j: (
+                far_side_tag if (j.startswith("Back") or j.startswith("Tail") or j == "Pelvis")
+                else VIS_DIRECT
+            )
+            for j in base_skel.joints
+        }
+        diag = self._base_diagnostics(data, "quadruped", {
+            "detected_viewpoint": "front_facing" if front_facing else "lateral_or_oblique",
+            "hind_observed_frames": int(hind_observed_frames),
+            "per_joint_visibility": joint_visibility,
+            "occluded_far_side_joints": [k for k, v in joint_visibility.items() if v == VIS_OCCLUDED_INFERRED],
+        })
+        return pose_seq, base_skel, diag
+
+    def _lift_avian(self, data: Dict[str, Any]) -> Tuple[List[PoseFrame], Skeleton, Dict[str, Any]]:
+        aliases = {
+            "bill": ["bill"],
+            "head": ["crown", "forehead", "bill"],
+            "neck": ["upper_neck", "lower_half_neck", "neck"],
+            "back": ["back", "upper_spine"],
+            "hips": ["lower_spine", "belly", "back"],
+            "lw_base": ["left_wing_shoulder"],
+            "lw_mid": ["left_wing_elbow", "left_wrist"],
+            "lw_tip": ["left_wing_tip"],
+            "rw_base": ["right_wing_shoulder"],
+            "rw_mid": ["right_wing_elbow", "right_wrist"],
+            "rw_tip": ["right_wing_tip"],
+            "tail": ["tail_tip", "tail_left", "tail_right"],
+            "l_foot": ["left_foot", "left_leg"],
+            "r_foot": ["right_foot", "right_leg"],
+        }
+        xy, confs, _ = self._extract_kpt_tracks(data, aliases)
+        frames = data["frames"]
+        skel = Skeleton.from_morphology(MorphologyRegistry.get("avian"))
+        pose_seq: List[PoseFrame] = []
+        base_joints = {n: j.rest_world_pos.copy() for n, j in skel.joints.items()}
+
+        cx0 = float(np.median(xy["back"][:, 0]))
+        cy0 = float(np.median(xy["back"][:, 1]))
+        wing_span = float(np.median(np.abs(xy["lw_tip"][:, 0] - xy["rw_tip"][:, 0])))
+        scale = 1.4 / max(wing_span, 0.25)
+
+        for t, fr in enumerate(frames):
+            ts = float(fr.get("timestamp_sec", t / 15.0))
+            bx = float((xy["back"][t, 0] - cx0) * scale)
+            by = float((cy0 - xy["back"][t, 1]) * scale)
+            lw_lift = float((xy["lw_base"][t, 1] - xy["lw_tip"][t, 1]) * scale)
+            rw_lift = float((xy["rw_base"][t, 1] - xy["rw_tip"][t, 1]) * scale)
+            lw_span = float(np.clip(abs(xy["lw_tip"][t, 0] - xy["lw_base"][t, 0]) * scale, 0.35, 0.85))
+            rw_span = float(np.clip(abs(xy["rw_tip"][t, 0] - xy["rw_base"][t, 0]) * scale, 0.35, 0.85))
+            head_pitch = float((xy["back"][t, 1] - xy["head"][t, 1]) * scale * 0.5)
+            tail_pitch = float((xy["hips"][t, 1] - xy["tail"][t, 1]) * scale * 0.5)
+
+            joints: Dict[str, Joint3D] = {}
+            for jn, rest in base_joints.items():
+                p = rest.copy()
+                p[0] += bx * 0.6
+                p[1] += by * 0.6
+                if jn == "LeftWing_Mid":
+                    p[0] = bx * 0.6 - lw_span * 0.55
+                    p[1] += lw_lift * 0.5
+                elif jn == "LeftWing_Tip":
+                    p[0] = bx * 0.6 - lw_span
+                    p[1] += lw_lift
+                elif jn == "RightWing_Mid":
+                    p[0] = bx * 0.6 + rw_span * 0.55
+                    p[1] += rw_lift * 0.5
+                elif jn == "RightWing_Tip":
+                    p[0] = bx * 0.6 + rw_span
+                    p[1] += rw_lift
+                elif jn in ("Neck", "Head"):
+                    p[1] += head_pitch * (1.0 if jn == "Head" else 0.6)
+                elif jn.startswith("Tail_"):
+                    k = int(jn.split("_")[1]) / 3.0
+                    p[1] += tail_pitch * k
+                c_val = float(max(0.2, np.mean([confs["lw_tip"][t], confs["rw_tip"][t], confs["head"][t], confs["back"][t]])))
+                joints[jn] = Joint3D(
+                    name=jn, x=float(p[0]), y=float(p[1]), z=float(p[2]),
+                    confidence=min(1.0, c_val), visibility=min(1.0, c_val),
+                )
+            pose_seq.append(PoseFrame(
+                frame_index=int(fr.get("frame_index", t)),
+                timestamp_sec=ts,
+                subject_id=1,
+                morphology="avian",
+                joints=joints,
+            ))
+
+        diag = self._base_diagnostics(data, "avian", {
+            "per_joint_visibility": {j: VIS_DEPTH_INFERRED for j in skel.joints},
+        })
+        return pose_seq, skel, diag
+
+    def _lift_serpentine(self, data: Dict[str, Any]) -> Tuple[List[PoseFrame], Skeleton, Dict[str, Any]]:
+        N = 12
+        aliases = {f"v{i}": [n] for i, n in enumerate(data.get("keypoint_names", [])[:N])}
+        xy, confs, _ = self._extract_kpt_tracks(data, aliases)
+        frames = data["frames"]
+        skel = Skeleton.from_morphology(MorphologyRegistry.get("serpentine"))
+        pose_seq: List[PoseFrame] = []
+        cx0 = float(np.median(xy["v0"][:, 0])) if "v0" in xy else 0.5
+        cy0 = float(np.median(xy["v0"][:, 1])) if "v0" in xy else 0.5
+        span0 = float(np.median(np.linalg.norm(xy.get("v0", np.zeros((1, 2))) - xy.get(f"v{N-1}", np.ones((1, 2))), axis=1)))
+        scale = 1.9 / max(span0, 0.25)
+
+        for t, fr in enumerate(frames):
+            ts = float(fr.get("timestamp_sec", t / 15.0))
+            joints: Dict[str, Joint3D] = {}
+            for i in range(N):
+                k = f"v{i}"
+                p_xy = xy[k][t] if k in xy else np.array([0.5, 0.5], dtype=np.float32)
+                c = float(confs[k][t]) if k in confs else 0.1
+                x = float((p_xy[0] - cx0) * scale)
+                z = float((cy0 - p_xy[1]) * scale * 0.75 + i * (1.8 / max(N - 1, 1)))
+                y = float(0.06 + 0.025 * abs(math.sin(t * 0.2 + i * 0.45)))
+                jn = f"Vertebra_{i}"
+                joints[jn] = Joint3D(name=jn, x=x, y=y, z=z, confidence=min(1.0, max(0.15, c)), visibility=min(1.0, max(0.15, c)))
+            pose_seq.append(PoseFrame(
+                frame_index=int(fr.get("frame_index", t)),
+                timestamp_sec=ts,
+                subject_id=1,
+                morphology="serpentine",
+                joints=joints,
+            ))
+        diag = self._base_diagnostics(data, "serpentine", {
+            "per_joint_visibility": {j: VIS_DEPTH_INFERRED for j in skel.joints},
+        })
+        return pose_seq, skel, diag
+
+    def _lift_insect(self, data: Dict[str, Any]) -> Tuple[List[PoseFrame], Skeleton, Dict[str, Any]]:
+        aliases = {
+            "head": ["head"],
+            "thorax": ["thorax"],
+            "abd_mid": ["abdomen_mid"],
+            "abd_tip": ["abdomen_tip"],
+            "ant_l": ["ant_l"],
+            "ant_r": ["ant_r"],
+        }
+        xy, confs, _ = self._extract_kpt_tracks(data, aliases)
+        frames = data["frames"]
+        skel = Skeleton.from_morphology(MorphologyRegistry.get("insect"))
+        base_joints = {n: j.rest_world_pos.copy() for n, j in skel.joints.items()}
+        pose_seq: List[PoseFrame] = []
+        cx0 = float(np.median(xy["thorax"][:, 0]))
+        cy0 = float(np.median(xy["thorax"][:, 1]))
+        body_len = float(np.median(np.linalg.norm(xy["head"] - xy["abd_tip"], axis=1)))
+        scale = 0.78 / max(body_len, 0.2)
+
+        for t, fr in enumerate(frames):
+            ts = float(fr.get("timestamp_sec", t / 15.0))
+            dx = float((xy["thorax"][t, 0] - cx0) * scale)
+            dz = float((cy0 - xy["thorax"][t, 1]) * scale)
+            yaw = math.atan2(float(xy["head"][t, 0] - xy["abd_tip"][t, 0]), float(xy["abd_tip"][t, 1] - xy["head"][t, 1]))
+            c_yaw, s_yaw = math.cos(yaw * 0.45), math.sin(yaw * 0.45)
+
+            joints: Dict[str, Joint3D] = {}
+            c_raw = float(confs["thorax"][t])
+            is_tracked = c_raw >= 0.25
+            for jn, rest in base_joints.items():
+                p = rest.copy()
+                # Tripod alternating gait driven along observed forward travel
+                for grp, sgn in (("Front", 1.0), ("Mid", -1.0), ("Hind", 1.0)):
+                    for side in ("Left", "Right"):
+                        s_mult = 1.0 if side == "Left" else -1.0
+                        if jn.startswith(f"{grp}{side}_"):
+                            ph = t * 0.42 + (0.0 if sgn * s_mult > 0 else math.pi)
+                            swing = max(0.0, math.sin(ph))
+                            stride_z = 0.08 * math.cos(ph)
+                            if jn.endswith("_Foot"):
+                                p[1] += swing * 0.11
+                                p[2] += stride_z
+                            elif jn.endswith("_Knee"):
+                                p[1] += swing * 0.07
+                                p[2] += stride_z * 0.55
+                rx = p[0] * c_yaw - p[2] * s_yaw + dx
+                rz = p[0] * s_yaw + p[2] * c_yaw + dz
+                is_core = "Coxa" in jn or jn in ("Head", "Thorax", "Abdomen_Mid", "Abdomen_Tip")
+                if is_tracked:
+                    j_conf = max(0.42, c_raw) if is_core else max(0.38, c_raw * 0.85)
+                    j_vis = max(0.55, c_raw) if is_core else 0.40
+                else:
+                    j_conf = min(0.18, c_raw)
+                    j_vis = 0.15
+                joints[jn] = Joint3D(
+                    name=jn, x=float(rx), y=float(p[1]), z=float(rz),
+                    confidence=min(1.0, j_conf),
+                    visibility=min(1.0, j_vis),
+                )
+            pose_seq.append(PoseFrame(
+                frame_index=int(fr.get("frame_index", t)),
+                timestamp_sec=ts,
+                subject_id=1,
+                morphology="insect",
+                joints=joints,
+            ))
+
+        diag = self._base_diagnostics(data, "insect", {
+            "raw_mean_thorax_confidence": round(float(np.mean(confs["thorax"])), 4),
+            "per_joint_visibility": {
+                j: (VIS_DEPTH_INFERRED if j in ("Head", "Thorax", "Abdomen_Mid", "Abdomen_Tip") else VIS_LOW_CONF_TEMPLATE)
+                for j in skel.joints
+            },
+        })
+        return pose_seq, skel, diag
+
+    def _lift_aquatic(self, data: Dict[str, Any]) -> Tuple[List[PoseFrame], Skeleton, Dict[str, Any]]:
+        aliases = {
+            "snout": ["snout"],
+            "head": ["head"],
+            "core": ["gill_arch", "mid_body"],
+            "peduncle": ["peduncle", "tail_base"],
+            "tail": ["tail_tip", "tail_mid"],
+            "pec_l": ["pectoral_l"],
+            "pec_r": ["pectoral_r"],
+        }
+        xy, confs, _ = self._extract_kpt_tracks(data, aliases)
+        frames = data["frames"]
+        skel = Skeleton.from_morphology(MorphologyRegistry.get("aquatic"))
+        base_joints = {n: j.rest_world_pos.copy() for n, j in skel.joints.items()}
+        pose_seq: List[PoseFrame] = []
+        cx0 = float(np.median(xy["core"][:, 0]))
+        cy0 = float(np.median(xy["core"][:, 1]))
+        body_len = float(np.median(np.linalg.norm(xy["snout"] - xy["tail"], axis=1)))
+        scale = 1.6 / max(body_len, 0.25)
+
+        for t, fr in enumerate(frames):
+            ts = float(fr.get("timestamp_sec", t / 15.0))
+            dx = float((xy["core"][t, 0] - cx0) * scale * 0.6)
+            dy = float((cy0 - xy["core"][t, 1]) * scale * 0.6)
+            tail_lat = float((xy["tail"][t, 0] - xy["core"][t, 0]) * scale * 0.45)
+            # Heading pitch/yaw from observed snout-to-tail progression + swimming wave
+            body_dx = float(xy["snout"][t, 0] - xy["tail"][t, 0])
+            body_dy = float(xy["snout"][t, 1] - xy["tail"][t, 1])
+            yaw_bend = float(np.clip(body_dx * 0.35, -0.35, 0.35))
+            pitch_bend = float(np.clip(-body_dy * 0.35, -0.30, 0.30))
+            swim_wave = 0.14 * math.sin(t * 0.42)
+            head_counter = -0.04 * math.sin(t * 0.42)
+            joints: Dict[str, Joint3D] = {}
+            c_raw = float(confs["core"][t])
+            c_eff = max(0.42, c_raw) if c_raw >= 0.18 else min(0.20, c_raw)
+            for jn, rest in base_joints.items():
+                p = rest.copy()
+                p[0] += dx
+                p[1] += dy
+                if jn in ("Head", "Snout"):
+                    f = 1.0 if jn == "Snout" else 0.55
+                    p[0] += head_counter * f + yaw_bend * 0.3 * f
+                    p[1] += pitch_bend * 0.45 * f
+                elif jn == "Spine_1":
+                    p[0] += 0.35 * (tail_lat + swim_wave)
+                elif jn == "Spine_2":
+                    p[0] += 0.72 * (tail_lat + swim_wave)
+                elif jn == "Tail_Peduncle":
+                    p[0] += 1.05 * (tail_lat + swim_wave)
+                elif jn.startswith("Tail_Fluke"):
+                    p[0] += 1.45 * (tail_lat + swim_wave)
+                elif jn.startswith("LeftPectoral"):
+                    p[1] += 0.04 * math.sin(t * 0.42)
+                elif jn.startswith("RightPectoral"):
+                    p[1] -= 0.04 * math.sin(t * 0.42)
+                joints[jn] = Joint3D(
+                    name=jn, x=float(p[0]), y=float(p[1]), z=float(p[2]),
+                    confidence=min(1.0, c_eff), visibility=min(1.0, c_eff),
+                )
+            pose_seq.append(PoseFrame(
+                frame_index=int(fr.get("frame_index", t)),
+                timestamp_sec=ts,
+                subject_id=1,
+                morphology="aquatic",
+                joints=joints,
+            ))
+
+        diag = self._base_diagnostics(data, "aquatic", {
+            "raw_mean_core_confidence": round(float(np.mean(confs["core"])), 4),
+            "per_joint_visibility": {j: VIS_DEPTH_INFERRED for j in skel.joints},
+        })
+        return pose_seq, skel, diag

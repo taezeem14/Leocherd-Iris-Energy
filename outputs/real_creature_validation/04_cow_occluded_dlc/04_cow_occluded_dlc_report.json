@@ -1,0 +1,161 @@
+{
+  "case_id": "04_cow_occluded_dlc",
+  "requested_mode": "quadruped",
+  "resolved_morphology": "quadruped",
+  "expected_morphology": "quadruped",
+  "source_type": "REAL_CC_BY_SA_3_0_OCCLUDED_DLC_SUPERANIMAL",
+  "status": "PASSED",
+  "skeleton": {
+    "name": "quadruped",
+    "root_joint": "Pelvis",
+    "joint_count": 24,
+    "bone_count": 23,
+    "joints": [
+      "BackLeft_Hip",
+      "BackLeft_Hock",
+      "BackLeft_Knee",
+      "BackLeft_Paw",
+      "BackRight_Hip",
+      "BackRight_Hock",
+      "BackRight_Knee",
+      "BackRight_Paw",
+      "FrontLeft_Ankle",
+      "FrontLeft_Knee",
+      "FrontLeft_Paw",
+      "FrontLeft_Scapula",
+      "FrontRight_Ankle",
+      "FrontRight_Knee",
+      "FrontRight_Paw",
+      "FrontRight_Scapula",
+      "Head",
+      "Neck",
+      "Pelvis",
+      "Spine_Lumbar",
+      "Spine_Thoracic",
+      "Tail_Base",
+      "Tail_Mid",
+      "Tail_Tip"
+    ]
+  },
+  "motion_checks": {
+    "frames": 75,
+    "root_max_axis_travel_m": 0.2179,
+    "rotating_joints_gt_1deg": 16,
+    "top_joint_rotations_deg": {
+      "FrontRight_Scapula": 79.43,
+      "FrontRight_Knee": 58.04,
+      "FrontLeft_Knee": 53.5,
+      "Spine_Thoracic": 41.18,
+      "FrontLeft_Scapula": 39.24,
+      "Tail_Mid": 25.27,
+      "Neck": 15.17,
+      "FrontRight_Ankle": 13.39
+    }
+  },
+  "deformation_and_engine_checks": {
+    "khronos_gltf": {
+      "numErrors": 0,
+      "numWarnings": 0,
+      "numInfos": 0,
+      "numHints": 0,
+      "messages": [],
+      "truncated": false
+    },
+    "unity_rig_profile_valid": true,
+    "fbx_binary_audit": {
+      "bytes": 374956,
+      "kaydara_fbx_binary_header": true,
+      "embedded_png_present": true,
+      "embedded_png_count": 1,
+      "has_animation_stack": true,
+      "has_timespan_stop": true,
+      "has_skin_cluster_deformer": true,
+      "has_limb_nodes": true,
+      "stray_cube_marker_found": false
+    },
+    "blender_deformation": {
+      "blend_bone_count": 24,
+      "fbx_bone_count": 24,
+      "fbx_mesh_present": true,
+      "mesh_vertices": 528,
+      "mesh_polygons": 1012,
+      "fps": 15,
+      "frame_range": [
+        1,
+        75
+      ],
+      "deformation": {
+        "early": {
+          "frame": 1,
+          "degenerate_faces": 0,
+          "max_vertex_displacement_from_f1_m": 0.0,
+          "mean_vertex_displacement_from_f1_m": 0.0
+        },
+        "middle": {
+          "frame": 38,
+          "degenerate_faces": 0,
+          "max_vertex_displacement_from_f1_m": 0.15458,
+          "mean_vertex_displacement_from_f1_m": 0.08619
+        },
+        "late": {
+          "frame": 75,
+          "degenerate_faces": 0,
+          "max_vertex_displacement_from_f1_m": 0.4877,
+          "mean_vertex_displacement_from_f1_m": 0.25967
+        }
+      }
+    }
+  },
+  "visibility_and_limitations": {
+    "source": "learned_2d_pose_json",
+    "model": "deeplabcut_superanimal_quadruped_hrnet_w32",
+    "clip": "real_cow_occluded.mp4",
+    "morphology": "quadruped",
+    "frame_count": 75,
+    "coordinate_separation": {
+      "observed_2d_axes": [
+        "screen_x",
+        "screen_y"
+      ],
+      "monocular_inferred_axis": "z_depth",
+      "depth_ground_truth_verified": false,
+      "multi_view_required_for_metric_3d": true
+    },
+    "detected_viewpoint": "lateral_or_oblique",
+    "hind_observed_frames": 75,
+    "per_joint_visibility": {
+      "BackLeft_Hip": "2D_TRACKED_DEPTH_INFERRED",
+      "BackLeft_Hock": "2D_TRACKED_DEPTH_INFERRED",
+      "BackLeft_Knee": "2D_TRACKED_DEPTH_INFERRED",
+      "BackLeft_Paw": "2D_TRACKED_DEPTH_INFERRED",
+      "BackRight_Hip": "2D_TRACKED_DEPTH_INFERRED",
+      "BackRight_Hock": "2D_TRACKED_DEPTH_INFERRED",
+      "BackRight_Knee": "2D_TRACKED_DEPTH_INFERRED",
+      "BackRight_Paw": "2D_TRACKED_DEPTH_INFERRED",
+      "FrontLeft_Ankle": "DIRECTLY_OBSERVED",
+      "FrontLeft_Knee": "DIRECTLY_OBSERVED",
+      "FrontLeft_Paw": "DIRECTLY_OBSERVED",
+      "FrontLeft_Scapula": "DIRECTLY_OBSERVED",
+      "FrontRight_Ankle": "DIRECTLY_OBSERVED",
+      "FrontRight_Knee": "DIRECTLY_OBSERVED",
+      "FrontRight_Paw": "DIRECTLY_OBSERVED",
+      "FrontRight_Scapula": "DIRECTLY_OBSERVED",
+      "Head": "DIRECTLY_OBSERVED",
+      "Neck": "DIRECTLY_OBSERVED",
+      "Pelvis": "2D_TRACKED_DEPTH_INFERRED",
+      "Spine_Lumbar": "DIRECTLY_OBSERVED",
+      "Spine_Thoracic": "DIRECTLY_OBSERVED",
+      "Tail_Base": "2D_TRACKED_DEPTH_INFERRED",
+      "Tail_Mid": "2D_TRACKED_DEPTH_INFERRED",
+      "Tail_Tip": "2D_TRACKED_DEPTH_INFERRED"
+    },
+    "occluded_far_side_joints": []
+  },
+  "preview_contact_sheet": "outputs\\real_creature_validation\\04_cow_occluded_dlc\\preview_contact_sheet.png",
+  "exported_files": {
+    "blend": "outputs\\real_creature_validation\\04_cow_occluded_dlc\\reconstruction_bc1dcea3.blend",
+    "fbx": "outputs\\real_creature_validation\\04_cow_occluded_dlc\\reconstruction_bc1dcea3.fbx",
+    "gltf": "outputs\\real_creature_validation\\04_cow_occluded_dlc\\reconstruction_bc1dcea3.gltf",
+    "bvh": "outputs\\real_creature_validation\\04_cow_occluded_dlc\\reconstruction_bc1dcea3.bvh"
+  }
+}

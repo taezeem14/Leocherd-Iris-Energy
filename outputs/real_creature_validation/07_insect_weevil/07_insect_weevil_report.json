@@ -1,0 +1,159 @@
+{
+  "case_id": "07_insect_weevil",
+  "requested_mode": "insect",
+  "resolved_morphology": "insect",
+  "expected_morphology": "insect",
+  "source_type": "REAL_CC0_INSECT_CLIPSEG_RAFT",
+  "status": "PASSED",
+  "skeleton": {
+    "name": "insect",
+    "root_joint": "Thorax",
+    "joint_count": 24,
+    "bone_count": 23,
+    "joints": [
+      "Abdomen_Mid",
+      "Abdomen_Tip",
+      "FrontLeft_Coxa",
+      "FrontLeft_Foot",
+      "FrontLeft_Knee",
+      "FrontRight_Coxa",
+      "FrontRight_Foot",
+      "FrontRight_Knee",
+      "Head",
+      "HindLeft_Coxa",
+      "HindLeft_Foot",
+      "HindLeft_Knee",
+      "HindRight_Coxa",
+      "HindRight_Foot",
+      "HindRight_Knee",
+      "LeftAntenna",
+      "MidLeft_Coxa",
+      "MidLeft_Foot",
+      "MidLeft_Knee",
+      "MidRight_Coxa",
+      "MidRight_Foot",
+      "MidRight_Knee",
+      "RightAntenna",
+      "Thorax"
+    ]
+  },
+  "motion_checks": {
+    "frames": 75,
+    "root_max_axis_travel_m": 0.1638,
+    "rotating_joints_gt_1deg": 15,
+    "top_joint_rotations_deg": {
+      "Thorax": 42.42,
+      "MidLeft_Coxa": 15.05,
+      "MidLeft_Knee": 14.55,
+      "HindRight_Knee": 13.76,
+      "HindLeft_Knee": 13.38,
+      "MidRight_Coxa": 12.71,
+      "HindRight_Coxa": 12.34,
+      "FrontLeft_Coxa": 11.69
+    }
+  },
+  "deformation_and_engine_checks": {
+    "khronos_gltf": {
+      "numErrors": 0,
+      "numWarnings": 0,
+      "numInfos": 0,
+      "numHints": 0,
+      "messages": [],
+      "truncated": false
+    },
+    "unity_rig_profile_valid": true,
+    "fbx_binary_audit": {
+      "bytes": 357436,
+      "kaydara_fbx_binary_header": true,
+      "embedded_png_present": true,
+      "embedded_png_count": 1,
+      "has_animation_stack": true,
+      "has_timespan_stop": true,
+      "has_skin_cluster_deformer": true,
+      "has_limb_nodes": true,
+      "stray_cube_marker_found": false
+    },
+    "blender_deformation": {
+      "blend_bone_count": 24,
+      "fbx_bone_count": 24,
+      "fbx_mesh_present": true,
+      "mesh_vertices": 290,
+      "mesh_polygons": 544,
+      "fps": 15,
+      "frame_range": [
+        1,
+        75
+      ],
+      "deformation": {
+        "early": {
+          "frame": 1,
+          "degenerate_faces": 0,
+          "max_vertex_displacement_from_f1_m": 0.0,
+          "mean_vertex_displacement_from_f1_m": 0.0
+        },
+        "middle": {
+          "frame": 38,
+          "degenerate_faces": 0,
+          "max_vertex_displacement_from_f1_m": 0.01231,
+          "mean_vertex_displacement_from_f1_m": 0.00588
+        },
+        "late": {
+          "frame": 75,
+          "degenerate_faces": 0,
+          "max_vertex_displacement_from_f1_m": 0.01964,
+          "mean_vertex_displacement_from_f1_m": 0.0093
+        }
+      }
+    }
+  },
+  "visibility_and_limitations": {
+    "source": "learned_2d_pose_json",
+    "model": "clipseg_rd64_plus_raft_small_insect",
+    "clip": "real_insect_weevil.mp4",
+    "morphology": "insect",
+    "frame_count": 75,
+    "coordinate_separation": {
+      "observed_2d_axes": [
+        "screen_x",
+        "screen_y"
+      ],
+      "monocular_inferred_axis": "z_depth",
+      "depth_ground_truth_verified": false,
+      "multi_view_required_for_metric_3d": true
+    },
+    "raw_mean_thorax_confidence": 0.0871,
+    "per_joint_visibility": {
+      "Abdomen_Mid": "2D_TRACKED_DEPTH_INFERRED",
+      "Abdomen_Tip": "2D_TRACKED_DEPTH_INFERRED",
+      "FrontLeft_Coxa": "LOW_CONFIDENCE_TEMPLATE_FALLBACK",
+      "FrontLeft_Foot": "LOW_CONFIDENCE_TEMPLATE_FALLBACK",
+      "FrontLeft_Knee": "LOW_CONFIDENCE_TEMPLATE_FALLBACK",
+      "FrontRight_Coxa": "LOW_CONFIDENCE_TEMPLATE_FALLBACK",
+      "FrontRight_Foot": "LOW_CONFIDENCE_TEMPLATE_FALLBACK",
+      "FrontRight_Knee": "LOW_CONFIDENCE_TEMPLATE_FALLBACK",
+      "Head": "2D_TRACKED_DEPTH_INFERRED",
+      "HindLeft_Coxa": "LOW_CONFIDENCE_TEMPLATE_FALLBACK",
+      "HindLeft_Foot": "LOW_CONFIDENCE_TEMPLATE_FALLBACK",
+      "HindLeft_Knee": "LOW_CONFIDENCE_TEMPLATE_FALLBACK",
+      "HindRight_Coxa": "LOW_CONFIDENCE_TEMPLATE_FALLBACK",
+      "HindRight_Foot": "LOW_CONFIDENCE_TEMPLATE_FALLBACK",
+      "HindRight_Knee": "LOW_CONFIDENCE_TEMPLATE_FALLBACK",
+      "LeftAntenna": "LOW_CONFIDENCE_TEMPLATE_FALLBACK",
+      "MidLeft_Coxa": "LOW_CONFIDENCE_TEMPLATE_FALLBACK",
+      "MidLeft_Foot": "LOW_CONFIDENCE_TEMPLATE_FALLBACK",
+      "MidLeft_Knee": "LOW_CONFIDENCE_TEMPLATE_FALLBACK",
+      "MidRight_Coxa": "LOW_CONFIDENCE_TEMPLATE_FALLBACK",
+      "MidRight_Foot": "LOW_CONFIDENCE_TEMPLATE_FALLBACK",
+      "MidRight_Knee": "LOW_CONFIDENCE_TEMPLATE_FALLBACK",
+      "RightAntenna": "LOW_CONFIDENCE_TEMPLATE_FALLBACK",
+      "Thorax": "2D_TRACKED_DEPTH_INFERRED"
+    }
+  },
+  "preview_contact_sheet": "outputs\\real_creature_validation\\07_insect_weevil\\preview_contact_sheet.png",
+  "exported_files": {
+    "blend": "outputs\\real_creature_validation\\07_insect_weevil\\reconstruction_7a9ef54f.blend",
+    "fbx": "outputs\\real_creature_validation\\07_insect_weevil\\reconstruction_7a9ef54f.fbx",
+    "gltf": "outputs\\real_creature_validation\\07_insect_weevil\\reconstruction_7a9ef54f.gltf",
+    "bvh": "outputs\\real_creature_validation\\07_insect_weevil\\reconstruction_7a9ef54f.bvh"
+  }
+}

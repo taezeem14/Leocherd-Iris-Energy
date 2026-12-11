@@ -80,6 +80,9 @@ def cmd_reconstruct(args: argparse.Namespace) -> None:
     overrides = {}
     if max_frames:
         overrides["max_frames"] = max_frames
+    pose_json = getattr(args, "pose_json", None)
+    if pose_json:
+        overrides["learned_pose_json"] = pose_json
 
     context = ExecutionContext(
         input_path=video_path,
@@ -454,6 +457,11 @@ def build_parser() -> argparse.ArgumentParser:
         "--retarget-to",
         default=None,
         help="Cross-morphology retargeting target: human, quadruped, avian, serpentine, insect, aquatic, tentacular (default: None)",
+    )
+    p_recon.add_argument(
+        "--pose-json",
+        default=None,
+        help="Optional learned 2D pose JSON (iris_learned_pose_2d_v1) exported from Kaggle GPU experiments",
     )
     p_recon.set_defaults(func=cmd_reconstruct)
 

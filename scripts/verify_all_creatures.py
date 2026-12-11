@@ -29,7 +29,7 @@ import math
 import subprocess
 import sys
 from pathlib import Path
-from typing import Any, Dict, List, Tuple
+from typing import Any, Dict, List, Optional, Tuple
 
 import cv2
 import numpy as np
@@ -369,16 +369,22 @@ def run_single_morphology_case(
     out_dir: Path,
     blender_bin: Path,
     source_label: str,
+    learned_pose_json: Optional[str] = None,
 ) -> Dict[str, Any]:
     out_dir.mkdir(parents=True, exist_ok=True)
     for stale in out_dir.glob("reconstruction_*"):
         stale.unlink(missing_ok=True)
+    overrides: Dict[str, Any] = {"max_frames": 75}
+    if learned_pose_json:
+        overrides["learned_pose_json"] = learned_pose_json
+    else:
+        overrides["max_frames"] = 45
     ctx = ExecutionContext(
         input_path=str(video_path),
         output_dir=str(out_dir),
         morphology_name=mode,  # Tests `auto` classification where specified!
         target_fps=15,
-        config_overrides={"max_frames": 45},
+        config_overrides=overrides,
     )
     pipe = Pipeline(f"Verify_{case_id}")
     pipe.add_stage(VideoIngestionStage())

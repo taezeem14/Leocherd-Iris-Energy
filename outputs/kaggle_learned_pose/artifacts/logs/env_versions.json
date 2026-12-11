@@ -1,0 +1,27 @@
+{
+  "python": "3.13.16",
+  "torch": "2.11.0+cu130",
+  "torchvision": "0.26.0+cu130",
+  "cuda_version": "13.0",
+  "gpu_name": "Tesla T4",
+  "gpu_vram_gb": 14.56,
+  "deeplabcut": "3.0.3",
+  "dlclibrary": "0.0.12",
+  "cv2": "4.14.0",
+  "numpy": "2.1.3",
+  "pandas": "2.3.3",
+  "scipy": "1.16.3",
+  "transformers": "5.20.2",
+  "nvidia_smi_header": [
+    "Fri Dec 11 11:34:11 2026       ",
+    "+-----------------------------------------------------------------------------------------+",
+    "| NVIDIA-SMI 580.178.04             Driver Version: 580.178.04     CUDA Version: 13.0     |",
+    "+-----------------------------------------+------------------------+----------------------+",
+    "| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |",
+    "| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |",
+    "|                                         |                        |               MIG M. |",
+    "|=========================================+========================+======================|",
+    "|   0  Tesla T4                       Off |   00000000:00:04.0 Off |                    0 |",
+    "| N/A   55C    P8             12W /   70W |       0MiB /  15360MiB |      0%      Default |"
+  ]
+}

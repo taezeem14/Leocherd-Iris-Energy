@@ -22,12 +22,12 @@
     {
       "file": "gltf_validation_report.json",
       "bytes": 1248,
-      "sha256": "9d35c8bdde311ebbbaaca24163cfd8467ca3fae12e24e88763958010d480201c"
+      "sha256": "5da49da2018c639b027a84af2bebbdf8ebc79e760d44a7123c85d36de34bf9d8"
     },
     {
       "file": "studio_athletic_runner.blend",
       "bytes": 663852,
-      "sha256": "9f5f41ab6ab87ba288830ab94a9813104921adfd75db9a45c33fbe9ded5a889a"
+      "sha256": "5730f611de0bf94a694a4d34f81f4e2c003ea3727ad72d1160ced469d2bae978"
     },
     {
       "file": "studio_athletic_runner.bvh",
@@ -37,7 +37,7 @@
     {
       "file": "studio_athletic_runner.fbx",
       "bytes": 202348,
-      "sha256": "03421b0e63afd0b9f10ddffa635f776af7b2c180653507d99f6c611d0ba56449"
+      "sha256": "e77cda7969c95c62561093b3d8b07a5dcc314766dcb7a4bc7a557d88263f0654"
     },
     {
       "file": "studio_athletic_runner.gltf",

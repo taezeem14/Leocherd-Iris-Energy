@@ -1,0 +1,43 @@
+{
+  "source": "learned_2d_pose_json",
+  "model": "clipseg_rd64_plus_raft_small_insect",
+  "clip": "real_insect_beetle.mp4",
+  "morphology": "insect",
+  "frame_count": 75,
+  "coordinate_separation": {
+    "observed_2d_axes": [
+      "screen_x",
+      "screen_y"
+    ],
+    "monocular_inferred_axis": "z_depth",
+    "depth_ground_truth_verified": false,
+    "multi_view_required_for_metric_3d": true
+  },
+  "raw_mean_thorax_confidence": 0.6836,
+  "per_joint_visibility": {
+    "Abdomen_Mid": "2D_TRACKED_DEPTH_INFERRED",
+    "Abdomen_Tip": "2D_TRACKED_DEPTH_INFERRED",
+    "FrontLeft_Coxa": "LOW_CONFIDENCE_TEMPLATE_FALLBACK",
+    "FrontLeft_Foot": "LOW_CONFIDENCE_TEMPLATE_FALLBACK",
+    "FrontLeft_Knee": "LOW_CONFIDENCE_TEMPLATE_FALLBACK",
+    "FrontRight_Coxa": "LOW_CONFIDENCE_TEMPLATE_FALLBACK",
+    "FrontRight_Foot": "LOW_CONFIDENCE_TEMPLATE_FALLBACK",
+    "FrontRight_Knee": "LOW_CONFIDENCE_TEMPLATE_FALLBACK",
+    "Head": "2D_TRACKED_DEPTH_INFERRED",
+    "HindLeft_Coxa": "LOW_CONFIDENCE_TEMPLATE_FALLBACK",
+    "HindLeft_Foot": "LOW_CONFIDENCE_TEMPLATE_FALLBACK",
+    "HindLeft_Knee": "LOW_CONFIDENCE_TEMPLATE_FALLBACK",
+    "HindRight_Coxa": "LOW_CONFIDENCE_TEMPLATE_FALLBACK",
+    "HindRight_Foot": "LOW_CONFIDENCE_TEMPLATE_FALLBACK",
+    "HindRight_Knee": "LOW_CONFIDENCE_TEMPLATE_FALLBACK",
+    "LeftAntenna": "LOW_CONFIDENCE_TEMPLATE_FALLBACK",
+    "MidLeft_Coxa": "LOW_CONFIDENCE_TEMPLATE_FALLBACK",
+    "MidLeft_Foot": "LOW_CONFIDENCE_TEMPLATE_FALLBACK",
+    "MidLeft_Knee": "LOW_CONFIDENCE_TEMPLATE_FALLBACK",
+    "MidRight_Coxa": "LOW_CONFIDENCE_TEMPLATE_FALLBACK",
+    "MidRight_Foot": "LOW_CONFIDENCE_TEMPLATE_FALLBACK",
+    "MidRight_Knee": "LOW_CONFIDENCE_TEMPLATE_FALLBACK",
+    "RightAntenna": "LOW_CONFIDENCE_TEMPLATE_FALLBACK",
+    "Thorax": "2D_TRACKED_DEPTH_INFERRED"
+  }
+}

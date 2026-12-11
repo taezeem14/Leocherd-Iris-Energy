@@ -1,0 +1,139 @@
+{
+  "case_id": "09_aquatic_shark",
+  "requested_mode": "aquatic",
+  "resolved_morphology": "aquatic",
+  "expected_morphology": "aquatic",
+  "source_type": "REAL_CC_BY_SA_3_0_AQUATIC_CLIPSEG_RAFT",
+  "status": "PASSED",
+  "skeleton": {
+    "name": "aquatic",
+    "root_joint": "Body_Core",
+    "joint_count": 14,
+    "bone_count": 13,
+    "joints": [
+      "Body_Core",
+      "Dorsal_Fin",
+      "Head",
+      "LeftPectoral_Base",
+      "LeftPectoral_Tip",
+      "Pelvic_Fin",
+      "RightPectoral_Base",
+      "RightPectoral_Tip",
+      "Snout",
+      "Spine_1",
+      "Spine_2",
+      "Tail_Fluke_Bot",
+      "Tail_Fluke_Top",
+      "Tail_Peduncle"
+    ]
+  },
+  "motion_checks": {
+    "frames": 75,
+    "root_max_axis_travel_m": 1.4107,
+    "rotating_joints_gt_1deg": 7,
+    "top_joint_rotations_deg": {
+      "Spine_1": 50.96,
+      "Tail_Peduncle": 13.39,
+      "Body_Core": 12.51,
+      "LeftPectoral_Base": 10.93,
+      "Head": 10.0,
+      "RightPectoral_Base": 8.4,
+      "Spine_2": 1.34,
+      "Dorsal_Fin": 0.0
+    }
+  },
+  "deformation_and_engine_checks": {
+    "khronos_gltf": {
+      "numErrors": 0,
+      "numWarnings": 0,
+      "numInfos": 0,
+      "numHints": 0,
+      "messages": [],
+      "truncated": false
+    },
+    "unity_rig_profile_valid": true,
+    "fbx_binary_audit": {
+      "bytes": 232252,
+      "kaydara_fbx_binary_header": true,
+      "embedded_png_present": true,
+      "embedded_png_count": 1,
+      "has_animation_stack": true,
+      "has_timespan_stop": true,
+      "has_skin_cluster_deformer": true,
+      "has_limb_nodes": true,
+      "stray_cube_marker_found": false
+    },
+    "blender_deformation": {
+      "blend_bone_count": 14,
+      "fbx_bone_count": 14,
+      "fbx_mesh_present": true,
+      "mesh_vertices": 176,
+      "mesh_polygons": 324,
+      "fps": 15,
+      "frame_range": [
+        1,
+        75
+      ],
+      "deformation": {
+        "early": {
+          "frame": 1,
+          "degenerate_faces": 0,
+          "max_vertex_displacement_from_f1_m": 0.0,
+          "mean_vertex_displacement_from_f1_m": 0.0
+        },
+        "middle": {
+          "frame": 38,
+          "degenerate_faces": 0,
+          "max_vertex_displacement_from_f1_m": 0.90926,
+          "mean_vertex_displacement_from_f1_m": 0.86648
+        },
+        "late": {
+          "frame": 75,
+          "degenerate_faces": 0,
+          "max_vertex_displacement_from_f1_m": 0.81778,
+          "mean_vertex_displacement_from_f1_m": 0.29274
+        }
+      }
+    }
+  },
+  "visibility_and_limitations": {
+    "source": "learned_2d_pose_json",
+    "model": "clipseg_rd64_plus_raft_small_aquatic",
+    "clip": "real_aquatic_shark.mp4",
+    "morphology": "aquatic",
+    "frame_count": 75,
+    "coordinate_separation": {
+      "observed_2d_axes": [
+        "screen_x",
+        "screen_y"
+      ],
+      "monocular_inferred_axis": "z_depth",
+      "depth_ground_truth_verified": false,
+      "multi_view_required_for_metric_3d": true
+    },
+    "raw_mean_core_confidence": 0.1888,
+    "per_joint_visibility": {
+      "Body_Core": "2D_TRACKED_DEPTH_INFERRED",
+      "Dorsal_Fin": "2D_TRACKED_DEPTH_INFERRED",
+      "Head": "2D_TRACKED_DEPTH_INFERRED",
+      "LeftPectoral_Base": "2D_TRACKED_DEPTH_INFERRED",
+      "LeftPectoral_Tip": "2D_TRACKED_DEPTH_INFERRED",
+      "Pelvic_Fin": "2D_TRACKED_DEPTH_INFERRED",
+      "RightPectoral_Base": "2D_TRACKED_DEPTH_INFERRED",
+      "RightPectoral_Tip": "2D_TRACKED_DEPTH_INFERRED",
+      "Snout": "2D_TRACKED_DEPTH_INFERRED",
+      "Spine_1": "2D_TRACKED_DEPTH_INFERRED",
+      "Spine_2": "2D_TRACKED_DEPTH_INFERRED",
+      "Tail_Fluke_Bot": "2D_TRACKED_DEPTH_INFERRED",
+      "Tail_Fluke_Top": "2D_TRACKED_DEPTH_INFERRED",
+      "Tail_Peduncle": "2D_TRACKED_DEPTH_INFERRED"
+    }
+  },
+  "preview_contact_sheet": "outputs\\real_creature_validation\\09_aquatic_shark\\preview_contact_sheet.png",
+  "exported_files": {
+    "blend": "outputs\\real_creature_validation\\09_aquatic_shark\\reconstruction_f1b88cfd.blend",
+    "fbx": "outputs\\real_creature_validation\\09_aquatic_shark\\reconstruction_f1b88cfd.fbx",
+    "gltf": "outputs\\real_creature_validation\\09_aquatic_shark\\reconstruction_f1b88cfd.gltf",
+    "bvh": "outputs\\real_creature_validation\\09_aquatic_shark\\reconstruction_f1b88cfd.bvh"
+  }
+}

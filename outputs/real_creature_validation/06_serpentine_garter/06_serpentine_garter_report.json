@@ -1,0 +1,134 @@
+{
+  "case_id": "06_serpentine_garter",
+  "requested_mode": "serpentine",
+  "resolved_morphology": "serpentine",
+  "expected_morphology": "serpentine",
+  "source_type": "REAL_CC_BY_2_0_SERPENTINE_CLIPSEG_RAFT",
+  "status": "PASSED",
+  "skeleton": {
+    "name": "serpentine",
+    "root_joint": "Vertebra_0",
+    "joint_count": 12,
+    "bone_count": 11,
+    "joints": [
+      "Vertebra_0",
+      "Vertebra_1",
+      "Vertebra_10",
+      "Vertebra_11",
+      "Vertebra_2",
+      "Vertebra_3",
+      "Vertebra_4",
+      "Vertebra_5",
+      "Vertebra_6",
+      "Vertebra_7",
+      "Vertebra_8",
+      "Vertebra_9"
+    ]
+  },
+  "motion_checks": {
+    "frames": 75,
+    "root_max_axis_travel_m": 1.7361,
+    "rotating_joints_gt_1deg": 11,
+    "top_joint_rotations_deg": {
+      "Vertebra_4": 179.73,
+      "Vertebra_5": 146.68,
+      "Vertebra_6": 145.85,
+      "Vertebra_0": 111.44,
+      "Vertebra_3": 99.89,
+      "Vertebra_7": 30.48,
+      "Vertebra_2": 19.62,
+      "Vertebra_1": 18.48
+    }
+  },
+  "deformation_and_engine_checks": {
+    "khronos_gltf": {
+      "numErrors": 0,
+      "numWarnings": 0,
+      "numInfos": 0,
+      "numHints": 0,
+      "messages": [],
+      "truncated": false
+    },
+    "unity_rig_profile_valid": true,
+    "fbx_binary_audit": {
+      "bytes": 208044,
+      "kaydara_fbx_binary_header": true,
+      "embedded_png_present": true,
+      "embedded_png_count": 1,
+      "has_animation_stack": true,
+      "has_timespan_stop": true,
+      "has_skin_cluster_deformer": true,
+      "has_limb_nodes": true,
+      "stray_cube_marker_found": false
+    },
+    "blender_deformation": {
+      "blend_bone_count": 12,
+      "fbx_bone_count": 12,
+      "fbx_mesh_present": true,
+      "mesh_vertices": 142,
+      "mesh_polygons": 280,
+      "fps": 15,
+      "frame_range": [
+        1,
+        75
+      ],
+      "deformation": {
+        "early": {
+          "frame": 1,
+          "degenerate_faces": 0,
+          "max_vertex_displacement_from_f1_m": 0.0,
+          "mean_vertex_displacement_from_f1_m": 0.0
+        },
+        "middle": {
+          "frame": 38,
+          "degenerate_faces": 0,
+          "max_vertex_displacement_from_f1_m": 1.92029,
+          "mean_vertex_displacement_from_f1_m": 0.9492
+        },
+        "late": {
+          "frame": 75,
+          "degenerate_faces": 0,
+          "max_vertex_displacement_from_f1_m": 2.05299,
+          "mean_vertex_displacement_from_f1_m": 1.4865
+        }
+      }
+    }
+  },
+  "visibility_and_limitations": {
+    "source": "learned_2d_pose_json",
+    "model": "clipseg_rd64_plus_raft_small_serpentine",
+    "clip": "real_serpentine_garter.mp4",
+    "morphology": "serpentine",
+    "frame_count": 75,
+    "coordinate_separation": {
+      "observed_2d_axes": [
+        "screen_x",
+        "screen_y"
+      ],
+      "monocular_inferred_axis": "z_depth",
+      "depth_ground_truth_verified": false,
+      "multi_view_required_for_metric_3d": true
+    },
+    "per_joint_visibility": {
+      "Vertebra_0": "2D_TRACKED_DEPTH_INFERRED",
+      "Vertebra_1": "2D_TRACKED_DEPTH_INFERRED",
+      "Vertebra_10": "2D_TRACKED_DEPTH_INFERRED",
+      "Vertebra_11": "2D_TRACKED_DEPTH_INFERRED",
+      "Vertebra_2": "2D_TRACKED_DEPTH_INFERRED",
+      "Vertebra_3": "2D_TRACKED_DEPTH_INFERRED",
+      "Vertebra_4": "2D_TRACKED_DEPTH_INFERRED",
+      "Vertebra_5": "2D_TRACKED_DEPTH_INFERRED",
+      "Vertebra_6": "2D_TRACKED_DEPTH_INFERRED",
+      "Vertebra_7": "2D_TRACKED_DEPTH_INFERRED",
+      "Vertebra_8": "2D_TRACKED_DEPTH_INFERRED",
+      "Vertebra_9": "2D_TRACKED_DEPTH_INFERRED"
+    }
+  },
+  "preview_contact_sheet": "outputs\\real_creature_validation\\06_serpentine_garter\\preview_contact_sheet.png",
+  "exported_files": {
+    "blend": "outputs\\real_creature_validation\\06_serpentine_garter\\reconstruction_6301acb1.blend",
+    "fbx": "outputs\\real_creature_validation\\06_serpentine_garter\\reconstruction_6301acb1.fbx",
+    "gltf": "outputs\\real_creature_validation\\06_serpentine_garter\\reconstruction_6301acb1.gltf",
+    "bvh": "outputs\\real_creature_validation\\06_serpentine_garter\\reconstruction_6301acb1.bvh"
+  }
+}

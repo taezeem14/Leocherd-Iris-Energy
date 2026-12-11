@@ -1,0 +1,16 @@
+# Kaggle GPU Learned Creature Pose Dependencies
+# Verified against Kaggle GPU container (CUDA PyTorch pre-installed)
+deeplabcut==3.0.3
+dlclibrary>=0.0.12
+albumentations<=1.4.3
+timm>=0.9.0
+pycocotools>=2.0.7
+transformers>=4.38.0
+huggingface-hub>=0.23.0
+opencv-python-headless>=4.10.0.84
+scipy>=1.10.0
+pandas>=2.2.0
+scikit-learn>=1.3.0
+pyyaml>=6.0
+tables>=3.8.0
+imageio-ffmpeg>=0.4.9

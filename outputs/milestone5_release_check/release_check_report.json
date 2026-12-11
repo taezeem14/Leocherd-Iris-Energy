@@ -33,7 +33,7 @@
   "unit_tests": {
     "command": "C:\\Users\\Matta\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe -m pytest tests/unit/test_studio_rig.py tests/unit/test_studio_workflow.py tests/unit/test_bug_audit_fixes.py tests/unit/test_retargeting.py tests/unit/test_skeleton.py tests/unit/test_motion.py tests/unit/test_rig_finalizer.py -q",
     "returncode": 0,
-    "stdout_tail": ".................................................                        [100%]\n49 passed in 28.80s\n",
+    "stdout_tail": ".................................................                        [100%]\n49 passed in 26.86s\n",
     "stderr_tail": "",
     "passed": true
   },

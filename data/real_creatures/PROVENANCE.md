@@ -1,0 +1,14 @@
+# Held-Out Real Creature Validation Video Provenance
+
+All real validation clips under `data/real_creatures/` are held-out external video sequences from Wikimedia Commons (CC0 / CC BY / CC BY-SA). None of their frames appear in training sets (AP-10K / DeepLabCut SuperAnimal).
+
+| File | Morphology | Viewpoint | Frames | Resolution | License | Source | Notes |
+| :--- | :--- | :--- | :---: | :---: | :---: | :--- | :--- |
+| `real_cow_front.mp4` | `quadruped` | `front_facing_turn` | 63 @ 15fps | 640x480 | CC BY 2.0 | [File:Farm Sanctuary cow munching.webm](https://commons.wikimedia.org/wiki/File:Farm_Sanctuary_cow_munching.webm) | Holstein cow turning head-on toward camera on grassy pasture; far-side hind limbs/tail occluded by torso. |
+| `real_cow_side.mp4` | `quadruped` | `lateral_profile` | 75 @ 15fps | 640x480 | CC BY 2.0 | [File:Farm Sanctuary cow munching.webm](https://commons.wikimedia.org/wiki/File:Farm_Sanctuary_cow_munching.webm) | Holstein cow lateral profile grazing and stepping in bright sunlight. |
+| `real_cow_occluded.mp4` | `quadruped` | `lateral_with_fence_occlusion_and_herd` | 75 @ 15fps | 640x480 | CC BY-SA 3.0 | [File:Weidende Kühe zwischen Wilthen und Tautewalde.webm](https://commons.wikimedia.org/wiki/File:Weidende_K%C3%BChe_zwischen_Wilthen_und_Tautewalde.webm) | Holstein cow partially occluded by wooden fence post with background cattle. |
+| `real_avian_kite.mp4` | `avian` | `ventral_oblique_flight` | 75 @ 15fps | 640x360 | CC BY-SA 2.0 | [File:Kite eagle flying.webm](https://commons.wikimedia.org/wiki/File:Kite_eagle_flying.webm) | Raptor (kite/eagle) flapping and soaring in open sky. |
+| `real_serpentine_garter.mp4` | `serpentine` | `dorsal_oblique_outdoor_rock` | 75 @ 15fps | 640x480 | CC BY 2.0 | [File:Blackneck garter snake (Thamnophis cyrtopsis).webm](https://commons.wikimedia.org/wiki/File:Blackneck_garter_snake_(Thamnophis_cyrtopsis).webm) | Wild Blackneck garter snake crawling over textured natural rock & brush. |
+| `real_insect_weevil.mp4` | `insect` | `oblique_macro_walk` | 75 @ 15fps | 480x272 | CC0 | [File:Black curculionidae.ogv](https://commons.wikimedia.org/wiki/File:Black_curculionidae.ogv) | Six-legged weevil/beetle walking cleanly across dark textured surface. |
+| `real_insect_beetle.mp4` | `insect` | `outdoor_mulch_walk` | 75 @ 15fps | 640x360 | CC BY-SA 2.0 | [File:Stag Beetle (Lucanus cervus).webm](https://commons.wikimedia.org/wiki/File:Stag_Beetle_(Lucanus_cervus).webm) | Female stag beetle crawling on cluttered bark mulch (natural background stress test). |
+| `real_aquatic_shark.mp4` | `aquatic` | `lateral_underwater_reef` | 75 @ 15fps | 640x480 | CC BY-SA 3.0 | [File:Blacktip Shark Redang Malaysia Aug 2009.theora.ogv](https://commons.wikimedia.org/wiki/File:Blacktip_Shark_Redang_Malaysia_Aug_2009.theora.ogv) | Wild Blacktip reef shark swimming over underwater coral rubble with water caustics. |

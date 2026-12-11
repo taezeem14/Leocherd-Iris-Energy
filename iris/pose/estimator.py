@@ -56,6 +56,38 @@ class PoseEstimationStage(PipelineStage):
         frames = context.frame_sequence
         total_frames = len(frames)
         morph = (context.morphology_name or "human").lower()
+
+        learned_pose_json = context.config_overrides.get("learned_pose_json")
+        if learned_pose_json:
+            from iris.pose.learned_pose import LearnedCreaturePoseLifter
+
+            lifter = LearnedCreaturePoseLifter()
+            override = None if morph in ("auto", "discover") else morph
+            pose_sequence, adapted_skel, diag = lifter.lift_from_json(
+                learned_pose_json, morphology_override=override
+            )
+            if total_frames and len(pose_sequence) > total_frames:
+                pose_sequence = pose_sequence[:total_frames]
+            context.skeleton = adapted_skel
+            context.morphology_name = diag.get("morphology", morph)
+            context.config_overrides["creature_tracking_diagnostics"] = diag
+            context.pose_sequence = self.filter.filter_sequence(pose_sequence)
+            logger.info(
+                f"Learned 2D pose ({context.morphology_name}) lifted from {learned_pose_json}: "
+                f"{len(context.pose_sequence)} frames."
+            )
+            if event_bus:
+                event_bus.emit(
+                    PipelineEvent(
+                        event_type=EventType.STAGE_PROGRESS,
+                        stage_name=self.name,
+                        progress=1.0,
+                        message=f"Lifted {len(context.pose_sequence)} learned {context.morphology_name} frames",
+                        payload={"frame_index": frames[-1].index if frames else 0},
+                    )
+                )
+            return context
+
         batch = [(f.rgb_image, f.index, f.timestamp_sec) for f in frames]
 
         creature_morphs = ("quadruped", "avian", "serpentine", "insect", "aquatic", "tentacular")

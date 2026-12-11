@@ -24,6 +24,10 @@ outputs/*
 !outputs/milestone5_release_check/
 !outputs/universal_creatures/
 outputs/universal_creatures/*/reconstruction_skinned_walking.*
+!outputs/kaggle_learned_pose/
+outputs/kaggle_learned_pose/artifacts/checkpoints/
+!outputs/real_creature_validation/
+outputs/real_creature_validation/*/reconstruction_skinned_walking.*
 !outputs/dance_fixed/
 outputs/dance_fixed/*
 !outputs/dance_fixed/reconstruction_77bd452d_anim_data.json

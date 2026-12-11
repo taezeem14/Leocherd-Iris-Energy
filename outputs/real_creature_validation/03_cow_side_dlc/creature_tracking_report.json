@@ -1,0 +1,45 @@
+{
+  "source": "learned_2d_pose_json",
+  "model": "deeplabcut_superanimal_quadruped_hrnet_w32",
+  "clip": "real_cow_side.mp4",
+  "morphology": "quadruped",
+  "frame_count": 75,
+  "coordinate_separation": {
+    "observed_2d_axes": [
+      "screen_x",
+      "screen_y"
+    ],
+    "monocular_inferred_axis": "z_depth",
+    "depth_ground_truth_verified": false,
+    "multi_view_required_for_metric_3d": true
+  },
+  "detected_viewpoint": "lateral_or_oblique",
+  "hind_observed_frames": 75,
+  "per_joint_visibility": {
+    "BackLeft_Hip": "2D_TRACKED_DEPTH_INFERRED",
+    "BackLeft_Hock": "2D_TRACKED_DEPTH_INFERRED",
+    "BackLeft_Knee": "2D_TRACKED_DEPTH_INFERRED",
+    "BackLeft_Paw": "2D_TRACKED_DEPTH_INFERRED",
+    "BackRight_Hip": "2D_TRACKED_DEPTH_INFERRED",
+    "BackRight_Hock": "2D_TRACKED_DEPTH_INFERRED",
+    "BackRight_Knee": "2D_TRACKED_DEPTH_INFERRED",
+    "BackRight_Paw": "2D_TRACKED_DEPTH_INFERRED",
+    "FrontLeft_Ankle": "DIRECTLY_OBSERVED",
+    "FrontLeft_Knee": "DIRECTLY_OBSERVED",
+    "FrontLeft_Paw": "DIRECTLY_OBSERVED",
+    "FrontLeft_Scapula": "DIRECTLY_OBSERVED",
+    "FrontRight_Ankle": "DIRECTLY_OBSERVED",
+    "FrontRight_Knee": "DIRECTLY_OBSERVED",
+    "FrontRight_Paw": "DIRECTLY_OBSERVED",
+    "FrontRight_Scapula": "DIRECTLY_OBSERVED",
+    "Head": "DIRECTLY_OBSERVED",
+    "Neck": "DIRECTLY_OBSERVED",
+    "Pelvis": "2D_TRACKED_DEPTH_INFERRED",
+    "Spine_Lumbar": "DIRECTLY_OBSERVED",
+    "Spine_Thoracic": "DIRECTLY_OBSERVED",
+    "Tail_Base": "2D_TRACKED_DEPTH_INFERRED",
+    "Tail_Mid": "2D_TRACKED_DEPTH_INFERRED",
+    "Tail_Tip": "2D_TRACKED_DEPTH_INFERRED"
+  },
+  "occluded_far_side_joints": []
+}
