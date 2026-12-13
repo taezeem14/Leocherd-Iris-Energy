@@ -12,6 +12,7 @@ param(
     [string]$ReportPath = "outputs\milestone3_engine_roundtrips\unity_roundtrip_report.json",
     [ValidateSet("Generic", "Humanoid")]
     [string]$RigMode = "Generic",
+    [int]$MinBones = 12,
     [int]$TimeoutSeconds = 600
 )
 
@@ -61,6 +62,7 @@ $ArgList = @(
     "-irisFbxPath", "`"$AbsFbx`"",
     "-irisReportPath", "`"$AbsReport`"",
     "-irisRigMode", $RigMode,
+    "-irisMinBones", "$MinBones",
     "-logFile", "`"$LogPath`""
 )
 

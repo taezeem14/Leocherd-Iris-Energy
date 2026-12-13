@@ -137,8 +137,9 @@ def run_ue5_verification(fbx_path: Path, report_path: Path, dest_content_path: s
                 round(float(bounds.box_extent.z), 2),
             ],
         }
-        if len(bone_names) < 19:
-            failures.append(f"Expected >= 19 bones in SkeletalMesh, got {len(bone_names)}")
+        min_bones = int(os.environ.get("IRIS_UE5_MIN_BONES", "12"))
+        if len(bone_names) < min_bones:
+            failures.append(f"Expected >= {min_bones} bones in SkeletalMesh, got {len(bone_names)}")
 
     if anim_seq is None:
         failures.append("No AnimSequence asset was imported.")

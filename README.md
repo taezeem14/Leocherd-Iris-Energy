@@ -7,7 +7,7 @@
 [![Blender Rig Ready](https://img.shields.io/badge/Blender-Rig%20%26%20NLA%20Verified-orange.svg)](https://www.blender.org/)
 [![Unity Generic Avatar](https://img.shields.io/badge/Unity-Generic%20Avatar%20Ready-black.svg)](https://unity.com/)
 [![Kaggle GPU Acceleration](https://img.shields.io/badge/Kaggle-GPU%20Acceleration-blueviolet.svg)](experiments/kaggle/)
-[![Tests Passing](https://img.shields.io/badge/Tests-417%20Passed%20(100%25)-success.svg)](tests/)
+[![Tests Passing](https://img.shields.io/badge/Tests-420%20Passed%20(100%25)-success.svg)](tests/)
 
 **Leocherd Iris Energy** is an end-to-end, Python-first 3D computer vision and rigging platform that reconstructs articulated skeletal hierarchies, biomechanically regularized kinematics, watertight proxy meshes, and production-ready 3D character animations directly from standard monocular video footage (`.mp4`, `.mov`).
 
@@ -43,10 +43,10 @@ Designed for high-end animation in **Blender**, **Maya**, **Unity**, **Unreal En
 
 ## 🌟 Key Technical Capabilities
 
-### 1. 🧬 Learned Creature Pose & Adaptive Video-to-Rig Scope (`Real Video + Studio Morphologies`)
-- **Learned GPU Pose & Held-Out Real-Video Benchmark (`experiments/kaggle/learned_creature_pose/`):** Reproducibly runs on Kaggle GPU (`Tesla T4`, DeepLabCut 3.0.3 + AP-10K + Contrastive `CLIPSeg` + `RAFT-Small` + `AcinoSet` stereo 3D triangulation) and feeds `--pose-json` into `python main.py reconstruct` (`iris/pose/learned_pose.py`). Full quantitative metrics, failure cases, and Blender 4.2.3 LTS visual checks across 8 real Wikimedia videos live in [`docs/REAL_CREATURE_LEARNED_POSE_REPORT.md`](docs/REAL_CREATURE_LEARNED_POSE_REPORT.md).
-- **Honest Real-Video Support Matrix:** **`Human`** and **`Quadruped` (Cow)** (`PCK@0.10 = 0.8025` fine-tuned / `0.7247` DLC zero-shot) are **`SUPPORTED`** on held-out real clips (with far-side occluded hind limbs/tails explicitly tagged); **`Avian`**, **`Serpentine`**, and **`Aquatic`** are **`PARTIAL`**; **`Insect`** fine 6-leg tarsus motion and **`Tentacular`** remain experimental/synthetic-only ([`docs/CREATURE_CAPABILITY_MATRIX.md`](docs/CREATURE_CAPABILITY_MATRIX.md)).
-- **Universal Video-to-Rig Workflow (`--morphology auto`):** `UniversalCreaturePoseEstimator` (`iris/pose/creature_tracker.py`) + `CreatureMeshDispatcher` (`iris/rigging/creature_meshes.py`) classifies body plans across all 7 studio morphologies (`verify_all_creatures.py`) in [`docs/UNIVERSAL_CREATURE_REPORT.md`](docs/UNIVERSAL_CREATURE_REPORT.md).
+### 1. 🧬 Integrated Learned Creature Pose & Adaptive Video-to-Rig Scope (`Real Video vs. Synthetic Dev`)
+- **One-Command Customer MP4-to-Rig (`--pose-backend auto|local_onnx|kaggle_gpu`):** Customers run `python main.py models download` (auto-verified SHA-256 checksums via `python main.py models verify`) and `python main.py reconstruct cow.mp4 --morphology quadruped` with **no manual `--pose-json` required**. Locally runs Apache-2.0 OpenCV Zoo `yolox-coco-detector-onnx` + AP-10K fine-tuned `ap10k-cow-resnet50-onnx` (`v1.0.0-int8`, `PCK@0.10 = 0.8009`, hosted on GitHub Release `v1.0.0-models`) in `onnxruntime`, or dispatches DeepLabCut SuperAnimal to Kaggle GPU via `--pose-backend kaggle_gpu`.
+- **Honest Real-Video Support Matrix (Strictly Separated from Synthetic Dev Tests):** **`Human`** and **`Quadruped` (Cow)** are **`SUPPORTED`** on held-out real clips (`outputs/integrated_cow_demo/`, `outputs/real_creature_validation/`); **`Avian`**, **`Serpentine`**, and **`Aquatic`** are **`PARTIAL`**; **`Insect`** fine 6-leg tarsus motion and **`Tentacular`** remain experimental/synthetic-only ([`docs/REAL_CREATURE_LEARNED_POSE_REPORT.md`](docs/REAL_CREATURE_LEARNED_POSE_REPORT.md), [`docs/CREATURE_CAPABILITY_MATRIX.md`](docs/CREATURE_CAPABILITY_MATRIX.md)).
+- **Synthetic Studio Development Suite:** `scripts/verify_all_creatures.py` ([`docs/UNIVERSAL_CREATURE_REPORT.md`](docs/UNIVERSAL_CREATURE_REPORT.md)) provides clean-backdrop topology & skinning regression tests, reported separately from real-world accuracy.
 - **2D Concept Image Workflow (`creature-reconstruct`):** Reliable for clean front-view bipedal character concept art (`01_stocky_biped`); arbitrary 2D concept bone discovery remains partial/unsupported without video motion.
 
 ### 2. 🛠️ Interactive Customer Rig Finalizer & WebGL Studio

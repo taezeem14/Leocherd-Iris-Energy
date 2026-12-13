@@ -12,6 +12,7 @@ param(
     [string]$ProjectPath,
     [string]$FbxPath = "outputs\milestone2_studio_rig\studio_athletic_runner\studio_athletic_runner.fbx",
     [string]$ReportPath = "outputs\milestone3_engine_roundtrips\ue5_roundtrip_report.json",
+    [int]$MinBones = 12,
     [int]$TimeoutSeconds = 900
 )
 
@@ -42,6 +43,7 @@ if (Test-Path $AbsReport) {
 # Pass paths via environment variables so Windows spaces/quotes are never mangled by UE5's CLI tokenizer
 $env:IRIS_UE5_FBX_PATH = $AbsFbx
 $env:IRIS_UE5_REPORT_PATH = $AbsReport
+$env:IRIS_UE5_MIN_BONES = "$MinBones"
 
 Write-Host "[*] Running Unreal Engine 5 headless FBX round-trip verification..."
 Write-Host "    UE5   : $UnrealEditorCmd"

@@ -1,0 +1,177 @@
+{
+  "schema": "iris_integrated_cow_verification_v1",
+  "status": "PASSED",
+  "input_video": {
+    "filename": "real_cow_front.mp4",
+    "sha256": "ea239b76e34378ebebcbd97bc4c80c727e04fbccb282b2efc71dc94a3938f22a",
+    "size_bytes": 2767861,
+    "extracted_frames": 63,
+    "fps": 15,
+    "width": 640,
+    "height": 480
+  },
+  "models_verified": {
+    "yolox-coco-detector-onnx": {
+      "model_key": "yolox-coco-detector-onnx",
+      "version": "2022nov",
+      "license": "Apache-2.0",
+      "source_url": "https://huggingface.co/opencv/object_detection_yolox/resolve/main/object_detection_yolox_2022nov.onnx",
+      "path": "D:\\download-chrome\\Leocherd-Project\\data\\models\\object_detection_yolox_2022nov.onnx",
+      "exists": true,
+      "expected_sha256": "c5c2d13e59ae883e6af3b45daea64af4833a4951c92d116ec270d9ddbe998063",
+      "actual_sha256": "c5c2d13e59ae883e6af3b45daea64af4833a4951c92d116ec270d9ddbe998063",
+      "checksum_ok": true,
+      "size_mb": 34.2
+    },
+    "ap10k-cow-resnet50-onnx": {
+      "model_key": "ap10k-cow-resnet50-onnx",
+      "version": "1.0.0-int8",
+      "license": "Apache-2.0 (fine-tuned on CC-BY-SA-4.0 AP-10K)",
+      "source_url": "https://github.com/taezeem14/Leocherd-Iris-Energy/releases/download/v1.0.0-models/ap10k_cow_resnet50_v1_int8.onnx",
+      "path": "D:\\download-chrome\\Leocherd-Project\\data\\models\\ap10k_cow_resnet50_v1_int8.onnx",
+      "exists": true,
+      "expected_sha256": "64ef6477221b0cef5b0c4a1072260b51074b46da72a975291fda35e9dc540668",
+      "actual_sha256": "64ef6477221b0cef5b0c4a1072260b51074b46da72a975291fda35e9dc540668",
+      "checksum_ok": true,
+      "size_mb": 62.6
+    }
+  },
+  "pose_tracking": {
+    "source": "learned_2d_pose_json",
+    "model": "local_onnx:ap10k_cow_resnet50_v1_int8.onnx",
+    "clip": "real_cow_front.mp4",
+    "morphology": "quadruped",
+    "frame_count": 63,
+    "coordinate_separation": {
+      "observed_2d_axes": [
+        "screen_x",
+        "screen_y"
+      ],
+      "monocular_inferred_axis": "z_depth",
+      "depth_ground_truth_verified": false,
+      "multi_view_required_for_metric_3d": true
+    },
+    "detected_viewpoint": "lateral_or_oblique",
+    "hind_observed_frames": 60,
+    "per_joint_visibility": {
+      "BackLeft_Hip": "2D_TRACKED_DEPTH_INFERRED",
+      "BackLeft_Hock": "2D_TRACKED_DEPTH_INFERRED",
+      "BackLeft_Knee": "2D_TRACKED_DEPTH_INFERRED",
+      "BackLeft_Paw": "2D_TRACKED_DEPTH_INFERRED",
+      "BackRight_Hip": "2D_TRACKED_DEPTH_INFERRED",
+      "BackRight_Hock": "2D_TRACKED_DEPTH_INFERRED",
+      "BackRight_Knee": "2D_TRACKED_DEPTH_INFERRED",
+      "BackRight_Paw": "2D_TRACKED_DEPTH_INFERRED",
+      "FrontLeft_Ankle": "DIRECTLY_OBSERVED",
+      "FrontLeft_Knee": "DIRECTLY_OBSERVED",
+      "FrontLeft_Paw": "DIRECTLY_OBSERVED",
+      "FrontLeft_Scapula": "DIRECTLY_OBSERVED",
+      "FrontRight_Ankle": "DIRECTLY_OBSERVED",
+      "FrontRight_Knee": "DIRECTLY_OBSERVED",
+      "FrontRight_Paw": "DIRECTLY_OBSERVED",
+      "FrontRight_Scapula": "DIRECTLY_OBSERVED",
+      "Head": "DIRECTLY_OBSERVED",
+      "Neck": "DIRECTLY_OBSERVED",
+      "Pelvis": "2D_TRACKED_DEPTH_INFERRED",
+      "Spine_Lumbar": "DIRECTLY_OBSERVED",
+      "Spine_Thoracic": "DIRECTLY_OBSERVED",
+      "Tail_Base": "2D_TRACKED_DEPTH_INFERRED",
+      "Tail_Mid": "2D_TRACKED_DEPTH_INFERRED",
+      "Tail_Tip": "2D_TRACKED_DEPTH_INFERRED"
+    },
+    "occluded_far_side_joints": [],
+    "inference_backend": "local_onnx",
+    "pose_model_file": "ap10k_cow_resnet50_v1_int8.onnx",
+    "pose_model_sha256": "64ef6477221b0cef5b0c4a1072260b51074b46da72a975291fda35e9dc540668",
+    "detector_model_file": "object_detection_yolox_2022nov.onnx",
+    "detector_model_sha256": "c5c2d13e59ae883e6af3b45daea64af4833a4951c92d116ec270d9ddbe998063",
+    "detector_hit_rate": 1.0,
+    "tracking_gap_frames": 0,
+    "mean_2d_keypoint_confidence": 0.4422,
+    "fraction_2d_keypoints_ge_0_2": 0.9533,
+    "temporal_2d_jitter_pct_frame": 1.0624,
+    "saved_learned_pose_json": "D:\\download-chrome\\Leocherd-Project\\outputs\\integrated_cow_demo\\learned_pose_2d.json"
+  },
+  "motion_checks": {
+    "frames": 63,
+    "root_joint": "Pelvis",
+    "root_max_axis_travel_m": 0.1025,
+    "rotating_joints_gt_1deg": 18,
+    "top_joint_rotations_deg": {
+      "Neck": 55.08,
+      "FrontRight_Scapula": 51.71,
+      "FrontLeft_Scapula": 46.07,
+      "Head": 42.97,
+      "Spine_Thoracic": 37.12,
+      "Tail_Mid": 25.73,
+      "FrontLeft_Knee": 20.67,
+      "FrontRight_Knee": 20.67,
+      "BackLeft_Knee": 19.42,
+      "BackRight_Knee": 12.35
+    }
+  },
+  "deformation_and_engine_checks": {
+    "khronos_gltf": {
+      "numErrors": 0,
+      "numWarnings": 0,
+      "numInfos": 0,
+      "numHints": 0,
+      "messages": [],
+      "truncated": false
+    },
+    "unity_rig_profile_valid": true,
+    "fbx_binary_audit": {
+      "bytes": 353580,
+      "kaydara_fbx_binary_header": true,
+      "embedded_png_present": true,
+      "embedded_png_count": 1,
+      "has_animation_stack": true,
+      "has_timespan_stop": true,
+      "has_skin_cluster_deformer": true,
+      "has_limb_nodes": true,
+      "stray_cube_marker_found": false
+    },
+    "blender_deformation": {
+      "blend_bone_count": 24,
+      "fbx_bone_count": 24,
+      "fbx_mesh_present": true,
+      "mesh_vertices": 528,
+      "mesh_polygons": 1012,
+      "fps": 15,
+      "frame_range": [
+        1,
+        63
+      ],
+      "deformation": {
+        "early": {
+          "frame": 1,
+          "degenerate_faces": 0,
+          "max_vertex_displacement_from_f1_m": 0.0,
+          "mean_vertex_displacement_from_f1_m": 0.0
+        },
+        "middle": {
+          "frame": 32,
+          "degenerate_faces": 0,
+          "max_vertex_displacement_from_f1_m": 0.1181,
+          "mean_vertex_displacement_from_f1_m": 0.05625
+        },
+        "late": {
+          "frame": 63,
+          "degenerate_faces": 0,
+          "max_vertex_displacement_from_f1_m": 0.14852,
+          "mean_vertex_displacement_from_f1_m": 0.0905
+        }
+      }
+    }
+  },
+  "previews": {
+    "learned_2d_keypoints_contact": "outputs\\integrated_cow_demo\\learned_2d_keypoints_contact.png",
+    "blender_mesh_armature_contact": "outputs\\integrated_cow_demo\\preview_contact_sheet.png"
+  },
+  "exports": {
+    "blend": "outputs\\integrated_cow_demo\\integrated_cow.blend",
+    "fbx": "outputs\\integrated_cow_demo\\integrated_cow.fbx",
+    "gltf": "outputs\\integrated_cow_demo\\integrated_cow.gltf",
+    "bvh": "outputs\\integrated_cow_demo\\integrated_cow.bvh"
+  }
+}

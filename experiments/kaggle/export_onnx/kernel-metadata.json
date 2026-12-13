@@ -1,0 +1,19 @@
+{
+  "id": "mtaezeemtariqmatta/leocherd-iris-export-onnx",
+  "title": "Leocherd Iris Export ONNX",
+  "code_file": "export_ap10k_onnx.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": "true",
+  "enable_gpu": "false",
+  "enable_tpu": "false",
+  "enable_internet": "true",
+  "dataset_sources": [
+    "imllti/ap-10k"
+  ],
+  "competition_sources": [],
+  "kernel_sources": [
+    "mtaezeemtariqmatta/leocherd-iris-creature-pose-gpu"
+  ],
+  "model_sources": []
+}

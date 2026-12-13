@@ -123,6 +123,13 @@ class LearnedCreaturePoseLifter:
         self, pose_json_path: str | Path, morphology_override: Optional[str] = None
     ) -> Tuple[List[PoseFrame], Skeleton, Dict[str, Any]]:
         data = self.load_pose_json(pose_json_path)
+        return self.lift_from_dict(data, morphology_override=morphology_override)
+
+    def lift_from_dict(
+        self, data: Dict[str, Any], morphology_override: Optional[str] = None
+    ) -> Tuple[List[PoseFrame], Skeleton, Dict[str, Any]]:
+        if not data.get("frames"):
+            raise ValueError("Learned pose payload has no frames.")
         morph = (morphology_override or data.get("morphology") or "quadruped").lower()
         if morph == "avian":
             return self._lift_avian(data)

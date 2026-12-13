@@ -28,6 +28,8 @@ outputs/universal_creatures/*/reconstruction_skinned_walking.*
 outputs/kaggle_learned_pose/artifacts/checkpoints/
 !outputs/real_creature_validation/
 outputs/real_creature_validation/*/reconstruction_skinned_walking.*
+!outputs/integrated_cow_demo/
+outputs/integrated_cow_demo/reconstruction_*
 !outputs/dance_fixed/
 outputs/dance_fixed/*
 !outputs/dance_fixed/reconstruction_77bd452d_anim_data.json

@@ -56,6 +56,7 @@ class PoseEstimationStage(PipelineStage):
         frames = context.frame_sequence
         total_frames = len(frames)
         morph = (context.morphology_name or "human").lower()
+        pose_backend = str(context.config_overrides.get("pose_backend", "auto")).lower()
 
         learned_pose_json = context.config_overrides.get("learned_pose_json")
         if learned_pose_json:
@@ -89,6 +90,76 @@ class PoseEstimationStage(PipelineStage):
             return context
 
         batch = [(f.rgb_image, f.index, f.timestamp_sec) for f in frames]
+
+        # Integrated Cloud GPU dispatch (`--pose-backend kaggle_gpu`)
+        if pose_backend == "kaggle_gpu" and morph in ("quadruped", "avian"):
+            from pathlib import Path
+            from iris.models.adapters.kaggle_cloud_pose import run_kaggle_creature_pose
+
+            if not context.input_path:
+                raise PoseEstimationError("`--pose-backend kaggle_gpu` requires an input MP4 path.")
+            out_dir = Path(context.output_dir or "outputs")
+            pose_sequence, adapted_skel, diag = run_kaggle_creature_pose(
+                Path(context.input_path), morph, out_dir
+            )
+            if total_frames and len(pose_sequence) > total_frames:
+                pose_sequence = pose_sequence[:total_frames]
+            context.skeleton = adapted_skel
+            context.morphology_name = morph
+            context.config_overrides["creature_tracking_diagnostics"] = diag
+            context.pose_sequence = self.filter.filter_sequence(pose_sequence)
+            return context
+
+        # Integrated Local ONNX Learned Quadruped Inference (`--pose-backend auto|local_onnx`)
+        if morph == "quadruped" and pose_backend in ("auto", "local_onnx"):
+            from pathlib import Path
+            try:
+                from iris.models.adapters.onnx_creature_pose import ONNXQuadrupedPoseEstimator
+
+                quad_est = ONNXQuadrupedPoseEstimator()
+                save_json = (
+                    Path(context.output_dir) / "learned_pose_2d.json"
+                    if context.output_dir
+                    else None
+                )
+                clip_name = Path(context.input_path).name if context.input_path else "input.mp4"
+                pose_sequence, adapted_skel, diag = quad_est.estimate_video(
+                    batch,
+                    clip_name=clip_name,
+                    fps=float(context.target_fps or 15.0),
+                    save_pose_json=save_json,
+                )
+                if diag.get("detector_hit_rate", 0.0) > 0.0 or pose_backend == "local_onnx":
+                    context.skeleton = adapted_skel
+                    context.morphology_name = "quadruped"
+                    context.config_overrides["creature_tracking_diagnostics"] = diag
+                    context.pose_sequence = self.filter.filter_sequence(pose_sequence)
+                    logger.info(
+                        f"Integrated ONNX quadruped pose estimation complete: {len(context.pose_sequence)} frames "
+                        f"(det_rate={diag.get('detector_hit_rate')}, mean_conf={diag.get('mean_2d_keypoint_confidence')})."
+                    )
+                    if event_bus:
+                        event_bus.emit(
+                            PipelineEvent(
+                                event_type=EventType.STAGE_PROGRESS,
+                                stage_name=self.name,
+                                progress=1.0,
+                                message=f"Processed {total_frames} learned ONNX quadruped pose frames",
+                                payload={"frame_index": frames[-1].index if frames else 0},
+                            )
+                        )
+                    return context
+                logger.warning(
+                    "YOLOX found 0 quadruped detections (likely synthetic studio silhouette); "
+                    "falling back to UniversalCreaturePoseEstimator in auto mode."
+                )
+            except Exception as exc:
+                if pose_backend == "local_onnx":
+                    raise PoseEstimationError(f"Local ONNX quadruped inference failed: {exc}") from exc
+                logger.warning(
+                    f"Integrated ONNX quadruped estimator unavailable ({exc}); "
+                    "falling back to silhouette tracker in auto mode."
+                )
 
         creature_morphs = ("quadruped", "avian", "serpentine", "insect", "aquatic", "tentacular")
         if morph in creature_morphs or (morph == "auto" and total_frames > 0):

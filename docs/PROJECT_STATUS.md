@@ -1,6 +1,6 @@
 # Leocherd Iris Energy — Project Status & Next Testable Milestones
 
-**Last Updated:** 2026-12-11
+**Last Updated:** 2026-12-13
 
 ## 1. Honest Current State Summary
 
@@ -8,16 +8,17 @@ We align with the independent technical assessment of the current prototype:
 
 - **Demonstrated & Independently Verified Today:**
   - 19-bone humanoid skeletal hierarchy (including `LeftShoulder` and `RightShoulder`), 412-frame @ 30 FPS (13.7s) animation baking, and live bone deformation verified through the final keyframe in both `.blend` and `.fbx`.
-  - **Learned Creature Pose & Real-Video Validation (`REAL_CREATURE_LEARNED_POSE_REPORT.md`):** Reproducible Kaggle GPU benchmark (`mtaezeemtariqmatta/leocherd-iris-creature-pose-gpu`, Tesla T4, `KernelWorkerStatus.COMPLETE`) evaluating DeepLabCut `superanimal_quadruped` (`PCK@0.10 = 0.7247` zero-shot on AP-10K test cows) vs. AP-10K fine-tuned ResNet-50 (`PCK@0.10 = 0.8025` all-17 / `0.7962` mapped-15), DeepLabCut `superanimal_bird`, contrastive `CLIPSeg + RAFT-Small` specialists across 8 held-out Wikimedia real videos, plus calibrated stereo 3D triangulation (`AcinoSet`, median `0.882 px` 2D reprojection error). Wired via `iris/pose/learned_pose.py` (`--pose-json`) with explicit 2D vs. depth/occlusion separation across 9 Blender 4.2.3 + Khronos `0/0` real-video validations (`outputs/real_creature_validation/`).
-  - **Universal Adaptive Creature Video-to-Rig (`verify_all_creatures.py`):** Native body-plan auto-classification (`--morphology auto`) across all 7 studio morphologies plus real-video gating documented in [`docs/CREATURE_CAPABILITY_MATRIX.md`](CREATURE_CAPABILITY_MATRIX.md).
+  - **Integrated One-Command Learned MP4-to-Rig Workflow (`iris/models/adapters/onnx_creature_pose.py`):** Customers run `python main.py models download` + `python main.py reconstruct cow.mp4 --morphology quadruped` without manual `--pose-json` files. Uses verified local ONNX checkpoints (`yolox-coco-detector-onnx` v`2022nov`, SHA-256 `c5c2d13e...` + `ap10k-cow-resnet50-onnx` v`1.0.0-int8`, SHA-256 `64ef6477...`, `PCK@0.10 = 0.8009` on AP-10K held-out cow test, hosted on GitHub Release `v1.0.0-models`) or optional one-command cloud GPU dispatch (`--pose-backend kaggle_gpu`). End-to-end verified on `real_cow_front.mp4` (`outputs/integrated_cow_demo/`, `18` rotating joints, `0/0` Khronos glTF, embedded FBX, Blender deformation passed).
+  - **Learned Creature Pose & Real-Video Validation (`REAL_CREATURE_LEARNED_POSE_REPORT.md`):** Reproducible Kaggle GPU benchmark (`mtaezeemtariqmatta/leocherd-iris-creature-pose-gpu`, Tesla T4, `KernelWorkerStatus.COMPLETE`) evaluating DeepLabCut `superanimal_quadruped` (`PCK@0.10 = 0.7247` zero-shot on AP-10K test cows) vs. AP-10K fine-tuned ResNet-50 (`PCK@0.10 = 0.8025` FP32 / `0.8009` INT8 ONNX), DeepLabCut `superanimal_bird`, contrastive `CLIPSeg + RAFT-Small` specialists across 8 held-out Wikimedia real videos, plus calibrated stereo 3D triangulation (`AcinoSet`, median `0.882 px` 2D reprojection error). Synthetic studio tests (`outputs/universal_creatures/`) are strictly separated from real-world claims.
   - **Khronos glTF-Validator `2.0.0-dev.3.10`**: `0 errors, 0 warnings, 0 infos, 0 hints` across benchmark, M2, M4, and universal creature exports.
   - Self-contained `.blend` (packed `512×512` diffuse texture) and self-contained `.fbx` (embedded `512×512` diffuse texture linked directly to `Principled BSDF.Base Color`, 0 stray cubes, synchronized `GlobalSettings.TimeSpanStop`).
   - Automated multi-format QA CLI (`python main.py verify-exports outputs/creature_dwarf`) emitting `verification_report.json` and `artifact_manifest.json`.
-  - Interactive WebGL inspection viewer (`viewer/index.html`) and **417 passing unit/E2E tests** (`pytest tests/unit/ tests/e2e/`).
+  - Interactive WebGL inspection viewer (`viewer/index.html`) and **420 passing unit/E2E tests** (`pytest tests/unit/ tests/e2e/`).
 
 - **Not Yet Fully Demonstrated (Gaps to Close Ahead of Full Release):**
   - Independent optical motion-capture ground-truth benchmarking and reduced occlusion foot sliding (M1 metrics measure agreement with BlazePose detections, not independent ground truth).
-  - Live **Unreal Engine 5** round-trip execution and repo-committed **Unity** JSON reports (`unity_roundtrip_report.json` externally verified by Mateen, pending commit).
+  - **Live Unity & Unreal Editor Imports (Human + Creature FBXs):** Blender `4.2.3 LTS` imports & deformations are verified live on both human (`studio_athletic_runner.fbx`) and quadruped cow (`outputs/integrated_cow_demo/integrated_cow.fbx`). Unity 6 and Unreal Editor 5 harnesses (`engines/verify_human_and_creature_engines.ps1`, generalized `MinBones` + creature root names) are ready for workstation execution (this host CPU cannot run Unity/UE5 editors).
+  - **Mateen's Specific Cow Clip:** Pending re-attachment of the private cow MP4; `scripts/verify_integrated_cow_video.py <video.mp4>` is ready to log its SHA-256 hash and emit full reports & renders in one command.
   - Real-video creature pose coverage beyond `human` and `quadruped`: `avian`, `serpentine`, and `aquatic` remain `PARTIAL` on held-out real footage (wingtip drop, coral segmentation noise, monocular depth prior), while `insect` fine leg articulation and arbitrary `tentacular` / novel creatures remain experimental/synthetic-only ([`docs/REAL_CREATURE_LEARNED_POSE_REPORT.md`](REAL_CREATURE_LEARNED_POSE_REPORT.md)).
   - Written commercial handoff/IP clearance and full M6 legal sign-off.
 

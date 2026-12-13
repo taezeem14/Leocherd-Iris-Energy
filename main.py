@@ -83,6 +83,9 @@ def cmd_reconstruct(args: argparse.Namespace) -> None:
     pose_json = getattr(args, "pose_json", None)
     if pose_json:
         overrides["learned_pose_json"] = pose_json
+    pose_backend = getattr(args, "pose_backend", "auto")
+    if pose_backend:
+        overrides["pose_backend"] = pose_backend
 
     context = ExecutionContext(
         input_path=video_path,
@@ -419,6 +422,43 @@ def cmd_verify_exports(args: argparse.Namespace) -> None:
     print("=" * 70)
 
 
+def cmd_models(args: argparse.Namespace) -> None:
+    from iris.models.downloads import ModelDownloader
+    from iris.models.registry import MODEL_REGISTRY
+
+    downloader = ModelDownloader()
+    keys = list(MODEL_REGISTRY.keys()) if args.model == "all" else [args.model]
+    if args.action == "list":
+        for k in keys:
+            meta = MODEL_REGISTRY[k]
+            status = "CACHED" if downloader.is_downloaded(k) else "NOT_DOWNLOADED"
+            print(
+                f" - {k} (v{meta.version}, {meta.size_mb:.1f} MB, {meta.license}) "
+                f"[{status}] sha256={meta.sha256 or 'n/a'}"
+            )
+            print(f"     url={meta.source_url}")
+    elif args.action == "download":
+        for k in keys:
+            p = downloader.ensure_model(k, force_download=args.force)
+            info = downloader.verify_model(k)
+            print(f" [{ 'OK' if info['checksum_ok'] else 'WARN' }] {k} -> {p} (sha256={info['actual_sha256']})")
+            if not info["checksum_ok"]:
+                sys.exit(1)
+    elif args.action == "verify":
+        all_ok = True
+        for k in keys:
+            info = downloader.verify_model(k)
+            tag = "OK" if info["checksum_ok"] else "FAIL"
+            if not info["checksum_ok"]:
+                all_ok = False
+            print(
+                f" [{tag}] {k} v{info['version']} | exists={info['exists']} | "
+                f"size={info['size_mb']} MB | sha256={info['actual_sha256']}"
+            )
+        if not all_ok:
+            sys.exit(1)
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="iris",
@@ -462,6 +502,12 @@ def build_parser() -> argparse.ArgumentParser:
         "--pose-json",
         default=None,
         help="Optional learned 2D pose JSON (iris_learned_pose_2d_v1) exported from Kaggle GPU experiments",
+    )
+    p_recon.add_argument(
+        "--pose-backend",
+        choices=["auto", "local_onnx", "kaggle_gpu", "silhouette"],
+        default="auto",
+        help="Pose inference backend: auto (ONNX learned model for human/quadruped), local_onnx, kaggle_gpu, or silhouette",
     )
     p_recon.set_defaults(func=cmd_reconstruct)
 
@@ -569,6 +615,16 @@ def build_parser() -> argparse.ArgumentParser:
     )
     p_verify.add_argument("directory", nargs="?", default="outputs/creature_dwarf", help="Export directory to audit")
     p_verify.set_defaults(func=cmd_verify_exports)
+
+    # models (checkpoint registry, download, and SHA-256 verification)
+    p_models = subparsers.add_parser(
+        "models",
+        help="List, download, or SHA-256 verify registered neural pose/detection checkpoints",
+    )
+    p_models.add_argument("action", choices=["list", "download", "verify"], default="list", nargs="?")
+    p_models.add_argument("--model", default="all", help="Specific model key or 'all' (default: all)")
+    p_models.add_argument("--force", action="store_true", help="Force re-download even if cached locally")
+    p_models.set_defaults(func=cmd_models)
 
     return parser
 

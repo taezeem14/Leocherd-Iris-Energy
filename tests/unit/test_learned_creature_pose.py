@@ -168,3 +168,65 @@ def test_all_creature_morphologies_lift_and_wire_through_stage(
     assert len(out.skeleton.joints) == expected_count
     assert len(out.pose_sequence) == 8
     assert out.config_overrides["creature_tracking_diagnostics"]["source"] == "learned_2d_pose_json"
+
+
+def test_model_registry_hashes_and_downloader_verification(tmp_path: Path) -> None:
+    from iris.models.downloads import ModelDownloader
+    from iris.models.registry import MODEL_REGISTRY
+
+    for key in ("blazepose-mediapipe-onnx", "yolox-coco-detector-onnx", "ap10k-cow-resnet50-onnx"):
+        meta = MODEL_REGISTRY[key]
+        assert meta.sha256 is not None and len(meta.sha256) == 64
+        assert meta.source_url.startswith("https://")
+
+    dl = ModelDownloader(target_dir=tmp_path)
+    # Tampered dummy file must fail checksum verification
+    bad_file = dl.get_model_path("ap10k-cow-resnet50-onnx")
+    bad_file.write_bytes(b"corrupted_onnx_payload" * 100)
+    info = dl.verify_model("ap10k-cow-resnet50-onnx")
+    assert info["exists"] is True
+    assert info["checksum_ok"] is False
+    assert info["actual_sha256"] != info["expected_sha256"]
+
+
+def test_onnx_heatmap_affine_roundtrip() -> None:
+    import cv2
+    from iris.models.adapters.onnx_creature_pose import _affine_crop_matrix, _decode_heatmaps
+
+    center = np.array([310.0, 240.0], dtype=np.float32)
+    mat = _affine_crop_matrix(center, side=256.0, output_size=256)
+    inv_m = cv2.invertAffineTransform(mat)
+    hms = np.zeros((17, 64, 64), dtype=np.float32)
+    # Peak at grid (32, 32) -> crop pixel (130, 130) -> near center (312, 242)
+    hms[0, 32, 32] = 0.92
+    decoded = _decode_heatmaps(hms, inv_m, input_size=256)
+    assert abs(decoded[0, 0] - 312.0) < 1.5
+    assert abs(decoded[0, 1] - 242.0) < 1.5
+    assert decoded[0, 2] == pytest.approx(0.92, abs=1e-4)
+
+
+def test_integrated_local_onnx_quadruped_single_real_frame(tmp_path: Path) -> None:
+    import cv2
+    from iris.models.adapters.onnx_creature_pose import ONNXQuadrupedPoseEstimator
+    from iris.models.downloads import ModelDownloader
+
+    dl = ModelDownloader()
+    if not (dl.verify_model("ap10k-cow-resnet50-onnx")["checksum_ok"] and dl.verify_model("yolox-coco-detector-onnx")["checksum_ok"]):
+        pytest.skip("Local ONNX quadruped weights not cached")
+
+    vid = Path("data/real_creatures/real_cow_front.mp4")
+    if not vid.exists():
+        pytest.skip("real_cow_front.mp4 not present")
+
+    cap = cv2.VideoCapture(str(vid))
+    ok, bgr = cap.read()
+    cap.release()
+    assert ok
+    rgb = cv2.cvtColor(bgr, cv2.COLOR_BGR2RGB)
+    est = ONNXQuadrupedPoseEstimator()
+    pose_seq, skel, diag = est.estimate_video([(rgb, 0, 0.0)], clip_name=vid.name, save_pose_json=tmp_path / "p.json")
+    assert len(pose_seq) == 1
+    assert len(skel.joints) == 24
+    assert diag["inference_backend"] == "local_onnx"
+    assert diag["detector_hit_rate"] == 1.0
+    assert (tmp_path / "p.json").exists()

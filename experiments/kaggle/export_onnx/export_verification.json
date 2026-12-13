@@ -1,0 +1,48 @@
+{
+  "source_checkpoint": "ap10k_cow_resnet50_best.pt",
+  "source_checkpoint_sha256": "378a8bb88614c4400bc3f6d8325d7e5fd1884fc84b144070a86e66d718a6bce6",
+  "keypoints": [
+    "left_eye",
+    "right_eye",
+    "nose",
+    "neck",
+    "root_of_tail",
+    "left_shoulder",
+    "left_elbow",
+    "left_front_paw",
+    "right_shoulder",
+    "right_elbow",
+    "right_front_paw",
+    "left_hip",
+    "left_knee",
+    "left_back_paw",
+    "right_hip",
+    "right_knee",
+    "right_back_paw"
+  ],
+  "input_size": 256,
+  "heatmap_size": 64,
+  "fp32_onnx": {
+    "filename": "ap10k_cow_resnet50_v1_fp32.onnx",
+    "size_mb": 129.63,
+    "sha256": "d3686c38013ed2f501c4214a7b5632fa621fd54478d560ccfb288145348e3205",
+    "max_abs_diff_vs_pytorch": 0.0,
+    "ap10k_cow_test_eval": {
+      "n_test_cows": 63,
+      "pck_at_0_05": 0.5161,
+      "pck_at_0_10": 0.8025
+    }
+  },
+  "int8_onnx": {
+    "filename": "ap10k_cow_resnet50_v1_int8.onnx",
+    "size_mb": 62.6,
+    "sha256": "64ef6477221b0cef5b0c4a1072260b51074b46da72a975291fda35e9dc540668",
+    "max_abs_diff_vs_pytorch": 0.019954,
+    "ap10k_cow_test_eval": {
+      "n_test_cows": 63,
+      "pck_at_0_05": 0.5222,
+      "pck_at_0_10": 0.8009
+    }
+  },
+  "recommended_deployment_artifact": "ap10k_cow_resnet50_v1_int8.onnx"
+}

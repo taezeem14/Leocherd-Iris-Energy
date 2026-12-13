@@ -1,19 +1,22 @@
 # Milestone 4 — Creature Capability Matrix & Honest Supported Scope Report
 
-**Last Updated:** 2026-12-11  
+**Last Updated:** 2026-12-13  
+**Integrated One-Command ONNX Cow Verification:** [`outputs/integrated_cow_demo/integrated_cow_report.json`](../outputs/integrated_cow_demo/integrated_cow_report.json)  
 **Held-Out Real Video Learned Pose Report:** [`docs/REAL_CREATURE_LEARNED_POSE_REPORT.md`](REAL_CREATURE_LEARNED_POSE_REPORT.md) (`outputs/real_creature_validation/real_creature_validation_report.json`)  
-**Universal Studio Video-to-Rig Report:** [`docs/UNIVERSAL_CREATURE_REPORT.md`](UNIVERSAL_CREATURE_REPORT.md) (`outputs/universal_creatures/universal_creature_matrix_report.json`)  
+**Synthetic Development Studio Tests (Reported Separately):** [`docs/UNIVERSAL_CREATURE_REPORT.md`](UNIVERSAL_CREATURE_REPORT.md) (`outputs/universal_creatures/universal_creature_matrix_report.json`)  
 **M4 Image+Retarget Matrix Report:** [`outputs/milestone4_creature_matrix/m4_creature_matrix_report.json`](../outputs/milestone4_creature_matrix/m4_creature_matrix_report.json)  
 **Reproduction Commands:**
 ```bash
-# 1. Held-out real-video validation wired to Kaggle GPU learned poses
+# 1. Download & SHA-256 verify registered ONNX models, then run integrated MP4->Rig (no --pose-json needed)
+python main.py models download
+python main.py models verify
+python scripts/verify_integrated_cow_video.py data/real_creatures/real_cow_front.mp4 --output-dir outputs/integrated_cow_demo
+
+# 2. Held-out real-video validation wired to Kaggle GPU learned poses (all morphologies)
 python scripts/validate_real_creatures.py --kaggle-artifacts outputs/kaggle_learned_pose/artifacts --output-dir outputs/real_creature_validation
 
-# 2. Universal 7-morphology studio suite (Human + synthetic studio animals + blank probe)
+# 3. Synthetic development studio tests (separated from real-world claims)
 python scripts/verify_all_creatures.py
-
-# 3. Original M4 2D concept image + human motion transfer matrix
-python scripts/benchmark_m4_creature_matrix.py --source-dir outputs/benchmark_m1/clip2_dynamic_turns --output-dir outputs/milestone4_creature_matrix
 ```
 
 ---

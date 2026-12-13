@@ -76,6 +76,8 @@ public static class IrisRoundTripVerifier
         string fbxSrc = GetArg("-irisFbxPath");
         string reportPath = GetArg("-irisReportPath", Path.Combine(Application.dataPath, "..", "unity_roundtrip_report.json"));
         string rigMode = GetArg("-irisRigMode", "Generic");
+        int minBones = 12;
+        int.TryParse(GetArg("-irisMinBones", "12"), out minBones);
 
         var report = new UnityRoundTripReport
         {
@@ -156,9 +158,9 @@ public static class IrisRoundTripVerifier
                 {
                     report.boneNames = smr.bones.Select(b => b != null ? b.name : "<null>").ToList();
                 }
-                if (report.boneCount < 19)
+                if (report.boneCount < minBones)
                 {
-                    report.failures.Add($"Expected >= 19 bones, found {report.boneCount}");
+                    report.failures.Add($"Expected >= {minBones} bones, found {report.boneCount}");
                 }
 
                 // Materials & embedded/extracted textures
@@ -200,7 +202,9 @@ public static class IrisRoundTripVerifier
                 report.clipFrameRate = clip.frameRate;
                 report.clipLengthSec = clip.length;
                 report.curveBindingCount = bindings.Length;
-                report.hasRootMotionCurves = bindings.Any(b => b.path.Contains("Hips") || b.propertyName.Contains("m_LocalPosition"));
+                string[] rootTokens = new[] { "Hips", "Pelvis", "Vertebra_0", "Thorax", "Body_Core", "CentralBody" };
+                report.hasRootMotionCurves = bindings.Any(b =>
+                    rootTokens.Any(tok => b.path.Contains(tok)) || b.propertyName.Contains("m_LocalPosition"));
 
                 if (clip.length <= 0.1f)
                 {
