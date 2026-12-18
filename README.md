@@ -7,7 +7,7 @@
 [![Blender Rig Ready](https://img.shields.io/badge/Blender-Rig%20%26%20NLA%20Verified-orange.svg)](https://www.blender.org/)
 [![Unity Generic Avatar](https://img.shields.io/badge/Unity-Generic%20Avatar%20Ready-black.svg)](https://unity.com/)
 [![Kaggle GPU Acceleration](https://img.shields.io/badge/Kaggle-GPU%20Acceleration-blueviolet.svg)](experiments/kaggle/)
-[![Tests Passing](https://img.shields.io/badge/Tests-420%20Passed%20(100%25)-success.svg)](tests/)
+[![Tests Passing](https://img.shields.io/badge/Tests-424%20Passed%20(100%25)-success.svg)](tests/)
 
 **Leocherd Iris Energy** is an end-to-end, Python-first 3D computer vision and rigging platform that reconstructs articulated skeletal hierarchies, biomechanically regularized kinematics, watertight proxy meshes, and production-ready 3D character animations directly from standard monocular video footage (`.mp4`, `.mov`).
 
@@ -43,11 +43,10 @@ Designed for high-end animation in **Blender**, **Maya**, **Unity**, **Unreal En
 
 ## 🌟 Key Technical Capabilities
 
-### 1. 🧬 Integrated Learned Creature Pose & Adaptive Video-to-Rig Scope (`Real Video vs. Synthetic Dev`)
-- **One-Command Customer MP4-to-Rig (`--pose-backend auto|local_onnx|kaggle_gpu`):** Customers run `python main.py models download` (auto-verified SHA-256 checksums via `python main.py models verify`) and `python main.py reconstruct cow.mp4 --morphology quadruped` with **no manual `--pose-json` required**. Locally runs Apache-2.0 OpenCV Zoo `yolox-coco-detector-onnx` + AP-10K fine-tuned `ap10k-cow-resnet50-onnx` (`v1.0.0-int8`, `PCK@0.10 = 0.8009`, hosted on GitHub Release `v1.0.0-models`) in `onnxruntime`, or dispatches DeepLabCut SuperAnimal to Kaggle GPU via `--pose-backend kaggle_gpu`.
-- **Honest Real-Video Support Matrix (Strictly Separated from Synthetic Dev Tests):** **`Human`** and **`Quadruped` (Cow)** are **`SUPPORTED`** on held-out real clips (`outputs/integrated_cow_demo/`, `outputs/real_creature_validation/`); **`Avian`**, **`Serpentine`**, and **`Aquatic`** are **`PARTIAL`**; **`Insect`** fine 6-leg tarsus motion and **`Tentacular`** remain experimental/synthetic-only ([`docs/REAL_CREATURE_LEARNED_POSE_REPORT.md`](docs/REAL_CREATURE_LEARNED_POSE_REPORT.md), [`docs/CREATURE_CAPABILITY_MATRIX.md`](docs/CREATURE_CAPABILITY_MATRIX.md)).
-- **Synthetic Studio Development Suite:** `scripts/verify_all_creatures.py` ([`docs/UNIVERSAL_CREATURE_REPORT.md`](docs/UNIVERSAL_CREATURE_REPORT.md)) provides clean-backdrop topology & skinning regression tests, reported separately from real-world accuracy.
-- **2D Concept Image Workflow (`creature-reconstruct`):** Reliable for clean front-view bipedal character concept art (`01_stocky_biped`); arbitrary 2D concept bone discovery remains partial/unsupported without video motion.
+### 1. 🧬 Main Creature-to-Rig, Unsupervised Motion Discovery & Studio-Replaceable Workflow
+- **End-to-End Customer Workflow (`creature-workflow` & `swap-mesh`):** Pass any creature MP4 to `python main.py creature-workflow <video.mp4>` to analyze motion, generate an anatomy-appropriate skeleton and watertight low-poly skinned proxy mesh, emit `studio_rig_manifest.json`, export Blender/FBX/glTF/BVH, and optionally swap in a custom studio `.obj` or preset mesh (`python main.py swap-mesh`) with `0.000003°` FK preservation.
+- **Unsupervised Motion-Driven Discovery for Unfamiliar Animals (`--morphology discover`):** `MotionDrivenCreatureDiscoverer` (`iris/pose/motion_discovery.py`) + `AdaptiveDiscoveredMeshBuilder` extracts a moving silhouette's core & protruding limbs via camera-compensated optical flow and medial-axis analysis without a hardcoded template — demonstrated on a real `CC0` shore crab (`discovered_4limb`, `13J/12B`, `PARTIAL`) and honestly stress-tested on a camouflaged octopus (`EXPERIMENTAL/FAILED`).
+- **Measurable 70% Initial-Release Real-Footage Quality Gate:** Evaluated strictly on **8 held-out real Wikimedia clips** in [`docs/PRODUCT_WORKFLOW_VALIDATION_REPORT.md`](docs/PRODUCT_WORKFLOW_VALIDATION_REPORT.md) (`Human` `81.45%` & `Quadruped Cow` `79.99%` = **`SUPPORTED_INITIAL_RELEASE`**, `80.72%` mean; `Avian`, `Serpentine`, `Aquatic`, `Insect`, & unfamiliar `Crab` = **`PARTIAL`**; camouflaged `Octopus` = **`EXPERIMENTAL/FAILED`**). Synthetic studio tests (`scripts/verify_all_creatures.py`) are strictly separated as development tests.
 
 ### 2. 🛠️ Interactive Customer Rig Finalizer & WebGL Studio
 Customers can inspect and adjust generated 3D rest rigs before baking final motion via `python main.py finalize-rig`, `python main.py studio-pipeline --finalize-only` / `--rig-json`, `POST /api/v1/rigs/finalize`, or the **🛠️ Rig Finalizer** inspector drawer inside [`viewer/index.html`](viewer/index.html) (proportion sliders, bilateral X symmetry snapping, target height, ground snapping, and `rig_adjustment_spec.json` export).

@@ -459,6 +459,100 @@ def cmd_models(args: argparse.Namespace) -> None:
             sys.exit(1)
 
 
+def cmd_swap_mesh(args: argparse.Namespace) -> None:
+    from iris.rigging.studio_swap import swap_studio_mesh
+
+    print("=" * 68)
+    print(" LEOCHERD IRIS ENERGY - STUDIO MESH REPLACEMENT & RETARGET VERIFIER")
+    print("=" * 68)
+    print(f" Source Rig Dir   : {args.source_dir}")
+    print(f" Replacement Mesh : {args.mesh}")
+    print(f" Output Directory : {args.output_dir}")
+    print("-" * 68)
+    report = swap_studio_mesh(
+        source_dir=args.source_dir,
+        mesh_spec=args.mesh,
+        output_dir=args.output_dir,
+        auto_fit_obj=not args.no_auto_fit,
+        run_blender=not args.skip_blender,
+    )
+    print(f" Status           : {report['status']}")
+    print(f" Swapped Mesh     : {report['swapped_mesh_stats']['vertex_count']} verts / {report['swapped_mesh_stats']['triangle_count']} tris")
+    print(f" Rig Preservation : max_pos_delta={report['rig_preservation']['max_joint_pos_delta_m']} m | max_rot_delta={report['rig_preservation']['max_joint_rot_delta_deg']} deg")
+    print(f" Khronos glTF     : {report['khronos_gltf'].get('numErrors')} errors / {report['khronos_gltf'].get('numWarnings')} warnings")
+    print(f" Outputs          : {report['outputs']['gltf']}")
+    if report["outputs"].get("fbx"):
+        print(f"                    {report['outputs']['fbx']}")
+    print("=" * 68)
+    if report["status"] != "PASSED":
+        sys.exit(1)
+
+
+def cmd_creature_workflow(args: argparse.Namespace) -> None:
+    """
+    Main end-to-end Iris Energy customer workflow:
+      MP4 -> video analysis & body plan -> rig + skinned low-poly proxy mesh ->
+      studio_rig_manifest.json + glTF/BVH/Blender/FBX -> optional studio mesh swap.
+    """
+    from iris.models.downloads import compute_file_sha256
+    from iris.rigging.studio_swap import swap_studio_mesh, write_studio_rig_manifest
+
+    vid_p = Path(args.video_path).resolve()
+    out_dir = Path(args.output_dir).resolve()
+    out_dir.mkdir(parents=True, exist_ok=True)
+    vid_sha = compute_file_sha256(vid_p) if vid_p.exists() else None
+
+    print("=" * 68)
+    print(" LEOCHERD IRIS ENERGY - MAIN CREATURE-TO-RIG & STUDIO WORKFLOW")
+    print("=" * 68)
+    print(f" Input Video      : {vid_p.name} (SHA-256: {vid_sha})")
+    print(f" Morphology Mode  : {args.morphology}")
+    print(f" Pose Backend     : {args.pose_backend}")
+    print(f" Output Directory : {out_dir}")
+    print("-" * 68)
+
+    overrides = {"pose_backend": args.pose_backend}
+    if args.max_frames:
+        overrides["max_frames"] = args.max_frames
+    if args.pose_json:
+        overrides["learned_pose_json"] = args.pose_json
+
+    ctx = ExecutionContext(
+        input_path=str(vid_p),
+        output_dir=str(out_dir),
+        morphology_name=args.morphology,
+        target_fps=args.fps,
+        skinning_method="heat_diffusion",
+        config_overrides=overrides,
+    )
+    pipe = Pipeline("IrisMainCreatureWorkflow")
+    pipe.add_stage(VideoIngestionStage())
+    pipe.add_stage(PoseEstimationStage())
+    pipe.add_stage(MotionProcessingStage())
+    pipe.add_stage(SkeletonReconstructionStage())
+    pipe.add_stage(AnimationGenerationStage())
+    pipe.add_stage(AssetExportStage(formats=["gltf", "bvh", "blender"]))
+    res = pipe.execute(ctx)
+
+    manifest = write_studio_rig_manifest(
+        res.skeleton,
+        out_dir / "studio_rig_manifest.json",
+        morphology=res.morphology_name,
+        fps=res.animation.fps,
+        frame_count=res.animation.frame_count,
+    )
+    print(f" [OK] Rig & Proxy : {res.skeleton.name} ({len(res.skeleton.joints)}J/{len(res.skeleton.bones)}B, {res.animation.frame_count}f)")
+    print(f" [OK] Manifest    : {out_dir / 'studio_rig_manifest.json'}")
+
+    if args.swap_mesh:
+        swap_out = out_dir / "studio_swapped"
+        swap_rep = swap_studio_mesh(out_dir, args.swap_mesh, swap_out, run_blender=not args.skip_blender)
+        print(
+            f" [OK] Studio Swap : {swap_rep['status']} ({args.swap_mesh}) | "
+            f"rot_delta={swap_rep['rig_preservation']['max_joint_rot_delta_deg']} deg -> {swap_out}"
+        )
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="iris",
@@ -625,6 +719,39 @@ def build_parser() -> argparse.ArgumentParser:
     p_models.add_argument("--model", default="all", help="Specific model key or 'all' (default: all)")
     p_models.add_argument("--force", action="store_true", help="Force re-download even if cached locally")
     p_models.set_defaults(func=cmd_models)
+
+    # swap-mesh (Studio-replaceable mesh swap onto any exported Iris rig)
+    p_swap = subparsers.add_parser(
+        "swap-mesh",
+        help="Replace the proxy mesh on any exported Iris creature rig with a studio .obj or preset mesh while preserving exact rig & animation",
+    )
+    p_swap.add_argument("source_dir", help="Directory containing Iris exported *_rig_data.json & *_anim_data.json")
+    p_swap.add_argument("--mesh", "-m", required=True, help="Path to custom studio .obj mesh OR preset:armored_ox / preset:stylized_studio")
+    p_swap.add_argument("--output-dir", "-o", default="outputs/studio_swapped", help="Destination directory for swapped exports")
+    p_swap.add_argument("--no-auto-fit", action="store_true", help="Do not auto-fit external OBJ bounds to skeleton rest pose")
+    p_swap.add_argument("--skip-blender", action="store_true", help="Skip headless Blender .blend/.fbx export")
+    p_swap.set_defaults(func=cmd_swap_mesh)
+
+    # creature-workflow (Unified end-to-end customer MP4 -> rig + skinned mesh + manifest + optional studio swap)
+    p_cw = subparsers.add_parser(
+        "creature-workflow",
+        help="Main end-to-end creature MP4-to-rig, skinned proxy mesh, studio manifest, and optional studio mesh swap workflow",
+    )
+    p_cw.add_argument("video_path", help="Path to input creature MP4 video")
+    p_cw.add_argument(
+        "--morphology",
+        "-m",
+        default="auto",
+        help="Body plan: auto, human, quadruped, avian, serpentine, insect, aquatic, discover (default: auto)",
+    )
+    p_cw.add_argument("--pose-backend", choices=["auto", "local_onnx", "kaggle_gpu", "silhouette"], default="auto")
+    p_cw.add_argument("--pose-json", default=None, help="Optional pre-computed learned 2D pose JSON")
+    p_cw.add_argument("--swap-mesh", default=None, help="Optional studio replacement mesh (.obj or preset:armored_ox / preset:stylized_studio)")
+    p_cw.add_argument("--fps", type=int, default=15, help="Processing FPS (default: 15)")
+    p_cw.add_argument("--max-frames", type=int, default=None, help="Optional frame cap")
+    p_cw.add_argument("--output-dir", "-o", default="outputs/creature_workflow_run", help="Output directory")
+    p_cw.add_argument("--skip-blender", action="store_true", help="Skip Blender bake during optional studio swap")
+    p_cw.set_defaults(func=cmd_creature_workflow)
 
     return parser
 

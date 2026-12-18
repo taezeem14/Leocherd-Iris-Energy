@@ -1,0 +1,30 @@
+{
+  "source": "learned_2d_pose_json",
+  "model": "clipseg_rd64_plus_raft_small_serpentine",
+  "clip": "real_serpentine_garter.mp4",
+  "morphology": "serpentine",
+  "frame_count": 75,
+  "coordinate_separation": {
+    "observed_2d_axes": [
+      "screen_x",
+      "screen_y"
+    ],
+    "monocular_inferred_axis": "z_depth",
+    "depth_ground_truth_verified": false,
+    "multi_view_required_for_metric_3d": true
+  },
+  "per_joint_visibility": {
+    "Vertebra_0": "2D_TRACKED_DEPTH_INFERRED",
+    "Vertebra_1": "2D_TRACKED_DEPTH_INFERRED",
+    "Vertebra_10": "2D_TRACKED_DEPTH_INFERRED",
+    "Vertebra_11": "2D_TRACKED_DEPTH_INFERRED",
+    "Vertebra_2": "2D_TRACKED_DEPTH_INFERRED",
+    "Vertebra_3": "2D_TRACKED_DEPTH_INFERRED",
+    "Vertebra_4": "2D_TRACKED_DEPTH_INFERRED",
+    "Vertebra_5": "2D_TRACKED_DEPTH_INFERRED",
+    "Vertebra_6": "2D_TRACKED_DEPTH_INFERRED",
+    "Vertebra_7": "2D_TRACKED_DEPTH_INFERRED",
+    "Vertebra_8": "2D_TRACKED_DEPTH_INFERRED",
+    "Vertebra_9": "2D_TRACKED_DEPTH_INFERRED"
+  }
+}

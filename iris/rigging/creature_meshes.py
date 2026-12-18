@@ -365,6 +365,74 @@ class TentacularMeshBuilder:
         return _merge_parts(parts)
 
 
+class AdaptiveDiscoveredMeshBuilder:
+    """
+    Watertight procedural low-poly proxy mesh generator for ANY motion-discovered
+    unfamiliar creature skeleton (`Body_Core` + discovered `Limb_*` branches),
+    using silhouette-measured cross-section radii (`skeleton.discovered_radii`).
+    """
+
+    @staticmethod
+    def matches(skeleton: Skeleton) -> bool:
+        return (
+            skeleton.name.startswith("discovered_")
+            or (
+                "Body_Core" in skeleton.joints
+                and any(j.startswith("Limb_") for j in skeleton.joints)
+            )
+        )
+
+    @classmethod
+    def build(
+        cls, skeleton: Skeleton
+    ) -> Tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
+        jpos, jidx = _jhelpers(skeleton)
+        parts = []
+        root_name = skeleton.root_name
+        p_root = jpos(root_name)
+        i_root = jidx(root_name)
+        radii_map: Dict[str, float] = getattr(skeleton, "discovered_radii", {}) or {}
+        core_r = float(radii_map.get(root_name, 0.16))
+        aspect = float(np.clip(getattr(skeleton, "discovered_core_aspect", 1.25), 1.0, 2.2))
+
+        # 1. Sculpted organic carapace / central body shell sized to measured core radius & aspect
+        half_len = core_r * min(1.35, 0.75 + 0.35 * aspect)
+        body_stations = [
+            {"center": p_root + np.array([0.0, 0.0, -half_len]), "tangent": np.array([0.0, 0.0, 1.0], dtype=np.float32), "rx": core_r * 0.62, "ry_top": core_r * 0.42, "ry_bot": core_r * 0.30, "weights": [(i_root, 1.0)]},
+            {"center": p_root + np.array([0.0, 0.02, -half_len * 0.35]), "tangent": np.array([0.0, 0.0, 1.0], dtype=np.float32), "rx": core_r * 0.98, "ry_top": core_r * 0.62, "ry_bot": core_r * 0.40, "weights": [(i_root, 1.0)]},
+            {"center": p_root + np.array([0.0, 0.02, half_len * 0.35]), "tangent": np.array([0.0, 0.0, 1.0], dtype=np.float32), "rx": core_r * 0.94, "ry_top": core_r * 0.58, "ry_bot": core_r * 0.38, "weights": [(i_root, 1.0)]},
+            {"center": p_root + np.array([0.0, 0.0, half_len]), "tangent": np.array([0.0, 0.0, 1.0], dtype=np.float32), "rx": core_r * 0.55, "ry_top": core_r * 0.38, "ry_bot": core_r * 0.28, "weights": [(i_root, 1.0)]},
+        ]
+        parts.append(build_closed_faceted_loft(body_stations, slices=10, cap_offset_start=0.03, cap_offset_end=0.03))
+
+        # 2. Tapered articulated appendage lofts along every discovered limb chain
+        root_node = skeleton.joints[root_name]
+        for child_name in root_node.children_names:
+            chain_names = [root_name]
+            chain_pts = [p_root]
+            chain_idxs = [i_root]
+            cur: Optional[str] = child_name
+            while cur is not None:
+                chain_names.append(cur)
+                chain_pts.append(jpos(cur))
+                chain_idxs.append(jidx(cur))
+                kids = skeleton.joints[cur].children_names
+                cur = kids[0] if kids else None
+
+            n_pts = len(chain_pts)
+            rads = []
+            for k, jn in enumerate(chain_names):
+                if k == 0:
+                    r = float(radii_map.get(chain_names[min(1, n_pts - 1)], 0.055)) * 1.08
+                else:
+                    r = float(radii_map.get(jn, max(0.018, 0.06 * (1.0 - 0.68 * (k / max(1, n_pts - 1))))))
+                r = float(np.clip(r, 0.015, core_r * 0.72))
+                rads.append((r, r * 0.85))
+            parts.append(_make_limb_loft(chain_pts, chain_idxs, rads, slices=8, cap_start=0.015, cap_end=0.02))
+
+        return _merge_parts(parts)
+
+
 class CreatureMeshDispatcher:
     """Routes any non-human skeleton to its sculpted watertight anatomical proxy mesh."""
 
@@ -377,6 +445,7 @@ class CreatureMeshDispatcher:
             or InsectMeshBuilder.matches(skeleton)
             or AquaticMeshBuilder.matches(skeleton)
             or TentacularMeshBuilder.matches(skeleton)
+            or AdaptiveDiscoveredMeshBuilder.matches(skeleton)
         )
 
     @classmethod
@@ -396,4 +465,6 @@ class CreatureMeshDispatcher:
             return AquaticMeshBuilder.build(skeleton)
         if TentacularMeshBuilder.matches(skeleton):
             return TentacularMeshBuilder.build(skeleton)
+        if AdaptiveDiscoveredMeshBuilder.matches(skeleton):
+            return AdaptiveDiscoveredMeshBuilder.build(skeleton)
         return None

@@ -29,10 +29,18 @@ class SkeletonReconstructionStage(PipelineStage):
         morphology_name = (context.morphology_name or "human").lower()
 
         if morphology_name in ("discover", "unsupervised"):
-            logger.info("Executing unsupervised automatic skeleton discovery...")
-            from iris.rigging.skeleton_discovery import discover_from_pose_sequence
-            skeleton = discover_from_pose_sequence(context.pose_sequence, creature_name="discovered_creature")
-            context.discovered_skeleton = skeleton
+            if context.skeleton is not None and context.skeleton.name.startswith("discovered_"):
+                logger.info(
+                    f"Preserving video-motion discovered skeleton '{context.skeleton.name}' "
+                    f"({len(context.skeleton.joints)} joints, {len(context.skeleton.bones)} bones)."
+                )
+                skeleton = context.skeleton
+                context.discovered_skeleton = skeleton
+            else:
+                logger.info("Executing unsupervised automatic skeleton discovery...")
+                from iris.rigging.skeleton_discovery import discover_from_pose_sequence
+                skeleton = discover_from_pose_sequence(context.pose_sequence, creature_name="discovered_creature")
+                context.discovered_skeleton = skeleton
         elif morphology_name == "auto":
             if context.morphology_prediction:
                 inferred = context.morphology_prediction.predicted_type.value

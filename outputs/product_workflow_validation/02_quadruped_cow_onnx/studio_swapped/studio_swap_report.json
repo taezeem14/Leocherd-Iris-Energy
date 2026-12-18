@@ -1,0 +1,60 @@
+{
+  "schema": "iris_studio_mesh_swap_report_v1",
+  "status": "PASSED",
+  "source_dir": "D:\\download-chrome\\Leocherd-Project\\outputs\\product_workflow_validation\\02_quadruped_cow_onnx",
+  "replacement_mesh": "preset:armored_ox",
+  "swapped_mesh_stats": {
+    "vertex_count": 222,
+    "triangle_count": 412,
+    "joint_count": 24,
+    "bone_count": 23
+  },
+  "rig_preservation": {
+    "max_joint_pos_delta_m": 0.0,
+    "max_joint_rot_delta_deg": 3e-06,
+    "bone_order_identical": true,
+    "compared_joints": 24
+  },
+  "khronos_gltf": {
+    "numErrors": 0,
+    "numWarnings": 0,
+    "numInfos": 0,
+    "numHints": 0,
+    "messages": [],
+    "truncated": false
+  },
+  "blender_and_fbx": {
+    "ran": true,
+    "blend_exists": true,
+    "fbx_exists": true,
+    "fbx_bytes": 326556
+  },
+  "outputs": {
+    "manifest": "D:\\download-chrome\\Leocherd-Project\\outputs\\product_workflow_validation\\02_quadruped_cow_onnx\\studio_swapped\\studio_rig_manifest.json",
+    "gltf": "D:\\download-chrome\\Leocherd-Project\\outputs\\product_workflow_validation\\02_quadruped_cow_onnx\\studio_swapped\\studio_armored_ox.gltf",
+    "blend": "D:\\download-chrome\\Leocherd-Project\\outputs\\product_workflow_validation\\02_quadruped_cow_onnx\\studio_swapped\\studio_armored_ox.blend",
+    "fbx": "D:\\download-chrome\\Leocherd-Project\\outputs\\product_workflow_validation\\02_quadruped_cow_onnx\\studio_swapped\\studio_armored_ox.fbx",
+    "texture": "D:\\download-chrome\\Leocherd-Project\\outputs\\product_workflow_validation\\02_quadruped_cow_onnx\\studio_swapped\\studio_armored_ox_diffuse.png"
+  },
+  "blender_deformation": {
+    "early": {
+      "frame": 1,
+      "degenerate_faces": 0,
+      "max_vertex_displacement_from_f1_m": 0.0,
+      "mean_vertex_displacement_from_f1_m": 0.0
+    },
+    "middle": {
+      "frame": 32,
+      "degenerate_faces": 0,
+      "max_vertex_displacement_from_f1_m": 0.13848,
+      "mean_vertex_displacement_from_f1_m": 0.06362
+    },
+    "late": {
+      "frame": 63,
+      "degenerate_faces": 0,
+      "max_vertex_displacement_from_f1_m": 0.1462,
+      "mean_vertex_displacement_from_f1_m": 0.08949
+    }
+  },
+  "comparison_sheet": "outputs\\product_workflow_validation\\02_quadruped_cow_onnx\\studio_swap_comparison.png"
+}

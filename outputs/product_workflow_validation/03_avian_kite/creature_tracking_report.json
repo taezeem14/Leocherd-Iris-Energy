@@ -1,0 +1,40 @@
+{
+  "source": "learned_2d_pose_json",
+  "model": "deeplabcut_superanimal_bird_resnet_50",
+  "clip": "real_avian_kite.mp4",
+  "morphology": "avian",
+  "frame_count": 75,
+  "coordinate_separation": {
+    "observed_2d_axes": [
+      "screen_x",
+      "screen_y"
+    ],
+    "monocular_inferred_axis": "z_depth",
+    "depth_ground_truth_verified": false,
+    "multi_view_required_for_metric_3d": true
+  },
+  "per_joint_visibility": {
+    "Chest": "2D_TRACKED_DEPTH_INFERRED",
+    "Head": "2D_TRACKED_DEPTH_INFERRED",
+    "Hips": "2D_TRACKED_DEPTH_INFERRED",
+    "LeftAnkle": "2D_TRACKED_DEPTH_INFERRED",
+    "LeftFoot": "2D_TRACKED_DEPTH_INFERRED",
+    "LeftKnee": "2D_TRACKED_DEPTH_INFERRED",
+    "LeftThigh": "2D_TRACKED_DEPTH_INFERRED",
+    "LeftWing_Base": "2D_TRACKED_DEPTH_INFERRED",
+    "LeftWing_Mid": "2D_TRACKED_DEPTH_INFERRED",
+    "LeftWing_Tip": "2D_TRACKED_DEPTH_INFERRED",
+    "Neck": "2D_TRACKED_DEPTH_INFERRED",
+    "RightAnkle": "2D_TRACKED_DEPTH_INFERRED",
+    "RightFoot": "2D_TRACKED_DEPTH_INFERRED",
+    "RightKnee": "2D_TRACKED_DEPTH_INFERRED",
+    "RightThigh": "2D_TRACKED_DEPTH_INFERRED",
+    "RightWing_Base": "2D_TRACKED_DEPTH_INFERRED",
+    "RightWing_Mid": "2D_TRACKED_DEPTH_INFERRED",
+    "RightWing_Tip": "2D_TRACKED_DEPTH_INFERRED",
+    "Spine": "2D_TRACKED_DEPTH_INFERRED",
+    "Tail_1": "2D_TRACKED_DEPTH_INFERRED",
+    "Tail_2": "2D_TRACKED_DEPTH_INFERRED",
+    "Tail_3": "2D_TRACKED_DEPTH_INFERRED"
+  }
+}

@@ -1,0 +1,190 @@
+{
+  "schema": "iris_studio_rig_manifest_v1",
+  "morphology": "discover",
+  "skeleton_name": "discovered_4limb",
+  "root_joint": "Body_Core",
+  "joint_count": 13,
+  "bone_count": 12,
+  "bone_order": [
+    "Body_Core",
+    "Limb_0_Base",
+    "Limb_0_Mid",
+    "Limb_0_Tip",
+    "Limb_1_Base",
+    "Limb_1_Mid",
+    "Limb_1_Tip",
+    "Limb_2_Base",
+    "Limb_2_Mid",
+    "Limb_2_Tip",
+    "Limb_3_Base",
+    "Limb_3_Mid",
+    "Limb_3_Tip"
+  ],
+  "hierarchy": {
+    "parent_map": {
+      "Body_Core": null,
+      "Limb_0_Base": "Body_Core",
+      "Limb_0_Mid": "Limb_0_Base",
+      "Limb_0_Tip": "Limb_0_Mid",
+      "Limb_1_Base": "Body_Core",
+      "Limb_1_Mid": "Limb_1_Base",
+      "Limb_1_Tip": "Limb_1_Mid",
+      "Limb_2_Base": "Body_Core",
+      "Limb_2_Mid": "Limb_2_Base",
+      "Limb_2_Tip": "Limb_2_Mid",
+      "Limb_3_Base": "Body_Core",
+      "Limb_3_Mid": "Limb_3_Base",
+      "Limb_3_Tip": "Limb_3_Mid"
+    },
+    "children_map": {
+      "Body_Core": [
+        "Limb_0_Base",
+        "Limb_1_Base",
+        "Limb_2_Base",
+        "Limb_3_Base"
+      ],
+      "Limb_0_Base": [
+        "Limb_0_Mid"
+      ],
+      "Limb_0_Mid": [
+        "Limb_0_Tip"
+      ],
+      "Limb_0_Tip": [],
+      "Limb_1_Base": [
+        "Limb_1_Mid"
+      ],
+      "Limb_1_Mid": [
+        "Limb_1_Tip"
+      ],
+      "Limb_1_Tip": [],
+      "Limb_2_Base": [
+        "Limb_2_Mid"
+      ],
+      "Limb_2_Mid": [
+        "Limb_2_Tip"
+      ],
+      "Limb_2_Tip": [],
+      "Limb_3_Base": [
+        "Limb_3_Mid"
+      ],
+      "Limb_3_Mid": [
+        "Limb_3_Tip"
+      ],
+      "Limb_3_Tip": []
+    }
+  },
+  "rest_pose_world_m": {
+    "Body_Core": [
+      0.0,
+      0.392278,
+      0.0
+    ],
+    "Limb_0_Base": [
+      0.053322,
+      0.392278,
+      0.187346
+    ],
+    "Limb_0_Mid": [
+      0.115474,
+      0.422278,
+      0.40572
+    ],
+    "Limb_0_Tip": [
+      0.182806,
+      0.07061,
+      0.642292
+    ],
+    "Limb_1_Base": [
+      0.177698,
+      0.392278,
+      0.079783
+    ],
+    "Limb_1_Mid": [
+      0.441019,
+      0.422278,
+      0.198009
+    ],
+    "Limb_1_Tip": [
+      0.726285,
+      0.07061,
+      0.326087
+    ],
+    "Limb_2_Base": [
+      -0.138577,
+      0.392278,
+      -0.136887
+    ],
+    "Limb_2_Mid": [
+      -0.266526,
+      0.422278,
+      -0.263276
+    ],
+    "Limb_2_Tip": [
+      -0.405138,
+      0.07061,
+      -0.400198
+    ],
+    "Limb_3_Base": [
+      -0.193338,
+      0.392278,
+      -0.023711
+    ],
+    "Limb_3_Mid": [
+      -0.351919,
+      0.422278,
+      -0.04316
+    ],
+    "Limb_3_Tip": [
+      -0.523715,
+      0.07061,
+      -0.064229
+    ]
+  },
+  "bone_rest_lengths_m": {
+    "Bone_Body_Core_Limb_0_Base": 0.194786,
+    "Bone_Limb_0_Base_Limb_0_Mid": 0.22902,
+    "Bone_Limb_0_Mid_Limb_0_Tip": 0.429151,
+    "Bone_Body_Core_Limb_1_Base": 0.194786,
+    "Bone_Limb_1_Base_Limb_1_Mid": 0.290199,
+    "Bone_Limb_1_Mid_Limb_1_Tip": 0.470585,
+    "Bone_Body_Core_Limb_2_Base": 0.194786,
+    "Bone_Limb_2_Base_Limb_2_Mid": 0.182333,
+    "Bone_Limb_2_Mid_Limb_2_Tip": 0.402034,
+    "Bone_Body_Core_Limb_3_Base": 0.194786,
+    "Bone_Limb_3_Base_Limb_3_Mid": 0.162562,
+    "Bone_Limb_3_Mid_Limb_3_Tip": 0.391954
+  },
+  "retarget_mapping": {
+    "root": "Body_Core",
+    "spine_and_core": [
+      "Body_Core"
+    ],
+    "head_and_neck": [],
+    "tail_and_posterior": [],
+    "limbs_and_appendages": [
+      "Limb_0_Base",
+      "Limb_0_Mid",
+      "Limb_0_Tip",
+      "Limb_1_Base",
+      "Limb_1_Mid",
+      "Limb_1_Tip",
+      "Limb_2_Base",
+      "Limb_2_Mid",
+      "Limb_2_Tip",
+      "Limb_3_Base",
+      "Limb_3_Mid",
+      "Limb_3_Tip"
+    ]
+  },
+  "animation_spec": {
+    "fps": 15.000126838684082,
+    "frame_count": 60
+  },
+  "skinning_contract": {
+    "max_influences_per_vertex": 4,
+    "weights_normalized": true,
+    "recommended_deformer": "DualQuaternionSkinning (DQS)",
+    "gltf_coordinate_system": "Right-handed Y-up meters",
+    "blender_coordinate_system": "Right-handed Z-up meters"
+  }
+}

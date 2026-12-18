@@ -1,0 +1,319 @@
+{
+  "schema": "iris_studio_rig_manifest_v1",
+  "morphology": "insect",
+  "skeleton_name": "insect",
+  "root_joint": "Thorax",
+  "joint_count": 24,
+  "bone_count": 23,
+  "bone_order": [
+    "Abdomen_Mid",
+    "Abdomen_Tip",
+    "FrontLeft_Coxa",
+    "FrontLeft_Foot",
+    "FrontLeft_Knee",
+    "FrontRight_Coxa",
+    "FrontRight_Foot",
+    "FrontRight_Knee",
+    "Head",
+    "HindLeft_Coxa",
+    "HindLeft_Foot",
+    "HindLeft_Knee",
+    "HindRight_Coxa",
+    "HindRight_Foot",
+    "HindRight_Knee",
+    "LeftAntenna",
+    "MidLeft_Coxa",
+    "MidLeft_Foot",
+    "MidLeft_Knee",
+    "MidRight_Coxa",
+    "MidRight_Foot",
+    "MidRight_Knee",
+    "RightAntenna",
+    "Thorax"
+  ],
+  "hierarchy": {
+    "parent_map": {
+      "Abdomen_Mid": "Thorax",
+      "Abdomen_Tip": "Abdomen_Mid",
+      "FrontLeft_Coxa": "Thorax",
+      "FrontLeft_Foot": "FrontLeft_Knee",
+      "FrontLeft_Knee": "FrontLeft_Coxa",
+      "FrontRight_Coxa": "Thorax",
+      "FrontRight_Foot": "FrontRight_Knee",
+      "FrontRight_Knee": "FrontRight_Coxa",
+      "Head": "Thorax",
+      "HindLeft_Coxa": "Thorax",
+      "HindLeft_Foot": "HindLeft_Knee",
+      "HindLeft_Knee": "HindLeft_Coxa",
+      "HindRight_Coxa": "Thorax",
+      "HindRight_Foot": "HindRight_Knee",
+      "HindRight_Knee": "HindRight_Coxa",
+      "LeftAntenna": "Head",
+      "MidLeft_Coxa": "Thorax",
+      "MidLeft_Foot": "MidLeft_Knee",
+      "MidLeft_Knee": "MidLeft_Coxa",
+      "MidRight_Coxa": "Thorax",
+      "MidRight_Foot": "MidRight_Knee",
+      "MidRight_Knee": "MidRight_Coxa",
+      "RightAntenna": "Head",
+      "Thorax": null
+    },
+    "children_map": {
+      "Abdomen_Mid": [
+        "Abdomen_Tip"
+      ],
+      "Abdomen_Tip": [],
+      "FrontLeft_Coxa": [
+        "FrontLeft_Knee"
+      ],
+      "FrontLeft_Foot": [],
+      "FrontLeft_Knee": [
+        "FrontLeft_Foot"
+      ],
+      "FrontRight_Coxa": [
+        "FrontRight_Knee"
+      ],
+      "FrontRight_Foot": [],
+      "FrontRight_Knee": [
+        "FrontRight_Foot"
+      ],
+      "Head": [
+        "LeftAntenna",
+        "RightAntenna"
+      ],
+      "HindLeft_Coxa": [
+        "HindLeft_Knee"
+      ],
+      "HindLeft_Foot": [],
+      "HindLeft_Knee": [
+        "HindLeft_Foot"
+      ],
+      "HindRight_Coxa": [
+        "HindRight_Knee"
+      ],
+      "HindRight_Foot": [],
+      "HindRight_Knee": [
+        "HindRight_Foot"
+      ],
+      "LeftAntenna": [],
+      "MidLeft_Coxa": [
+        "MidLeft_Knee"
+      ],
+      "MidLeft_Foot": [],
+      "MidLeft_Knee": [
+        "MidLeft_Foot"
+      ],
+      "MidRight_Coxa": [
+        "MidRight_Knee"
+      ],
+      "MidRight_Foot": [],
+      "MidRight_Knee": [
+        "MidRight_Foot"
+      ],
+      "RightAntenna": [],
+      "Thorax": [
+        "Head",
+        "Abdomen_Mid",
+        "FrontLeft_Coxa",
+        "FrontRight_Coxa",
+        "MidLeft_Coxa",
+        "MidRight_Coxa",
+        "HindLeft_Coxa",
+        "HindRight_Coxa"
+      ]
+    }
+  },
+  "rest_pose_world_m": {
+    "Abdomen_Mid": [
+      0.0,
+      0.29,
+      -0.24
+    ],
+    "Abdomen_Tip": [
+      0.0,
+      0.24,
+      -0.52
+    ],
+    "FrontLeft_Coxa": [
+      -0.09,
+      0.26,
+      0.14
+    ],
+    "FrontLeft_Foot": [
+      -0.34,
+      0.02,
+      0.3
+    ],
+    "FrontLeft_Knee": [
+      -0.24,
+      0.3,
+      0.24
+    ],
+    "FrontRight_Coxa": [
+      0.09,
+      0.26,
+      0.14
+    ],
+    "FrontRight_Foot": [
+      0.34,
+      0.02,
+      0.3
+    ],
+    "FrontRight_Knee": [
+      0.24,
+      0.3,
+      0.24
+    ],
+    "Head": [
+      0.0,
+      0.3,
+      0.26
+    ],
+    "HindLeft_Coxa": [
+      -0.09,
+      0.25,
+      -0.14
+    ],
+    "HindLeft_Foot": [
+      -0.36,
+      0.02,
+      -0.44
+    ],
+    "HindLeft_Knee": [
+      -0.26,
+      0.36,
+      -0.3
+    ],
+    "HindRight_Coxa": [
+      0.09,
+      0.25,
+      -0.14
+    ],
+    "HindRight_Foot": [
+      0.36,
+      0.02,
+      -0.44
+    ],
+    "HindRight_Knee": [
+      0.26,
+      0.36,
+      -0.3
+    ],
+    "LeftAntenna": [
+      -0.1,
+      0.4,
+      0.44
+    ],
+    "MidLeft_Coxa": [
+      -0.1,
+      0.25,
+      0.0
+    ],
+    "MidLeft_Foot": [
+      -0.39,
+      0.02,
+      -0.04
+    ],
+    "MidLeft_Knee": [
+      -0.28,
+      0.31,
+      -0.02
+    ],
+    "MidRight_Coxa": [
+      0.1,
+      0.25,
+      0.0
+    ],
+    "MidRight_Foot": [
+      0.39,
+      0.02,
+      -0.04
+    ],
+    "MidRight_Knee": [
+      0.28,
+      0.31,
+      -0.02
+    ],
+    "RightAntenna": [
+      0.1,
+      0.4,
+      0.44
+    ],
+    "Thorax": [
+      0.0,
+      0.28,
+      0.02
+    ]
+  },
+  "bone_rest_lengths_m": {
+    "Bone_Thorax_Head": 0.240832,
+    "Bone_Head_LAnt": 0.22891,
+    "Bone_Head_RAnt": 0.22891,
+    "Bone_Thorax_AbdMid": 0.260192,
+    "Bone_AbdMid_AbdTip": 0.284429,
+    "Bone_Thorax_FrontLeft_Coxa": 0.151327,
+    "Bone_FrontLeft_Coxa_FrontLeft_Knee": 0.184662,
+    "Bone_FrontLeft_Knee_FrontLeft_Foot": 0.303315,
+    "Bone_Thorax_FrontRight_Coxa": 0.151327,
+    "Bone_FrontRight_Coxa_FrontRight_Knee": 0.184662,
+    "Bone_FrontRight_Knee_FrontRight_Foot": 0.303315,
+    "Bone_Thorax_MidLeft_Coxa": 0.106301,
+    "Bone_MidLeft_Coxa_MidLeft_Knee": 0.190788,
+    "Bone_MidLeft_Knee_MidLeft_Foot": 0.310805,
+    "Bone_Thorax_MidRight_Coxa": 0.106301,
+    "Bone_MidRight_Coxa_MidRight_Knee": 0.190788,
+    "Bone_MidRight_Knee_MidRight_Foot": 0.310805,
+    "Bone_Thorax_HindLeft_Coxa": 0.186011,
+    "Bone_HindLeft_Coxa_HindLeft_Knee": 0.25807,
+    "Bone_HindLeft_Knee_HindLeft_Foot": 0.381051,
+    "Bone_Thorax_HindRight_Coxa": 0.186011,
+    "Bone_HindRight_Coxa_HindRight_Knee": 0.25807,
+    "Bone_HindRight_Knee_HindRight_Foot": 0.381051
+  },
+  "retarget_mapping": {
+    "root": "Thorax",
+    "spine_and_core": [
+      "Thorax"
+    ],
+    "head_and_neck": [
+      "Head"
+    ],
+    "tail_and_posterior": [
+      "Abdomen_Mid",
+      "Abdomen_Tip"
+    ],
+    "limbs_and_appendages": [
+      "FrontLeft_Coxa",
+      "FrontLeft_Foot",
+      "FrontLeft_Knee",
+      "FrontRight_Coxa",
+      "FrontRight_Foot",
+      "FrontRight_Knee",
+      "HindLeft_Coxa",
+      "HindLeft_Foot",
+      "HindLeft_Knee",
+      "HindRight_Coxa",
+      "HindRight_Foot",
+      "HindRight_Knee",
+      "LeftAntenna",
+      "MidLeft_Coxa",
+      "MidLeft_Foot",
+      "MidLeft_Knee",
+      "MidRight_Coxa",
+      "MidRight_Foot",
+      "MidRight_Knee",
+      "RightAntenna"
+    ]
+  },
+  "animation_spec": {
+    "fps": 15.000101089477539,
+    "frame_count": 75
+  },
+  "skinning_contract": {
+    "max_influences_per_vertex": 4,
+    "weights_normalized": true,
+    "recommended_deformer": "DualQuaternionSkinning (DQS)",
+    "gltf_coordinate_system": "Right-handed Y-up meters",
+    "blender_coordinate_system": "Right-handed Z-up meters"
+  }
+}

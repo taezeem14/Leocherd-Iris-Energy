@@ -1,0 +1,390 @@
+{
+  "name": "discovered_3limb",
+  "root_name": "Body_Core",
+  "joints": {
+    "Body_Core": {
+      "parent": null,
+      "children": [
+        "Limb_0_Base",
+        "Limb_1_Base",
+        "Limb_2_Base"
+      ],
+      "rest_world_pos": [
+        0.0,
+        0.29608720541000366,
+        0.0
+      ],
+      "world_pos": [
+        0.0,
+        0.29608720541000366,
+        0.0
+      ],
+      "local_pos": [
+        0.0,
+        0.29608720541000366,
+        0.0
+      ],
+      "world_rotation": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "local_rotation": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Limb_0_Base": {
+      "parent": "Body_Core",
+      "children": [
+        "Limb_0_Mid"
+      ],
+      "rest_world_pos": [
+        -0.14352157711982727,
+        0.29608720541000366,
+        0.03189368546009064
+      ],
+      "world_pos": [
+        -0.14352157711982727,
+        0.29608720541000366,
+        0.03189368546009064
+      ],
+      "local_pos": [
+        -0.14352157711982727,
+        0.0,
+        0.03189368546009064
+      ],
+      "world_rotation": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "local_rotation": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Limb_0_Mid": {
+      "parent": "Limb_0_Base",
+      "children": [
+        "Limb_0_Tip"
+      ],
+      "rest_world_pos": [
+        -0.3028002381324768,
+        0.32608720660209656,
+        0.06728894263505936
+      ],
+      "world_pos": [
+        -0.3028002381324768,
+        0.32608720660209656,
+        0.06728894263505936
+      ],
+      "local_pos": [
+        -0.15927866101264954,
+        0.030000001192092896,
+        0.03539525717496872
+      ],
+      "world_rotation": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "local_rotation": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Limb_0_Tip": {
+      "parent": "Limb_0_Mid",
+      "children": [],
+      "rest_world_pos": [
+        -0.47535210847854614,
+        0.05329568684101105,
+        0.10563381016254425
+      ],
+      "world_pos": [
+        -0.47535210847854614,
+        0.05329568684101105,
+        0.10563381016254425
+      ],
+      "local_pos": [
+        -0.17255187034606934,
+        -0.2727915048599243,
+        0.038344867527484894
+      ],
+      "world_rotation": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "local_rotation": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Limb_1_Base": {
+      "parent": "Body_Core",
+      "children": [
+        "Limb_1_Mid"
+      ],
+      "rest_world_pos": [
+        0.08155347406864166,
+        0.29608720541000366,
+        0.12233021855354309
+      ],
+      "world_pos": [
+        0.08155347406864166,
+        0.29608720541000366,
+        0.12233021855354309
+      ],
+      "local_pos": [
+        0.08155347406864166,
+        0.0,
+        0.12233021855354309
+      ],
+      "world_rotation": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "local_rotation": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Limb_1_Mid": {
+      "parent": "Limb_1_Base",
+      "children": [
+        "Limb_1_Tip"
+      ],
+      "rest_world_pos": [
+        0.12415444850921631,
+        0.32608720660209656,
+        0.18623167276382446
+      ],
+      "world_pos": [
+        0.12415444850921631,
+        0.32608720660209656,
+        0.18623167276382446
+      ],
+      "local_pos": [
+        0.042600974440574646,
+        0.030000001192092896,
+        0.06390145421028137
+      ],
+      "world_rotation": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "local_rotation": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Limb_1_Tip": {
+      "parent": "Limb_1_Mid",
+      "children": [],
+      "rest_world_pos": [
+        0.17030549049377441,
+        0.05329568684101105,
+        0.255458265542984
+      ],
+      "world_pos": [
+        0.17030549049377441,
+        0.05329568684101105,
+        0.255458265542984
+      ],
+      "local_pos": [
+        0.046151041984558105,
+        -0.2727915048599243,
+        0.06922659277915955
+      ],
+      "world_rotation": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "local_rotation": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Limb_2_Base": {
+      "parent": "Body_Core",
+      "children": [
+        "Limb_2_Mid"
+      ],
+      "rest_world_pos": [
+        0.14702007174491882,
+        0.29608720541000366,
+        0.0008648239891044796
+      ],
+      "world_pos": [
+        0.14702007174491882,
+        0.29608720541000366,
+        0.0008648239891044796
+      ],
+      "local_pos": [
+        0.14702007174491882,
+        0.0,
+        0.0008648239891044796
+      ],
+      "world_rotation": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "local_rotation": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Limb_2_Mid": {
+      "parent": "Limb_2_Base",
+      "children": [
+        "Limb_2_Tip"
+      ],
+      "rest_world_pos": [
+        0.43560537695884705,
+        0.32608720660209656,
+        0.0025623845867812634
+      ],
+      "world_pos": [
+        0.43560537695884705,
+        0.32608720660209656,
+        0.0025623845867812634
+      ],
+      "local_pos": [
+        0.2885853052139282,
+        0.030000001192092896,
+        0.0016975605394691229
+      ],
+      "world_rotation": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "local_rotation": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Limb_2_Tip": {
+      "parent": "Limb_2_Mid",
+      "children": [],
+      "rest_world_pos": [
+        0.7482394576072693,
+        0.05329568684101105,
+        0.004401408601552248
+      ],
+      "world_pos": [
+        0.7482394576072693,
+        0.05329568684101105,
+        0.004401408601552248
+      ],
+      "local_pos": [
+        0.31263408064842224,
+        -0.2727915048599243,
+        0.0018390240147709846
+      ],
+      "world_rotation": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "local_rotation": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "bones": [
+    {
+      "name": "Bone_Body_Core_Limb_0_Base",
+      "parent": "Body_Core",
+      "child": "Limb_0_Base",
+      "rest_length": 0.14702261984348297
+    },
+    {
+      "name": "Bone_Limb_0_Base_Limb_0_Mid",
+      "parent": "Limb_0_Base",
+      "child": "Limb_0_Mid",
+      "rest_length": 0.1658991128206253
+    },
+    {
+      "name": "Bone_Limb_0_Mid_Limb_0_Tip",
+      "parent": "Limb_0_Mid",
+      "child": "Limb_0_Tip",
+      "rest_length": 0.3250533640384674
+    },
+    {
+      "name": "Bone_Body_Core_Limb_1_Base",
+      "parent": "Body_Core",
+      "child": "Limb_1_Base",
+      "rest_length": 0.14702261984348297
+    },
+    {
+      "name": "Bone_Limb_1_Base_Limb_1_Mid",
+      "parent": "Limb_1_Base",
+      "child": "Limb_1_Mid",
+      "rest_length": 0.08245143294334412
+    },
+    {
+      "name": "Bone_Limb_1_Mid_Limb_1_Tip",
+      "parent": "Limb_1_Mid",
+      "child": "Limb_1_Tip",
+      "rest_length": 0.2851971983909607
+    },
+    {
+      "name": "Bone_Body_Core_Limb_2_Base",
+      "parent": "Body_Core",
+      "child": "Limb_2_Base",
+      "rest_length": 0.14702261984348297
+    },
+    {
+      "name": "Bone_Limb_2_Base_Limb_2_Mid",
+      "parent": "Limb_2_Base",
+      "child": "Limb_2_Mid",
+      "rest_length": 0.2901454269886017
+    },
+    {
+      "name": "Bone_Limb_2_Mid_Limb_2_Tip",
+      "parent": "Limb_2_Mid",
+      "child": "Limb_2_Tip",
+      "rest_length": 0.41492006182670593
+    }
+  ],
+  "use_deform_preserve_volume": true,
+  "skinning_method": "dqs"
+}

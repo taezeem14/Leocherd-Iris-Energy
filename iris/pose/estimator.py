@@ -161,6 +161,36 @@ class PoseEstimationStage(PipelineStage):
                     "falling back to silhouette tracker in auto mode."
                 )
 
+        # Motion-Driven Unsupervised Skeleton Discovery for any unfamiliar / arbitrary animal
+        if morph in ("discover", "unsupervised") and total_frames > 0:
+            from pathlib import Path
+            from iris.pose.motion_discovery import MotionDrivenCreatureDiscoverer
+
+            clip_name = Path(context.input_path).name if context.input_path else "input.mp4"
+            discoverer = MotionDrivenCreatureDiscoverer()
+            pose_sequence, discovered_skel, diag = discoverer.discover_and_track(batch, clip_name=clip_name)
+            context.skeleton = discovered_skel
+            context.discovered_skeleton = discovered_skel
+            context.morphology_name = "discover"
+            context.config_overrides["creature_tracking_diagnostics"] = diag
+            context.pose_sequence = self.filter.filter_sequence(pose_sequence)
+            logger.info(
+                f"Unsupervised motion discovery complete: '{discovered_skel.name}' "
+                f"({len(discovered_skel.joints)}J/{len(discovered_skel.bones)}B, "
+                f"det_rate={diag['segmentation_metrics']['detection_rate']})."
+            )
+            if event_bus:
+                event_bus.emit(
+                    PipelineEvent(
+                        event_type=EventType.STAGE_PROGRESS,
+                        stage_name=self.name,
+                        progress=1.0,
+                        message=f"Discovered {discovered_skel.name} across {total_frames} frames",
+                        payload={"frame_index": frames[-1].index if frames else 0},
+                    )
+                )
+            return context
+
         creature_morphs = ("quadruped", "avian", "serpentine", "insect", "aquatic", "tentacular")
         if morph in creature_morphs or (morph == "auto" and total_frames > 0):
             from iris.pose.creature_tracker import UniversalCreaturePoseEstimator

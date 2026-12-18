@@ -1,0 +1,348 @@
+{
+  "source": "unsupervised_video_motion_discovery",
+  "inference_backend": "motion_discovery_optical_flow_medial_axis",
+  "clip": "real_unfamiliar_octopus.mp4",
+  "morphology": "discover",
+  "discovered_skeleton_name": "discovered_3limb",
+  "discovered_branch_count": 3,
+  "discovered_joint_count": 10,
+  "discovered_bone_count": 9,
+  "segmentation_metrics": {
+    "active_roi_xyxy": [
+      82,
+      0,
+      560,
+      360
+    ],
+    "tracking_gap_frames": 0,
+    "detection_rate": 1.0,
+    "mean_mask_area_frac": 0.0581,
+    "mask_temporal_iou": 0.7165,
+    "mean_fg_optical_flow_px": 5.305,
+    "background_clutter_warning": false
+  },
+  "topology_discovery": {
+    "core_px": [
+      210,
+      359
+    ],
+    "core_radius_px": 46.39,
+    "core_radius_m": 0.2042,
+    "aspect_ratio": 5.625,
+    "px_to_m": 0.004401,
+    "branch_count": 3,
+    "branches": [
+      {
+        "branch_index": 0,
+        "angle_rad": -2.922923707715851,
+        "rest_radius_px": 110.63453674316406,
+        "rest_length_m": 0.4869,
+        "joints": [
+          "Limb_0_Base",
+          "Limb_0_Mid",
+          "Limb_0_Tip"
+        ]
+      },
+      {
+        "branch_index": 1,
+        "angle_rad": -0.982793723247329,
+        "rest_radius_px": 64.8999252319336,
+        "rest_length_m": 0.307,
+        "joints": [
+          "Limb_1_Base",
+          "Limb_1_Mid",
+          "Limb_1_Tip"
+        ]
+      },
+      {
+        "branch_index": 2,
+        "angle_rad": -0.005882285095376941,
+        "rest_radius_px": 170.00294494628906,
+        "rest_length_m": 0.7483,
+        "joints": [
+          "Limb_2_Base",
+          "Limb_2_Mid",
+          "Limb_2_Tip"
+        ]
+      }
+    ],
+    "discovered_radii_m": {
+      "Body_Core": 0.2042,
+      "Limb_0_Base": 0.0314,
+      "Limb_0_Mid": 0.0273,
+      "Limb_0_Tip": 0.015,
+      "Limb_1_Base": 0.0729,
+      "Limb_1_Mid": 0.0634,
+      "Limb_1_Tip": 0.0304,
+      "Limb_2_Base": 0.03,
+      "Limb_2_Mid": 0.025,
+      "Limb_2_Tip": 0.015
+    }
+  },
+  "mean_2d_keypoint_confidence": 0.7928,
+  "fraction_2d_keypoints_ge_0_2": 0.9944,
+  "observed_2d_centroid_px": [
+    [
+      330.14,
+      326.86
+    ],
+    [
+      307.05,
+      329.35
+    ],
+    [
+      281.86,
+      331.78
+    ],
+    [
+      254.16,
+      334.65
+    ],
+    [
+      234.48,
+      336.83
+    ],
+    [
+      222.41,
+      338.71
+    ],
+    [
+      214.86,
+      339.7
+    ],
+    [
+      208.71,
+      340.77
+    ],
+    [
+      204.04,
+      341.67
+    ],
+    [
+      201.86,
+      342.48
+    ],
+    [
+      199.49,
+      343.12
+    ],
+    [
+      197.68,
+      343.62
+    ],
+    [
+      196.29,
+      344.18
+    ],
+    [
+      195.7,
+      344.26
+    ],
+    [
+      196.11,
+      344.39
+    ],
+    [
+      196.15,
+      344.68
+    ],
+    [
+      203.62,
+      344.93
+    ],
+    [
+      212.32,
+      345.51
+    ],
+    [
+      220.6,
+      346.69
+    ],
+    [
+      229.57,
+      348.0
+    ],
+    [
+      236.82,
+      349.3
+    ],
+    [
+      235.11,
+      351.06
+    ],
+    [
+      259.54,
+      349.26
+    ],
+    [
+      306.91,
+      341.36
+    ],
+    [
+      354.65,
+      332.32
+    ],
+    [
+      404.04,
+      322.96
+    ],
+    [
+      454.15,
+      313.28
+    ],
+    [
+      476.47,
+      306.52
+    ],
+    [
+      477.22,
+      304.97
+    ],
+    [
+      477.31,
+      304.41
+    ],
+    [
+      474.91,
+      304.46
+    ],
+    [
+      472.5,
+      304.65
+    ],
+    [
+      470.97,
+      304.4
+    ],
+    [
+      469.04,
+      304.98
+    ],
+    [
+      465.89,
+      306.18
+    ],
+    [
+      465.03,
+      307.13
+    ],
+    [
+      464.56,
+      308.06
+    ],
+    [
+      464.09,
+      309.81
+    ],
+    [
+      463.52,
+      311.26
+    ],
+    [
+      464.29,
+      311.85
+    ],
+    [
+      466.0,
+      312.19
+    ],
+    [
+      468.69,
+      312.55
+    ],
+    [
+      473.03,
+      312.42
+    ],
+    [
+      472.88,
+      311.37
+    ],
+    [
+      474.24,
+      310.19
+    ],
+    [
+      475.47,
+      309.2
+    ],
+    [
+      477.61,
+      308.58
+    ],
+    [
+      478.41,
+      308.82
+    ],
+    [
+      486.29,
+      310.11
+    ],
+    [
+      490.3,
+      312.93
+    ],
+    [
+      495.34,
+      316.23
+    ],
+    [
+      497.13,
+      319.48
+    ],
+    [
+      498.57,
+      322.18
+    ],
+    [
+      497.12,
+      324.28
+    ],
+    [
+      499.59,
+      325.52
+    ],
+    [
+      498.45,
+      327.0
+    ],
+    [
+      497.44,
+      327.35
+    ],
+    [
+      498.55,
+      326.96
+    ],
+    [
+      499.75,
+      327.02
+    ],
+    [
+      499.07,
+      326.56
+    ]
+  ],
+  "per_joint_visibility": {
+    "Body_Core": "DIRECTLY_OBSERVED_2D_DEPTH_INFERRED",
+    "Limb_0_Base": "DIRECTLY_OBSERVED_2D_DEPTH_INFERRED",
+    "Limb_0_Mid": "DIRECTLY_OBSERVED_2D_DEPTH_INFERRED",
+    "Limb_0_Tip": "DIRECTLY_OBSERVED_2D_DEPTH_INFERRED",
+    "Limb_1_Base": "DIRECTLY_OBSERVED_2D_DEPTH_INFERRED",
+    "Limb_1_Mid": "DIRECTLY_OBSERVED_2D_DEPTH_INFERRED",
+    "Limb_1_Tip": "DIRECTLY_OBSERVED_2D_DEPTH_INFERRED",
+    "Limb_2_Base": "DIRECTLY_OBSERVED_2D_DEPTH_INFERRED",
+    "Limb_2_Mid": "DIRECTLY_OBSERVED_2D_DEPTH_INFERRED",
+    "Limb_2_Tip": "DIRECTLY_OBSERVED_2D_DEPTH_INFERRED"
+  },
+  "occluded_far_side_joints": [],
+  "coordinate_separation": {
+    "observed_2d_axes": [
+      "screen_x",
+      "screen_y"
+    ],
+    "monocular_inferred_axis": "z_depth",
+    "depth_ground_truth_verified": false,
+    "multi_view_required_for_metric_3d": true
+  }
+}

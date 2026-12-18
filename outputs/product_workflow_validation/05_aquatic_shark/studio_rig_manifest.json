@@ -1,0 +1,201 @@
+{
+  "schema": "iris_studio_rig_manifest_v1",
+  "morphology": "aquatic",
+  "skeleton_name": "aquatic",
+  "root_joint": "Body_Core",
+  "joint_count": 14,
+  "bone_count": 13,
+  "bone_order": [
+    "Body_Core",
+    "Dorsal_Fin",
+    "Head",
+    "LeftPectoral_Base",
+    "LeftPectoral_Tip",
+    "Pelvic_Fin",
+    "RightPectoral_Base",
+    "RightPectoral_Tip",
+    "Snout",
+    "Spine_1",
+    "Spine_2",
+    "Tail_Fluke_Bot",
+    "Tail_Fluke_Top",
+    "Tail_Peduncle"
+  ],
+  "hierarchy": {
+    "parent_map": {
+      "Body_Core": null,
+      "Dorsal_Fin": "Body_Core",
+      "Head": "Body_Core",
+      "LeftPectoral_Base": "Body_Core",
+      "LeftPectoral_Tip": "LeftPectoral_Base",
+      "Pelvic_Fin": "Spine_1",
+      "RightPectoral_Base": "Body_Core",
+      "RightPectoral_Tip": "RightPectoral_Base",
+      "Snout": "Head",
+      "Spine_1": "Body_Core",
+      "Spine_2": "Spine_1",
+      "Tail_Fluke_Bot": "Tail_Peduncle",
+      "Tail_Fluke_Top": "Tail_Peduncle",
+      "Tail_Peduncle": "Spine_2"
+    },
+    "children_map": {
+      "Body_Core": [
+        "Head",
+        "Spine_1",
+        "Dorsal_Fin",
+        "LeftPectoral_Base",
+        "RightPectoral_Base"
+      ],
+      "Dorsal_Fin": [],
+      "Head": [
+        "Snout"
+      ],
+      "LeftPectoral_Base": [
+        "LeftPectoral_Tip"
+      ],
+      "LeftPectoral_Tip": [],
+      "Pelvic_Fin": [],
+      "RightPectoral_Base": [
+        "RightPectoral_Tip"
+      ],
+      "RightPectoral_Tip": [],
+      "Snout": [],
+      "Spine_1": [
+        "Spine_2",
+        "Pelvic_Fin"
+      ],
+      "Spine_2": [
+        "Tail_Peduncle"
+      ],
+      "Tail_Fluke_Bot": [],
+      "Tail_Fluke_Top": [],
+      "Tail_Peduncle": [
+        "Tail_Fluke_Top",
+        "Tail_Fluke_Bot"
+      ]
+    }
+  },
+  "rest_pose_world_m": {
+    "Body_Core": [
+      0.0,
+      0.65,
+      0.1
+    ],
+    "Dorsal_Fin": [
+      0.0,
+      0.96,
+      -0.02
+    ],
+    "Head": [
+      0.0,
+      0.65,
+      0.42
+    ],
+    "LeftPectoral_Base": [
+      -0.15,
+      0.56,
+      0.24
+    ],
+    "LeftPectoral_Tip": [
+      -0.46,
+      0.44,
+      0.02
+    ],
+    "Pelvic_Fin": [
+      0.0,
+      0.44,
+      -0.18
+    ],
+    "RightPectoral_Base": [
+      0.15,
+      0.56,
+      0.24
+    ],
+    "RightPectoral_Tip": [
+      0.46,
+      0.44,
+      0.02
+    ],
+    "Snout": [
+      0.0,
+      0.63,
+      0.68
+    ],
+    "Spine_1": [
+      0.0,
+      0.65,
+      -0.2
+    ],
+    "Spine_2": [
+      0.0,
+      0.64,
+      -0.5
+    ],
+    "Tail_Fluke_Bot": [
+      0.0,
+      0.42,
+      -1.0
+    ],
+    "Tail_Fluke_Top": [
+      0.0,
+      0.88,
+      -1.04
+    ],
+    "Tail_Peduncle": [
+      0.0,
+      0.64,
+      -0.78
+    ]
+  },
+  "bone_rest_lengths_m": {
+    "Bone_Core_Head": 0.32,
+    "Bone_Head_Snout": 0.260768,
+    "Bone_Core_Spine1": 0.3,
+    "Bone_Spine1_Spine2": 0.300167,
+    "Bone_Spine2_Peduncle": 0.28,
+    "Bone_Peduncle_FlukeTop": 0.353836,
+    "Bone_Peduncle_FlukeBot": 0.311127,
+    "Bone_Core_Dorsal": 0.332415,
+    "Bone_Spine1_Pelvic": 0.21095,
+    "Bone_Core_LPecBase": 0.224054,
+    "Bone_LPecBase_Tip": 0.398623,
+    "Bone_Core_RPecBase": 0.224054,
+    "Bone_RPecBase_Tip": 0.398623
+  },
+  "retarget_mapping": {
+    "root": "Body_Core",
+    "spine_and_core": [
+      "Body_Core",
+      "Spine_1",
+      "Spine_2"
+    ],
+    "head_and_neck": [
+      "Head",
+      "Snout"
+    ],
+    "tail_and_posterior": [
+      "Tail_Fluke_Bot",
+      "Tail_Fluke_Top",
+      "Tail_Peduncle"
+    ],
+    "limbs_and_appendages": [
+      "Dorsal_Fin",
+      "LeftPectoral_Base",
+      "LeftPectoral_Tip",
+      "Pelvic_Fin",
+      "RightPectoral_Base",
+      "RightPectoral_Tip"
+    ]
+  },
+  "animation_spec": {
+    "fps": 15.000101089477539,
+    "frame_count": 75
+  },
+  "skinning_contract": {
+    "max_influences_per_vertex": 4,
+    "weights_normalized": true,
+    "recommended_deformer": "DualQuaternionSkinning (DQS)",
+    "gltf_coordinate_system": "Right-handed Y-up meters",
+    "blender_coordinate_system": "Right-handed Z-up meters"
+  }
+}

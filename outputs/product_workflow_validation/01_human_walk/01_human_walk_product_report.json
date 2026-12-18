@@ -1,0 +1,133 @@
+{
+  "case_id": "01_human_walk",
+  "body_plan": "Human (Biped)",
+  "morphology_mode": "human",
+  "resolved_skeleton": "human",
+  "source_clip": {
+    "path": "data/benchmarks/clip1_clear_walk.mp4",
+    "license": "CC BY 2.0 (Wikimedia Commons)",
+    "source_description": "Held-out real human walking clip",
+    "sha256": "c14a5481299727394d43e407a1eac6f9058bac345c2bd49fa4ac602ccd459593",
+    "frames_processed": 60,
+    "fps": 15
+  },
+  "model_and_command": {
+    "model": "blazepose-mediapipe-onnx v2023mar (Apache-2.0, local ONNX CPU)",
+    "reproducible_command": "python main.py creature-workflow data/benchmarks/clip1_clear_walk.mp4 --morphology human --output-dir outputs/product_workflow_validation/01_human_walk"
+  },
+  "product_motion_quality": {
+    "product_motion_quality_pct": 81.45,
+    "initial_release_target_pct": 70.0,
+    "meets_70pct_target": true,
+    "anatomy_supervised": true,
+    "relies_on_procedural_prior": false,
+    "topology_complete_ok": true,
+    "jitter_gate_ok": true,
+    "verdict": "SUPPORTED_INITIAL_RELEASE",
+    "components": {
+      "detection_continuity_25": 24.58,
+      "observation_confidence_20": 17.69,
+      "motion_similarity_25": 10.51,
+      "stability_and_bone_integrity_15": 13.67,
+      "occlusion_honesty_and_deformation_15": 15.0
+    },
+    "raw_inputs": {
+      "detection_rate": 0.9833,
+      "observation_confidence": 0.8844,
+      "motion_similarity_r": 0.4203,
+      "temporal_jitter_pct": 3.3155,
+      "bone_length_drift_pct": 0.0,
+      "occlusion_labeled_ok": true,
+      "mesh_deforms_cleanly": true
+    }
+  },
+  "skeleton_summary": {
+    "root_joint": "Hips",
+    "joint_count": 19,
+    "bone_count": 18,
+    "studio_manifest": "outputs\\product_workflow_validation\\01_human_walk\\studio_rig_manifest.json"
+  },
+  "motion_checks": {
+    "root_max_axis_travel_m": 0.1456,
+    "rotating_joints_gt_1deg": 14,
+    "fk_bone_length_drift_pct": 0.0,
+    "2d_to_3d_motion_similarity_r": 0.4203,
+    "top_joint_rotations_deg": {
+      "Hips": 116.92,
+      "LeftArm": 69.53,
+      "RightArm": 65.01,
+      "LeftUpLeg": 59.84,
+      "RightUpLeg": 50.93,
+      "RightForeArm": 48.23
+    }
+  },
+  "deformation_and_export_checks": {
+    "khronos_gltf": {
+      "numErrors": 0,
+      "numWarnings": 0,
+      "numInfos": 0,
+      "numHints": 0,
+      "messages": [],
+      "truncated": false
+    },
+    "unity_rig_profile_valid": true,
+    "fbx_binary_audit": {
+      "bytes": 280108,
+      "kaydara_fbx_binary_header": true,
+      "embedded_png_present": false,
+      "embedded_png_count": 0,
+      "has_animation_stack": true,
+      "has_timespan_stop": true,
+      "has_skin_cluster_deformer": true,
+      "has_limb_nodes": true,
+      "stray_cube_marker_found": false
+    },
+    "blender_deformation": {
+      "blend_bone_count": 19,
+      "fbx_bone_count": 19,
+      "fbx_mesh_present": true,
+      "mesh_vertices": 1008,
+      "mesh_polygons": 1642,
+      "fps": 15,
+      "frame_range": [
+        1,
+        60
+      ],
+      "deformation": {
+        "early": {
+          "frame": 1,
+          "degenerate_faces": 0,
+          "max_vertex_displacement_from_f1_m": 0.0,
+          "mean_vertex_displacement_from_f1_m": 0.0
+        },
+        "middle": {
+          "frame": 30,
+          "degenerate_faces": 0,
+          "max_vertex_displacement_from_f1_m": 0.35471,
+          "mean_vertex_displacement_from_f1_m": 0.19084
+        },
+        "late": {
+          "frame": 60,
+          "degenerate_faces": 0,
+          "max_vertex_displacement_from_f1_m": 0.63996,
+          "mean_vertex_displacement_from_f1_m": 0.3118
+        }
+      }
+    }
+  },
+  "observed_vs_inferred_diagnostics": {
+    "detected_viewpoint": null,
+    "occluded_far_side_joints": [],
+    "segmentation_metrics": null,
+    "coordinate_separation": null
+  },
+  "studio_mesh_swap": null,
+  "known_failures_and_limits": "Monocular depth inferred; M1 occlusion stress clip (clip3) still degrades under severe limb crossing.",
+  "preview_contact_sheet": "outputs\\product_workflow_validation\\01_human_walk\\preview_contact_sheet.png",
+  "exported_files": {
+    "blend": "outputs\\product_workflow_validation\\01_human_walk\\reconstruction_adaead1b.blend",
+    "fbx": "outputs\\product_workflow_validation\\01_human_walk\\01_human_walk.fbx",
+    "gltf": "outputs\\product_workflow_validation\\01_human_walk\\reconstruction_adaead1b.gltf",
+    "bvh": "outputs\\product_workflow_validation\\01_human_walk\\reconstruction_adaead1b.bvh"
+  }
+}

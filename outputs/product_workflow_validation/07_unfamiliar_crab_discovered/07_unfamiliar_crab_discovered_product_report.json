@@ -1,0 +1,213 @@
+{
+  "case_id": "07_unfamiliar_crab_discovered",
+  "body_plan": "Unfamiliar Body Plan: Shore Crab (Unsupervised Motion Discovery)",
+  "morphology_mode": "discover",
+  "resolved_skeleton": "discovered_4limb",
+  "source_clip": {
+    "path": "data/real_creatures/real_unfamiliar_crab.mp4",
+    "license": "CC0 Public Domain (Wikimedia Commons: Carcinus maenas walking on land.ogv)",
+    "source_description": "Held-out real unfamiliar decapod shore crab walking sideways on wet sand (ZERO preset template)",
+    "sha256": "aee7a01b70f18e530a1e43b0e024a77d2ad1c0282db20d35c9c5ee536b165632",
+    "frames_processed": 60,
+    "fps": 15
+  },
+  "model_and_command": {
+    "model": "MotionDrivenCreatureDiscoverer (camera-compensated Farneback flow + Lab saliency + medial-axis limb discovery, local CPU)",
+    "reproducible_command": "python main.py creature-workflow data/real_creatures/real_unfamiliar_crab.mp4 --morphology discover --swap-mesh preset:stylized_studio --output-dir outputs/product_workflow_validation/07_unfamiliar_crab_discovered"
+  },
+  "product_motion_quality": {
+    "product_motion_quality_pct": 89.35,
+    "initial_release_target_pct": 70.0,
+    "meets_70pct_target": false,
+    "anatomy_supervised": false,
+    "relies_on_procedural_prior": false,
+    "topology_complete_ok": true,
+    "jitter_gate_ok": true,
+    "verdict": "PARTIAL",
+    "components": {
+      "detection_continuity_25": 25.0,
+      "observation_confidence_20": 15.21,
+      "motion_similarity_25": 19.28,
+      "stability_and_bone_integrity_15": 14.86,
+      "occlusion_honesty_and_deformation_15": 15.0
+    },
+    "raw_inputs": {
+      "detection_rate": 1.0,
+      "observation_confidence": 0.7605,
+      "motion_similarity_r": 0.771,
+      "temporal_jitter_pct": 0.3572,
+      "bone_length_drift_pct": 0.0,
+      "occlusion_labeled_ok": true,
+      "mesh_deforms_cleanly": true
+    }
+  },
+  "skeleton_summary": {
+    "root_joint": "Body_Core",
+    "joint_count": 13,
+    "bone_count": 12,
+    "studio_manifest": "outputs\\product_workflow_validation\\07_unfamiliar_crab_discovered\\studio_rig_manifest.json"
+  },
+  "motion_checks": {
+    "root_max_axis_travel_m": 0.4859,
+    "rotating_joints_gt_1deg": 9,
+    "fk_bone_length_drift_pct": 0.0,
+    "2d_to_3d_motion_similarity_r": 0.771,
+    "top_joint_rotations_deg": {
+      "Limb_2_Base": 37.68,
+      "Limb_1_Base": 36.54,
+      "Limb_3_Base": 32.75,
+      "Limb_0_Mid": 32.57,
+      "Body_Core": 30.88,
+      "Limb_1_Mid": 25.7
+    }
+  },
+  "deformation_and_export_checks": {
+    "khronos_gltf": {
+      "numErrors": 0,
+      "numWarnings": 0,
+      "numInfos": 0,
+      "numHints": 0,
+      "messages": [],
+      "truncated": false
+    },
+    "unity_rig_profile_valid": true,
+    "fbx_binary_audit": {
+      "bytes": 202876,
+      "kaydara_fbx_binary_header": true,
+      "embedded_png_present": true,
+      "embedded_png_count": 1,
+      "has_animation_stack": true,
+      "has_timespan_stop": true,
+      "has_skin_cluster_deformer": true,
+      "has_limb_nodes": true,
+      "stray_cube_marker_found": false
+    },
+    "blender_deformation": {
+      "blend_bone_count": 13,
+      "fbx_bone_count": 13,
+      "fbx_mesh_present": true,
+      "mesh_vertices": 178,
+      "mesh_polygons": 336,
+      "fps": 15,
+      "frame_range": [
+        1,
+        60
+      ],
+      "deformation": {
+        "early": {
+          "frame": 1,
+          "degenerate_faces": 0,
+          "max_vertex_displacement_from_f1_m": 0.0,
+          "mean_vertex_displacement_from_f1_m": 0.0
+        },
+        "middle": {
+          "frame": 30,
+          "degenerate_faces": 0,
+          "max_vertex_displacement_from_f1_m": 0.41194,
+          "mean_vertex_displacement_from_f1_m": 0.35352
+        },
+        "late": {
+          "frame": 60,
+          "degenerate_faces": 0,
+          "max_vertex_displacement_from_f1_m": 0.62037,
+          "mean_vertex_displacement_from_f1_m": 0.47741
+        }
+      }
+    }
+  },
+  "observed_vs_inferred_diagnostics": {
+    "detected_viewpoint": null,
+    "occluded_far_side_joints": [],
+    "segmentation_metrics": {
+      "active_roi_xyxy": [
+        0,
+        0,
+        640,
+        480
+      ],
+      "tracking_gap_frames": 0,
+      "detection_rate": 1.0,
+      "mean_mask_area_frac": 0.0902,
+      "mask_temporal_iou": 0.7605,
+      "mean_fg_optical_flow_px": 5.646,
+      "background_clutter_warning": false
+    },
+    "coordinate_separation": {
+      "observed_2d_axes": [
+        "screen_x",
+        "screen_y"
+      ],
+      "monocular_inferred_axis": "z_depth",
+      "depth_ground_truth_verified": false,
+      "multi_view_required_for_metric_3d": true
+    }
+  },
+  "studio_mesh_swap": {
+    "schema": "iris_studio_mesh_swap_report_v1",
+    "status": "PASSED",
+    "source_dir": "D:\\download-chrome\\Leocherd-Project\\outputs\\product_workflow_validation\\07_unfamiliar_crab_discovered",
+    "replacement_mesh": "preset:stylized_studio",
+    "swapped_mesh_stats": {
+      "vertex_count": 188,
+      "triangle_count": 324,
+      "joint_count": 13,
+      "bone_count": 12
+    },
+    "rig_preservation": {
+      "max_joint_pos_delta_m": 0.0,
+      "max_joint_rot_delta_deg": 3e-06,
+      "bone_order_identical": true,
+      "compared_joints": 13
+    },
+    "khronos_gltf": {
+      "numErrors": 0,
+      "numWarnings": 0,
+      "numInfos": 0,
+      "numHints": 0,
+      "messages": [],
+      "truncated": false
+    },
+    "blender_and_fbx": {
+      "ran": true,
+      "blend_exists": true,
+      "fbx_exists": true,
+      "fbx_bytes": 190140
+    },
+    "outputs": {
+      "manifest": "D:\\download-chrome\\Leocherd-Project\\outputs\\product_workflow_validation\\07_unfamiliar_crab_discovered\\studio_swapped\\studio_rig_manifest.json",
+      "gltf": "D:\\download-chrome\\Leocherd-Project\\outputs\\product_workflow_validation\\07_unfamiliar_crab_discovered\\studio_swapped\\studio_stylized_studio.gltf",
+      "blend": "D:\\download-chrome\\Leocherd-Project\\outputs\\product_workflow_validation\\07_unfamiliar_crab_discovered\\studio_swapped\\studio_stylized_studio.blend",
+      "fbx": "D:\\download-chrome\\Leocherd-Project\\outputs\\product_workflow_validation\\07_unfamiliar_crab_discovered\\studio_swapped\\studio_stylized_studio.fbx",
+      "texture": "D:\\download-chrome\\Leocherd-Project\\outputs\\product_workflow_validation\\07_unfamiliar_crab_discovered\\studio_swapped\\studio_stylized_studio_diffuse.png"
+    },
+    "blender_deformation": {
+      "early": {
+        "frame": 1,
+        "degenerate_faces": 0,
+        "max_vertex_displacement_from_f1_m": 0.0,
+        "mean_vertex_displacement_from_f1_m": 0.0
+      },
+      "middle": {
+        "frame": 30,
+        "degenerate_faces": 0,
+        "max_vertex_displacement_from_f1_m": 0.40553,
+        "mean_vertex_displacement_from_f1_m": 0.35257
+      },
+      "late": {
+        "frame": 60,
+        "degenerate_faces": 0,
+        "max_vertex_displacement_from_f1_m": 0.59767,
+        "mean_vertex_displacement_from_f1_m": 0.47282
+      }
+    },
+    "comparison_sheet": "outputs\\product_workflow_validation\\07_unfamiliar_crab_discovered\\studio_swap_comparison.png"
+  },
+  "known_failures_and_limits": "Discovers real protruding limb chains and tracks 2D sideways locomotion + flow lift without any crab template, but thin overlapping far-side legs merge into coarse branch count and 3D depth is monocularly inferred.",
+  "preview_contact_sheet": "outputs\\product_workflow_validation\\07_unfamiliar_crab_discovered\\preview_contact_sheet.png",
+  "exported_files": {
+    "blend": "outputs\\product_workflow_validation\\07_unfamiliar_crab_discovered\\reconstruction_e9db03eb.blend",
+    "fbx": "outputs\\product_workflow_validation\\07_unfamiliar_crab_discovered\\07_unfamiliar_crab_discovered.fbx",
+    "gltf": "outputs\\product_workflow_validation\\07_unfamiliar_crab_discovered\\reconstruction_e9db03eb.gltf",
+    "bvh": "outputs\\product_workflow_validation\\07_unfamiliar_crab_discovered\\reconstruction_e9db03eb.bvh"
+  }
+}

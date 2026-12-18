@@ -1,0 +1,60 @@
+{
+  "schema": "iris_studio_mesh_swap_report_v1",
+  "status": "PASSED",
+  "source_dir": "D:\\download-chrome\\Leocherd-Project\\outputs\\product_workflow_validation\\07_unfamiliar_crab_discovered",
+  "replacement_mesh": "preset:stylized_studio",
+  "swapped_mesh_stats": {
+    "vertex_count": 188,
+    "triangle_count": 324,
+    "joint_count": 13,
+    "bone_count": 12
+  },
+  "rig_preservation": {
+    "max_joint_pos_delta_m": 0.0,
+    "max_joint_rot_delta_deg": 3e-06,
+    "bone_order_identical": true,
+    "compared_joints": 13
+  },
+  "khronos_gltf": {
+    "numErrors": 0,
+    "numWarnings": 0,
+    "numInfos": 0,
+    "numHints": 0,
+    "messages": [],
+    "truncated": false
+  },
+  "blender_and_fbx": {
+    "ran": true,
+    "blend_exists": true,
+    "fbx_exists": true,
+    "fbx_bytes": 190140
+  },
+  "outputs": {
+    "manifest": "D:\\download-chrome\\Leocherd-Project\\outputs\\product_workflow_validation\\07_unfamiliar_crab_discovered\\studio_swapped\\studio_rig_manifest.json",
+    "gltf": "D:\\download-chrome\\Leocherd-Project\\outputs\\product_workflow_validation\\07_unfamiliar_crab_discovered\\studio_swapped\\studio_stylized_studio.gltf",
+    "blend": "D:\\download-chrome\\Leocherd-Project\\outputs\\product_workflow_validation\\07_unfamiliar_crab_discovered\\studio_swapped\\studio_stylized_studio.blend",
+    "fbx": "D:\\download-chrome\\Leocherd-Project\\outputs\\product_workflow_validation\\07_unfamiliar_crab_discovered\\studio_swapped\\studio_stylized_studio.fbx",
+    "texture": "D:\\download-chrome\\Leocherd-Project\\outputs\\product_workflow_validation\\07_unfamiliar_crab_discovered\\studio_swapped\\studio_stylized_studio_diffuse.png"
+  },
+  "blender_deformation": {
+    "early": {
+      "frame": 1,
+      "degenerate_faces": 0,
+      "max_vertex_displacement_from_f1_m": 0.0,
+      "mean_vertex_displacement_from_f1_m": 0.0
+    },
+    "middle": {
+      "frame": 30,
+      "degenerate_faces": 0,
+      "max_vertex_displacement_from_f1_m": 0.40553,
+      "mean_vertex_displacement_from_f1_m": 0.35257
+    },
+    "late": {
+      "frame": 60,
+      "degenerate_faces": 0,
+      "max_vertex_displacement_from_f1_m": 0.59767,
+      "mean_vertex_displacement_from_f1_m": 0.47282
+    }
+  },
+  "comparison_sheet": "outputs\\product_workflow_validation\\07_unfamiliar_crab_discovered\\studio_swap_comparison.png"
+}

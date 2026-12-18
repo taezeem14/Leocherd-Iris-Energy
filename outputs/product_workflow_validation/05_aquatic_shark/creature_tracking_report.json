@@ -1,0 +1,33 @@
+{
+  "source": "learned_2d_pose_json",
+  "model": "clipseg_rd64_plus_raft_small_aquatic",
+  "clip": "real_aquatic_shark.mp4",
+  "morphology": "aquatic",
+  "frame_count": 75,
+  "coordinate_separation": {
+    "observed_2d_axes": [
+      "screen_x",
+      "screen_y"
+    ],
+    "monocular_inferred_axis": "z_depth",
+    "depth_ground_truth_verified": false,
+    "multi_view_required_for_metric_3d": true
+  },
+  "raw_mean_core_confidence": 0.1888,
+  "per_joint_visibility": {
+    "Body_Core": "2D_TRACKED_DEPTH_INFERRED",
+    "Dorsal_Fin": "2D_TRACKED_DEPTH_INFERRED",
+    "Head": "2D_TRACKED_DEPTH_INFERRED",
+    "LeftPectoral_Base": "2D_TRACKED_DEPTH_INFERRED",
+    "LeftPectoral_Tip": "2D_TRACKED_DEPTH_INFERRED",
+    "Pelvic_Fin": "2D_TRACKED_DEPTH_INFERRED",
+    "RightPectoral_Base": "2D_TRACKED_DEPTH_INFERRED",
+    "RightPectoral_Tip": "2D_TRACKED_DEPTH_INFERRED",
+    "Snout": "2D_TRACKED_DEPTH_INFERRED",
+    "Spine_1": "2D_TRACKED_DEPTH_INFERRED",
+    "Spine_2": "2D_TRACKED_DEPTH_INFERRED",
+    "Tail_Fluke_Bot": "2D_TRACKED_DEPTH_INFERRED",
+    "Tail_Fluke_Top": "2D_TRACKED_DEPTH_INFERRED",
+    "Tail_Peduncle": "2D_TRACKED_DEPTH_INFERRED"
+  }
+}

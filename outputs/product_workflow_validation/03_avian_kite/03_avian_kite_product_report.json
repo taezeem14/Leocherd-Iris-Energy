@@ -1,0 +1,141 @@
+{
+  "case_id": "03_avian_kite",
+  "body_plan": "Avian (Soaring Raptor)",
+  "morphology_mode": "avian",
+  "resolved_skeleton": "biped",
+  "source_clip": {
+    "path": "data/real_creatures/real_avian_kite.mp4",
+    "license": "CC BY-SA 2.0 (Wikimedia Commons)",
+    "source_description": "Held-out real soaring/flapping raptor kite",
+    "sha256": "5df91b4f4c803c266369093cd3e11c8169d5381a1e2e8802fe161c9527a58f8e",
+    "frames_processed": 75,
+    "fps": 15
+  },
+  "model_and_command": {
+    "model": "DeepLabCut superanimal_bird (resnet_50 + fasterrcnn_mobilenet_v3, Kaggle GPU)",
+    "reproducible_command": "python main.py creature-workflow data/real_creatures/real_avian_kite.mp4 --morphology avian --pose-backend kaggle_gpu --output-dir outputs/product_workflow_validation/03_avian_kite"
+  },
+  "product_motion_quality": {
+    "product_motion_quality_pct": 72.52,
+    "initial_release_target_pct": 70.0,
+    "meets_70pct_target": false,
+    "anatomy_supervised": true,
+    "relies_on_procedural_prior": false,
+    "topology_complete_ok": true,
+    "jitter_gate_ok": false,
+    "verdict": "PARTIAL",
+    "components": {
+      "detection_continuity_25": 25.0,
+      "observation_confidence_20": 12.07,
+      "motion_similarity_25": 15.03,
+      "stability_and_bone_integrity_15": 5.42,
+      "occlusion_honesty_and_deformation_15": 15.0
+    },
+    "raw_inputs": {
+      "detection_rate": 1.0,
+      "observation_confidence": 0.6034,
+      "motion_similarity_r": 0.6011,
+      "temporal_jitter_pct": 23.9391,
+      "bone_length_drift_pct": 0.0,
+      "occlusion_labeled_ok": true,
+      "mesh_deforms_cleanly": true
+    }
+  },
+  "skeleton_summary": {
+    "root_joint": "Hips",
+    "joint_count": 22,
+    "bone_count": 21,
+    "studio_manifest": "outputs\\product_workflow_validation\\03_avian_kite\\studio_rig_manifest.json"
+  },
+  "motion_checks": {
+    "root_max_axis_travel_m": 2.4457,
+    "rotating_joints_gt_1deg": 7,
+    "fk_bone_length_drift_pct": 0.0,
+    "2d_to_3d_motion_similarity_r": 0.6011,
+    "top_joint_rotations_deg": {
+      "RightWing_Base": 132.2,
+      "LeftWing_Base": 124.51,
+      "RightWing_Mid": 71.59,
+      "LeftWing_Mid": 43.17,
+      "Tail_1": 23.68,
+      "Chest": 22.32
+    }
+  },
+  "deformation_and_export_checks": {
+    "khronos_gltf": {
+      "numErrors": 0,
+      "numWarnings": 0,
+      "numInfos": 0,
+      "numHints": 0,
+      "messages": [],
+      "truncated": false
+    },
+    "unity_rig_profile_valid": true,
+    "fbx_binary_audit": {
+      "bytes": 331644,
+      "kaydara_fbx_binary_header": true,
+      "embedded_png_present": true,
+      "embedded_png_count": 1,
+      "has_animation_stack": true,
+      "has_timespan_stop": true,
+      "has_skin_cluster_deformer": true,
+      "has_limb_nodes": true,
+      "stray_cube_marker_found": false
+    },
+    "blender_deformation": {
+      "blend_bone_count": 22,
+      "fbx_bone_count": 22,
+      "fbx_mesh_present": true,
+      "mesh_vertices": 292,
+      "mesh_polygons": 560,
+      "fps": 15,
+      "frame_range": [
+        1,
+        75
+      ],
+      "deformation": {
+        "early": {
+          "frame": 1,
+          "degenerate_faces": 0,
+          "max_vertex_displacement_from_f1_m": 0.0,
+          "mean_vertex_displacement_from_f1_m": 0.0
+        },
+        "middle": {
+          "frame": 38,
+          "degenerate_faces": 0,
+          "max_vertex_displacement_from_f1_m": 2.19147,
+          "mean_vertex_displacement_from_f1_m": 2.00875
+        },
+        "late": {
+          "frame": 75,
+          "degenerate_faces": 0,
+          "max_vertex_displacement_from_f1_m": 0.76998,
+          "mean_vertex_displacement_from_f1_m": 0.75651
+        }
+      }
+    }
+  },
+  "observed_vs_inferred_diagnostics": {
+    "detected_viewpoint": null,
+    "occluded_far_side_joints": [],
+    "segmentation_metrics": null,
+    "coordinate_separation": {
+      "observed_2d_axes": [
+        "screen_x",
+        "screen_y"
+      ],
+      "monocular_inferred_axis": "z_depth",
+      "depth_ground_truth_verified": false,
+      "multi_view_required_for_metric_3d": true
+    }
+  },
+  "studio_mesh_swap": null,
+  "known_failures_and_limits": "Fast-flapping wingtips drop intermittently (23.94% 2D jitter); requires Kaggle GPU SuperAnimal backend (no local bird ONNX weights yet).",
+  "preview_contact_sheet": "outputs\\product_workflow_validation\\03_avian_kite\\preview_contact_sheet.png",
+  "exported_files": {
+    "blend": "outputs\\product_workflow_validation\\03_avian_kite\\reconstruction_3cc8f8ea.blend",
+    "fbx": "outputs\\product_workflow_validation\\03_avian_kite\\03_avian_kite.fbx",
+    "gltf": "outputs\\product_workflow_validation\\03_avian_kite\\reconstruction_3cc8f8ea.gltf",
+    "bvh": "outputs\\product_workflow_validation\\03_avian_kite\\reconstruction_3cc8f8ea.bvh"
+  }
+}

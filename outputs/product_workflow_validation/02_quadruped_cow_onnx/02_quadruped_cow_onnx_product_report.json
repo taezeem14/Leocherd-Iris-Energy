@@ -1,0 +1,207 @@
+{
+  "case_id": "02_quadruped_cow_onnx",
+  "body_plan": "Quadruped (Holstein Cow)",
+  "morphology_mode": "quadruped",
+  "resolved_skeleton": "quadruped",
+  "source_clip": {
+    "path": "data/real_creatures/real_cow_front.mp4",
+    "license": "CC BY 2.0 (Wikimedia Commons)",
+    "source_description": "Held-out real Holstein cow oblique-front pasture clip",
+    "sha256": "ea239b76e34378ebebcbd97bc4c80c727e04fbccb282b2efc71dc94a3938f22a",
+    "frames_processed": 63,
+    "fps": 15
+  },
+  "model_and_command": {
+    "model": "yolox-coco-detector-onnx v2022nov + ap10k-cow-resnet50-onnx v1.0.0-int8 (PCK@0.10=0.8009, local ONNX CPU)",
+    "reproducible_command": "python main.py creature-workflow data/real_creatures/real_cow_front.mp4 --morphology quadruped --pose-backend local_onnx --swap-mesh preset:armored_ox --output-dir outputs/product_workflow_validation/02_quadruped_cow_onnx"
+  },
+  "product_motion_quality": {
+    "product_motion_quality_pct": 79.99,
+    "initial_release_target_pct": 70.0,
+    "meets_70pct_target": true,
+    "anatomy_supervised": true,
+    "relies_on_procedural_prior": false,
+    "topology_complete_ok": true,
+    "jitter_gate_ok": true,
+    "verdict": "SUPPORTED_INITIAL_RELEASE",
+    "components": {
+      "detection_continuity_25": 25.0,
+      "observation_confidence_20": 19.07,
+      "motion_similarity_25": 6.34,
+      "stability_and_bone_integrity_15": 14.58,
+      "occlusion_honesty_and_deformation_15": 15.0
+    },
+    "raw_inputs": {
+      "detection_rate": 1.0,
+      "observation_confidence": 0.9533,
+      "motion_similarity_r": 0.2536,
+      "temporal_jitter_pct": 1.0624,
+      "bone_length_drift_pct": 0.0,
+      "occlusion_labeled_ok": true,
+      "mesh_deforms_cleanly": true
+    }
+  },
+  "skeleton_summary": {
+    "root_joint": "Pelvis",
+    "joint_count": 24,
+    "bone_count": 23,
+    "studio_manifest": "outputs\\product_workflow_validation\\02_quadruped_cow_onnx\\studio_rig_manifest.json"
+  },
+  "motion_checks": {
+    "root_max_axis_travel_m": 0.1025,
+    "rotating_joints_gt_1deg": 18,
+    "fk_bone_length_drift_pct": 0.0,
+    "2d_to_3d_motion_similarity_r": 0.2536,
+    "top_joint_rotations_deg": {
+      "Neck": 55.08,
+      "FrontRight_Scapula": 51.71,
+      "FrontLeft_Scapula": 46.07,
+      "Head": 42.97,
+      "Spine_Thoracic": 37.12,
+      "Tail_Mid": 25.73
+    }
+  },
+  "deformation_and_export_checks": {
+    "khronos_gltf": {
+      "numErrors": 0,
+      "numWarnings": 0,
+      "numInfos": 0,
+      "numHints": 0,
+      "messages": [],
+      "truncated": false
+    },
+    "unity_rig_profile_valid": true,
+    "fbx_binary_audit": {
+      "bytes": 353740,
+      "kaydara_fbx_binary_header": true,
+      "embedded_png_present": true,
+      "embedded_png_count": 1,
+      "has_animation_stack": true,
+      "has_timespan_stop": true,
+      "has_skin_cluster_deformer": true,
+      "has_limb_nodes": true,
+      "stray_cube_marker_found": false
+    },
+    "blender_deformation": {
+      "blend_bone_count": 24,
+      "fbx_bone_count": 24,
+      "fbx_mesh_present": true,
+      "mesh_vertices": 528,
+      "mesh_polygons": 1012,
+      "fps": 15,
+      "frame_range": [
+        1,
+        63
+      ],
+      "deformation": {
+        "early": {
+          "frame": 1,
+          "degenerate_faces": 0,
+          "max_vertex_displacement_from_f1_m": 0.0,
+          "mean_vertex_displacement_from_f1_m": 0.0
+        },
+        "middle": {
+          "frame": 32,
+          "degenerate_faces": 0,
+          "max_vertex_displacement_from_f1_m": 0.1181,
+          "mean_vertex_displacement_from_f1_m": 0.05625
+        },
+        "late": {
+          "frame": 63,
+          "degenerate_faces": 0,
+          "max_vertex_displacement_from_f1_m": 0.14852,
+          "mean_vertex_displacement_from_f1_m": 0.0905
+        }
+      }
+    }
+  },
+  "observed_vs_inferred_diagnostics": {
+    "detected_viewpoint": "lateral_or_oblique",
+    "occluded_far_side_joints": [],
+    "segmentation_metrics": null,
+    "coordinate_separation": {
+      "observed_2d_axes": [
+        "screen_x",
+        "screen_y"
+      ],
+      "monocular_inferred_axis": "z_depth",
+      "depth_ground_truth_verified": false,
+      "multi_view_required_for_metric_3d": true
+    },
+    "live_local_onnx_metrics": {
+      "detector_hit_rate": 1.0,
+      "tracking_gap_frames": 0,
+      "mean_2d_keypoint_confidence": 0.4422,
+      "fraction_2d_keypoints_ge_0_2": 0.9533,
+      "temporal_2d_jitter_pct_frame": 1.0624
+    }
+  },
+  "studio_mesh_swap": {
+    "schema": "iris_studio_mesh_swap_report_v1",
+    "status": "PASSED",
+    "source_dir": "D:\\download-chrome\\Leocherd-Project\\outputs\\product_workflow_validation\\02_quadruped_cow_onnx",
+    "replacement_mesh": "preset:armored_ox",
+    "swapped_mesh_stats": {
+      "vertex_count": 222,
+      "triangle_count": 412,
+      "joint_count": 24,
+      "bone_count": 23
+    },
+    "rig_preservation": {
+      "max_joint_pos_delta_m": 0.0,
+      "max_joint_rot_delta_deg": 3e-06,
+      "bone_order_identical": true,
+      "compared_joints": 24
+    },
+    "khronos_gltf": {
+      "numErrors": 0,
+      "numWarnings": 0,
+      "numInfos": 0,
+      "numHints": 0,
+      "messages": [],
+      "truncated": false
+    },
+    "blender_and_fbx": {
+      "ran": true,
+      "blend_exists": true,
+      "fbx_exists": true,
+      "fbx_bytes": 326556
+    },
+    "outputs": {
+      "manifest": "D:\\download-chrome\\Leocherd-Project\\outputs\\product_workflow_validation\\02_quadruped_cow_onnx\\studio_swapped\\studio_rig_manifest.json",
+      "gltf": "D:\\download-chrome\\Leocherd-Project\\outputs\\product_workflow_validation\\02_quadruped_cow_onnx\\studio_swapped\\studio_armored_ox.gltf",
+      "blend": "D:\\download-chrome\\Leocherd-Project\\outputs\\product_workflow_validation\\02_quadruped_cow_onnx\\studio_swapped\\studio_armored_ox.blend",
+      "fbx": "D:\\download-chrome\\Leocherd-Project\\outputs\\product_workflow_validation\\02_quadruped_cow_onnx\\studio_swapped\\studio_armored_ox.fbx",
+      "texture": "D:\\download-chrome\\Leocherd-Project\\outputs\\product_workflow_validation\\02_quadruped_cow_onnx\\studio_swapped\\studio_armored_ox_diffuse.png"
+    },
+    "blender_deformation": {
+      "early": {
+        "frame": 1,
+        "degenerate_faces": 0,
+        "max_vertex_displacement_from_f1_m": 0.0,
+        "mean_vertex_displacement_from_f1_m": 0.0
+      },
+      "middle": {
+        "frame": 32,
+        "degenerate_faces": 0,
+        "max_vertex_displacement_from_f1_m": 0.13848,
+        "mean_vertex_displacement_from_f1_m": 0.06362
+      },
+      "late": {
+        "frame": 63,
+        "degenerate_faces": 0,
+        "max_vertex_displacement_from_f1_m": 0.1462,
+        "mean_vertex_displacement_from_f1_m": 0.08949
+      }
+    },
+    "comparison_sheet": "outputs\\product_workflow_validation\\02_quadruped_cow_onnx\\studio_swap_comparison.png"
+  },
+  "known_failures_and_limits": "Far-side hind legs & tail depth inferred under monocular front views; fence-post occlusion reduces confidence at f74 in real_cow_occluded.mp4.",
+  "preview_contact_sheet": "outputs\\product_workflow_validation\\02_quadruped_cow_onnx\\preview_contact_sheet.png",
+  "exported_files": {
+    "blend": "outputs\\product_workflow_validation\\02_quadruped_cow_onnx\\reconstruction_71730c1e.blend",
+    "fbx": "outputs\\product_workflow_validation\\02_quadruped_cow_onnx\\02_quadruped_cow_onnx.fbx",
+    "gltf": "outputs\\product_workflow_validation\\02_quadruped_cow_onnx\\reconstruction_71730c1e.gltf",
+    "bvh": "outputs\\product_workflow_validation\\02_quadruped_cow_onnx\\reconstruction_71730c1e.bvh"
+  }
+}

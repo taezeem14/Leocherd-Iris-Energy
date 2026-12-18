@@ -1,0 +1,154 @@
+{
+  "case_id": "08_unfamiliar_octopus_stress",
+  "body_plan": "Unfamiliar Stress Probe: Camouflaged Octopus (Unsupervised Motion Discovery)",
+  "morphology_mode": "discover",
+  "resolved_skeleton": "discovered_3limb",
+  "source_clip": {
+    "path": "data/real_creatures/real_unfamiliar_octopus.mp4",
+    "license": "CC BY-SA 3.0 nl (Wikimedia Commons: Octopus in aquarium.webm)",
+    "source_description": "Held-out real camouflaged grayscale close-up octopus with self-occluding curling tentacles",
+    "sha256": "a4225670e52f65c51d03ff37cf913ea7e053e222d7acdeb908a99928166a7fd6",
+    "frames_processed": 60,
+    "fps": 15
+  },
+  "model_and_command": {
+    "model": "MotionDrivenCreatureDiscoverer (local CPU, stress probe for camouflage + self-occlusion)",
+    "reproducible_command": "python main.py creature-workflow data/real_creatures/real_unfamiliar_octopus.mp4 --morphology discover --output-dir outputs/product_workflow_validation/08_unfamiliar_octopus_stress"
+  },
+  "product_motion_quality": {
+    "product_motion_quality_pct": 42.0,
+    "initial_release_target_pct": 70.0,
+    "meets_70pct_target": false,
+    "anatomy_supervised": false,
+    "relies_on_procedural_prior": false,
+    "topology_complete_ok": false,
+    "jitter_gate_ok": true,
+    "verdict": "EXPERIMENTAL_OR_FAILED",
+    "components": {
+      "detection_continuity_25": 25.0,
+      "observation_confidence_20": 5.0,
+      "motion_similarity_25": 21.29,
+      "stability_and_bone_integrity_15": 14.81,
+      "occlusion_honesty_and_deformation_15": 15.0
+    },
+    "raw_inputs": {
+      "detection_rate": 1.0,
+      "observation_confidence": 0.25,
+      "motion_similarity_r": 0.8516,
+      "temporal_jitter_pct": 0.4667,
+      "bone_length_drift_pct": 0.0,
+      "occlusion_labeled_ok": true,
+      "mesh_deforms_cleanly": true
+    }
+  },
+  "skeleton_summary": {
+    "root_joint": "Body_Core",
+    "joint_count": 10,
+    "bone_count": 9,
+    "studio_manifest": "outputs\\product_workflow_validation\\08_unfamiliar_octopus_stress\\studio_rig_manifest.json"
+  },
+  "motion_checks": {
+    "root_max_axis_travel_m": 1.3231,
+    "rotating_joints_gt_1deg": 7,
+    "fk_bone_length_drift_pct": 0.0,
+    "2d_to_3d_motion_similarity_r": 0.8516,
+    "top_joint_rotations_deg": {
+      "Limb_0_Mid": 60.92,
+      "Limb_2_Mid": 57.96,
+      "Limb_1_Mid": 42.27,
+      "Limb_1_Base": 41.84,
+      "Body_Core": 26.91,
+      "Limb_2_Base": 23.51
+    }
+  },
+  "deformation_and_export_checks": {
+    "khronos_gltf": {
+      "numErrors": 0,
+      "numWarnings": 0,
+      "numInfos": 0,
+      "numHints": 0,
+      "messages": [],
+      "truncated": false
+    },
+    "unity_rig_profile_valid": true,
+    "fbx_binary_audit": {
+      "bytes": 167772,
+      "kaydara_fbx_binary_header": true,
+      "embedded_png_present": true,
+      "embedded_png_count": 1,
+      "has_animation_stack": true,
+      "has_timespan_stop": true,
+      "has_skin_cluster_deformer": true,
+      "has_limb_nodes": true,
+      "stray_cube_marker_found": false
+    },
+    "blender_deformation": {
+      "blend_bone_count": 10,
+      "fbx_bone_count": 10,
+      "fbx_mesh_present": true,
+      "mesh_vertices": 144,
+      "mesh_polygons": 272,
+      "fps": 15,
+      "frame_range": [
+        1,
+        60
+      ],
+      "deformation": {
+        "early": {
+          "frame": 1,
+          "degenerate_faces": 0,
+          "max_vertex_displacement_from_f1_m": 0.0,
+          "mean_vertex_displacement_from_f1_m": 0.0
+        },
+        "middle": {
+          "frame": 30,
+          "degenerate_faces": 0,
+          "max_vertex_displacement_from_f1_m": 0.56785,
+          "mean_vertex_displacement_from_f1_m": 0.5003
+        },
+        "late": {
+          "frame": 60,
+          "degenerate_faces": 0,
+          "max_vertex_displacement_from_f1_m": 0.96595,
+          "mean_vertex_displacement_from_f1_m": 0.73529
+        }
+      }
+    }
+  },
+  "observed_vs_inferred_diagnostics": {
+    "detected_viewpoint": null,
+    "occluded_far_side_joints": [],
+    "segmentation_metrics": {
+      "active_roi_xyxy": [
+        82,
+        0,
+        560,
+        360
+      ],
+      "tracking_gap_frames": 0,
+      "detection_rate": 1.0,
+      "mean_mask_area_frac": 0.0581,
+      "mask_temporal_iou": 0.7165,
+      "mean_fg_optical_flow_px": 5.305,
+      "background_clutter_warning": false
+    },
+    "coordinate_separation": {
+      "observed_2d_axes": [
+        "screen_x",
+        "screen_y"
+      ],
+      "monocular_inferred_axis": "z_depth",
+      "depth_ground_truth_verified": false,
+      "multi_view_required_for_metric_3d": true
+    }
+  },
+  "studio_mesh_swap": null,
+  "known_failures_and_limits": "Grayscale close-up fills frame and blends with pebbled seafloor; self-occluding boneless arms collapse into 3 coarse lobes instead of 8 distinct tentacles.",
+  "preview_contact_sheet": "outputs\\product_workflow_validation\\08_unfamiliar_octopus_stress\\preview_contact_sheet.png",
+  "exported_files": {
+    "blend": "outputs\\product_workflow_validation\\08_unfamiliar_octopus_stress\\reconstruction_efbe758c.blend",
+    "fbx": "outputs\\product_workflow_validation\\08_unfamiliar_octopus_stress\\08_unfamiliar_octopus_stress.fbx",
+    "gltf": "outputs\\product_workflow_validation\\08_unfamiliar_octopus_stress\\reconstruction_efbe758c.gltf",
+    "bvh": "outputs\\product_workflow_validation\\08_unfamiliar_octopus_stress\\reconstruction_efbe758c.bvh"
+  }
+}

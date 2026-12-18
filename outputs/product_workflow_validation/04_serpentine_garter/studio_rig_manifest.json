@@ -1,0 +1,180 @@
+{
+  "schema": "iris_studio_rig_manifest_v1",
+  "morphology": "serpentine",
+  "skeleton_name": "serpentine",
+  "root_joint": "Vertebra_0",
+  "joint_count": 12,
+  "bone_count": 11,
+  "bone_order": [
+    "Vertebra_0",
+    "Vertebra_1",
+    "Vertebra_10",
+    "Vertebra_11",
+    "Vertebra_2",
+    "Vertebra_3",
+    "Vertebra_4",
+    "Vertebra_5",
+    "Vertebra_6",
+    "Vertebra_7",
+    "Vertebra_8",
+    "Vertebra_9"
+  ],
+  "hierarchy": {
+    "parent_map": {
+      "Vertebra_0": null,
+      "Vertebra_1": "Vertebra_0",
+      "Vertebra_10": "Vertebra_9",
+      "Vertebra_11": "Vertebra_10",
+      "Vertebra_2": "Vertebra_1",
+      "Vertebra_3": "Vertebra_2",
+      "Vertebra_4": "Vertebra_3",
+      "Vertebra_5": "Vertebra_4",
+      "Vertebra_6": "Vertebra_5",
+      "Vertebra_7": "Vertebra_6",
+      "Vertebra_8": "Vertebra_7",
+      "Vertebra_9": "Vertebra_8"
+    },
+    "children_map": {
+      "Vertebra_0": [
+        "Vertebra_1"
+      ],
+      "Vertebra_1": [
+        "Vertebra_2"
+      ],
+      "Vertebra_10": [
+        "Vertebra_11"
+      ],
+      "Vertebra_11": [],
+      "Vertebra_2": [
+        "Vertebra_3"
+      ],
+      "Vertebra_3": [
+        "Vertebra_4"
+      ],
+      "Vertebra_4": [
+        "Vertebra_5"
+      ],
+      "Vertebra_5": [
+        "Vertebra_6"
+      ],
+      "Vertebra_6": [
+        "Vertebra_7"
+      ],
+      "Vertebra_7": [
+        "Vertebra_8"
+      ],
+      "Vertebra_8": [
+        "Vertebra_9"
+      ],
+      "Vertebra_9": [
+        "Vertebra_10"
+      ]
+    }
+  },
+  "rest_pose_world_m": {
+    "Vertebra_0": [
+      0.0,
+      0.05,
+      0.0
+    ],
+    "Vertebra_1": [
+      0.0,
+      0.05,
+      0.181818
+    ],
+    "Vertebra_10": [
+      0.0,
+      0.05,
+      1.818182
+    ],
+    "Vertebra_11": [
+      0.0,
+      0.05,
+      2.0
+    ],
+    "Vertebra_2": [
+      0.0,
+      0.05,
+      0.363636
+    ],
+    "Vertebra_3": [
+      0.0,
+      0.05,
+      0.545455
+    ],
+    "Vertebra_4": [
+      0.0,
+      0.05,
+      0.727273
+    ],
+    "Vertebra_5": [
+      0.0,
+      0.05,
+      0.909091
+    ],
+    "Vertebra_6": [
+      0.0,
+      0.05,
+      1.090909
+    ],
+    "Vertebra_7": [
+      0.0,
+      0.05,
+      1.272727
+    ],
+    "Vertebra_8": [
+      0.0,
+      0.05,
+      1.454545
+    ],
+    "Vertebra_9": [
+      0.0,
+      0.05,
+      1.636364
+    ]
+  },
+  "bone_rest_lengths_m": {
+    "Bone_Vert_0_1": 0.181818,
+    "Bone_Vert_1_2": 0.181818,
+    "Bone_Vert_2_3": 0.181818,
+    "Bone_Vert_3_4": 0.181818,
+    "Bone_Vert_4_5": 0.181818,
+    "Bone_Vert_5_6": 0.181818,
+    "Bone_Vert_6_7": 0.181818,
+    "Bone_Vert_7_8": 0.181818,
+    "Bone_Vert_8_9": 0.181818,
+    "Bone_Vert_9_10": 0.181818,
+    "Bone_Vert_10_11": 0.181818
+  },
+  "retarget_mapping": {
+    "root": "Vertebra_0",
+    "spine_and_core": [
+      "Vertebra_0",
+      "Vertebra_1",
+      "Vertebra_10",
+      "Vertebra_11",
+      "Vertebra_2",
+      "Vertebra_3",
+      "Vertebra_4",
+      "Vertebra_5",
+      "Vertebra_6",
+      "Vertebra_7",
+      "Vertebra_8",
+      "Vertebra_9"
+    ],
+    "head_and_neck": [],
+    "tail_and_posterior": [],
+    "limbs_and_appendages": []
+  },
+  "animation_spec": {
+    "fps": 15.000101089477539,
+    "frame_count": 75
+  },
+  "skinning_contract": {
+    "max_influences_per_vertex": 4,
+    "weights_normalized": true,
+    "recommended_deformer": "DualQuaternionSkinning (DQS)",
+    "gltf_coordinate_system": "Right-handed Y-up meters",
+    "blender_coordinate_system": "Right-handed Z-up meters"
+  }
+}

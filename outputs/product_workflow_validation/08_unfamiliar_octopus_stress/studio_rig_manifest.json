@@ -1,0 +1,155 @@
+{
+  "schema": "iris_studio_rig_manifest_v1",
+  "morphology": "discover",
+  "skeleton_name": "discovered_3limb",
+  "root_joint": "Body_Core",
+  "joint_count": 10,
+  "bone_count": 9,
+  "bone_order": [
+    "Body_Core",
+    "Limb_0_Base",
+    "Limb_0_Mid",
+    "Limb_0_Tip",
+    "Limb_1_Base",
+    "Limb_1_Mid",
+    "Limb_1_Tip",
+    "Limb_2_Base",
+    "Limb_2_Mid",
+    "Limb_2_Tip"
+  ],
+  "hierarchy": {
+    "parent_map": {
+      "Body_Core": null,
+      "Limb_0_Base": "Body_Core",
+      "Limb_0_Mid": "Limb_0_Base",
+      "Limb_0_Tip": "Limb_0_Mid",
+      "Limb_1_Base": "Body_Core",
+      "Limb_1_Mid": "Limb_1_Base",
+      "Limb_1_Tip": "Limb_1_Mid",
+      "Limb_2_Base": "Body_Core",
+      "Limb_2_Mid": "Limb_2_Base",
+      "Limb_2_Tip": "Limb_2_Mid"
+    },
+    "children_map": {
+      "Body_Core": [
+        "Limb_0_Base",
+        "Limb_1_Base",
+        "Limb_2_Base"
+      ],
+      "Limb_0_Base": [
+        "Limb_0_Mid"
+      ],
+      "Limb_0_Mid": [
+        "Limb_0_Tip"
+      ],
+      "Limb_0_Tip": [],
+      "Limb_1_Base": [
+        "Limb_1_Mid"
+      ],
+      "Limb_1_Mid": [
+        "Limb_1_Tip"
+      ],
+      "Limb_1_Tip": [],
+      "Limb_2_Base": [
+        "Limb_2_Mid"
+      ],
+      "Limb_2_Mid": [
+        "Limb_2_Tip"
+      ],
+      "Limb_2_Tip": []
+    }
+  },
+  "rest_pose_world_m": {
+    "Body_Core": [
+      0.0,
+      0.296087,
+      0.0
+    ],
+    "Limb_0_Base": [
+      -0.143522,
+      0.296087,
+      0.031894
+    ],
+    "Limb_0_Mid": [
+      -0.3028,
+      0.326087,
+      0.067289
+    ],
+    "Limb_0_Tip": [
+      -0.475352,
+      0.053296,
+      0.105634
+    ],
+    "Limb_1_Base": [
+      0.081553,
+      0.296087,
+      0.12233
+    ],
+    "Limb_1_Mid": [
+      0.124154,
+      0.326087,
+      0.186232
+    ],
+    "Limb_1_Tip": [
+      0.170305,
+      0.053296,
+      0.255458
+    ],
+    "Limb_2_Base": [
+      0.14702,
+      0.296087,
+      0.000865
+    ],
+    "Limb_2_Mid": [
+      0.435605,
+      0.326087,
+      0.002562
+    ],
+    "Limb_2_Tip": [
+      0.748239,
+      0.053296,
+      0.004401
+    ]
+  },
+  "bone_rest_lengths_m": {
+    "Bone_Body_Core_Limb_0_Base": 0.147023,
+    "Bone_Limb_0_Base_Limb_0_Mid": 0.165899,
+    "Bone_Limb_0_Mid_Limb_0_Tip": 0.325053,
+    "Bone_Body_Core_Limb_1_Base": 0.147023,
+    "Bone_Limb_1_Base_Limb_1_Mid": 0.082451,
+    "Bone_Limb_1_Mid_Limb_1_Tip": 0.285197,
+    "Bone_Body_Core_Limb_2_Base": 0.147023,
+    "Bone_Limb_2_Base_Limb_2_Mid": 0.290145,
+    "Bone_Limb_2_Mid_Limb_2_Tip": 0.41492
+  },
+  "retarget_mapping": {
+    "root": "Body_Core",
+    "spine_and_core": [
+      "Body_Core"
+    ],
+    "head_and_neck": [],
+    "tail_and_posterior": [],
+    "limbs_and_appendages": [
+      "Limb_0_Base",
+      "Limb_0_Mid",
+      "Limb_0_Tip",
+      "Limb_1_Base",
+      "Limb_1_Mid",
+      "Limb_1_Tip",
+      "Limb_2_Base",
+      "Limb_2_Mid",
+      "Limb_2_Tip"
+    ]
+  },
+  "animation_spec": {
+    "fps": 15.000126838684082,
+    "frame_count": 60
+  },
+  "skinning_contract": {
+    "max_influences_per_vertex": 4,
+    "weights_normalized": true,
+    "recommended_deformer": "DualQuaternionSkinning (DQS)",
+    "gltf_coordinate_system": "Right-handed Y-up meters",
+    "blender_coordinate_system": "Right-handed Z-up meters"
+  }
+}

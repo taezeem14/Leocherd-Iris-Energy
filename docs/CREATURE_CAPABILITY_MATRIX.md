@@ -1,21 +1,23 @@
 # Milestone 4 — Creature Capability Matrix & Honest Supported Scope Report
 
-**Last Updated:** 2026-12-13  
+**Last Updated:** 2026-12-19  
+**Main Product Workflow Validation (8 Real Clips + 70% Quality Score + Studio Swaps):** [`docs/PRODUCT_WORKFLOW_VALIDATION_REPORT.md`](PRODUCT_WORKFLOW_VALIDATION_REPORT.md) (`outputs/product_workflow_validation/product_workflow_validation_report.json`)  
 **Integrated One-Command ONNX Cow Verification:** [`outputs/integrated_cow_demo/integrated_cow_report.json`](../outputs/integrated_cow_demo/integrated_cow_report.json)  
 **Held-Out Real Video Learned Pose Report:** [`docs/REAL_CREATURE_LEARNED_POSE_REPORT.md`](REAL_CREATURE_LEARNED_POSE_REPORT.md) (`outputs/real_creature_validation/real_creature_validation_report.json`)  
 **Synthetic Development Studio Tests (Reported Separately):** [`docs/UNIVERSAL_CREATURE_REPORT.md`](UNIVERSAL_CREATURE_REPORT.md) (`outputs/universal_creatures/universal_creature_matrix_report.json`)  
 **M4 Image+Retarget Matrix Report:** [`outputs/milestone4_creature_matrix/m4_creature_matrix_report.json`](../outputs/milestone4_creature_matrix/m4_creature_matrix_report.json)  
 **Reproduction Commands:**
 ```bash
-# 1. Download & SHA-256 verify registered ONNX models, then run integrated MP4->Rig (no --pose-json needed)
-python main.py models download
-python main.py models verify
-python scripts/verify_integrated_cow_video.py data/real_creatures/real_cow_front.mp4 --output-dir outputs/integrated_cow_demo
+# 1. Full 8-clip held-out real-footage product workflow (incl. unfamiliar shore crab, octopus stress probe, & studio swaps)
+python scripts/validate_product_workflow.py
 
-# 2. Held-out real-video validation wired to Kaggle GPU learned poses (all morphologies)
-python scripts/validate_real_creatures.py --kaggle-artifacts outputs/kaggle_learned_pose/artifacts --output-dir outputs/real_creature_validation
+# 2. Single-command customer workflow + studio replacement mesh swap
+python main.py creature-workflow data/real_creatures/real_cow_front.mp4 --morphology quadruped --pose-backend local_onnx --swap-mesh preset:armored_ox --output-dir outputs/my_cow_studio
 
-# 3. Synthetic development studio tests (separated from real-world claims)
+# 3. Unsupervised motion-driven discovery on any unfamiliar animal video (zero template)
+python main.py creature-workflow data/real_creatures/real_unfamiliar_crab.mp4 --morphology discover --swap-mesh preset:stylized_studio --output-dir outputs/my_crab_studio
+
+# 4. Synthetic development studio tests (separated from real-world claims)
 python scripts/verify_all_creatures.py
 ```
 
