@@ -1,0 +1,262 @@
+{
+  "schema": "iris_studio_rig_manifest_v1",
+  "morphology": "human",
+  "skeleton_name": "human",
+  "root_joint": "Hips",
+  "joint_count": 19,
+  "bone_count": 18,
+  "bone_order": [
+    "Chest",
+    "Head",
+    "Hips",
+    "LeftArm",
+    "LeftFoot",
+    "LeftForeArm",
+    "LeftHand",
+    "LeftLeg",
+    "LeftShoulder",
+    "LeftUpLeg",
+    "Neck",
+    "RightArm",
+    "RightFoot",
+    "RightForeArm",
+    "RightHand",
+    "RightLeg",
+    "RightShoulder",
+    "RightUpLeg",
+    "Spine"
+  ],
+  "hierarchy": {
+    "parent_map": {
+      "Chest": "Spine",
+      "Head": "Neck",
+      "Hips": null,
+      "LeftArm": "LeftShoulder",
+      "LeftFoot": "LeftLeg",
+      "LeftForeArm": "LeftArm",
+      "LeftHand": "LeftForeArm",
+      "LeftLeg": "LeftUpLeg",
+      "LeftShoulder": "Chest",
+      "LeftUpLeg": "Hips",
+      "Neck": "Chest",
+      "RightArm": "RightShoulder",
+      "RightFoot": "RightLeg",
+      "RightForeArm": "RightArm",
+      "RightHand": "RightForeArm",
+      "RightLeg": "RightUpLeg",
+      "RightShoulder": "Chest",
+      "RightUpLeg": "Hips",
+      "Spine": "Hips"
+    },
+    "children_map": {
+      "Chest": [
+        "Neck",
+        "LeftShoulder",
+        "RightShoulder"
+      ],
+      "Head": [],
+      "Hips": [
+        "Spine",
+        "LeftUpLeg",
+        "RightUpLeg"
+      ],
+      "LeftArm": [
+        "LeftForeArm"
+      ],
+      "LeftFoot": [],
+      "LeftForeArm": [
+        "LeftHand"
+      ],
+      "LeftHand": [],
+      "LeftLeg": [
+        "LeftFoot"
+      ],
+      "LeftShoulder": [
+        "LeftArm"
+      ],
+      "LeftUpLeg": [
+        "LeftLeg"
+      ],
+      "Neck": [
+        "Head"
+      ],
+      "RightArm": [
+        "RightForeArm"
+      ],
+      "RightFoot": [],
+      "RightForeArm": [
+        "RightHand"
+      ],
+      "RightHand": [],
+      "RightLeg": [
+        "RightFoot"
+      ],
+      "RightShoulder": [
+        "RightArm"
+      ],
+      "RightUpLeg": [
+        "RightLeg"
+      ],
+      "Spine": [
+        "Chest"
+      ]
+    }
+  },
+  "rest_pose_world_m": {
+    "Chest": [
+      0.0,
+      1.45,
+      0.0
+    ],
+    "Head": [
+      0.0,
+      1.72,
+      0.0
+    ],
+    "Hips": [
+      0.0,
+      1.0,
+      0.0
+    ],
+    "LeftArm": [
+      -0.2,
+      1.45,
+      0.0
+    ],
+    "LeftFoot": [
+      -0.1,
+      0.1,
+      0.05
+    ],
+    "LeftForeArm": [
+      -0.48,
+      1.45,
+      0.0
+    ],
+    "LeftHand": [
+      -0.75,
+      1.45,
+      0.0
+    ],
+    "LeftLeg": [
+      -0.1,
+      0.5,
+      0.0
+    ],
+    "LeftShoulder": [
+      -0.1,
+      1.45,
+      0.0
+    ],
+    "LeftUpLeg": [
+      -0.1,
+      0.95,
+      0.0
+    ],
+    "Neck": [
+      0.0,
+      1.58,
+      0.0
+    ],
+    "RightArm": [
+      0.2,
+      1.45,
+      0.0
+    ],
+    "RightFoot": [
+      0.1,
+      0.1,
+      0.05
+    ],
+    "RightForeArm": [
+      0.48,
+      1.45,
+      0.0
+    ],
+    "RightHand": [
+      0.75,
+      1.45,
+      0.0
+    ],
+    "RightLeg": [
+      0.1,
+      0.5,
+      0.0
+    ],
+    "RightShoulder": [
+      0.1,
+      1.45,
+      0.0
+    ],
+    "RightUpLeg": [
+      0.1,
+      0.95,
+      0.0
+    ],
+    "Spine": [
+      0.0,
+      1.2,
+      0.0
+    ]
+  },
+  "bone_rest_lengths_m": {
+    "Bone_Hips_Spine": 0.2,
+    "Bone_Spine_Chest": 0.25,
+    "Bone_Chest_Neck": 0.13,
+    "Bone_Neck_Head": 0.14,
+    "Bone_Chest_LeftShoulder": 0.1,
+    "Bone_LeftShoulder_LeftArm": 0.1,
+    "Bone_LeftArm_LeftForeArm": 0.28,
+    "Bone_LeftForeArm_LeftHand": 0.27,
+    "Bone_Chest_RightShoulder": 0.1,
+    "Bone_RightShoulder_RightArm": 0.1,
+    "Bone_RightArm_RightForeArm": 0.28,
+    "Bone_RightForeArm_RightHand": 0.27,
+    "Bone_Hips_LeftUpLeg": 0.111803,
+    "Bone_LeftUpLeg_LeftLeg": 0.45,
+    "Bone_LeftLeg_LeftFoot": 0.403113,
+    "Bone_Hips_RightUpLeg": 0.111803,
+    "Bone_RightUpLeg_RightLeg": 0.45,
+    "Bone_RightLeg_RightFoot": 0.403113
+  },
+  "retarget_mapping": {
+    "root": "Hips",
+    "spine_and_core": [
+      "Chest",
+      "Hips",
+      "Spine"
+    ],
+    "head_and_neck": [
+      "Head",
+      "Neck"
+    ],
+    "tail_and_posterior": [],
+    "limbs_and_appendages": [
+      "LeftArm",
+      "LeftFoot",
+      "LeftForeArm",
+      "LeftHand",
+      "LeftLeg",
+      "LeftShoulder",
+      "LeftUpLeg",
+      "RightArm",
+      "RightFoot",
+      "RightForeArm",
+      "RightHand",
+      "RightLeg",
+      "RightShoulder",
+      "RightUpLeg"
+    ]
+  },
+  "animation_spec": {
+    "fps": 14.984888076782227,
+    "frame_count": 60
+  },
+  "skinning_contract": {
+    "max_influences_per_vertex": 4,
+    "weights_normalized": true,
+    "recommended_deformer": "DualQuaternionSkinning (DQS)",
+    "gltf_coordinate_system": "Right-handed Y-up meters",
+    "blender_coordinate_system": "Right-handed Z-up meters"
+  }
+}

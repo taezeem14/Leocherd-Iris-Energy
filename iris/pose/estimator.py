@@ -211,6 +211,35 @@ class PoseEstimationStage(PipelineStage):
                 logger.info(f"Auto-classified video body plan as '{target_morph}' ({auto_meta.get('reasons', [])}).")
                 context.morphology_name = target_morph
 
+            if target_morph == "quadruped" and morph == "auto" and pose_backend in ("auto", "local_onnx"):
+                from pathlib import Path
+                try:
+                    from iris.models.adapters.onnx_creature_pose import ONNXQuadrupedPoseEstimator
+
+                    quad_est = ONNXQuadrupedPoseEstimator()
+                    save_json = (
+                        Path(context.output_dir) / "learned_pose_2d.json"
+                        if context.output_dir
+                        else None
+                    )
+                    clip_name = Path(context.input_path).name if context.input_path else "input.mp4"
+                    pose_sequence, adapted_skel, diag = quad_est.estimate_video(
+                        batch,
+                        clip_name=clip_name,
+                        fps=float(context.target_fps or 15.0),
+                        save_pose_json=save_json,
+                    )
+                    if diag.get("detector_hit_rate", 0.0) > 0.0 or pose_backend == "local_onnx":
+                        context.skeleton = adapted_skel
+                        context.morphology_name = "quadruped"
+                        context.config_overrides["creature_tracking_diagnostics"] = diag
+                        context.pose_sequence = self.filter.filter_sequence(pose_sequence)
+                        return context
+                except Exception as exc:
+                    if pose_backend == "local_onnx":
+                        raise PoseEstimationError(f"Local ONNX quadruped inference failed: {exc}") from exc
+                    logger.warning(f"Auto-classified quadruped ONNX fallback ({exc}); using silhouette tracker.")
+
             if target_morph in creature_morphs:
                 logger.info(
                     f"Starting creature silhouette & optical-flow 3D pose estimation ({target_morph}) on {total_frames} frames..."

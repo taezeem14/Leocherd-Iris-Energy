@@ -1,0 +1,413 @@
+$ git clone --no-hardlinks D:\download-chrome\Leocherd-Project C:\Users\Matta\AppData\Local\Temp\iris_clean_audit__hz0ja_r\Leocherd-Iris-Energy
+
+Cloning into 'C:\Users\Matta\AppData\Local\Temp\iris_clean_audit__hz0ja_r\Leocherd-Iris-Energy'...
+done.
+Updating files:   5% (43/728)
+Updating files:   6% (44/728)
+Updating files:   7% (51/728)
+Updating files:   8% (59/728)
+Updating files:   9% (66/728)
+Updating files:  10% (73/728)
+Updating files:  11% (81/728)
+Updating files:  12% (88/728)
+Updating files:  13% (95/728)
+Updating files:  14% (102/728)
+Updating files:  15% (110/728)
+Updating files:  16% (117/728)
+Updating files:  17% (124/728)
+Updating files:  18% (132/728)
+Updating files:  19% (139/728)
+Updating files:  20% (146/728)
+Updating files:  21% (153/728)
+Updating files:  22% (161/728)
+Updating files:  23% (168/728)
+Updating files:  23% (171/728)
+Updating files:  24% (175/728)
+Updating files:  25% (182/728)
+Updating files:  26% (190/728)
+Updating files:  27% (197/728)
+Updating files:  28% (204/728)
+Updating files:  29% (212/728)
+Updating files:  30% (219/728)
+Updating files:  30% (220/728)
+Updating files:  31% (226/728)
+Updating files:  32% (233/728)
+Updating files:  33% (241/728)
+Updating files:  34% (248/728)
+Updating files:  35% (255/728)
+Updating files:  35% (257/728)
+Updating files:  36% (263/728)
+Updating files:  37% (270/728)
+Updating files:  38% (277/728)
+Updating files:  39% (284/728)
+Updating files:  40% (292/728)
+Updating files:  41% (299/728)
+Updating files:  42% (306/728)
+Updating files:  42% (307/728)
+Updating files:  43% (314/728)
+Updating files:  44% (321/728)
+Updating files:  45% (328/728)
+Updating files:  46% (335/728)
+Updating files:  47% (343/728)
+Updating files:  48% (350/728)
+Updating files:  48% (354/728)
+Updating files:  49% (357/728)
+Updating files:  50% (364/728)
+Updating files:  51% (372/728)
+Updating files:  52% (379/728)
+Updating files:  53% (386/728)
+Updating files:  53% (391/728)
+Updating files:  54% (394/728)
+Updating files:  55% (401/728)
+Updating files:  56% (408/728)
+Updating files:  57% (415/728)
+Updating files:  58% (423/728)
+Updating files:  59% (430/728)
+Updating files:  60% (437/728)
+Updating files:  60% (442/728)
+Updating files:  61% (445/728)
+Updating files:  62% (452/728)
+Updating files:  63% (459/728)
+Updating files:  64% (466/728)
+Updating files:  65% (474/728)
+Updating files:  66% (481/728)
+Updating files:  67% (488/728)
+Updating files:  68% (496/728)
+Updating files:  69% (503/728)
+Updating files:  70% (510/728)
+Updating files:  71% (517/728)
+Updating files:  72% (525/728)
+Updating files:  73% (532/728)
+Updating files:  74% (539/728)
+Updating files:  75% (546/728)
+Updating files:  76% (554/728)
+Updating files:  77% (561/728)
+Updating files:  77% (564/728)
+Updating files:  78% (568/728)
+Updating files:  79% (576/728)
+Updating files:  80% (583/728)
+Updating files:  81% (590/728)
+Updating files:  82% (597/728)
+Updating files:  83% (605/728)
+Updating files:  84% (612/728)
+Updating files:  85% (619/728)
+Updating files:  86% (627/728)
+Updating files:  87% (634/728)
+Updating files:  88% (641/728)
+Updating files:  89% (648/728)
+Updating files:  90% (656/728)
+Updating files:  90% (659/728)
+Updating files:  91% (663/728)
+Updating files:  92% (670/728)
+Updating files:  93% (678/728)
+Updating files:  94% (685/728)
+Updating files:  95% (692/728)
+Updating files:  96% (699/728)
+Updating files:  97% (707/728)
+Updating files:  97% (713/728)
+Updating files:  98% (714/728)
+Updating files:  99% (721/728)
+Updating files: 100% (728/728)
+Updating files: 100% (728/728), done.
+
+
+$ python main.py models verify
+ [OK] blazepose-mediapipe-onnx v2023mar | exists=True | size=5.3 MB | sha256=9d89c599319a18fb7d2e28451a883476164543182bafca5f09eb2cf767ed2f3f
+ [OK] yolox-coco-detector-onnx v2022nov | exists=True | size=34.2 MB | sha256=c5c2d13e59ae883e6af3b45daea64af4833a4951c92d116ec270d9ddbe998063
+ [OK] ap10k-cow-resnet50-onnx v1.0.0-int8 | exists=True | size=62.6 MB | sha256=64ef6477221b0cef5b0c4a1072260b51074b46da72a975291fda35e9dc540668
+ [OK] geometric-kinematic-tracker v1.0 | exists=True | size=0.0 MB | sha256=None
+
+
+
+$ python scripts/validate_product_workflow.py
+
+>>> Running Product Workflow Case: 01_human_walk (Human (Biped)) ...
+[32;20m2026-12-19 17:17:07 | INFO     | iris.models.downloads | Model 'blazepose-mediapipe-onnx' (2023mar) verified at C:\Users\Matta\AppData\Local\Temp\iris_clean_audit__hz0ja_r\Leocherd-Iris-Energy\data\models\pose_estimation_mediapipe_2023mar.onnx[0m
+[32;20m2026-12-19 17:17:07 | INFO     | iris.models.adapters.blazepose | Loading BlazePose ONNX session from C:\Users\Matta\AppData\Local\Temp\iris_clean_audit__hz0ja_r\Leocherd-Iris-Energy\data\models\pose_estimation_mediapipe_2023mar.onnx (providers: ['CPUExecutionProvider'])[0m
+[32;20m2026-12-19 17:17:07 | INFO     | iris.pipeline | [2465c010] Initiating pipeline 'ProductWorkflow_01_human_walk' with 6 stages.[0m
+[32;20m2026-12-19 17:17:07 | INFO     | iris.pipeline | [2465c010] Executing stage 1/6: VideoIngestionStage[0m
+[32;20m2026-12-19 17:17:07 | INFO     | iris.video.ingestion | Ingesting video from: C:\Users\Matta\AppData\Local\Temp\iris_clean_audit__hz0ja_r\Leocherd-Iris-Energy\data\benchmarks\clip1_clear_walk.mp4[0m
+[32;20m2026-12-19 17:17:07 | INFO     | iris.video.ingestion | Successfully extracted 60 frames (Video: clip1_clear_walk.mp4 | 640x426 @ 29.97fps | 135 frames | 4.50s | 0.36 MB | Codec: FMP4)[0m
+[32;20m2026-12-19 17:17:07 | INFO     | iris.pipeline | [2465c010] Executing stage 2/6: PoseEstimationStage[0m
+[32;20m2026-12-19 17:17:07 | INFO     | iris.pose.estimator | Starting 3D pose estimation on 60 frames using ONNXBlazePoseEstimator...[0m
+[32;20m2026-12-19 17:17:13 | INFO     | iris.pose.estimator | Pose estimation complete. Reconstructed 60 pose frames.[0m
+[32;20m2026-12-19 17:17:13 | INFO     | iris.pipeline | [2465c010] Executing stage 3/6: MotionProcessingStage[0m
+[32;20m2026-12-19 17:17:13 | INFO     | iris.motion.reconstruction | Reconstructing motion across 60 frames for 52 joints...[0m
+[32;20m2026-12-19 17:17:13 | INFO     | iris.motion.reconstruction | Temporal motion processing complete. Calculated velocities for 52 trajectories.[0m
+[32;20m2026-12-19 17:17:13 | INFO     | iris.pipeline | [2465c010] Executing stage 4/6: SkeletonReconstructionStage[0m
+[32;20m2026-12-19 17:17:13 | INFO     | iris.rigging.topology | Instantiating morphology plugin 'human'...[0m
+[32;20m2026-12-19 17:17:13 | INFO     | iris.rigging.topology | Constructed skeleton 'human' with 19 joints and 18 bones.[0m
+[32;20m2026-12-19 17:17:13 | INFO     | iris.pipeline | [2465c010] Executing stage 5/6: AnimationGenerationStage[0m
+[32;20m2026-12-19 17:17:13 | INFO     | iris.retargeting.animation | Generating skeletal animation for 60 frames @ 15.0 FPS...[0m
+[32;20m2026-12-19 17:17:14 | INFO     | iris.retargeting.animation | Animation generation complete: 60 frames, 3.94s.[0m
+[32;20m2026-12-19 17:17:14 | INFO     | iris.pipeline | [2465c010] Executing stage 6/6: AssetExportStage[0m
+[32;20m2026-12-19 17:17:14 | INFO     | iris.export | Exporting assets (gltf, bvh, blender) to C:\Users\Matta\AppData\Local\Temp\iris_clean_audit__hz0ja_r\Leocherd-Iris-Energy\outputs\product_workflow_validation\01_human_walk...[0m
+[32;20m2026-12-19 17:17:15 | INFO     | iris.export.gltf | Exporting glTF 2.0 asset to C:\Users\Matta\AppData\Local\Temp\iris_clean_audit__hz0ja_r\Leocherd-Iris-Energy\outputs\product_workflow_validation\01_human_walk\reconstruction_2465c010.gltf...[0m
+[32;20m2026-12-19 17:17:15 | INFO     | iris.export.gltf | Successfully generated glTF 2.0 asset (20 nodes, 20 animation tracks)[0m
+[32;20m2026-12-19 17:17:15 | INFO     | iris.export | Exported GLTF to: C:\Users\Matta\AppData\Local\Temp\iris_clean_audit__hz0ja_r\Leocherd-Iris-Energy\outputs\product_workflow_validation\01_human_walk\reconstruction_2465c010.gltf[0m
+[32;20m2026-12-19 17:17:15 | INFO     | iris.export.bvh | Exporting BVH motion capture asset to C:\Users\Matta\AppData\Local\Temp\iris_clean_audit__hz0ja_r\Leocherd-Iris-Energy\outputs\product_workflow_validation\01_human_walk\reconstruction_2465c010.bvh...[0m
+[32;20m2026-12-19 17:17:15 | INFO     | iris.export.bvh | Successfully generated BVH asset (60 frames, 19 articulated channels)[0m
+[32;20m2026-12-19 17:17:15 | INFO     | iris.export | Exported BVH to: C:\Users\Matta\AppData\Local\Temp\iris_clean_audit__hz0ja_r\Leocherd-Iris-Energy\outputs\product_workflow_validation\01_human_walk\reconstruction_2465c010.bvh[0m
+[32;20m2026-12-19 17:17:15 | INFO     | iris.export.blender | Serializing Blender JSON definitions to C:\Users\Matta\AppData\Local\Temp\iris_clean_audit__hz0ja_r\Leocherd-Iris-Energy\outputs\product_workflow_validation\01_human_walk...[0m
+[32;20m2026-12-19 17:17:15 | INFO     | iris.export.blender | Executing headless Blender build using: D:\blender\blender-4.2.3-windows-x64\blender.exe[0m
+[32;20m2026-12-19 17:17:17 | INFO     | iris.export.blender | Successfully compiled native Blender scene: C:\Users\Matta\AppData\Local\Temp\iris_clean_audit__hz0ja_r\Leocherd-Iris-Energy\outputs\product_workflow_validation\01_human_walk\reconstruction_2465c010.blend[0m
+[32;20m2026-12-19 17:17:17 | INFO     | iris.export | Exported BLENDER to: C:\Users\Matta\AppData\Local\Temp\iris_clean_audit__hz0ja_r\Leocherd-Iris-Energy\outputs\product_workflow_validation\01_human_walk\reconstruction_2465c010.blend[0m
+[32;20m2026-12-19 17:17:17 | INFO     | iris.pipeline | [2465c010] Pipeline completed successfully in 10.16s.[0m
+    [SUPPORTED_INITIAL_RELEASE] score=81.45% (target>=70%) | skel=human (19J/18B) | 2D-3D r=0.4203 | rot_joints=14
+
+>>> Running Product Workflow Case: 02_quadruped_cow_onnx (Quadruped (Holstein Cow)) ...
+[32;20m2026-12-19 17:17:30 | INFO     | iris.models.downloads | Model 'blazepose-mediapipe-onnx' (2023mar) verified at C:\Users\Matta\AppData\Local\Temp\iris_clean_audit__hz0ja_r\Leocherd-Iris-Energy\data\models\pose_estimation_mediapipe_2023mar.onnx[0m
+[32;20m2026-12-19 17:17:30 | INFO     | iris.models.adapters.blazepose | Loading BlazePose ONNX session from C:\Users\Matta\AppData\Local\Temp\iris_clean_audit__hz0ja_r\Leocherd-Iris-Energy\data\models\pose_estimation_mediapipe_2023mar.onnx (providers: ['CPUExecutionProvider'])[0m
+[32;20m2026-12-19 17:17:30 | INFO     | iris.pipeline | [4a13fff9] Initiating pipeline 'ProductWorkflow_02_quadruped_cow_onnx' with 6 stages.[0m
+[32;20m2026-12-19 17:17:30 | INFO     | iris.pipeline | [4a13fff9] Executing stage 1/6: VideoIngestionStage[0m
+[32;20m2026-12-19 17:17:30 | INFO     | iris.video.ingestion | Ingesting video from: C:\Users\Matta\AppData\Local\Temp\iris_clean_audit__hz0ja_r\Leocherd-Iris-Energy\data\real_creatures\real_cow_front.mp4[0m
+[32;20m2026-12-19 17:17:30 | INFO     | iris.video.ingestion | Successfully extracted 63 frames (Video: real_cow_front.mp4 | 640x480 @ 15.00fps | 63 frames | 4.20s | 2.64 MB | Codec: FMP4)[0m
+[32;20m2026-12-19 17:17:30 | INFO     | iris.pipeline | [4a13fff9] Executing stage 2/6: PoseEstimationStage[0m
+[32;20m2026-12-19 17:17:31 | INFO     | iris.pose.estimator | Learned 2D pose (quadruped) lifted from C:\Users\Matta\AppData\Local\Temp\iris_clean_audit__hz0ja_r\Leocherd-Iris-Energy\outputs\integrated_cow_demo\learned_pose_2d.json: 63 frames.[0m
+[32;20m2026-12-19 17:17:31 | INFO     | iris.pipeline | [4a13fff9] Executing stage 3/6: MotionProcessingStage[0m
+[32;20m2026-12-19 17:17:31 | INFO     | iris.motion.reconstruction | Reconstructing motion across 63 frames for 24 joints...[0m
+[32;20m2026-12-19 17:17:31 | INFO     | iris.motion.reconstruction | Temporal motion processing complete. Calculated velocities for 24 trajectories.[0m
+[32;20m2026-12-19 17:17:31 | INFO     | iris.pipeline | [4a13fff9] Executing stage 4/6: SkeletonReconstructionStage[0m
+[32;20m2026-12-19 17:17:31 | INFO     | iris.rigging.topology | Instantiating morphology plugin 'quadruped'...[0m
+[32;20m2026-12-19 17:17:31 | INFO     | iris.rigging.topology | Constructed skeleton 'quadruped' with 24 joints and 23 bones.[0m
+[32;20m2026-12-19 17:17:31 | INFO     | iris.pipeline | [4a13fff9] Executing stage 5/6: AnimationGenerationStage[0m
+[32;20m2026-12-19 17:17:31 | INFO     | iris.retargeting.animation | Generating skeletal animation for 63 frames @ 15.0 FPS...[0m
+[32;20m2026-12-19 17:17:33 | INFO     | iris.retargeting.animation | Animation generation complete: 63 frames, 4.13s.[0m
+[32;20m2026-12-19 17:17:33 | INFO     | iris.pipeline | [4a13fff9] Executing stage 6/6: AssetExportStage[0m
+[32;20m2026-12-19 17:17:33 | INFO     | iris.export | Exporting assets (gltf, bvh, blender) to C:\Users\Matta\AppData\Local\Temp\iris_clean_audit__hz0ja_r\Leocherd-Iris-Energy\outputs\product_workflow_validation\02_quadruped_cow_onnx...[0m
+[32;20m2026-12-19 17:17:33 | INFO     | iris.export.gltf | Exporting glTF 2.0 asset to C:\Users\Matta\AppData\Local\Temp\iris_clean_audit__hz0ja_r\Leocherd-Iris-Energy\outputs\product_workflow_validation\02_quadruped_cow_onnx\reconstruction_4a13fff9.gltf...[0m
+[32;20m2026-12-19 17:17:33 | INFO     | iris.export.gltf | Successfully generated glTF 2.0 asset (25 nodes, 25 animation tracks)[0m
+[32;20m2026-12-19 17:17:33 | INFO     | iris.export | Exported GLTF to: C:\Users\Matta\AppData\Local\Temp\iris_clean_audit__hz0ja_r\Leocherd-Iris-Energy\outputs\product_workflow_validation\02_quadruped_cow_onnx\reconstruction_4a13fff9.gltf[0m
+[32;20m2026-12-19 17:17:33 | INFO     | iris.export.bvh | Exporting BVH motion capture asset to C:\Users\Matta\AppData\Local\Temp\iris_clean_audit__hz0ja_r\Leocherd-Iris-Energy\outputs\product_workflow_validation\02_quadruped_cow_onnx\reconstruction_4a13fff9.bvh...[0m
+[32;20m2026-12-19 17:17:33 | INFO     | iris.export.bvh | Successfully generated BVH asset (63 frames, 24 articulated channels)[0m
+[32;20m2026-12-19 17:17:33 | INFO     | iris.export | Exported BVH to: C:\Users\Matta\AppData\Local\Temp\iris_clean_audit__hz0ja_r\Leocherd-Iris-Energy\outputs\product_workflow_validation\02_quadruped_cow_onnx\reconstruction_4a13fff9.bvh[0m
+[32;20m2026-12-19 17:17:33 | INFO     | iris.export.blender | Serializing Blender JSON definitions to C:\Users\Matta\AppData\Local\Temp\iris_clean_audit__hz0ja_r\Leocherd-Iris-Energy\outputs\product_workflow_validation\02_quadruped_cow_onnx...[0m
+[32;20m2026-12-19 17:17:33 | INFO     | iris.export.blender | Executing headless Blender build using: D:\blender\blender-4.2.3-windows-x64\blender.exe[0m
+[32;20m2026-12-19 17:17:36 | INFO     | iris.export.blender | Successfully compiled native Blender scene: C:\Users\Matta\AppData\Local\Temp\iris_clean_audit__hz0ja_r\Leocherd-Iris-Energy\outputs\product_workflow_validation\02_quadruped_cow_onnx\reconstruction_4a13fff9.blend[0m
+[32;20m2026-12-19 17:17:36 | INFO     | iris.export | Exported BLENDER to: C:\Users\Matta\AppData\Local\Temp\iris_clean_audit__hz0ja_r\Leocherd-Iris-Energy\outputs\product_workflow_validation\02_quadruped_cow_onnx\reconstruction_4a13fff9.blend[0m
+[32;20m2026-12-19 17:17:36 | INFO     | iris.pipeline | [4a13fff9] Pipeline completed successfully in 5.53s.[0m
+[32;20m2026-12-19 17:17:53 | INFO     | iris.export.gltf | Exporting glTF 2.0 asset to C:\Users\Matta\AppData\Local\Temp\iris_clean_audit__hz0ja_r\Leocherd-Iris-Energy\outputs\product_workflow_validation\02_quadruped_cow_onnx\studio_swapped\studio_armored_ox.gltf...[0m
+[32;20m2026-12-19 17:17:53 | INFO     | iris.export.gltf | Successfully generated glTF 2.0 asset (25 nodes, 25 animation tracks)[0m
+    [SUPPORTED_INITIAL_RELEASE] score=79.99% (target>=70%) | skel=quadruped (24J/23B) | 2D-3D r=0.2536 | rot_joints=18
+
+>>> Running Product Workflow Case: 03_avian_kite (Avian (Soaring Raptor)) ...
+[32;20m2026-12-19 17:18:15 | INFO     | iris.models.downloads | Model 'blazepose-mediapipe-onnx' (2023mar) verified at C:\Users\Matta\AppData\Local\Temp\iris_clean_audit__hz0ja_r\Leocherd-Iris-Energy\data\models\pose_estimation_mediapipe_2023mar.onnx[0m
+[32;20m2026-12-19 17:18:15 | INFO     | iris.models.adapters.blazepose | Loading BlazePose ONNX session from C:\Users\Matta\AppData\Local\Temp\iris_clean_audit__hz0ja_r\Leocherd-Iris-Energy\data\models\pose_estimation_mediapipe_2023mar.onnx (providers: ['CPUExecutionProvider'])[0m
+[32;20m2026-12-19 17:18:15 | INFO     | iris.pipeline | [fc75ace6] Initiating pipeline 'ProductWorkflow_03_avian_kite' with 6 stages.[0m
+[32;20m2026-12-19 17:18:15 | INFO     | iris.pipeline | [fc75ace6] Executing stage 1/6: VideoIngestionStage[0m
+[32;20m2026-12-19 17:18:15 | INFO     | iris.video.ingestion | Ingesting video from: C:\Users\Matta\AppData\Local\Temp\iris_clean_audit__hz0ja_r\Leocherd-Iris-Energy\data\real_creatures\real_avian_kite.mp4[0m
+[32;20m2026-12-19 17:18:15 | INFO     | iris.video.ingestion | Successfully extracted 75 frames (Video: real_avian_kite.mp4 | 640x360 @ 15.00fps | 75 frames | 5.00s | 0.69 MB | Codec: FMP4)[0m
+[32;20m2026-12-19 17:18:15 | INFO     | iris.pipeline | [fc75ace6] Executing stage 2/6: PoseEstimationStage[0m
+[32;20m2026-12-19 17:18:15 | INFO     | iris.pose.estimator | Learned 2D pose (avian) lifted from C:\Users\Matta\AppData\Local\Temp\iris_clean_audit__hz0ja_r\Leocherd-Iris-Energy\outputs\kaggle_learned_pose\artifacts\learned_poses\dlc_superanimal_real_avian_kite.json: 75 frames.[0m
+[32;20m2026-12-19 17:18:15 | INFO     | iris.pipeline | [fc75ace6] Executing stage 3/6: MotionProcessingStage[0m
+[32;20m2026-12-19 17:18:15 | INFO     | iris.motion.reconstruction | Reconstructing motion across 75 frames for 22 joints...[0m
+[32;20m2026-12-19 17:18:16 | INFO     | iris.motion.reconstruction | Temporal motion processing complete. Calculated velocities for 22 trajectories.[0m
+[32;20m2026-12-19 17:18:16 | INFO     | iris.pipeline | [fc75ace6] Executing stage 4/6: SkeletonReconstructionStage[0m
+[32;20m2026-12-19 17:18:16 | INFO     | iris.rigging.topology | Instantiating morphology plugin 'avian'...[0m
+[32;20m2026-12-19 17:18:16 | INFO     | iris.rigging.topology | Constructed skeleton 'biped' with 22 joints and 21 bones.[0m
+[32;20m2026-12-19 17:18:16 | INFO     | iris.pipeline | [fc75ace6] Executing stage 5/6: AnimationGenerationStage[0m
+[32;20m2026-12-19 17:18:16 | INFO     | iris.retargeting.animation | Generating skeletal animation for 75 frames @ 15.0 FPS...[0m
+[32;20m2026-12-19 17:18:17 | INFO     | iris.retargeting.animation | Animation generation complete: 75 frames, 4.93s.[0m
+[32;20m2026-12-19 17:18:17 | INFO     | iris.pipeline | [fc75ace6] Executing stage 6/6: AssetExportStage[0m
+[32;20m2026-12-19 17:18:17 | INFO     | iris.export | Exporting assets (gltf, bvh, blender) to C:\Users\Matta\AppData\Local\Temp\iris_clean_audit__hz0ja_r\Leocherd-Iris-Energy\outputs\product_workflow_validation\03_avian_kite...[0m
+[32;20m2026-12-19 17:18:18 | INFO     | iris.export.gltf | Exporting glTF 2.0 asset to C:\Users\Matta\AppData\Local\Temp\iris_clean_audit__hz0ja_r\Leocherd-Iris-Energy\outputs\product_workflow_validation\03_avian_kite\reconstruction_fc75ace6.gltf...[0m
+[32;20m2026-12-19 17:18:18 | INFO     | iris.export.gltf | Successfully generated glTF 2.0 asset (23 nodes, 23 animation tracks)[0m
+[32;20m2026-12-19 17:18:18 | INFO     | iris.export | Exported GLTF to: C:\Users\Matta\AppData\Local\Temp\iris_clean_audit__hz0ja_r\Leocherd-Iris-Energy\outputs\product_workflow_validation\03_avian_kite\reconstruction_fc75ace6.gltf[0m
+[32;20m2026-12-19 17:18:18 | INFO     | iris.export.bvh | Exporting BVH motion capture asset to C:\Users\Matta\AppData\Local\Temp\iris_clean_audit__hz0ja_r\Leocherd-Iris-Energy\outputs\product_workflow_validation\03_avian_kite\reconstruction_fc75ace6.bvh...[0m
+[32;20m2026-12-19 17:18:18 | INFO     | iris.export.bvh | Successfully generated BVH asset (75 frames, 22 articulated channels)[0m
+[32;20m2026-12-19 17:18:18 | INFO     | iris.export | Exported BVH to: C:\Users\Matta\AppData\Local\Temp\iris_clean_audit__hz0ja_r\Leocherd-Iris-Energy\outputs\product_workflow_validation\03_avian_kite\reconstruction_fc75ace6.bvh[0m
+[32;20m2026-12-19 17:18:18 | INFO     | iris.export.blender | Serializing Blender JSON definitions to C:\Users\Matta\AppData\Local\Temp\iris_clean_audit__hz0ja_r\Leocherd-Iris-Energy\outputs\product_workflow_validation\03_avian_kite...[0m
+[32;20m2026-12-19 17:18:18 | INFO     | iris.export.blender | Executing headless Blender build using: D:\blender\blender-4.2.3-windows-x64\blender.exe[0m
+[32;20m2026-12-19 17:18:20 | INFO     | iris.export.blender | Successfully compiled native Blender scene: C:\Users\Matta\AppData\Local\Temp\iris_clean_audit__hz0ja_r\Leocherd-Iris-Energy\outputs\product_workflow_validation\03_avian_kite\reconstruction_fc75ace6.blend[0m
+[32;20m2026-12-19 17:18:20 | INFO     | iris.export | Exported BLENDER to: C:\Users\Matta\AppData\Local\Temp\iris_clean_audit__hz0ja_r\Leocherd-Iris-Energy\outputs\product_workflow_validation\03_avian_kite\reconstruction_fc75ace6.blend[0m
+[32;20m2026-12-19 17:18:20 | INFO     | iris.pipeline | [fc75ace6] Pipeline completed successfully in 5.06s.[0m
+    [PARTIAL] score=72.52% (target>=70%) | skel=biped (22J/21B) | 2D-3D r=0.6011 | rot_joints=7
+
+>>> Running Product Workflow Case: 04_serpentine_garter (Serpentine (Garter Snake)) ...
+[32;20m2026-12-19 17:18:37 | INFO     | iris.models.downloads | Model 'blazepose-mediapipe-onnx' (2023mar) verified at C:\Users\Matta\AppData\Local\Temp\iris_clean_audit__hz0ja_r\Leocherd-Iris-Energy\data\models\pose_estimation_mediapipe_2023mar.onnx[0m
+[32;20m2026-12-19 17:18:37 | INFO     | iris.models.adapters.blazepose | Loading BlazePose ONNX session from C:\Users\Matta\AppData\Local\Temp\iris_clean_audit__hz0ja_r\Leocherd-Iris-Energy\data\models\pose_estimation_mediapipe_2023mar.onnx (providers: ['CPUExecutionProvider'])[0m
+[32;20m2026-12-19 17:18:37 | INFO     | iris.pipeline | [b6e130cd] Initiating pipeline 'ProductWorkflow_04_serpentine_garter' with 6 stages.[0m
+[32;20m2026-12-19 17:18:37 | INFO     | iris.pipeline | [b6e130cd] Executing stage 1/6: VideoIngestionStage[0m
+[32;20m2026-12-19 17:18:37 | INFO     | iris.video.ingestion | Ingesting video from: C:\Users\Matta\AppData\Local\Temp\iris_clean_audit__hz0ja_r\Leocherd-Iris-Energy\data\real_creatures\real_serpentine_garter.mp4[0m
+[32;20m2026-12-19 17:18:37 | INFO     | iris.video.ingestion | Successfully extracted 75 frames (Video: real_serpentine_garter.mp4 | 640x480 @ 15.00fps | 75 frames | 5.00s | 2.13 MB | Codec: FMP4)[0m
+[32;20m2026-12-19 17:18:37 | INFO     | iris.pipeline | [b6e130cd] Executing stage 2/6: PoseEstimationStage[0m
+[32;20m2026-12-19 17:18:37 | INFO     | iris.pose.estimator | Learned 2D pose (serpentine) lifted from C:\Users\Matta\AppData\Local\Temp\iris_clean_audit__hz0ja_r\Leocherd-Iris-Energy\outputs\kaggle_learned_pose\artifacts\learned_poses\specialist_real_serpentine_garter.json: 75 frames.[0m
+[32;20m2026-12-19 17:18:37 | INFO     | iris.pipeline | [b6e130cd] Executing stage 3/6: MotionProcessingStage[0m
+[32;20m2026-12-19 17:18:37 | INFO     | iris.motion.reconstruction | Reconstructing motion across 75 frames for 12 joints...[0m
+[32;20m2026-12-19 17:18:37 | INFO     | iris.motion.reconstruction | Temporal motion processing complete. Calculated velocities for 12 trajectories.[0m
+[32;20m2026-12-19 17:18:37 | INFO     | iris.pipeline | [b6e130cd] Executing stage 4/6: SkeletonReconstructionStage[0m
+[32;20m2026-12-19 17:18:37 | INFO     | iris.rigging.topology | Instantiating morphology plugin 'serpentine'...[0m
+[32;20m2026-12-19 17:18:37 | INFO     | iris.rigging.topology | Constructed skeleton 'serpentine' with 12 joints and 11 bones.[0m
+[32;20m2026-12-19 17:18:37 | INFO     | iris.pipeline | [b6e130cd] Executing stage 5/6: AnimationGenerationStage[0m
+[32;20m2026-12-19 17:18:37 | INFO     | iris.retargeting.animation | Generating skeletal animation for 75 frames @ 15.0 FPS...[0m
+[32;20m2026-12-19 17:18:38 | INFO     | iris.retargeting.animation | Animation generation complete: 75 frames, 4.93s.[0m
+[32;20m2026-12-19 17:18:38 | INFO     | iris.pipeline | [b6e130cd] Executing stage 6/6: AssetExportStage[0m
+[32;20m2026-12-19 17:18:38 | INFO     | iris.export | Exporting assets (gltf, bvh, blender) to C:\Users\Matta\AppData\Local\Temp\iris_clean_audit__hz0ja_r\Leocherd-Iris-Energy\outputs\product_workflow_validation\04_serpentine_garter...[0m
+[32;20m2026-12-19 17:18:39 | INFO     | iris.export.gltf | Exporting glTF 2.0 asset to C:\Users\Matta\AppData\Local\Temp\iris_clean_audit__hz0ja_r\Leocherd-Iris-Energy\outputs\product_workflow_validation\04_serpentine_garter\reconstruction_b6e130cd.gltf...[0m
+[32;20m2026-12-19 17:18:39 | INFO     | iris.export.gltf | Successfully generated glTF 2.0 asset (13 nodes, 13 animation tracks)[0m
+[32;20m2026-12-19 17:18:39 | INFO     | iris.export | Exported GLTF to: C:\Users\Matta\AppData\Local\Temp\iris_clean_audit__hz0ja_r\Leocherd-Iris-Energy\outputs\product_workflow_validation\04_serpentine_garter\reconstruction_b6e130cd.gltf[0m
+[32;20m2026-12-19 17:18:39 | INFO     | iris.export.bvh | Exporting BVH motion capture asset to C:\Users\Matta\AppData\Local\Temp\iris_clean_audit__hz0ja_r\Leocherd-Iris-Energy\outputs\product_workflow_validation\04_serpentine_garter\reconstruction_b6e130cd.bvh...[0m
+[32;20m2026-12-19 17:18:39 | INFO     | iris.export.bvh | Successfully generated BVH asset (75 frames, 12 articulated channels)[0m
+[32;20m2026-12-19 17:18:39 | INFO     | iris.export | Exported BVH to: C:\Users\Matta\AppData\Local\Temp\iris_clean_audit__hz0ja_r\Leocherd-Iris-Energy\outputs\product_workflow_validation\04_serpentine_garter\reconstruction_b6e130cd.bvh[0m
+[32;20m2026-12-19 17:18:39 | INFO     | iris.export.blender | Serializing Blender JSON definitions to C:\Users\Matta\AppData\Local\Temp\iris_clean_audit__hz0ja_r\Leocherd-Iris-Energy\outputs\product_workflow_validation\04_serpentine_garter...[0m
+[32;20m2026-12-19 17:18:39 | INFO     | iris.export.blender | Executing headless Blender build using: D:\blender\blender-4.2.3-windows-x64\blender.exe[0m
+[32;20m2026-12-19 17:18:41 | INFO     | iris.export.blender | Successfully compiled native Blender scene: C:\Users\Matta\AppData\Local\Temp\iris_clean_audit__hz0ja_r\Leocherd-Iris-Energy\outputs\product_workflow_validation\04_serpentine_garter\reconstruction_b6e130cd.blend[0m
+[32;20m2026-12-19 17:18:41 | INFO     | iris.export | Exported BLENDER to: C:\Users\Matta\AppData\Local\Temp\iris_clean_audit__hz0ja_r\Leocherd-Iris-Energy\outputs\product_workflow_validation\04_serpentine_garter\reconstruction_b6e130cd.blend[0m
+[32;20m2026-12-19 17:18:41 | INFO     | iris.pipeline | [b6e130cd] Pipeline completed successfully in 4.28s.[0m
+    [PARTIAL] score=61.69% (target>=70%) | skel=serpentine (12J/11B) | 2D-3D r=0.1372 | rot_joints=11
+
+>>> Running Product Workflow Case: 05_aquatic_shark (Aquatic (Blacktip Reef Shark)) ...
+[32;20m2026-12-19 17:18:51 | INFO     | iris.models.downloads | Model 'blazepose-mediapipe-onnx' (2023mar) verified at C:\Users\Matta\AppData\Local\Temp\iris_clean_audit__hz0ja_r\Leocherd-Iris-Energy\data\models\pose_estimation_mediapipe_2023mar.onnx[0m
+[32;20m2026-12-19 17:18:51 | INFO     | iris.models.adapters.blazepose | Loading BlazePose ONNX session from C:\Users\Matta\AppData\Local\Temp\iris_clean_audit__hz0ja_r\Leocherd-Iris-Energy\data\models\pose_estimation_mediapipe_2023mar.onnx (providers: ['CPUExecutionProvider'])[0m
+[32;20m2026-12-19 17:18:51 | INFO     | iris.pipeline | [50c61ea0] Initiating pipeline 'ProductWorkflow_05_aquatic_shark' with 6 stages.[0m
+[32;20m2026-12-19 17:18:51 | INFO     | iris.pipeline | [50c61ea0] Executing stage 1/6: VideoIngestionStage[0m
+[32;20m2026-12-19 17:18:51 | INFO     | iris.video.ingestion | Ingesting video from: C:\Users\Matta\AppData\Local\Temp\iris_clean_audit__hz0ja_r\Leocherd-Iris-Energy\data\real_creatures\real_aquatic_shark.mp4[0m
+[32;20m2026-12-19 17:18:51 | INFO     | iris.video.ingestion | Successfully extracted 75 frames (Video: real_aquatic_shark.mp4 | 640x480 @ 15.00fps | 75 frames | 5.00s | 1.75 MB | Codec: FMP4)[0m
+[32;20m2026-12-19 17:18:51 | INFO     | iris.pipeline | [50c61ea0] Executing stage 2/6: PoseEstimationStage[0m
+[32;20m2026-12-19 17:18:51 | INFO     | iris.pose.estimator | Learned 2D pose (aquatic) lifted from C:\Users\Matta\AppData\Local\Temp\iris_clean_audit__hz0ja_r\Leocherd-Iris-Energy\outputs\kaggle_learned_pose\artifacts\learned_poses\specialist_real_aquatic_shark.json: 75 frames.[0m
+[32;20m2026-12-19 17:18:51 | INFO     | iris.pipeline | [50c61ea0] Executing stage 3/6: MotionProcessingStage[0m
+[32;20m2026-12-19 17:18:51 | INFO     | iris.motion.reconstruction | Reconstructing motion across 75 frames for 14 joints...[0m
+[32;20m2026-12-19 17:18:51 | INFO     | iris.motion.reconstruction | Temporal motion processing complete. Calculated velocities for 14 trajectories.[0m
+[32;20m2026-12-19 17:18:51 | INFO     | iris.pipeline | [50c61ea0] Executing stage 4/6: SkeletonReconstructionStage[0m
+[32;20m2026-12-19 17:18:51 | INFO     | iris.rigging.topology | Instantiating morphology plugin 'aquatic'...[0m
+[32;20m2026-12-19 17:18:51 | INFO     | iris.rigging.topology | Constructed skeleton 'aquatic' with 14 joints and 13 bones.[0m
+[32;20m2026-12-19 17:18:51 | INFO     | iris.pipeline | [50c61ea0] Executing stage 5/6: AnimationGenerationStage[0m
+[32;20m2026-12-19 17:18:51 | INFO     | iris.retargeting.animation | Generating skeletal animation for 75 frames @ 15.0 FPS...[0m
+[32;20m2026-12-19 17:18:52 | INFO     | iris.retargeting.animation | Animation generation complete: 75 frames, 4.93s.[0m
+[32;20m2026-12-19 17:18:52 | INFO     | iris.pipeline | [50c61ea0] Executing stage 6/6: AssetExportStage[0m
+[32;20m2026-12-19 17:18:52 | INFO     | iris.export | Exporting assets (gltf, bvh, blender) to C:\Users\Matta\AppData\Local\Temp\iris_clean_audit__hz0ja_r\Leocherd-Iris-Energy\outputs\product_workflow_validation\05_aquatic_shark...[0m
+[32;20m2026-12-19 17:18:53 | INFO     | iris.export.gltf | Exporting glTF 2.0 asset to C:\Users\Matta\AppData\Local\Temp\iris_clean_audit__hz0ja_r\Leocherd-Iris-Energy\outputs\product_workflow_validation\05_aquatic_shark\reconstruction_50c61ea0.gltf...[0m
+[32;20m2026-12-19 17:18:53 | INFO     | iris.export.gltf | Successfully generated glTF 2.0 asset (15 nodes, 15 animation tracks)[0m
+[32;20m2026-12-19 17:18:53 | INFO     | iris.export | Exported GLTF to: C:\Users\Matta\AppData\Local\Temp\iris_clean_audit__hz0ja_r\Leocherd-Iris-Energy\outputs\product_workflow_validation\05_aquatic_shark\reconstruction_50c61ea0.gltf[0m
+[32;20m2026-12-19 17:18:53 | INFO     | iris.export.bvh | Exporting BVH motion capture asset to C:\Users\Matta\AppData\Local\Temp\iris_clean_audit__hz0ja_r\Leocherd-Iris-Energy\outputs\product_workflow_validation\05_aquatic_shark\reconstruction_50c61ea0.bvh...[0m
+[32;20m2026-12-19 17:18:53 | INFO     | iris.export.bvh | Successfully generated BVH asset (75 frames, 14 articulated channels)[0m
+[32;20m2026-12-19 17:18:53 | INFO     | iris.export | Exported BVH to: C:\Users\Matta\AppData\Local\Temp\iris_clean_audit__hz0ja_r\Leocherd-Iris-Energy\outputs\product_workflow_validation\05_aquatic_shark\reconstruction_50c61ea0.bvh[0m
+[32;20m2026-12-19 17:18:53 | INFO     | iris.export.blender | Serializing Blender JSON definitions to C:\Users\Matta\AppData\Local\Temp\iris_clean_audit__hz0ja_r\Leocherd-Iris-Energy\outputs\product_workflow_validation\05_aquatic_shark...[0m
+[32;20m2026-12-19 17:18:53 | INFO     | iris.export.blender | Executing headless Blender build using: D:\blender\blender-4.2.3-windows-x64\blender.exe[0m
+[32;20m2026-12-19 17:18:55 | INFO     | iris.export.blender | Successfully compiled native Blender scene: C:\Users\Matta\AppData\Local\Temp\iris_clean_audit__hz0ja_r\Leocherd-Iris-Energy\outputs\product_workflow_validation\05_aquatic_shark\reconstruction_50c61ea0.blend[0m
+[32;20m2026-12-19 17:18:55 | INFO     | iris.export | Exported BLENDER to: C:\Users\Matta\AppData\Local\Temp\iris_clean_audit__hz0ja_r\Leocherd-Iris-Energy\outputs\product_workflow_validation\05_aquatic_shark\reconstruction_50c61ea0.blend[0m
+[32;20m2026-12-19 17:18:55 | INFO     | iris.pipeline | [50c61ea0] Pipeline completed successfully in 4.58s.[0m
+    [PARTIAL] score=49.79% (target>=70%) | skel=aquatic (14J/13B) | 2D-3D r=0.6342 | rot_joints=7
+
+>>> Running Product Workflow Case: 06_insect_beetle (Insect (Stag Beetle on Bark)) ...
+[32;20m2026-12-19 17:19:09 | INFO     | iris.models.downloads | Model 'blazepose-mediapipe-onnx' (2023mar) verified at C:\Users\Matta\AppData\Local\Temp\iris_clean_audit__hz0ja_r\Leocherd-Iris-Energy\data\models\pose_estimation_mediapipe_2023mar.onnx[0m
+[32;20m2026-12-19 17:19:09 | INFO     | iris.models.adapters.blazepose | Loading BlazePose ONNX session from C:\Users\Matta\AppData\Local\Temp\iris_clean_audit__hz0ja_r\Leocherd-Iris-Energy\data\models\pose_estimation_mediapipe_2023mar.onnx (providers: ['CPUExecutionProvider'])[0m
+[32;20m2026-12-19 17:19:09 | INFO     | iris.pipeline | [cf6ffc4e] Initiating pipeline 'ProductWorkflow_06_insect_beetle' with 6 stages.[0m
+[32;20m2026-12-19 17:19:09 | INFO     | iris.pipeline | [cf6ffc4e] Executing stage 1/6: VideoIngestionStage[0m
+[32;20m2026-12-19 17:19:09 | INFO     | iris.video.ingestion | Ingesting video from: C:\Users\Matta\AppData\Local\Temp\iris_clean_audit__hz0ja_r\Leocherd-Iris-Energy\data\real_creatures\real_insect_beetle.mp4[0m
+[32;20m2026-12-19 17:19:09 | INFO     | iris.video.ingestion | Successfully extracted 75 frames (Video: real_insect_beetle.mp4 | 640x360 @ 15.00fps | 75 frames | 5.00s | 3.25 MB | Codec: FMP4)[0m
+[32;20m2026-12-19 17:19:09 | INFO     | iris.pipeline | [cf6ffc4e] Executing stage 2/6: PoseEstimationStage[0m
+[32;20m2026-12-19 17:19:10 | INFO     | iris.pose.estimator | Learned 2D pose (insect) lifted from C:\Users\Matta\AppData\Local\Temp\iris_clean_audit__hz0ja_r\Leocherd-Iris-Energy\outputs\kaggle_learned_pose\artifacts\learned_poses\specialist_real_insect_beetle.json: 75 frames.[0m
+[32;20m2026-12-19 17:19:10 | INFO     | iris.pipeline | [cf6ffc4e] Executing stage 3/6: MotionProcessingStage[0m
+[32;20m2026-12-19 17:19:10 | INFO     | iris.motion.reconstruction | Reconstructing motion across 75 frames for 24 joints...[0m
+[32;20m2026-12-19 17:19:10 | INFO     | iris.motion.reconstruction | Temporal motion processing complete. Calculated velocities for 24 trajectories.[0m
+[32;20m2026-12-19 17:19:10 | INFO     | iris.pipeline | [cf6ffc4e] Executing stage 4/6: SkeletonReconstructionStage[0m
+[32;20m2026-12-19 17:19:10 | INFO     | iris.rigging.topology | Instantiating morphology plugin 'insect'...[0m
+[32;20m2026-12-19 17:19:10 | INFO     | iris.rigging.topology | Constructed skeleton 'insect' with 24 joints and 23 bones.[0m
+[32;20m2026-12-19 17:19:10 | INFO     | iris.pipeline | [cf6ffc4e] Executing stage 5/6: AnimationGenerationStage[0m
+[32;20m2026-12-19 17:19:10 | INFO     | iris.retargeting.animation | Generating skeletal animation for 75 frames @ 15.0 FPS...[0m
+[32;20m2026-12-19 17:19:12 | INFO     | iris.retargeting.animation | Animation generation complete: 75 frames, 4.93s.[0m
+[32;20m2026-12-19 17:19:12 | INFO     | iris.pipeline | [cf6ffc4e] Executing stage 6/6: AssetExportStage[0m
+[32;20m2026-12-19 17:19:12 | INFO     | iris.export | Exporting assets (gltf, bvh, blender) to C:\Users\Matta\AppData\Local\Temp\iris_clean_audit__hz0ja_r\Leocherd-Iris-Energy\outputs\product_workflow_validation\06_insect_beetle...[0m
+[32;20m2026-12-19 17:19:12 | INFO     | iris.export.gltf | Exporting glTF 2.0 asset to C:\Users\Matta\AppData\Local\Temp\iris_clean_audit__hz0ja_r\Leocherd-Iris-Energy\outputs\product_workflow_validation\06_insect_beetle\reconstruction_cf6ffc4e.gltf...[0m
+[32;20m2026-12-19 17:19:12 | INFO     | iris.export.gltf | Successfully generated glTF 2.0 asset (25 nodes, 25 animation tracks)[0m
+[32;20m2026-12-19 17:19:12 | INFO     | iris.export | Exported GLTF to: C:\Users\Matta\AppData\Local\Temp\iris_clean_audit__hz0ja_r\Leocherd-Iris-Energy\outputs\product_workflow_validation\06_insect_beetle\reconstruction_cf6ffc4e.gltf[0m
+[32;20m2026-12-19 17:19:12 | INFO     | iris.export.bvh | Exporting BVH motion capture asset to C:\Users\Matta\AppData\Local\Temp\iris_clean_audit__hz0ja_r\Leocherd-Iris-Energy\outputs\product_workflow_validation\06_insect_beetle\reconstruction_cf6ffc4e.bvh...[0m
+[32;20m2026-12-19 17:19:12 | INFO     | iris.export.bvh | Successfully generated BVH asset (75 frames, 24 articulated channels)[0m
+[32;20m2026-12-19 17:19:12 | INFO     | iris.export | Exported BVH to: C:\Users\Matta\AppData\Local\Temp\iris_clean_audit__hz0ja_r\Leocherd-Iris-Energy\outputs\product_workflow_validation\06_insect_beetle\reconstruction_cf6ffc4e.bvh[0m
+[32;20m2026-12-19 17:19:12 | INFO     | iris.export.blender | Serializing Blender JSON definitions to C:\Users\Matta\AppData\Local\Temp\iris_clean_audit__hz0ja_r\Leocherd-Iris-Energy\outputs\product_workflow_validation\06_insect_beetle...[0m
+[32;20m2026-12-19 17:19:12 | INFO     | iris.export.blender | Executing headless Blender build using: D:\blender\blender-4.2.3-windows-x64\blender.exe[0m
+[32;20m2026-12-19 17:19:14 | INFO     | iris.export.blender | Successfully compiled native Blender scene: C:\Users\Matta\AppData\Local\Temp\iris_clean_audit__hz0ja_r\Leocherd-Iris-Energy\outputs\product_workflow_validation\06_insect_beetle\reconstruction_cf6ffc4e.blend[0m
+[32;20m2026-12-19 17:19:14 | INFO     | iris.export | Exported BLENDER to: C:\Users\Matta\AppData\Local\Temp\iris_clean_audit__hz0ja_r\Leocherd-Iris-Energy\outputs\product_workflow_validation\06_insect_beetle\reconstruction_cf6ffc4e.blend[0m
+[32;20m2026-12-19 17:19:14 | INFO     | iris.pipeline | [cf6ffc4e] Pipeline completed successfully in 5.02s.[0m
+    [PARTIAL] score=85.34% (target>=70%) | skel=insect (24J/23B) | 2D-3D r=0.6121 | rot_joints=13
+
+>>> Running Product Workflow Case: 07_unfamiliar_crab_discovered (Unfamiliar Body Plan: Shore Crab (Unsupervised Motion Discovery)) ...
+[32;20m2026-12-19 17:19:28 | INFO     | iris.models.downloads | Model 'blazepose-mediapipe-onnx' (2023mar) verified at C:\Users\Matta\AppData\Local\Temp\iris_clean_audit__hz0ja_r\Leocherd-Iris-Energy\data\models\pose_estimation_mediapipe_2023mar.onnx[0m
+[32;20m2026-12-19 17:19:28 | INFO     | iris.models.adapters.blazepose | Loading BlazePose ONNX session from C:\Users\Matta\AppData\Local\Temp\iris_clean_audit__hz0ja_r\Leocherd-Iris-Energy\data\models\pose_estimation_mediapipe_2023mar.onnx (providers: ['CPUExecutionProvider'])[0m
+[32;20m2026-12-19 17:19:28 | INFO     | iris.pipeline | [8ccb31f6] Initiating pipeline 'ProductWorkflow_07_unfamiliar_crab_discovered' with 6 stages.[0m
+[32;20m2026-12-19 17:19:28 | INFO     | iris.pipeline | [8ccb31f6] Executing stage 1/6: VideoIngestionStage[0m
+[32;20m2026-12-19 17:19:28 | INFO     | iris.video.ingestion | Ingesting video from: C:\Users\Matta\AppData\Local\Temp\iris_clean_audit__hz0ja_r\Leocherd-Iris-Energy\data\real_creatures\real_unfamiliar_crab.mp4[0m
+[32;20m2026-12-19 17:19:28 | INFO     | iris.video.ingestion | Successfully extracted 60 frames (Video: real_unfamiliar_crab.mp4 | 640x480 @ 15.00fps | 60 frames | 4.00s | 0.57 MB | Codec: FMP4)[0m
+[32;20m2026-12-19 17:19:28 | INFO     | iris.pipeline | [8ccb31f6] Executing stage 2/6: PoseEstimationStage[0m
+[32;20m2026-12-19 17:19:34 | INFO     | iris.pose.estimator | Unsupervised motion discovery complete: 'discovered_4limb' (13J/12B, det_rate=1.0).[0m
+[32;20m2026-12-19 17:19:34 | INFO     | iris.pipeline | [8ccb31f6] Executing stage 3/6: MotionProcessingStage[0m
+[32;20m2026-12-19 17:19:34 | INFO     | iris.motion.reconstruction | Reconstructing motion across 60 frames for 13 joints...[0m
+[32;20m2026-12-19 17:19:34 | INFO     | iris.motion.reconstruction | Temporal motion processing complete. Calculated velocities for 13 trajectories.[0m
+[32;20m2026-12-19 17:19:34 | INFO     | iris.pipeline | [8ccb31f6] Executing stage 4/6: SkeletonReconstructionStage[0m
+[32;20m2026-12-19 17:19:34 | INFO     | iris.rigging.topology | Preserving video-motion discovered skeleton 'discovered_4limb' (13 joints, 12 bones).[0m
+[32;20m2026-12-19 17:19:34 | INFO     | iris.rigging.topology | Constructed skeleton 'discovered_4limb' with 13 joints and 12 bones.[0m
+[32;20m2026-12-19 17:19:34 | INFO     | iris.pipeline | [8ccb31f6] Executing stage 5/6: AnimationGenerationStage[0m
+[32;20m2026-12-19 17:19:34 | INFO     | iris.retargeting.animation | Generating skeletal animation for 60 frames @ 15.0 FPS...[0m
+[32;20m2026-12-19 17:19:36 | INFO     | iris.retargeting.animation | Animation generation complete: 60 frames, 3.93s.[0m
+[32;20m2026-12-19 17:19:36 | INFO     | iris.pipeline | [8ccb31f6] Executing stage 6/6: AssetExportStage[0m
+[32;20m2026-12-19 17:19:36 | INFO     | iris.export | Exporting assets (gltf, bvh, blender) to C:\Users\Matta\AppData\Local\Temp\iris_clean_audit__hz0ja_r\Leocherd-Iris-Energy\outputs\product_workflow_validation\07_unfamiliar_crab_discovered...[0m
+[32;20m2026-12-19 17:19:36 | INFO     | iris.export.gltf | Exporting glTF 2.0 asset to C:\Users\Matta\AppData\Local\Temp\iris_clean_audit__hz0ja_r\Leocherd-Iris-Energy\outputs\product_workflow_validation\07_unfamiliar_crab_discovered\reconstruction_8ccb31f6.gltf...[0m
+[32;20m2026-12-19 17:19:36 | INFO     | iris.export.gltf | Successfully generated glTF 2.0 asset (14 nodes, 14 animation tracks)[0m
+[32;20m2026-12-19 17:19:36 | INFO     | iris.export | Exported GLTF to: C:\Users\Matta\AppData\Local\Temp\iris_clean_audit__hz0ja_r\Leocherd-Iris-Energy\outputs\product_workflow_validation\07_unfamiliar_crab_discovered\reconstruction_8ccb31f6.gltf[0m
+[32;20m2026-12-19 17:19:36 | INFO     | iris.export.bvh | Exporting BVH motion capture asset to C:\Users\Matta\AppData\Local\Temp\iris_clean_audit__hz0ja_r\Leocherd-Iris-Energy\outputs\product_workflow_validation\07_unfamiliar_crab_discovered\reconstruction_8ccb31f6.bvh...[0m
+[32;20m2026-12-19 17:19:36 | INFO     | iris.export.bvh | Successfully generated BVH asset (60 frames, 13 articulated channels)[0m
+[32;20m2026-12-19 17:19:36 | INFO     | iris.export | Exported BVH to: C:\Users\Matta\AppData\Local\Temp\iris_clean_audit__hz0ja_r\Leocherd-Iris-Energy\outputs\product_workflow_validation\07_unfamiliar_crab_discovered\reconstruction_8ccb31f6.bvh[0m
+[32;20m2026-12-19 17:19:36 | INFO     | iris.export.blender | Serializing Blender JSON definitions to C:\Users\Matta\AppData\Local\Temp\iris_clean_audit__hz0ja_r\Leocherd-Iris-Energy\outputs\product_workflow_validation\07_unfamiliar_crab_discovered...[0m
+[32;20m2026-12-19 17:19:36 | INFO     | iris.export.blender | Executing headless Blender build using: D:\blender\blender-4.2.3-windows-x64\blender.exe[0m
+[32;20m2026-12-19 17:19:38 | INFO     | iris.export.blender | Successfully compiled native Blender scene: C:\Users\Matta\AppData\Local\Temp\iris_clean_audit__hz0ja_r\Leocherd-Iris-Energy\outputs\product_workflow_validation\07_unfamiliar_crab_discovered\reconstruction_8ccb31f6.blend[0m
+[32;20m2026-12-19 17:19:38 | INFO     | iris.export | Exported BLENDER to: C:\Users\Matta\AppData\Local\Temp\iris_clean_audit__hz0ja_r\Leocherd-Iris-Energy\outputs\product_workflow_validation\07_unfamiliar_crab_discovered\reconstruction_8ccb31f6.blend[0m
+[32;20m2026-12-19 17:19:38 | INFO     | iris.pipeline | [8ccb31f6] Pipeline completed successfully in 9.96s.[0m
+[32;20m2026-12-19 17:19:51 | INFO     | iris.export.gltf | Exporting glTF 2.0 asset to C:\Users\Matta\AppData\Local\Temp\iris_clean_audit__hz0ja_r\Leocherd-Iris-Energy\outputs\product_workflow_validation\07_unfamiliar_crab_discovered\studio_swapped\studio_stylized_studio.gltf...[0m
+[32;20m2026-12-19 17:19:51 | INFO     | iris.export.gltf | Successfully generated glTF 2.0 asset (14 nodes, 14 animation tracks)[0m
+    [PARTIAL] score=89.35% (target>=70%) | skel=discovered_4limb (13J/12B) | 2D-3D r=0.771 | rot_joints=9
+
+>>> Running Product Workflow Case: 08_unfamiliar_octopus_stress (Unfamiliar Stress Probe: Camouflaged Octopus (Unsupervised Motion Discovery)) ...
+[32;20m2026-12-19 17:20:08 | INFO     | iris.models.downloads | Model 'blazepose-mediapipe-onnx' (2023mar) verified at C:\Users\Matta\AppData\Local\Temp\iris_clean_audit__hz0ja_r\Leocherd-Iris-Energy\data\models\pose_estimation_mediapipe_2023mar.onnx[0m
+[32;20m2026-12-19 17:20:08 | INFO     | iris.models.adapters.blazepose | Loading BlazePose ONNX session from C:\Users\Matta\AppData\Local\Temp\iris_clean_audit__hz0ja_r\Leocherd-Iris-Energy\data\models\pose_estimation_mediapipe_2023mar.onnx (providers: ['CPUExecutionProvider'])[0m
+[32;20m2026-12-19 17:20:08 | INFO     | iris.pipeline | [a6e77a7d] Initiating pipeline 'ProductWorkflow_08_unfamiliar_octopus_stress' with 6 stages.[0m
+[32;20m2026-12-19 17:20:08 | INFO     | iris.pipeline | [a6e77a7d] Executing stage 1/6: VideoIngestionStage[0m
+[32;20m2026-12-19 17:20:08 | INFO     | iris.video.ingestion | Ingesting video from: C:\Users\Matta\AppData\Local\Temp\iris_clean_audit__hz0ja_r\Leocherd-Iris-Energy\data\real_creatures\real_unfamiliar_octopus.mp4[0m
+[32;20m2026-12-19 17:20:08 | INFO     | iris.video.ingestion | Successfully extracted 60 frames (Video: real_unfamiliar_octopus.mp4 | 640x360 @ 15.00fps | 60 frames | 4.00s | 0.73 MB | Codec: FMP4)[0m
+[32;20m2026-12-19 17:20:08 | INFO     | iris.pipeline | [a6e77a7d] Executing stage 2/6: PoseEstimationStage[0m
+[32;20m2026-12-19 17:20:13 | INFO     | iris.pose.estimator | Unsupervised motion discovery complete: 'discovered_3limb' (10J/9B, det_rate=1.0).[0m
+[32;20m2026-12-19 17:20:13 | INFO     | iris.pipeline | [a6e77a7d] Executing stage 3/6: MotionProcessingStage[0m
+[32;20m2026-12-19 17:20:13 | INFO     | iris.motion.reconstruction | Reconstructing motion across 60 frames for 10 joints...[0m
+[32;20m2026-12-19 17:20:13 | INFO     | iris.motion.reconstruction | Temporal motion processing complete. Calculated velocities for 10 trajectories.[0m
+[32;20m2026-12-19 17:20:13 | INFO     | iris.pipeline | [a6e77a7d] Executing stage 4/6: SkeletonReconstructionStage[0m
+[32;20m2026-12-19 17:20:13 | INFO     | iris.rigging.topology | Preserving video-motion discovered skeleton 'discovered_3limb' (10 joints, 9 bones).[0m
+[32;20m2026-12-19 17:20:13 | INFO     | iris.rigging.topology | Constructed skeleton 'discovered_3limb' with 10 joints and 9 bones.[0m
+[32;20m2026-12-19 17:20:13 | INFO     | iris.pipeline | [a6e77a7d] Executing stage 5/6: AnimationGenerationStage[0m
+[32;20m2026-12-19 17:20:13 | INFO     | iris.retargeting.animation | Generating skeletal animation for 60 frames @ 15.0 FPS...[0m
+[32;20m2026-12-19 17:20:14 | INFO     | iris.retargeting.animation | Animation generation complete: 60 frames, 3.93s.[0m
+[32;20m2026-12-19 17:20:14 | INFO     | iris.pipeline | [a6e77a7d] Executing stage 6/6: AssetExportStage[0m
+[32;20m2026-12-19 17:20:14 | INFO     | iris.export | Exporting assets (gltf, bvh, blender) to C:\Users\Matta\AppData\Local\Temp\iris_clean_audit__hz0ja_r\Leocherd-Iris-Energy\outputs\product_workflow_validation\08_unfamiliar_octopus_stress...[0m
+[32;20m2026-12-19 17:20:14 | INFO     | iris.export.gltf | Exporting glTF 2.0 asset to C:\Users\Matta\AppData\Local\Temp\iris_clean_audit__hz0ja_r\Leocherd-Iris-Energy\outputs\product_workflow_validation\08_unfamiliar_octopus_stress\reconstruction_a6e77a7d.gltf...[0m
+[32;20m2026-12-19 17:20:14 | INFO     | iris.export.gltf | Successfully generated glTF 2.0 asset (11 nodes, 11 animation tracks)[0m
+[32;20m2026-12-19 17:20:14 | INFO     | iris.export | Exported GLTF to: C:\Users\Matta\AppData\Local\Temp\iris_clean_audit__hz0ja_r\Leocherd-Iris-Energy\outputs\product_workflow_validation\08_unfamiliar_octopus_stress\reconstruction_a6e77a7d.gltf[0m
+[32;20m2026-12-19 17:20:14 | INFO     | iris.export.bvh | Exporting BVH motion capture asset to C:\Users\Matta\AppData\Local\Temp\iris_clean_audit__hz0ja_r\Leocherd-Iris-Energy\outputs\product_workflow_validation\08_unfamiliar_octopus_stress\reconstruction_a6e77a7d.bvh...[0m
+[32;20m2026-12-19 17:20:14 | INFO     | iris.export.bvh | Successfully generated BVH asset (60 frames, 10 articulated channels)[0m
+[32;20m2026-12-19 17:20:14 | INFO     | iris.export | Exported BVH to: C:\Users\Matta\AppData\Local\Temp\iris_clean_audit__hz0ja_r\Leocherd-Iris-Energy\outputs\product_workflow_validation\08_unfamiliar_octopus_stress\reconstruction_a6e77a7d.bvh[0m
+[32;20m2026-12-19 17:20:14 | INFO     | iris.export.blender | Serializing Blender JSON definitions to C:\Users\Matta\AppData\Local\Temp\iris_clean_audit__hz0ja_r\Leocherd-Iris-Energy\outputs\product_workflow_validation\08_unfamiliar_octopus_stress...[0m
+[32;20m2026-12-19 17:20:14 | INFO     | iris.export.blender | Executing headless Blender build using: D:\blender\blender-4.2.3-windows-x64\blender.exe[0m
+[32;20m2026-12-19 17:20:16 | INFO     | iris.export.blender | Successfully compiled native Blender scene: C:\Users\Matta\AppData\Local\Temp\iris_clean_audit__hz0ja_r\Leocherd-Iris-Energy\outputs\product_workflow_validation\08_unfamiliar_octopus_stress\reconstruction_a6e77a7d.blend[0m
+[32;20m2026-12-19 17:20:16 | INFO     | iris.export | Exported BLENDER to: C:\Users\Matta\AppData\Local\Temp\iris_clean_audit__hz0ja_r\Leocherd-Iris-Energy\outputs\product_workflow_validation\08_unfamiliar_octopus_stress\reconstruction_a6e77a7d.blend[0m
+[32;20m2026-12-19 17:20:16 | INFO     | iris.pipeline | [a6e77a7d] Pipeline completed successfully in 8.30s.[0m
+    [EXPERIMENTAL_OR_FAILED] score=42.0% (target>=70%) | skel=discovered_3limb (10J/9B) | 2D-3D r=0.8516 | rot_joints=7
+
+Saved master product report -> C:\Users\Matta\AppData\Local\Temp\iris_clean_audit__hz0ja_r\Leocherd-Iris-Energy\outputs\product_workflow_validation\product_workflow_validation_report.json
+Aggregate: {
+  "supported_body_plans_mean_pct": 80.72,
+  "all_8_diverse_clips_mean_pct": 70.27,
+  "supported_initial_release": [
+    "01_human_walk",
+    "02_quadruped_cow_onnx"
+  ],
+  "partial": [
+    "03_avian_kite",
+    "04_serpentine_garter",
+    "05_aquatic_shark",
+    "06_insect_beetle",
+    "07_unfamiliar_crab_discovered"
+  ],
+  "experimental_or_failed": [
+    "08_unfamiliar_octopus_stress"
+  ]
+}
+
+

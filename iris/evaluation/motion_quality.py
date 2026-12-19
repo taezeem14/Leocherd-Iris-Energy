@@ -1,13 +1,17 @@
 """
-Held-Out Real-Footage Product Motion Quality Scorer (`iris.evaluation.motion_quality`).
+Iris Energy Internal Pipeline Health & Motion Composite Scorer (`iris.evaluation.motion_quality`).
 
-Defines and computes Iris Energy's transparent, measurable initial-release quality
-score (target threshold: >= 70.0% on held-out real footage — NEVER training accuracy).
+IMPORTANT TRANSPARENCY NOTE:
+This module computes **Iris's internal weighted composite score** (0–100) from pipeline
+diagnostics on held-out real footage. It is an internal readiness / sanity heuristic —
+NOT an independent ground-truth motion accuracy measurement and NOT a percentage of
+overall product completion. True motion accuracy MUST be reported separately against
+independently annotated keypoints or motion-capture ground truth (`iris.evaluation.ground_truth`).
 
-Score Breakdown (100 points total):
+Internal Composite Breakdown (100 points total):
   1. Detection & Tracking Continuity   (25 pts): 1.0 - tracking_gap_rate
   2. Observation Confidence / IoU      (20 pts): fraction of joints observed >= threshold (or mask IoU)
-  3. 2D-to-3D Motion Similarity        (25 pts): Pearson r between 2D video motion & exported 3D glTF FK motion
+  3. 2D-to-3D Motion Correlation       (25 pts): Pearson r between 2D video motion & exported 3D glTF FK motion
   4. Temporal Stability & Bone Integrity(15 pts): low normalized jitter (10 pts) + zero FK bone drift (5 pts)
   5. Occlusion Honesty & Deformation   (15 pts): explicit observed/inferred labels (5 pts) + clean Blender deformation (10 pts)
 """
@@ -20,7 +24,8 @@ from typing import Any, Dict, List, Optional, Sequence
 import numpy as np
 
 
-INITIAL_RELEASE_TARGET_PCT = 70.0
+INTERNAL_COMPOSITE_GATE_THRESHOLD = 70.0
+INITIAL_RELEASE_TARGET_PCT = INTERNAL_COMPOSITE_GATE_THRESHOLD  # legacy alias
 
 
 def compute_2d_to_3d_motion_correlation(
@@ -166,6 +171,15 @@ def compute_heldout_motion_quality_score(
         verdict = "EXPERIMENTAL_OR_FAILED"
 
     return {
+        "score_type": "iris_internal_weighted_composite_not_ground_truth_accuracy",
+        "accuracy_disclaimer": (
+            "Iris internal weighted pipeline score (0-100). Not ground-truth motion accuracy "
+            "and not overall product completion percentage; pair with independent GT evaluation."
+        ),
+        "internal_composite_score": total_pct,
+        "internal_gate_threshold": INTERNAL_COMPOSITE_GATE_THRESHOLD,
+        "meets_internal_gate": meets_70,
+        # Deprecated aliases kept for backwards-compatible schema readers:
         "product_motion_quality_pct": total_pct,
         "initial_release_target_pct": INITIAL_RELEASE_TARGET_PCT,
         "meets_70pct_target": meets_70,

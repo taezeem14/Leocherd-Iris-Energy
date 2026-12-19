@@ -1,0 +1,154 @@
+{
+  "schema": "iris_studio_mesh_swap_report_v1",
+  "status": "PASSED",
+  "source_dir": "D:\\download-chrome\\Leocherd-Project\\outputs\\integrated_cow_demo",
+  "replacement_mesh": "D:\\download-chrome\\Leocherd-Project\\data\\studio_meshes\\studio_highland_bull.obj",
+  "swapped_mesh_stats": {
+    "vertex_count": 420,
+    "triangle_count": 800,
+    "joint_count": 24,
+    "bone_count": 23
+  },
+  "bone_binding_audit": {
+    "total_vertices": 420,
+    "total_skeleton_joints": 24,
+    "joints_with_primary_vertices": 24,
+    "weight_sum_min": 1.0,
+    "weight_sum_max": 1.0,
+    "anatomical_group_vertex_counts": {
+      "spine_and_core": 14,
+      "head_and_neck": 161,
+      "tail_and_posterior": 47,
+      "limbs_and_appendages": 198
+    },
+    "primary_vertex_counts_by_joint": {
+      "BackLeft_Hip": 14,
+      "BackLeft_Hock": 8,
+      "BackLeft_Knee": 10,
+      "BackLeft_Paw": 17,
+      "BackRight_Hip": 14,
+      "BackRight_Hock": 8,
+      "BackRight_Knee": 9,
+      "BackRight_Paw": 17,
+      "FrontLeft_Ankle": 8,
+      "FrontLeft_Knee": 9,
+      "FrontLeft_Paw": 17,
+      "FrontLeft_Scapula": 16,
+      "FrontRight_Ankle": 8,
+      "FrontRight_Knee": 10,
+      "FrontRight_Paw": 17,
+      "FrontRight_Scapula": 16,
+      "Head": 127,
+      "Neck": 34,
+      "Pelvis": 3,
+      "Spine_Lumbar": 8,
+      "Spine_Thoracic": 3,
+      "Tail_Base": 22,
+      "Tail_Mid": 8,
+      "Tail_Tip": 17
+    },
+    "binding_method": "automatic_bone_capsule_gaussian_sigma_0.095m",
+    "manual_cleanup_advisories": [
+      "Automatic bone-capsule skinning binds by Euclidean proximity; artists should inspect and smooth-paint tight creases (groin/axilla/neck-to-shoulder junction) for hero close-ups.",
+      "External studio OBJs must face +Z with +Y up to match the Iris rest pose; otherwise pre-rotate the OBJ in Blender/Maya before running swap-mesh.",
+      "Automatic UV generation is only used if the OBJ lacks per-vertex UV parity; provide unwrapped UVs and a custom studio diffuse/PBR texture for production look-dev.",
+      "Rigid appendages far from bones (e.g., long horns, large ears) are snapped to the nearest joint (Head) and do not have dedicated secondary-motion bones unless added manually."
+    ]
+  },
+  "rig_preservation": {
+    "max_joint_pos_delta_m": 0.0,
+    "max_joint_rot_delta_deg": 3e-06,
+    "bone_order_identical": true,
+    "compared_joints": 24
+  },
+  "khronos_gltf": {
+    "numErrors": 0,
+    "numWarnings": 0,
+    "numInfos": 0,
+    "numHints": 0,
+    "messages": [],
+    "truncated": false
+  },
+  "blender_and_fbx": {
+    "ran": true,
+    "blend_exists": true,
+    "fbx_exists": true,
+    "fbx_bytes": 344396
+  },
+  "outputs": {
+    "manifest": "D:\\download-chrome\\Leocherd-Project\\outputs\\v1_custom_obj_cow_swap\\studio_rig_manifest.json",
+    "gltf": "D:\\download-chrome\\Leocherd-Project\\outputs\\v1_custom_obj_cow_swap\\studio_studio_highland_bull.gltf",
+    "blend": "D:\\download-chrome\\Leocherd-Project\\outputs\\v1_custom_obj_cow_swap\\studio_studio_highland_bull.blend",
+    "fbx": "D:\\download-chrome\\Leocherd-Project\\outputs\\v1_custom_obj_cow_swap\\studio_studio_highland_bull.fbx",
+    "texture": "D:\\download-chrome\\Leocherd-Project\\outputs\\v1_custom_obj_cow_swap\\studio_studio_highland_bull_diffuse.png"
+  },
+  "custom_obj_provenance": {
+    "path": "data\\studio_meshes\\studio_highland_bull.obj",
+    "sha256": "60708e9626fa71550008c6fe9a3bd4a6032ae75905d7b38e7042b4e7da1c7d75",
+    "license": "Apache-2.0 (Original procedural multi-part Wavefront OBJ)",
+    "reproducible_command": "python main.py swap-mesh outputs/integrated_cow_demo --mesh data/studio_meshes/studio_highland_bull.obj --output-dir outputs/v1_custom_obj_cow_swap"
+  },
+  "fbx_binary_audit": {
+    "bytes": 344396,
+    "kaydara_fbx_binary_header": true,
+    "embedded_png_present": true,
+    "embedded_png_count": 1,
+    "has_animation_stack": true,
+    "has_timespan_stop": true,
+    "has_skin_cluster_deformer": true,
+    "has_limb_nodes": true,
+    "stray_cube_marker_found": false
+  },
+  "blender_deformation_before_proxy": {
+    "early": {
+      "frame": 1,
+      "degenerate_faces": 0,
+      "max_vertex_displacement_from_f1_m": 0.0,
+      "mean_vertex_displacement_from_f1_m": 0.0
+    },
+    "middle": {
+      "frame": 32,
+      "degenerate_faces": 0,
+      "max_vertex_displacement_from_f1_m": 0.1181,
+      "mean_vertex_displacement_from_f1_m": 0.05625
+    },
+    "late": {
+      "frame": 63,
+      "degenerate_faces": 0,
+      "max_vertex_displacement_from_f1_m": 0.14852,
+      "mean_vertex_displacement_from_f1_m": 0.0905
+    }
+  },
+  "blender_deformation_after_custom_obj": {
+    "early": {
+      "frame": 1,
+      "degenerate_faces": 0,
+      "max_vertex_displacement_from_f1_m": 0.0,
+      "mean_vertex_displacement_from_f1_m": 0.0
+    },
+    "middle": {
+      "frame": 32,
+      "degenerate_faces": 0,
+      "max_vertex_displacement_from_f1_m": 0.12625,
+      "mean_vertex_displacement_from_f1_m": 0.05767
+    },
+    "late": {
+      "frame": 63,
+      "degenerate_faces": 0,
+      "max_vertex_displacement_from_f1_m": 0.14481,
+      "mean_vertex_displacement_from_f1_m": 0.08766
+    }
+  },
+  "comparison_sheet": "outputs\\v1_custom_obj_cow_swap\\custom_obj_swap_before_after.png",
+  "custom_obj_acceptance": {
+    "mesh_imported_cleanly": true,
+    "bones_bound_with_primary_vertices": 24,
+    "total_skeleton_joints": 24,
+    "deforms_through_animation": true,
+    "zero_degenerate_faces": true,
+    "bone_names_and_hierarchy_identical": true,
+    "rest_pose_and_fk_preserved": true,
+    "khronos_gltf_0_0": true,
+    "overall_status": "PASSED"
+  }
+}

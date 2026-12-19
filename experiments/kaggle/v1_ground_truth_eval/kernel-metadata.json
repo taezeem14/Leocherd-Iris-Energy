@@ -1,0 +1,20 @@
+{
+  "id": "mtaezeemtariqmatta/leocherd-iris-v1-independent-ground-truth-eval",
+  "title": "Leocherd Iris v1 Independent Ground Truth Eval",
+  "code_file": "eval_v1_ground_truth.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": "true",
+  "enable_gpu": "false",
+  "enable_tpu": "false",
+  "enable_internet": "true",
+  "dataset_sources": [
+    "imllti/ap-10k",
+    "asad11914/coco-2017-keypoints"
+  ],
+  "competition_sources": [],
+  "kernel_sources": [
+    "mtaezeemtariqmatta/leocherd-iris-export-onnx"
+  ],
+  "model_sources": []
+}

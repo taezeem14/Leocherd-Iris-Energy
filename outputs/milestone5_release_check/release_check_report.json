@@ -11,10 +11,11 @@
     "Unreal Engine 5 live round-trip reports (`ue5_roundtrip_report.json`, `ue5_armored_sentinel_report.json`) are not yet executed/present in outputs/milestone3_engine_roundtrips/."
   ],
   "product_claims_scope": {
-    "human_mp4_to_studio_rig": "SUPPORTED (clean & dynamic clips pass strict thresholds)",
+    "human_mp4_to_rig_v1": "SUPPORTED (local ONNX BlazePose; COCO val2017 GT PCK@0.10=75.81%; Blender live verified; Unity/UE5 pending workstation)",
+    "quadruped_cow_mp4_to_rig_v1": "SUPPORTED (local ONNX YOLOX + AP-10K INT8; AP-10K GT PCK@0.10=79.02%; custom OBJ Highland Bull swap 24/24 bones PASSED; Blender live verified; Unity/UE5 pending workstation)",
     "bipedal_creature_image_to_rig": "SUPPORTED (clean front-view biped)",
-    "quadruped_avian_serpentine": "PARTIAL_TEMPLATE_ONLY",
-    "arbitrary_novel_nonhumanoid_image": "UNSUPPORTED",
+    "avian_serpentine_aquatic_insect_crab": "PARTIAL (not v1 production supported)",
+    "camouflaged_octopus_and_arbitrary_novel_creatures": "EXPERIMENTAL_OR_UNSUPPORTED",
     "live_engine_verification": {
       "blender_4_2_3_lts_live": true,
       "unity_6_live_reports_in_repo": false,
@@ -31,9 +32,9 @@
     "ue5_harness_present": true
   },
   "unit_tests": {
-    "command": "C:\\Users\\Matta\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe -m pytest tests/unit/test_studio_rig.py tests/unit/test_studio_workflow.py tests/unit/test_bug_audit_fixes.py tests/unit/test_retargeting.py tests/unit/test_skeleton.py tests/unit/test_motion.py tests/unit/test_rig_finalizer.py -q",
+    "command": "C:\\Users\\Matta\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe -m pytest tests/unit/test_studio_rig.py tests/unit/test_studio_workflow.py tests/unit/test_bug_audit_fixes.py tests/unit/test_retargeting.py tests/unit/test_skeleton.py tests/unit/test_motion.py tests/unit/test_rig_finalizer.py tests/unit/test_product_workflow.py tests/unit/test_v1_release_hardening.py -q",
     "returncode": 0,
-    "stdout_tail": ".................................................                        [100%]\n49 passed in 26.86s\n",
+    "stdout_tail": "..........................................................               [100%]\n58 passed in 42.65s\n",
     "stderr_tail": "",
     "passed": true
   },
@@ -83,6 +84,26 @@
       "present": true,
       "path": "outputs/milestone4_creature_matrix/m4_creature_matrix_report.json",
       "status": "DELIVERED (PASS=1, PARTIAL=3, FAIL=1)"
+    },
+    "v1_independent_ground_truth": {
+      "present": true,
+      "path": "outputs/v1_ground_truth/v1_independent_gt_report.json",
+      "status": "RECORDED"
+    },
+    "v1_supported_workflows": {
+      "present": true,
+      "path": "outputs/v1_supported_validation/v1_supported_report.json",
+      "status": "RECORDED"
+    },
+    "v1_custom_obj_cow_swap": {
+      "present": true,
+      "path": "outputs/v1_custom_obj_cow_swap/studio_swap_report.json",
+      "status": "PASSED"
+    },
+    "v1_clean_checkout_audit": {
+      "present": true,
+      "path": "outputs/v1_clean_audit/clean_checkout_audit_report.json",
+      "status": "RECORDED"
     }
   },
   "asset_clearance": {

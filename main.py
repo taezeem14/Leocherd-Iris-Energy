@@ -462,6 +462,16 @@ def cmd_models(args: argparse.Namespace) -> None:
 def cmd_swap_mesh(args: argparse.Namespace) -> None:
     from iris.rigging.studio_swap import swap_studio_mesh
 
+    src_p = Path(args.source_dir)
+    if not src_p.exists():
+        print(f"[ERROR] Source rig directory not found: {src_p}")
+        print("        Run `python main.py creature-workflow <video.mp4> --morphology human|quadruped -o <dir>` first.")
+        sys.exit(1)
+    if not args.mesh.lower().startswith("preset:") and not Path(args.mesh).exists():
+        print(f"[ERROR] Custom studio mesh file not found: {args.mesh}")
+        print("        Provide an existing Wavefront `.obj` path or a preset (`preset:armored_ox`, `preset:stylized_studio`).")
+        sys.exit(1)
+
     print("=" * 68)
     print(" LEOCHERD IRIS ENERGY - STUDIO MESH REPLACEMENT & RETARGET VERIFIER")
     print("=" * 68)
@@ -469,44 +479,78 @@ def cmd_swap_mesh(args: argparse.Namespace) -> None:
     print(f" Replacement Mesh : {args.mesh}")
     print(f" Output Directory : {args.output_dir}")
     print("-" * 68)
-    report = swap_studio_mesh(
-        source_dir=args.source_dir,
-        mesh_spec=args.mesh,
-        output_dir=args.output_dir,
-        auto_fit_obj=not args.no_auto_fit,
-        run_blender=not args.skip_blender,
-    )
+    try:
+        report = swap_studio_mesh(
+            source_dir=args.source_dir,
+            mesh_spec=args.mesh,
+            output_dir=args.output_dir,
+            auto_fit_obj=not args.no_auto_fit,
+            run_blender=not args.skip_blender,
+        )
+    except Exception as exc:
+        print(f"[ERROR] Studio mesh swap failed: {exc}")
+        print("        Ensure the source directory contains `*_rig_data.json` and `*_anim_data.json` from Iris export.")
+        sys.exit(1)
     print(f" Status           : {report['status']}")
     print(f" Swapped Mesh     : {report['swapped_mesh_stats']['vertex_count']} verts / {report['swapped_mesh_stats']['triangle_count']} tris")
     print(f" Rig Preservation : max_pos_delta={report['rig_preservation']['max_joint_pos_delta_m']} m | max_rot_delta={report['rig_preservation']['max_joint_rot_delta_deg']} deg")
     print(f" Khronos glTF     : {report['khronos_gltf'].get('numErrors')} errors / {report['khronos_gltf'].get('numWarnings')} warnings")
     print(f" Outputs          : {report['outputs']['gltf']}")
+    if report["outputs"].get("blend"):
+        print(f"                    {report['outputs']['blend']}")
     if report["outputs"].get("fbx"):
         print(f"                    {report['outputs']['fbx']}")
+    elif not args.skip_blender:
+        print(" [NOTE] Blender executable not found; `.gltf` exported cleanly. Set `IRIS_BLENDER_EXECUTABLE` to bake `.blend`/`.fbx`.")
     print("=" * 68)
     if report["status"] != "PASSED":
         sys.exit(1)
 
 
+VALID_WORKFLOW_MORPHOLOGIES = {
+    "auto", "human", "biped", "quadruped", "avian", "serpentine", "insect", "aquatic", "tentacular", "discover",
+}
+
+
 def cmd_creature_workflow(args: argparse.Namespace) -> None:
     """
-    Main end-to-end Iris Energy customer workflow:
-      MP4 -> video analysis & body plan -> rig + skinned low-poly proxy mesh ->
+    Main end-to-end Iris Energy v1 customer workflow:
+      MP4 -> video analysis & pose tracking -> rig + skinned low-poly proxy mesh ->
       studio_rig_manifest.json + glTF/BVH/Blender/FBX -> optional studio mesh swap.
     """
+    import subprocess
     from iris.models.downloads import compute_file_sha256
     from iris.rigging.studio_swap import swap_studio_mesh, write_studio_rig_manifest
 
     vid_p = Path(args.video_path).resolve()
+    if not vid_p.exists() or not vid_p.is_file():
+        print(f"[ERROR] Input video file not found: {args.video_path}")
+        print("        Check the path and pass a readable MP4/MOV/WEBM file, e.g.:")
+        print("        python main.py creature-workflow data/real_creatures/real_cow_front.mp4 --morphology quadruped -o outputs/my_cow")
+        sys.exit(1)
+
+    morph_norm = (args.morphology or "auto").lower().strip()
+    if morph_norm not in VALID_WORKFLOW_MORPHOLOGIES:
+        print(f"[ERROR] Unsupported morphology '{args.morphology}'.")
+        print("        v1 Supported   : human, quadruped")
+        print("        Partial / Exp. : avian, serpentine, insect, aquatic, discover, auto")
+        sys.exit(1)
+
+    if args.pose_json and not Path(args.pose_json).exists():
+        print(f"[ERROR] Specified --pose-json file not found: {args.pose_json}")
+        sys.exit(1)
+
     out_dir = Path(args.output_dir).resolve()
     out_dir.mkdir(parents=True, exist_ok=True)
-    vid_sha = compute_file_sha256(vid_p) if vid_p.exists() else None
+    vid_sha = compute_file_sha256(vid_p)
 
     print("=" * 68)
-    print(" LEOCHERD IRIS ENERGY - MAIN CREATURE-TO-RIG & STUDIO WORKFLOW")
+    print(" LEOCHERD IRIS ENERGY - V1 CREATURE-TO-RIG & STUDIO WORKFLOW")
     print("=" * 68)
     print(f" Input Video      : {vid_p.name} (SHA-256: {vid_sha})")
-    print(f" Morphology Mode  : {args.morphology}")
+    print(f" Morphology Mode  : {morph_norm}")
+    if morph_norm not in ("human", "biped", "quadruped"):
+        print(" [NOTE] Only 'human' and 'quadruped' (cow) are v1 supported body plans; other modes are partial/experimental.")
     print(f" Pose Backend     : {args.pose_backend}")
     print(f" Output Directory : {out_dir}")
     print("-" * 68)
@@ -520,7 +564,7 @@ def cmd_creature_workflow(args: argparse.Namespace) -> None:
     ctx = ExecutionContext(
         input_path=str(vid_p),
         output_dir=str(out_dir),
-        morphology_name=args.morphology,
+        morphology_name=morph_norm,
         target_fps=args.fps,
         skinning_method="heat_diffusion",
         config_overrides=overrides,
@@ -532,7 +576,16 @@ def cmd_creature_workflow(args: argparse.Namespace) -> None:
     pipe.add_stage(SkeletonReconstructionStage())
     pipe.add_stage(AnimationGenerationStage())
     pipe.add_stage(AssetExportStage(formats=["gltf", "bvh", "blender"]))
-    res = pipe.execute(ctx)
+
+    try:
+        res = pipe.execute(ctx)
+    except Exception as exc:
+        print(f"[ERROR] Workflow failed: {exc}")
+        if "model" in str(exc).lower() or "onnx" in str(exc).lower():
+            print("        Verify neural checkpoints with: python main.py models download && python main.py models verify")
+        elif "video" in str(exc).lower() or "frame" in str(exc).lower():
+            print("        Inspect the input container with: python main.py inspect-video <video.mp4>")
+        sys.exit(1)
 
     manifest = write_studio_rig_manifest(
         res.skeleton,
@@ -541,8 +594,45 @@ def cmd_creature_workflow(args: argparse.Namespace) -> None:
         fps=res.animation.fps,
         frame_count=res.animation.frame_count,
     )
-    print(f" [OK] Rig & Proxy : {res.skeleton.name} ({len(res.skeleton.joints)}J/{len(res.skeleton.bones)}B, {res.animation.frame_count}f)")
+
+    gltf_path = Path(res.exported_assets["gltf"])
+    blend_path = Path(res.exported_assets["blender"])
+    fbx_path = out_dir / f"{vid_p.stem}.fbx"
+    rig_json = out_dir / f"{gltf_path.stem}_rig_data.json"
+    anim_json = out_dir / f"{gltf_path.stem}_anim_data.json"
+
+    blender_bin = Path(get_settings().blender_executable)
+    baked_fbx = False
+    if not args.skip_blender and blender_bin.exists():
+        project_root = Path(__file__).resolve().parent
+        proc = subprocess.run(
+            [
+                str(blender_bin), "--background", "--python", str(project_root / "blender" / "automate_rig.py"), "--",
+                "--mesh", str(gltf_path.resolve()),
+                "--rig", str(rig_json.resolve()),
+                "--anim", str(anim_json.resolve()),
+                "--output", str(blend_path.resolve()),
+                "--export-fbx", str(fbx_path.resolve()),
+            ],
+            capture_output=True, text=True, check=False,
+        )
+        baked_fbx = fbx_path.exists() and proc.returncode == 0
+        if not baked_fbx:
+            print(f" [WARN] Blender bake exited with code {proc.returncode}; glTF & BVH are still ready.")
+    elif not args.skip_blender:
+        print(f" [NOTE] Blender not found at '{blender_bin}'. Exported glTF/BVH; set IRIS_BLENDER_EXECUTABLE to bake .blend/.fbx.")
+
+    diag = (res.config_overrides or {}).get("creature_tracking_diagnostics", {})
+    print(f" [OK] Rig & Proxy : {res.skeleton.name} ({len(res.skeleton.joints)}J/{len(res.skeleton.bones)}B, {res.animation.frame_count}f @ {res.animation.fps:.0f}fps)")
+    print(f" [OK] glTF        : {gltf_path}")
+    print(f" [OK] BVH         : {res.exported_assets['bvh']}")
+    if baked_fbx:
+        print(f" [OK] Blender     : {blend_path}")
+        print(f" [OK] FBX         : {fbx_path}")
     print(f" [OK] Manifest    : {out_dir / 'studio_rig_manifest.json'}")
+    if diag.get("occluded_far_side_joints"):
+        print(f" [INFO] Viewpoint : {diag.get('detected_viewpoint', 'monocular')} | Inferred/occluded joints: {', '.join(diag['occluded_far_side_joints'])}")
+    print(" [INFO] Monocular : 3D depth is inferred from a single camera; check observed-vs-inferred diagnostics.")
 
     if args.swap_mesh:
         swap_out = out_dir / "studio_swapped"
@@ -551,14 +641,15 @@ def cmd_creature_workflow(args: argparse.Namespace) -> None:
             f" [OK] Studio Swap : {swap_rep['status']} ({args.swap_mesh}) | "
             f"rot_delta={swap_rep['rig_preservation']['max_joint_rot_delta_deg']} deg -> {swap_out}"
         )
+    print("=" * 68)
 
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="iris",
         description=(
-            "Leocherd Iris Energy - Humanoid MP4 Motion Capture, Replaceable Studio Rig, "
-            "and Multi-Engine Export Engine (template-only partial support for quadruped/avian/serpentine)."
+            "Leocherd Iris Energy v1 - MP4-to-3D Rig, Skinned Proxy Mesh, and Studio Mesh Swap Pipeline "
+            "(v1 supported: human, quadruped/cow; partial/experimental: avian, serpentine, aquatic, insect, discover)."
         ),
     )
     subparsers = parser.add_subparsers(dest="command", required=True)

@@ -1,0 +1,164 @@
+{
+  "case_id": "human_02_dynamic_turns",
+  "body_plan": "human",
+  "variation_tested": "Dynamic turns / camera angle & speed change",
+  "used_manual_pose_json": false,
+  "runtime_sec": 46.81,
+  "source_clip": {
+    "path": "data/benchmarks/clip2_dynamic_turns.mp4",
+    "license": "CC BY 4.0 (Wikimedia Commons)",
+    "sha256": "4e8771ce33ea89952bb316e233cd61c44165239a069952cdb296f53b54301f98",
+    "frames_processed": 60,
+    "fps": 15
+  },
+  "reproducible_command": "python main.py creature-workflow data/benchmarks/clip2_dynamic_turns.mp4 --morphology human --max-frames 60 -o outputs/v1_supported_validation/human_02_dynamic_turns",
+  "iris_internal_composite_score": {
+    "score_type": "iris_internal_weighted_composite_not_ground_truth_accuracy",
+    "accuracy_disclaimer": "Iris internal weighted pipeline score (0-100). Not ground-truth motion accuracy and not overall product completion percentage; pair with independent GT evaluation.",
+    "internal_composite_score": 68.67,
+    "internal_gate_threshold": 70.0,
+    "meets_internal_gate": false,
+    "product_motion_quality_pct": 68.67,
+    "initial_release_target_pct": 70.0,
+    "meets_70pct_target": false,
+    "anatomy_supervised": true,
+    "relies_on_procedural_prior": false,
+    "topology_complete_ok": true,
+    "jitter_gate_ok": true,
+    "verdict": "PARTIAL",
+    "components": {
+      "detection_continuity_25": 23.75,
+      "observation_confidence_20": 15.64,
+      "motion_similarity_25": 2.44,
+      "stability_and_bone_integrity_15": 11.84,
+      "occlusion_honesty_and_deformation_15": 15.0
+    },
+    "raw_inputs": {
+      "detection_rate": 0.95,
+      "observation_confidence": 0.782,
+      "motion_similarity_r": 0.0976,
+      "temporal_jitter_pct": 7.8905,
+      "bone_length_drift_pct": 0.0,
+      "occlusion_labeled_ok": true,
+      "mesh_deforms_cleanly": true
+    }
+  },
+  "skeleton_summary": {
+    "skeleton_name": "human",
+    "root_joint": "Hips",
+    "joint_count": 19,
+    "bone_count": 18,
+    "studio_manifest": "outputs\\v1_supported_validation\\human_02_dynamic_turns\\studio_rig_manifest.json"
+  },
+  "motion_and_foot_slide": {
+    "root_max_axis_travel_m": 0.2229,
+    "rotating_joints_gt_1deg": 14,
+    "fk_bone_length_drift_pct": 0.0,
+    "2d_to_3d_motion_correlation_r": 0.0976,
+    "foot_or_hoof_sliding": {
+      "ground_contact_margin_m": 0.05,
+      "mean_stance_slide_cm_per_frame": 2.217,
+      "max_stance_slide_cm_per_frame": 8.856,
+      "p95_stance_slide_cm_per_frame": 5.863,
+      "total_stance_pairs": 23,
+      "root_net_displacement_m": 0.0481,
+      "root_cumulative_xz_path_m": 0.9724,
+      "per_foot": {
+        "LeftFoot": {
+          "stance_frame_pairs": 0,
+          "total_frame_pairs": 59,
+          "mean_slide_cm_per_frame": 0.0,
+          "max_slide_cm_per_frame": 0.0,
+          "p95_slide_cm_per_frame": 0.0,
+          "vertical_lift_range_cm": 44.74
+        },
+        "RightFoot": {
+          "stance_frame_pairs": 23,
+          "total_frame_pairs": 59,
+          "mean_slide_cm_per_frame": 2.217,
+          "max_slide_cm_per_frame": 8.856,
+          "p95_slide_cm_per_frame": 5.863,
+          "vertical_lift_range_cm": 95.91
+        }
+      }
+    },
+    "top_joint_rotations_deg": {
+      "RightForeArm": 179.8,
+      "LeftArm": 179.37,
+      "LeftForeArm": 177.84,
+      "RightLeg": 167.79,
+      "RightUpLeg": 167.3,
+      "RightArm": 100.3
+    }
+  },
+  "observed_vs_inferred": {
+    "camera_type": "monocular_single_camera",
+    "directly_observed_2d": "BlazePose 33 full-body 2D screen landmarks (visibility-weighted)",
+    "inferred_from_single_camera": "Metric 3D depth (Z), self-occluded far-side limbs during turns/crossings, and ground contact plane",
+    "low_confidence_frames_lt_0_45": 3,
+    "total_frames": 60,
+    "mean_pose_confidence": 0.782
+  },
+  "independent_cross_detector_comparison": null,
+  "export_and_blender_checks": {
+    "khronos_gltf": {
+      "numErrors": 0,
+      "numWarnings": 0,
+      "numInfos": 0,
+      "numHints": 0,
+      "messages": [],
+      "truncated": false
+    },
+    "unity_rig_profile_format_check": true,
+    "fbx_binary_audit": {
+      "bytes": 280092,
+      "kaydara_fbx_binary_header": true,
+      "embedded_png_present": false,
+      "embedded_png_count": 0,
+      "has_animation_stack": true,
+      "has_timespan_stop": true,
+      "has_skin_cluster_deformer": true,
+      "has_limb_nodes": true,
+      "stray_cube_marker_found": false
+    },
+    "blender_4_2_3_live_deformation": {
+      "blend_bone_count": 19,
+      "fbx_bone_count": 19,
+      "fbx_mesh_present": true,
+      "mesh_vertices": 1008,
+      "mesh_polygons": 1642,
+      "fps": 15,
+      "frame_range": [
+        1,
+        60
+      ],
+      "deformation": {
+        "early": {
+          "frame": 1,
+          "degenerate_faces": 0,
+          "max_vertex_displacement_from_f1_m": 0.0,
+          "mean_vertex_displacement_from_f1_m": 0.0
+        },
+        "middle": {
+          "frame": 30,
+          "degenerate_faces": 0,
+          "max_vertex_displacement_from_f1_m": 0.49246,
+          "mean_vertex_displacement_from_f1_m": 0.16509
+        },
+        "late": {
+          "frame": 60,
+          "degenerate_faces": 0,
+          "max_vertex_displacement_from_f1_m": 1.05811,
+          "mean_vertex_displacement_from_f1_m": 0.30891
+        }
+      }
+    }
+  },
+  "preview_contact_sheet": "outputs\\v1_supported_validation\\human_02_dynamic_turns\\preview_contact_sheet.png",
+  "exported_files": {
+    "blend": "outputs\\v1_supported_validation\\human_02_dynamic_turns\\reconstruction_deb25db3.blend",
+    "fbx": "outputs\\v1_supported_validation\\human_02_dynamic_turns\\human_02_dynamic_turns.fbx",
+    "gltf": "outputs\\v1_supported_validation\\human_02_dynamic_turns\\reconstruction_deb25db3.gltf",
+    "bvh": "outputs\\v1_supported_validation\\human_02_dynamic_turns\\reconstruction_deb25db3.bvh"
+  }
+}

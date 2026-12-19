@@ -1,17 +1,22 @@
-# 🌌 Leocherd Iris Energy
-### Universal Python-First AI Video-to-3D Rigging & Motion Reconstruction Engine
+# 🌌 Leocherd Iris Energy (v1 Release Candidate)
+### Python-First AI Video-to-3D Rigging, Skinned Proxy Mesh & Studio-Replaceable Asset Pipeline
 
-[![Python 3.11+](https://img.shields.io/badge/python-3.11+-blue.svg)](https://www.python.org/downloads/)
+[![Python 3.10+](https://img.shields.io/badge/python-3.10--3.13-blue.svg)](https://www.python.org/downloads/)
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-green.svg)](LICENSE)
-[![glTF 2.0 Valid](https://img.shields.io/badge/glTF%202.0-Khronos%20Strict%20Valid-brightgreen.svg)](https://www.khronos.org/gltf/)
-[![Blender Rig Ready](https://img.shields.io/badge/Blender-Rig%20%26%20NLA%20Verified-orange.svg)](https://www.blender.org/)
-[![Unity Generic Avatar](https://img.shields.io/badge/Unity-Generic%20Avatar%20Ready-black.svg)](https://unity.com/)
-[![Kaggle GPU Acceleration](https://img.shields.io/badge/Kaggle-GPU%20Acceleration-blueviolet.svg)](experiments/kaggle/)
-[![Tests Passing](https://img.shields.io/badge/Tests-424%20Passed%20(100%25)-success.svg)](tests/)
+[![glTF 2.0 Valid](https://img.shields.io/badge/glTF%202.0-Khronos%200%2F0%20Valid-brightgreen.svg)](https://www.khronos.org/gltf/)
+[![Blender Rig Ready](https://img.shields.io/badge/Blender-4.2.3%20LTS%20Live%20Verified-orange.svg)](https://www.blender.org/)
+[![Kaggle GPU Acceleration](https://img.shields.io/badge/Kaggle-Reproducible%20GT%20%26%20GPU-blueviolet.svg)](experiments/kaggle/)
 
-**Leocherd Iris Energy** is an end-to-end, Python-first 3D computer vision and rigging platform that reconstructs articulated skeletal hierarchies, biomechanically regularized kinematics, watertight proxy meshes, and production-ready 3D character animations directly from standard monocular video footage (`.mp4`, `.mov`).
+**Leocherd Iris Energy** turns a single-camera MP4 video into an anatomy-appropriate 3D skeleton, a watertight skinned low-poly proxy mesh, and engine-ready animations (`.gltf`, `.bvh`, `.blend`, `.fbx`) with a `studio_rig_manifest.json` so studios can replace the proxy mesh with their own custom `.obj` while keeping bone names, hierarchy, rest pose, and animation intact.
 
-Designed for high-end animation in **Blender**, **Maya**, **Unity**, **Unreal Engine**, and real-time Web 3D engines, Iris Energy bridges raw video motion capture with production-ready character armatures, non-linear animation (NLA) tracks, and deformation skin weights.
+> **Start Here:**
+> - **Customer Quick-Start (install, models, one-command workflows):** [`docs/QUICKSTART.md`](docs/QUICKSTART.md)
+> - **v1 Priority Roadmap Audit & Acceptance Table (PASS/PARTIAL/FAIL):** [`docs/V1_RELEASE_AUDIT_REPORT.md`](docs/V1_RELEASE_AUDIT_REPORT.md)
+> - **Honest Creature Capability Matrix:** [`docs/CREATURE_CAPABILITY_MATRIX.md`](docs/CREATURE_CAPABILITY_MATRIX.md)
+>
+> **Honest v1 Scope:**
+> - **v1 Supported Body Plans (Local ONNX CPU, zero manual `--pose-json`):** **`human`** (`19J/18B`, independent `COCO 2017 Val` `PCK@0.10 = 75.81%`, visible `78.62%` / occluded `50.18%`) and **`quadruped` cow** (`24J/23B`, independent `AP-10K` test `PCK@0.10 = 79.02%`), verified live in Blender `4.2.3 LTS` and Khronos `0/0`. Live Unity 6 & Unreal Engine 5 editor runs on the human + cow + custom `.obj` FBXs are queued via `engines/verify_human_and_creature_engines.ps1` (external engine workstation required; format profiles are NOT counted as live engine imports).
+> - **Partial / Experimental (NOT v1 supported):** `avian`, `serpentine`, `aquatic`, `insect`, and unsupervised `discover` (`crab`, `octopus`). Iris does **not** claim to support arbitrary creatures out of the box.
 
 ---
 
@@ -43,10 +48,10 @@ Designed for high-end animation in **Blender**, **Maya**, **Unity**, **Unreal En
 
 ## 🌟 Key Technical Capabilities
 
-### 1. 🧬 Main Creature-to-Rig, Unsupervised Motion Discovery & Studio-Replaceable Workflow
-- **End-to-End Customer Workflow (`creature-workflow` & `swap-mesh`):** Pass any creature MP4 to `python main.py creature-workflow <video.mp4>` to analyze motion, generate an anatomy-appropriate skeleton and watertight low-poly skinned proxy mesh, emit `studio_rig_manifest.json`, export Blender/FBX/glTF/BVH, and optionally swap in a custom studio `.obj` or preset mesh (`python main.py swap-mesh`) with `0.000003°` FK preservation.
-- **Unsupervised Motion-Driven Discovery for Unfamiliar Animals (`--morphology discover`):** `MotionDrivenCreatureDiscoverer` (`iris/pose/motion_discovery.py`) + `AdaptiveDiscoveredMeshBuilder` extracts a moving silhouette's core & protruding limbs via camera-compensated optical flow and medial-axis analysis without a hardcoded template — demonstrated on a real `CC0` shore crab (`discovered_4limb`, `13J/12B`, `PARTIAL`) and honestly stress-tested on a camouflaged octopus (`EXPERIMENTAL/FAILED`).
-- **Measurable 70% Initial-Release Real-Footage Quality Gate:** Evaluated strictly on **8 held-out real Wikimedia clips** in [`docs/PRODUCT_WORKFLOW_VALIDATION_REPORT.md`](docs/PRODUCT_WORKFLOW_VALIDATION_REPORT.md) (`Human` `81.45%` & `Quadruped Cow` `79.99%` = **`SUPPORTED_INITIAL_RELEASE`**, `80.72%` mean; `Avian`, `Serpentine`, `Aquatic`, `Insect`, & unfamiliar `Crab` = **`PARTIAL`**; camouflaged `Octopus` = **`EXPERIMENTAL/FAILED`**). Synthetic studio tests (`scripts/verify_all_creatures.py`) are strictly separated as development tests.
+### 1. 🧬 v1 Supported MP4-to-Rig & Custom Studio `.obj` Replacement Workflow
+- **End-to-End v1 Customer Workflow (`creature-workflow` & `swap-mesh`):** Pass a human or cow MP4 to `python main.py creature-workflow <video.mp4> --morphology human|quadruped` (zero manual `--pose-json`) to run local SHA-256-verified ONNX tracking, build an anatomy-appropriate rig and skinned low-poly proxy mesh, emit `studio_rig_manifest.json`, and export Khronos `0/0` `.gltf`, `.bvh`, `.blend`, and `.fbx`. Swap in a real custom studio `.obj` (`python main.py swap-mesh`, verified live with `data/studio_meshes/studio_highland_bull.obj` across all `24/24` cow bones with `3e-6°` FK rotation delta).
+- **Independent Ground-Truth Benchmarks (Separate from Internal Composite Score):** Deployed ONNX weights are benchmarked against independent human-annotated datasets (`COCO 2017 Val` humans: `PCK@0.10 = 75.81%`, median `11.71 px`; `AP-10K` held-out cows: `PCK@0.10 = 79.02%`, median `17.32 px`) plus 3D FK stance foot/hoof-sliding metrics across 6 real held-out clips (`outputs/v1_ground_truth/`, `outputs/v1_supported_validation/`). Pipeline composite scores in [`docs/PRODUCT_WORKFLOW_VALIDATION_REPORT.md`](docs/PRODUCT_WORKFLOW_VALIDATION_REPORT.md) are explicitly labeled as **Iris's internal composite score**, not ground-truth accuracy.
+- **Partial / Experimental Non-v1 Research Modes:** `avian`, `serpentine`, `aquatic`, `insect`, and unsupervised `discover` (`iris/pose/motion_discovery.py`) remain `PARTIAL` or `EXPERIMENTAL` until full real-footage ground-truth validation passes. Synthetic studio tests (`scripts/verify_all_creatures.py`) are strictly separated as development regressions.
 
 ### 2. 🛠️ Interactive Customer Rig Finalizer & WebGL Studio
 Customers can inspect and adjust generated 3D rest rigs before baking final motion via `python main.py finalize-rig`, `python main.py studio-pipeline --finalize-only` / `--rig-json`, `POST /api/v1/rigs/finalize`, or the **🛠️ Rig Finalizer** inspector drawer inside [`viewer/index.html`](viewer/index.html) (proportion sliders, bilateral X symmetry snapping, target height, ground snapping, and `rig_adjustment_spec.json` export).

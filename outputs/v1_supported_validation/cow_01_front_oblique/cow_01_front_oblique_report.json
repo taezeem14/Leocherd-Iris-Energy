@@ -1,0 +1,533 @@
+{
+  "case_id": "cow_01_front_oblique",
+  "body_plan": "quadruped",
+  "variation_tested": "Oblique-front camera / pasture background",
+  "used_manual_pose_json": false,
+  "runtime_sec": 325.85,
+  "source_clip": {
+    "path": "data/real_creatures/real_cow_front.mp4",
+    "license": "CC BY 2.0 (Wikimedia Commons)",
+    "sha256": "ea239b76e34378ebebcbd97bc4c80c727e04fbccb282b2efc71dc94a3938f22a",
+    "frames_processed": 45,
+    "fps": 15
+  },
+  "reproducible_command": "python main.py creature-workflow data/real_creatures/real_cow_front.mp4 --morphology quadruped --pose-backend local_onnx --max-frames 45 -o outputs/v1_supported_validation/cow_01_front_oblique",
+  "iris_internal_composite_score": {
+    "score_type": "iris_internal_weighted_composite_not_ground_truth_accuracy",
+    "accuracy_disclaimer": "Iris internal weighted pipeline score (0-100). Not ground-truth motion accuracy and not overall product completion percentage; pair with independent GT evaluation.",
+    "internal_composite_score": 78.15,
+    "internal_gate_threshold": 70.0,
+    "meets_internal_gate": true,
+    "product_motion_quality_pct": 78.15,
+    "initial_release_target_pct": 70.0,
+    "meets_70pct_target": true,
+    "anatomy_supervised": true,
+    "relies_on_procedural_prior": false,
+    "topology_complete_ok": true,
+    "jitter_gate_ok": true,
+    "verdict": "SUPPORTED_INITIAL_RELEASE",
+    "components": {
+      "detection_continuity_25": 25.0,
+      "observation_confidence_20": 18.9,
+      "motion_similarity_25": 4.67,
+      "stability_and_bone_integrity_15": 14.58,
+      "occlusion_honesty_and_deformation_15": 15.0
+    },
+    "raw_inputs": {
+      "detection_rate": 1.0,
+      "observation_confidence": 0.9451,
+      "motion_similarity_r": 0.1867,
+      "temporal_jitter_pct": 1.0509,
+      "bone_length_drift_pct": 0.0,
+      "occlusion_labeled_ok": true,
+      "mesh_deforms_cleanly": true
+    }
+  },
+  "skeleton_summary": {
+    "skeleton_name": "quadruped",
+    "root_joint": "Pelvis",
+    "joint_count": 24,
+    "bone_count": 23,
+    "studio_manifest": "outputs\\v1_supported_validation\\cow_01_front_oblique\\studio_rig_manifest.json"
+  },
+  "motion_and_foot_slide": {
+    "root_max_axis_travel_m": 0.1255,
+    "rotating_joints_gt_1deg": 18,
+    "fk_bone_length_drift_pct": 0.0,
+    "2d_to_3d_motion_correlation_r": 0.1867,
+    "foot_or_hoof_sliding": {
+      "ground_contact_margin_m": 0.05,
+      "mean_stance_slide_cm_per_frame": 0.41,
+      "max_stance_slide_cm_per_frame": 1.656,
+      "p95_stance_slide_cm_per_frame": 0.968,
+      "total_stance_pairs": 77,
+      "root_net_displacement_m": 0.1336,
+      "root_cumulative_xz_path_m": 0.2152,
+      "per_foot": {
+        "FrontLeft_Paw": {
+          "stance_frame_pairs": 44,
+          "total_frame_pairs": 44,
+          "mean_slide_cm_per_frame": 0.32,
+          "max_slide_cm_per_frame": 1.656,
+          "p95_slide_cm_per_frame": 1.114,
+          "vertical_lift_range_cm": 4.83
+        },
+        "FrontRight_Paw": {
+          "stance_frame_pairs": 17,
+          "total_frame_pairs": 44,
+          "mean_slide_cm_per_frame": 0.444,
+          "max_slide_cm_per_frame": 0.974,
+          "p95_slide_cm_per_frame": 0.835,
+          "vertical_lift_range_cm": 8.74
+        },
+        "BackLeft_Paw": {
+          "stance_frame_pairs": 7,
+          "total_frame_pairs": 44,
+          "mean_slide_cm_per_frame": 0.677,
+          "max_slide_cm_per_frame": 0.967,
+          "p95_slide_cm_per_frame": 0.912,
+          "vertical_lift_range_cm": 8.74
+        },
+        "BackRight_Paw": {
+          "stance_frame_pairs": 9,
+          "total_frame_pairs": 44,
+          "mean_slide_cm_per_frame": 0.58,
+          "max_slide_cm_per_frame": 0.876,
+          "p95_slide_cm_per_frame": 0.859,
+          "vertical_lift_range_cm": 6.58
+        }
+      }
+    },
+    "top_joint_rotations_deg": {
+      "FrontRight_Knee": 98.43,
+      "FrontRight_Scapula": 70.89,
+      "FrontLeft_Scapula": 64.08,
+      "Neck": 60.36,
+      "Spine_Thoracic": 45.17,
+      "Head": 42.97
+    }
+  },
+  "observed_vs_inferred": {
+    "camera_type": "monocular_single_camera",
+    "detected_viewpoint": "lateral_or_oblique",
+    "detector_hit_rate": 1.0,
+    "tracking_gap_frames": 0,
+    "mean_2d_keypoint_confidence": 0.4303,
+    "fraction_2d_keypoints_ge_0_2": 0.9451,
+    "directly_observed_2d": "YOLOX animal bbox + 17 AP-10K cow 2D keypoints (conf >= 0.20)",
+    "inferred_from_single_camera": "3D depth (Z), spine/neck internal intermediate joints, and occluded far-side legs/tail",
+    "occluded_far_side_joints": [],
+    "per_joint_visibility": {
+      "BackLeft_Hip": "2D_TRACKED_DEPTH_INFERRED",
+      "BackLeft_Hock": "2D_TRACKED_DEPTH_INFERRED",
+      "BackLeft_Knee": "2D_TRACKED_DEPTH_INFERRED",
+      "BackLeft_Paw": "2D_TRACKED_DEPTH_INFERRED",
+      "BackRight_Hip": "2D_TRACKED_DEPTH_INFERRED",
+      "BackRight_Hock": "2D_TRACKED_DEPTH_INFERRED",
+      "BackRight_Knee": "2D_TRACKED_DEPTH_INFERRED",
+      "BackRight_Paw": "2D_TRACKED_DEPTH_INFERRED",
+      "FrontLeft_Ankle": "DIRECTLY_OBSERVED",
+      "FrontLeft_Knee": "DIRECTLY_OBSERVED",
+      "FrontLeft_Paw": "DIRECTLY_OBSERVED",
+      "FrontLeft_Scapula": "DIRECTLY_OBSERVED",
+      "FrontRight_Ankle": "DIRECTLY_OBSERVED",
+      "FrontRight_Knee": "DIRECTLY_OBSERVED",
+      "FrontRight_Paw": "DIRECTLY_OBSERVED",
+      "FrontRight_Scapula": "DIRECTLY_OBSERVED",
+      "Head": "DIRECTLY_OBSERVED",
+      "Neck": "DIRECTLY_OBSERVED",
+      "Pelvis": "2D_TRACKED_DEPTH_INFERRED",
+      "Spine_Lumbar": "DIRECTLY_OBSERVED",
+      "Spine_Thoracic": "DIRECTLY_OBSERVED",
+      "Tail_Base": "2D_TRACKED_DEPTH_INFERRED",
+      "Tail_Mid": "2D_TRACKED_DEPTH_INFERRED",
+      "Tail_Tip": "2D_TRACKED_DEPTH_INFERRED"
+    }
+  },
+  "independent_cross_detector_comparison": {
+    "comparison_type": "independent_cross_detector_agreement_not_human_gt",
+    "reference_detector": "DeepLabCut superanimal_quadruped (conf >= 0.45)",
+    "evaluated_detector": "Local ONNX ap10k-cow-resnet50-onnx v1.0.0-int8",
+    "compared_frames": 45,
+    "metrics": {
+      "n_frames_or_samples": 45,
+      "total_gt_labeled_keypoints": 611,
+      "total_evaluated_keypoints": 597,
+      "total_missed_or_low_conf_keypoints": 14,
+      "keypoint_recall": 0.9771,
+      "tracking_failure_frame_count": 0,
+      "tracking_failure_rate": 0.0,
+      "overall": {
+        "mean_err_px": 16.7,
+        "median_err_px": 13.99,
+        "p95_err_px": 43.27,
+        "mean_nme": 0.0557,
+        "median_nme": 0.0468,
+        "p95_nme": 0.1408,
+        "pck_at_0_05": 0.5226,
+        "pck_at_0_10": 0.8727,
+        "pck_at_0_10_strict_incl_missed": 0.8527
+      },
+      "occlusion_split": {
+        "visible_gt_count": 597,
+        "visible_gt_pck_0_10": 0.8727,
+        "occluded_gt_count": 0,
+        "occluded_gt_pck_0_10": null
+      },
+      "frame_error_distribution": {
+        "mean_frame_nme": 0.0555,
+        "p95_frame_nme": 0.0628,
+        "worst_10_frames": [
+          {
+            "frame_id": 10,
+            "norm_scale_px": 280.32,
+            "gt_labeled_joints": 13,
+            "evaluated_joints": 13,
+            "missed_or_low_conf_joints": 0,
+            "gt_occluded_joints": 0,
+            "tracking_failure": false,
+            "mean_err_px": 18.82,
+            "mean_nme": 0.0671,
+            "pck_at_0_10": 0.7692
+          },
+          {
+            "frame_id": 11,
+            "norm_scale_px": 280.87,
+            "gt_labeled_joints": 12,
+            "evaluated_joints": 12,
+            "missed_or_low_conf_joints": 0,
+            "gt_occluded_joints": 0,
+            "tracking_failure": false,
+            "mean_err_px": 18.56,
+            "mean_nme": 0.0661,
+            "pck_at_0_10": 0.9167
+          },
+          {
+            "frame_id": 7,
+            "norm_scale_px": 283.12,
+            "gt_labeled_joints": 13,
+            "evaluated_joints": 13,
+            "missed_or_low_conf_joints": 0,
+            "gt_occluded_joints": 0,
+            "tracking_failure": false,
+            "mean_err_px": 17.8,
+            "mean_nme": 0.0629,
+            "pck_at_0_10": 0.8462
+          },
+          {
+            "frame_id": 9,
+            "norm_scale_px": 281.22,
+            "gt_labeled_joints": 13,
+            "evaluated_joints": 13,
+            "missed_or_low_conf_joints": 0,
+            "gt_occluded_joints": 0,
+            "tracking_failure": false,
+            "mean_err_px": 17.56,
+            "mean_nme": 0.0624,
+            "pck_at_0_10": 0.8462
+          },
+          {
+            "frame_id": 42,
+            "norm_scale_px": 320.57,
+            "gt_labeled_joints": 15,
+            "evaluated_joints": 15,
+            "missed_or_low_conf_joints": 0,
+            "gt_occluded_joints": 0,
+            "tracking_failure": false,
+            "mean_err_px": 20.01,
+            "mean_nme": 0.0624,
+            "pck_at_0_10": 0.8667
+          },
+          {
+            "frame_id": 8,
+            "norm_scale_px": 284.26,
+            "gt_labeled_joints": 13,
+            "evaluated_joints": 13,
+            "missed_or_low_conf_joints": 0,
+            "gt_occluded_joints": 0,
+            "tracking_failure": false,
+            "mean_err_px": 17.7,
+            "mean_nme": 0.0623,
+            "pck_at_0_10": 0.9231
+          },
+          {
+            "frame_id": 43,
+            "norm_scale_px": 319.3,
+            "gt_labeled_joints": 15,
+            "evaluated_joints": 15,
+            "missed_or_low_conf_joints": 0,
+            "gt_occluded_joints": 0,
+            "tracking_failure": false,
+            "mean_err_px": 19.68,
+            "mean_nme": 0.0616,
+            "pck_at_0_10": 0.8667
+          },
+          {
+            "frame_id": 37,
+            "norm_scale_px": 331.15,
+            "gt_labeled_joints": 15,
+            "evaluated_joints": 15,
+            "missed_or_low_conf_joints": 0,
+            "gt_occluded_joints": 0,
+            "tracking_failure": false,
+            "mean_err_px": 20.37,
+            "mean_nme": 0.0615,
+            "pck_at_0_10": 0.8
+          },
+          {
+            "frame_id": 44,
+            "norm_scale_px": 320.92,
+            "gt_labeled_joints": 15,
+            "evaluated_joints": 15,
+            "missed_or_low_conf_joints": 0,
+            "gt_occluded_joints": 0,
+            "tracking_failure": false,
+            "mean_err_px": 19.66,
+            "mean_nme": 0.0613,
+            "pck_at_0_10": 0.8667
+          },
+          {
+            "frame_id": 41,
+            "norm_scale_px": 321.93,
+            "gt_labeled_joints": 15,
+            "evaluated_joints": 15,
+            "missed_or_low_conf_joints": 0,
+            "gt_occluded_joints": 0,
+            "tracking_failure": false,
+            "mean_err_px": 19.39,
+            "mean_nme": 0.0602,
+            "pck_at_0_10": 0.8
+          }
+        ]
+      },
+      "per_joint": {
+        "left_eye": {
+          "gt_labeled_count": 44,
+          "gt_occluded_count": 0,
+          "evaluated_count": 44,
+          "missed_or_low_conf_count": 0,
+          "mean_err_px": 9.37,
+          "median_err_px": 5.85,
+          "mean_nme": 0.0323,
+          "pck_at_0_05": 0.75,
+          "pck_at_0_10": 0.9773
+        },
+        "right_eye": {
+          "gt_labeled_count": 45,
+          "gt_occluded_count": 0,
+          "evaluated_count": 45,
+          "missed_or_low_conf_count": 0,
+          "mean_err_px": 11.43,
+          "median_err_px": 9.77,
+          "mean_nme": 0.0391,
+          "pck_at_0_05": 0.7111,
+          "pck_at_0_10": 0.9778
+        },
+        "nose": {
+          "gt_labeled_count": 45,
+          "gt_occluded_count": 0,
+          "evaluated_count": 45,
+          "missed_or_low_conf_count": 0,
+          "mean_err_px": 8.43,
+          "median_err_px": 5.98,
+          "mean_nme": 0.0288,
+          "pck_at_0_05": 0.7778,
+          "pck_at_0_10": 1.0
+        },
+        "neck": {
+          "gt_labeled_count": 16,
+          "gt_occluded_count": 0,
+          "evaluated_count": 12,
+          "missed_or_low_conf_count": 4,
+          "mean_err_px": 54.61,
+          "median_err_px": 52.31,
+          "mean_nme": 0.1689,
+          "pck_at_0_05": 0.0,
+          "pck_at_0_10": 0.0
+        },
+        "root_of_tail": {
+          "gt_labeled_count": 45,
+          "gt_occluded_count": 0,
+          "evaluated_count": 45,
+          "missed_or_low_conf_count": 0,
+          "mean_err_px": 17.73,
+          "median_err_px": 18.37,
+          "mean_nme": 0.0599,
+          "pck_at_0_05": 0.2667,
+          "pck_at_0_10": 1.0
+        },
+        "left_shoulder": {
+          "gt_labeled_count": 21,
+          "gt_occluded_count": 0,
+          "evaluated_count": 18,
+          "missed_or_low_conf_count": 3,
+          "mean_err_px": 25.2,
+          "median_err_px": 26.83,
+          "mean_nme": 0.0806,
+          "pck_at_0_05": 0.1111,
+          "pck_at_0_10": 1.0
+        },
+        "left_front_paw": {
+          "gt_labeled_count": 35,
+          "gt_occluded_count": 0,
+          "evaluated_count": 35,
+          "missed_or_low_conf_count": 0,
+          "mean_err_px": 15.21,
+          "median_err_px": 13.15,
+          "mean_nme": 0.0501,
+          "pck_at_0_05": 0.5714,
+          "pck_at_0_10": 0.9714
+        },
+        "right_shoulder": {
+          "gt_labeled_count": 45,
+          "gt_occluded_count": 0,
+          "evaluated_count": 38,
+          "missed_or_low_conf_count": 7,
+          "mean_err_px": 18.8,
+          "median_err_px": 18.16,
+          "mean_nme": 0.0626,
+          "pck_at_0_05": 0.1842,
+          "pck_at_0_10": 0.9474
+        },
+        "right_front_paw": {
+          "gt_labeled_count": 45,
+          "gt_occluded_count": 0,
+          "evaluated_count": 45,
+          "missed_or_low_conf_count": 0,
+          "mean_err_px": 5.57,
+          "median_err_px": 5.91,
+          "mean_nme": 0.0185,
+          "pck_at_0_05": 1.0,
+          "pck_at_0_10": 1.0
+        },
+        "left_hip": {
+          "gt_labeled_count": 45,
+          "gt_occluded_count": 0,
+          "evaluated_count": 45,
+          "missed_or_low_conf_count": 0,
+          "mean_err_px": 25.97,
+          "median_err_px": 26.01,
+          "mean_nme": 0.0867,
+          "pck_at_0_05": 0.0,
+          "pck_at_0_10": 0.7778
+        },
+        "left_knee": {
+          "gt_labeled_count": 45,
+          "gt_occluded_count": 0,
+          "evaluated_count": 45,
+          "missed_or_low_conf_count": 0,
+          "mean_err_px": 24.97,
+          "median_err_px": 24.51,
+          "mean_nme": 0.0838,
+          "pck_at_0_05": 0.0,
+          "pck_at_0_10": 0.9111
+        },
+        "left_back_paw": {
+          "gt_labeled_count": 45,
+          "gt_occluded_count": 0,
+          "evaluated_count": 45,
+          "missed_or_low_conf_count": 0,
+          "mean_err_px": 40.72,
+          "median_err_px": 41.1,
+          "mean_nme": 0.1366,
+          "pck_at_0_05": 0.0,
+          "pck_at_0_10": 0.0
+        },
+        "right_hip": {
+          "gt_labeled_count": 45,
+          "gt_occluded_count": 0,
+          "evaluated_count": 45,
+          "missed_or_low_conf_count": 0,
+          "mean_err_px": 8.05,
+          "median_err_px": 7.34,
+          "mean_nme": 0.0267,
+          "pck_at_0_05": 0.9333,
+          "pck_at_0_10": 1.0
+        },
+        "right_knee": {
+          "gt_labeled_count": 45,
+          "gt_occluded_count": 0,
+          "evaluated_count": 45,
+          "missed_or_low_conf_count": 0,
+          "mean_err_px": 11.12,
+          "median_err_px": 10.94,
+          "mean_nme": 0.0372,
+          "pck_at_0_05": 0.8889,
+          "pck_at_0_10": 1.0
+        },
+        "right_back_paw": {
+          "gt_labeled_count": 45,
+          "gt_occluded_count": 0,
+          "evaluated_count": 45,
+          "missed_or_low_conf_count": 0,
+          "mean_err_px": 6.03,
+          "median_err_px": 5.67,
+          "mean_nme": 0.0204,
+          "pck_at_0_05": 0.9778,
+          "pck_at_0_10": 1.0
+        }
+      }
+    }
+  },
+  "export_and_blender_checks": {
+    "khronos_gltf": {
+      "numErrors": 0,
+      "numWarnings": 0,
+      "numInfos": 0,
+      "numHints": 0,
+      "messages": [],
+      "truncated": false
+    },
+    "unity_rig_profile_format_check": true,
+    "fbx_binary_audit": {
+      "bytes": 321996,
+      "kaydara_fbx_binary_header": true,
+      "embedded_png_present": true,
+      "embedded_png_count": 1,
+      "has_animation_stack": true,
+      "has_timespan_stop": true,
+      "has_skin_cluster_deformer": true,
+      "has_limb_nodes": true,
+      "stray_cube_marker_found": false
+    },
+    "blender_4_2_3_live_deformation": {
+      "blend_bone_count": 24,
+      "fbx_bone_count": 24,
+      "fbx_mesh_present": true,
+      "mesh_vertices": 528,
+      "mesh_polygons": 1012,
+      "fps": 15,
+      "frame_range": [
+        1,
+        45
+      ],
+      "deformation": {
+        "early": {
+          "frame": 1,
+          "degenerate_faces": 0,
+          "max_vertex_displacement_from_f1_m": 0.0,
+          "mean_vertex_displacement_from_f1_m": 0.0
+        },
+        "middle": {
+          "frame": 23,
+          "degenerate_faces": 0,
+          "max_vertex_displacement_from_f1_m": 0.04845,
+          "mean_vertex_displacement_from_f1_m": 0.02365
+        },
+        "late": {
+          "frame": 45,
+          "degenerate_faces": 0,
+          "max_vertex_displacement_from_f1_m": 0.50098,
+          "mean_vertex_displacement_from_f1_m": 0.15375
+        }
+      }
+    }
+  },
+  "preview_contact_sheet": "outputs\\v1_supported_validation\\cow_01_front_oblique\\preview_contact_sheet.png",
+  "exported_files": {
+    "blend": "outputs\\v1_supported_validation\\cow_01_front_oblique\\reconstruction_9f7abdc6.blend",
+    "fbx": "outputs\\v1_supported_validation\\cow_01_front_oblique\\cow_01_front_oblique.fbx",
+    "gltf": "outputs\\v1_supported_validation\\cow_01_front_oblique\\reconstruction_9f7abdc6.gltf",
+    "bvh": "outputs\\v1_supported_validation\\cow_01_front_oblique\\reconstruction_9f7abdc6.bvh"
+  }
+}

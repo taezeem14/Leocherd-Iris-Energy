@@ -598,7 +598,7 @@ def main() -> int:
         results.append(rep)
         mq = rep["product_motion_quality"]
         print(
-            f"    [{mq['verdict']}] score={mq['product_motion_quality_pct']}% (target>=70%) | "
+            f"    [{mq['verdict']}] internal_composite={mq['internal_composite_score']} (gate>=70, NOT GT accuracy) | "
             f"skel={rep['resolved_skeleton']} ({rep['skeleton_summary']['joint_count']}J/{rep['skeleton_summary']['bone_count']}B) | "
             f"2D-3D r={rep['motion_checks']['2d_to_3d_motion_similarity_r']} | rot_joints={rep['motion_checks']['rotating_joints_gt_1deg']}"
         )
@@ -609,7 +609,7 @@ def main() -> int:
     tw, th = 760, 225
     canvas = Image.new("RGB", (cols * tw + 30, rows * th + 64), (14, 18, 24))
     draw = ImageDraw.Draw(canvas)
-    draw.text((20, 14), "Leocherd Iris Energy - Held-Out Real-Footage Product Validation (8 Cases incl. Unfamiliar Motion Discovery)", fill=(242, 246, 252))
+    draw.text((20, 14), "Leocherd Iris Energy - Held-Out Real-Footage Audit (8 Cases; Scores = Iris Internal Composite, Not GT Accuracy)", fill=(242, 246, 252))
     for i, r in enumerate(results):
         row, col = divmod(i, cols)
         ox = 15 + col * tw
@@ -620,22 +620,30 @@ def main() -> int:
             im.thumbnail((tw - 16, th - 26))
             canvas.paste(im, (ox, oy + 20))
         mq = r["product_motion_quality"]
-        draw.text((ox + 4, oy), f"{r['case_id']} | {mq['product_motion_quality_pct']}% [{mq['verdict']}]", fill=(130, 225, 255))
+        draw.text((ox + 4, oy), f"{r['case_id']} | internal={mq['internal_composite_score']} [{mq['verdict']}]", fill=(130, 225, 255))
     collage_p = out_root / "product_workflow_master_collage.png"
     canvas.save(collage_p)
 
     supported = [r["case_id"] for r in results if r["product_motion_quality"]["verdict"] == "SUPPORTED_INITIAL_RELEASE"]
     partial = [r["case_id"] for r in results if r["product_motion_quality"]["verdict"] == "PARTIAL"]
     experimental = [r["case_id"] for r in results if r["product_motion_quality"]["verdict"] == "EXPERIMENTAL_OR_FAILED"]
-    mean_all = round(float(np.mean([r["product_motion_quality"]["product_motion_quality_pct"] for r in results])), 2)
-    mean_supported = round(float(np.mean([r["product_motion_quality"]["product_motion_quality_pct"] for r in results if r["case_id"] in supported])), 2) if supported else 0.0
+    mean_all = round(float(np.mean([r["product_motion_quality"]["internal_composite_score"] for r in results])), 2)
+    mean_supported = round(float(np.mean([r["product_motion_quality"]["internal_composite_score"] for r in results if r["case_id"] in supported])), 2) if supported else 0.0
 
     summary = {
         "schema": "iris_product_workflow_validation_v1",
+        "score_disclaimer": (
+            "Scores reported here are Iris internal weighted pipeline composites (0-100), "
+            "NOT independent ground-truth motion accuracy and NOT overall product completion."
+        ),
+        "internal_composite_gate_threshold": 70.0,
         "initial_release_motion_target_pct": 70.0,
         "heldout_real_footage_only": True,
         "synthetic_dev_tests_separated": True,
         "aggregate_scores": {
+            "score_type": "iris_internal_weighted_composite_not_ground_truth_accuracy",
+            "supported_body_plans_mean_internal_composite": mean_supported,
+            "all_8_diverse_clips_mean_internal_composite": mean_all,
             "supported_body_plans_mean_pct": mean_supported,
             "all_8_diverse_clips_mean_pct": mean_all,
             "supported_initial_release": supported,

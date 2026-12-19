@@ -3,6 +3,7 @@ __pycache__/
 *.py[cod]
 *$py.class
 *.so
+*.egg-info/
 .pytest_cache/
 .ruff_cache/
 .mypy_cache/
@@ -32,6 +33,10 @@ outputs/real_creature_validation/*/reconstruction_skinned_walking.*
 outputs/integrated_cow_demo/reconstruction_*
 !outputs/product_workflow_validation/
 outputs/product_workflow_validation/*/reconstruction_skinned_walking.*
+!outputs/v1_clean_audit/
+!outputs/v1_ground_truth/
+!outputs/v1_supported_validation/
+!outputs/v1_custom_obj_cow_swap/
 !outputs/dance_fixed/
 outputs/dance_fixed/*
 !outputs/dance_fixed/reconstruction_77bd452d_anim_data.json
@@ -51,6 +56,8 @@ Thumbs.db
 
 # Temp logs & Blender auto-backups
 *.log
+!outputs/v1_clean_audit/clean_checkout_run.log
+!outputs/v1_ground_truth/leocherd-iris-v1-independent-ground-truth-eval.log
 *.blend1
 .pytest_temp/
 

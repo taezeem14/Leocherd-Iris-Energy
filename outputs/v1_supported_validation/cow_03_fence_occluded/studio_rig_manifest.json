@@ -1,0 +1,322 @@
+{
+  "schema": "iris_studio_rig_manifest_v1",
+  "morphology": "quadruped",
+  "skeleton_name": "quadruped",
+  "root_joint": "Pelvis",
+  "joint_count": 24,
+  "bone_count": 23,
+  "bone_order": [
+    "BackLeft_Hip",
+    "BackLeft_Hock",
+    "BackLeft_Knee",
+    "BackLeft_Paw",
+    "BackRight_Hip",
+    "BackRight_Hock",
+    "BackRight_Knee",
+    "BackRight_Paw",
+    "FrontLeft_Ankle",
+    "FrontLeft_Knee",
+    "FrontLeft_Paw",
+    "FrontLeft_Scapula",
+    "FrontRight_Ankle",
+    "FrontRight_Knee",
+    "FrontRight_Paw",
+    "FrontRight_Scapula",
+    "Head",
+    "Neck",
+    "Pelvis",
+    "Spine_Lumbar",
+    "Spine_Thoracic",
+    "Tail_Base",
+    "Tail_Mid",
+    "Tail_Tip"
+  ],
+  "hierarchy": {
+    "parent_map": {
+      "BackLeft_Hip": "Pelvis",
+      "BackLeft_Hock": "BackLeft_Knee",
+      "BackLeft_Knee": "BackLeft_Hip",
+      "BackLeft_Paw": "BackLeft_Hock",
+      "BackRight_Hip": "Pelvis",
+      "BackRight_Hock": "BackRight_Knee",
+      "BackRight_Knee": "BackRight_Hip",
+      "BackRight_Paw": "BackRight_Hock",
+      "FrontLeft_Ankle": "FrontLeft_Knee",
+      "FrontLeft_Knee": "FrontLeft_Scapula",
+      "FrontLeft_Paw": "FrontLeft_Ankle",
+      "FrontLeft_Scapula": "Spine_Thoracic",
+      "FrontRight_Ankle": "FrontRight_Knee",
+      "FrontRight_Knee": "FrontRight_Scapula",
+      "FrontRight_Paw": "FrontRight_Ankle",
+      "FrontRight_Scapula": "Spine_Thoracic",
+      "Head": "Neck",
+      "Neck": "Spine_Thoracic",
+      "Pelvis": null,
+      "Spine_Lumbar": "Pelvis",
+      "Spine_Thoracic": "Spine_Lumbar",
+      "Tail_Base": "Pelvis",
+      "Tail_Mid": "Tail_Base",
+      "Tail_Tip": "Tail_Mid"
+    },
+    "children_map": {
+      "BackLeft_Hip": [
+        "BackLeft_Knee"
+      ],
+      "BackLeft_Hock": [
+        "BackLeft_Paw"
+      ],
+      "BackLeft_Knee": [
+        "BackLeft_Hock"
+      ],
+      "BackLeft_Paw": [],
+      "BackRight_Hip": [
+        "BackRight_Knee"
+      ],
+      "BackRight_Hock": [
+        "BackRight_Paw"
+      ],
+      "BackRight_Knee": [
+        "BackRight_Hock"
+      ],
+      "BackRight_Paw": [],
+      "FrontLeft_Ankle": [
+        "FrontLeft_Paw"
+      ],
+      "FrontLeft_Knee": [
+        "FrontLeft_Ankle"
+      ],
+      "FrontLeft_Paw": [],
+      "FrontLeft_Scapula": [
+        "FrontLeft_Knee"
+      ],
+      "FrontRight_Ankle": [
+        "FrontRight_Paw"
+      ],
+      "FrontRight_Knee": [
+        "FrontRight_Ankle"
+      ],
+      "FrontRight_Paw": [],
+      "FrontRight_Scapula": [
+        "FrontRight_Knee"
+      ],
+      "Head": [],
+      "Neck": [
+        "Head"
+      ],
+      "Pelvis": [
+        "Spine_Lumbar",
+        "Tail_Base",
+        "BackLeft_Hip",
+        "BackRight_Hip"
+      ],
+      "Spine_Lumbar": [
+        "Spine_Thoracic"
+      ],
+      "Spine_Thoracic": [
+        "Neck",
+        "FrontLeft_Scapula",
+        "FrontRight_Scapula"
+      ],
+      "Tail_Base": [
+        "Tail_Mid"
+      ],
+      "Tail_Mid": [
+        "Tail_Tip"
+      ],
+      "Tail_Tip": []
+    }
+  },
+  "rest_pose_world_m": {
+    "BackLeft_Hip": [
+      -0.15,
+      0.68,
+      -0.38
+    ],
+    "BackLeft_Hock": [
+      -0.15,
+      0.22,
+      -0.4
+    ],
+    "BackLeft_Knee": [
+      -0.15,
+      0.42,
+      -0.45
+    ],
+    "BackLeft_Paw": [
+      -0.15,
+      0.05,
+      -0.35
+    ],
+    "BackRight_Hip": [
+      0.15,
+      0.68,
+      -0.38
+    ],
+    "BackRight_Hock": [
+      0.15,
+      0.22,
+      -0.4
+    ],
+    "BackRight_Knee": [
+      0.15,
+      0.42,
+      -0.45
+    ],
+    "BackRight_Paw": [
+      0.15,
+      0.05,
+      -0.35
+    ],
+    "FrontLeft_Ankle": [
+      -0.15,
+      0.2,
+      0.1
+    ],
+    "FrontLeft_Knee": [
+      -0.15,
+      0.45,
+      0.1
+    ],
+    "FrontLeft_Paw": [
+      -0.15,
+      0.05,
+      0.15
+    ],
+    "FrontLeft_Scapula": [
+      -0.15,
+      0.72,
+      0.1
+    ],
+    "FrontRight_Ankle": [
+      0.15,
+      0.2,
+      0.1
+    ],
+    "FrontRight_Knee": [
+      0.15,
+      0.45,
+      0.1
+    ],
+    "FrontRight_Paw": [
+      0.15,
+      0.05,
+      0.15
+    ],
+    "FrontRight_Scapula": [
+      0.15,
+      0.72,
+      0.1
+    ],
+    "Head": [
+      0.0,
+      0.95,
+      0.55
+    ],
+    "Neck": [
+      0.0,
+      0.85,
+      0.35
+    ],
+    "Pelvis": [
+      0.0,
+      0.7,
+      -0.4
+    ],
+    "Spine_Lumbar": [
+      0.0,
+      0.72,
+      -0.2
+    ],
+    "Spine_Thoracic": [
+      0.0,
+      0.75,
+      0.05
+    ],
+    "Tail_Base": [
+      0.0,
+      0.68,
+      -0.55
+    ],
+    "Tail_Mid": [
+      0.0,
+      0.55,
+      -0.75
+    ],
+    "Tail_Tip": [
+      0.0,
+      0.4,
+      -0.9
+    ]
+  },
+  "bone_rest_lengths_m": {
+    "Bone_Pelvis_Lumbar": 0.200998,
+    "Bone_Lumbar_Thoracic": 0.251794,
+    "Bone_Thoracic_Neck": 0.316228,
+    "Bone_Neck_Head": 0.223607,
+    "Bone_Pelvis_TailBase": 0.151327,
+    "Bone_TailBase_TailMid": 0.238537,
+    "Bone_TailMid_TailTip": 0.212132,
+    "Bone_Thoracic_FLScapula": 0.160935,
+    "Bone_FLScapula_FLKnee": 0.27,
+    "Bone_FLKnee_FLAnkle": 0.25,
+    "Bone_FLAnkle_FLPaw": 0.158114,
+    "Bone_Thoracic_FRScapula": 0.160935,
+    "Bone_FRScapula_FRKnee": 0.27,
+    "Bone_FRKnee_FRAnkle": 0.25,
+    "Bone_FRAnkle_FRPaw": 0.158114,
+    "Bone_Pelvis_BLHip": 0.152643,
+    "Bone_BLHip_BLKnee": 0.269258,
+    "Bone_BLKnee_BLHock": 0.206155,
+    "Bone_BLHock_BLPaw": 0.1772,
+    "Bone_Pelvis_BRHip": 0.152643,
+    "Bone_BRHip_BRKnee": 0.269258,
+    "Bone_BRKnee_BRHock": 0.206155,
+    "Bone_BRHock_BRPaw": 0.1772
+  },
+  "retarget_mapping": {
+    "root": "Pelvis",
+    "spine_and_core": [
+      "Pelvis",
+      "Spine_Lumbar",
+      "Spine_Thoracic"
+    ],
+    "head_and_neck": [
+      "Head",
+      "Neck"
+    ],
+    "tail_and_posterior": [
+      "Tail_Base",
+      "Tail_Mid",
+      "Tail_Tip"
+    ],
+    "limbs_and_appendages": [
+      "BackLeft_Hip",
+      "BackLeft_Hock",
+      "BackLeft_Knee",
+      "BackLeft_Paw",
+      "BackRight_Hip",
+      "BackRight_Hock",
+      "BackRight_Knee",
+      "BackRight_Paw",
+      "FrontLeft_Ankle",
+      "FrontLeft_Knee",
+      "FrontLeft_Paw",
+      "FrontLeft_Scapula",
+      "FrontRight_Ankle",
+      "FrontRight_Knee",
+      "FrontRight_Paw",
+      "FrontRight_Scapula"
+    ]
+  },
+  "animation_spec": {
+    "fps": 15.00016975402832,
+    "frame_count": 45
+  },
+  "skinning_contract": {
+    "max_influences_per_vertex": 4,
+    "weights_normalized": true,
+    "recommended_deformer": "DualQuaternionSkinning (DQS)",
+    "gltf_coordinate_system": "Right-handed Y-up meters",
+    "blender_coordinate_system": "Right-handed Z-up meters"
+  }
+}

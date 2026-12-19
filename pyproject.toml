@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "leocherd-iris-energy"
-version = "0.1.0"
-description = "Universal Python-first video-to-3D rigging and motion reconstruction platform"
+version = "1.0.0rc1"
+description = "Python-first video-to-3D rigging, skinned proxy mesh, and studio-replaceable asset pipeline (v1 validated for human and quadruped/cow footage)"
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "Apache-2.0" }
@@ -46,6 +46,12 @@ dev = [
 
 [project.scripts]
 iris = "main:cli"
+
+[tool.setuptools]
+py-modules = ["main"]
+
+[tool.setuptools.packages.find]
+include = ["iris*"]
 
 [tool.ruff]
 line-length = 110

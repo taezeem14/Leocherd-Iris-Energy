@@ -23,20 +23,20 @@ python scripts/verify_all_creatures.py
 
 ---
 
-## 1. Clear Definition of Supported Creature Scope (Gated by Held-Out Real Video)
+## 1. Honest v1 Creature Support Levels (Gated by Held-Out Real Video & Independent GT)
 
-Before describing Leocherd Iris Energy as working for *"any creature"*, this matrix separates morphologic claims tested on **held-out real creature footage** (`validate_real_creatures.py` + Kaggle GPU DeepLabCut/AP-10K/CLIPSeg+RAFT) from **synthetic studio validation** and **2D concept image rigging**:
+Iris Energy v1 does **not** claim to support *"any creature in the world"*. Only body plans backed by supervised local ONNX pose models, independent human-annotated ground-truth benchmarks (`outputs/v1_ground_truth/v1_independent_gt_report.json`), and zero-`pose-json` real-footage validation (`outputs/v1_supported_validation/v1_supported_report.json`) are listed as v1 supported:
 
-- **Validated on Held-Out Real Videos (`SUPPORTED`):**
-  - **`Human`** (`19J / 18B`): Real CC BY / CC BY 2.0 MP4 clips (M1/M2/M3), ONNX BlazePose extraction, `StudioHeroRig` retargeting, Blender/Unity/Khronos `0/0`.
-  - **`Quadruped` (Cows)** (`24J / 23B`): Pretrained DeepLabCut `superanimal_quadruped` (`PCK@0.10 = 0.7247` zero-shot on AP-10K test cows) and AP-10K fine-tuned ResNet-50 (`PCK@0.10 = 0.8025` all-17 / `0.7962` mapped-15), validated on real front-facing, grazing lateral, and fence-occluded cow videos (`reconstruct --pose-json`) with explicit `OCCLUDED_INFERRED_FROM_GAIT_AND_SYMMETRY` tags on hidden far-side hind legs/tail.
-- **Validated `PARTIAL` on Real Videos:**
-  - **`Avian`** (`22J / 21B`): DeepLabCut `superanimal_bird` tracks head/body cleanly on `real_avian_kite.mp4` (`mean_conf = 0.6034`) while fast-flapping wingtips drop intermittently (`temporal_jitter = 23.94%`).
-  - **`Serpentine`** (`12J / 11B`) & **`Aquatic`** (`14J / 13B`): Contrastive `CLIPSeg + RAFT-Small` locks onto the garter snake (`peak_prob = 0.82`, IoU `0.58`) cleanly and tracks the reef shark initially (`peak_prob = 0.70`, `40%` det rate over mottled coral), but still relies on monocular 2D projection and procedural wave refinement rather than true animal-keypoint supervision.
-- **Experimental / Synthetic-Only / Unsupported:**
-  - **`Insect` (`24J / 23B`):** Beetles track cleanly at thorax scale on bark (`IoU = 0.85`), blurry dark weevils fail raw segmentation (`det_rate = 0.04`), and all 6 articulated leg tarsi remain prior-driven (`tripod gait`) rather than true 6-leg keypoint detections.
-  - **`Tentacular` (`4–8` radial limbs):** Verified on clean synthetic multi-limbed footage only; no real held-out cephalopod validation run yet.
-  - **2D Concept Image-to-Rig (`Track A` below) & Arbitrary Exotics:** Reliable only for front-view bipedal characters (`01_stocky_biped`); novel arbitrary bone-graph discovery from a single static image or blank low-contrast videos remains unsupported.
+- **v1 Supported Body Plans (Local ONNX CPU, Zero Manual `--pose-json`; Live Unity/UE5 Workstation Checks Pending):**
+  - **`Human`** (`19J / 18B`): Local ONNX `blazepose-mediapipe-onnx v2023mar` (`COCO 2017 Val` independent GT `PCK@0.10 = 75.81%`, visible `78.62%` / occluded `50.18%`); verified on 3 real CC BY clips (`1.37–2.22 cm/f` clean/dynamic foot slide; `7.46 cm/f` under fast occlusion stress), Blender `4.2.3 LTS` live verified, Khronos `0/0`.
+  - **`Quadruped` (Cows)** (`24J / 23B`): Local ONNX `yolox-coco-detector-onnx` + `ap10k-cow-resnet50-onnx v1.0.0-int8` (`AP-10K` held-out test cow independent GT `PCK@0.10 = 79.02%`, `0` tracking failures); verified across 3 real cow clips (front, side grazing, fence occluded; `0.40–1.55 cm/f` hoof slide, zero `--pose-json`), plus real custom studio `.obj` replacement (`studio_highland_bull.obj`, `24/24` bones bound, `3e-6 deg` FK delta, Blender `4.2.3 LTS` live verified, Khronos `0/0`).
+- **`PARTIAL` (Not v1 Production Supported — Requires Further Real-Footage Validation & Supervised Local Models):**
+  - **`Avian`** (`22J / 21B`): DeepLabCut `superanimal_bird` (Kaggle GPU only, no local ONNX head yet); fast wingtips drop intermittently (`23.94%` 2D jitter).
+  - **`Serpentine`** (`12J / 11B`), **`Aquatic`** (`14J / 13B`), **`Insect`** (`24J / 23B`): Mask/flow-derived `CLIPSeg + RAFT-Small` without supervised animal keypoint heads; rely on procedural wave/tripod priors and degrade over cluttered coral/blurry frames.
+  - **`Shore Crab` (`--morphology discover`, `13J / 12B`):** Unsupervised silhouette + optical-flow limb discovery runs locally without a template, but lacks supervised anatomical keypoints and merges thin overlapping far-side legs.
+- **`EXPERIMENTAL` / `UNSUPPORTED`:**
+  - **`Camouflaged Octopus` (`--morphology discover`):** Self-occluding boneless arms on pebbled background collapse to 3 coarse lobes (`EXPERIMENTAL_OR_FAILED`).
+  - **2D Concept Image-to-Rig & Arbitrary Novel Non-Humanoids:** Reliable only for clean front-view bipedal concept images (`01_stocky_biped`); arbitrary novel creature bone-graph discovery from a single image or arbitrary unfamiliar videos remains unsupported.
 
 ---
 

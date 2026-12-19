@@ -223,9 +223,10 @@ def compute_bone_capsule_skin_weights(
         p1 = skeleton.joints[be.child_joint].rest_world_pos.astype(np.float32)
         segments.append((j_map[be.parent_joint], j_map[be.child_joint], p0, p1))
 
-    # Accumulate smooth Gaussian-decay influence weights onto joints
+    # Accumulate smooth Gaussian-decay influence weights onto joints.
+    # Tighter capsule sigma (0.095 m) minimizes cross-limb bleed between left/right legs and torso.
     all_w = np.zeros((v_cnt, len(jnames)), dtype=np.float32)
-    sigma = 0.14
+    sigma = 0.095
     inv_2s2 = 1.0 / (2.0 * sigma * sigma)
 
     for ip, ic, p0, p1 in segments:
@@ -241,6 +242,17 @@ def compute_bone_capsule_skin_weights(
         # Distribute segment weight smoothly between parent and child along t
         all_w[:, ip] = np.maximum(all_w[:, ip], w_seg * (1.0 - 0.55 * t))
         all_w[:, ic] = np.maximum(all_w[:, ic], w_seg * (0.45 + 0.55 * t))
+
+    # Guard far-outlying vertices (e.g., long horns or ears) that underflow exp(-dist2)
+    row_max = np.max(all_w, axis=1)
+    underflow = row_max < 1e-6
+    if np.any(underflow):
+        j_pts = np.array([skeleton.joints[n].rest_world_pos for n in jnames], dtype=np.float32)
+        u_verts = verts[underflow]
+        d2 = np.sum((u_verts[:, None, :] - j_pts[None, :, :]) ** 2, axis=2)
+        nearest = np.argmin(d2, axis=1)
+        all_w[underflow, :] = 0.0
+        all_w[np.where(underflow)[0], nearest] = 1.0
 
     # Select top-4 joint influences per vertex
     k = min(4, len(jnames))
@@ -400,18 +412,66 @@ def swap_studio_mesh(
             raise FileNotFoundError(f"Studio mesh file not found: {obj_p}")
         v, n, uv, f = load_obj_mesh(obj_p)
         if auto_fit_obj:
-            # Align custom studio OBJ cleanly to skeleton rest bounding box
+            # Align custom studio OBJ cleanly to skeleton rest bounding box while preserving
+            # artist-authored alignment if the mesh already encapsulates the skeleton rest pose.
             j_pts = np.array([j.rest_world_pos for j in skeleton.joints.values()], dtype=np.float32)
             j_min, j_max = j_pts.min(axis=0), j_pts.max(axis=0)
             j_span = np.maximum(j_max - j_min, 0.15)
             v_min, v_max = v.min(axis=0), v.max(axis=0)
             v_span = np.maximum(v_max - v_min, 1e-4)
-            scale = float(np.median(j_span / v_span))
-            v = (v - 0.5 * (v_min + v_max)) * scale + 0.5 * (j_min + j_max)
-            n = _compute_vertex_normals(v, f)
+            margin = 0.15
+            already_aligned = bool(
+                np.all(v_min <= j_min + margin)
+                and np.all(v_max >= j_max - margin)
+                and 0.70 <= float(j_span[1] / v_span[1]) <= 1.30
+                and 0.65 <= float(j_span[2] / v_span[2]) <= 1.35
+            )
+            if not already_aligned:
+                yz_ratios = np.array([j_span[1] / v_span[1], j_span[2] / v_span[2]], dtype=np.float32)
+                scale = float(np.mean(yz_ratios))
+                v_center = np.array([0.5 * (v_min[0] + v_max[0]), v_min[1], 0.5 * (v_min[2] + v_max[2])], dtype=np.float32)
+                j_anchor = np.array([0.5 * (j_min[0] + j_max[0]), max(0.0, j_min[1] - 0.05), 0.5 * (j_min[2] + j_max[2])], dtype=np.float32)
+                v = (v - v_center) * scale + j_anchor
+                n = _compute_vertex_normals(v, f)
         ji, jw = compute_bone_capsule_skin_weights(v, skeleton)
-        tint = (120, 145, 175)
+        tint = (138, 102, 74)
         mesh_label = obj_p.stem
+
+    # Audit per-bone skin weight binding so reviewers can verify every anatomical region binds cleanly
+    jnames = list(skeleton.joints.keys())
+    primary_j = ji[:, 0]
+    primary_counts = {
+        jnames[idx]: int(np.sum(primary_j == idx))
+        for idx in range(len(jnames))
+        if int(np.sum(primary_j == idx)) > 0
+    }
+    w_sums = np.sum(jw, axis=1)
+    semantic_groups = infer_semantic_retarget_mapping(skeleton)
+    group_vert_counts = {
+        grp: int(sum(primary_counts.get(jn, 0) for jn in jlist))
+        for grp, jlist in semantic_groups.items()
+        if isinstance(jlist, list)
+    }
+    bone_binding_audit = {
+        "total_vertices": int(len(v)),
+        "total_skeleton_joints": int(len(jnames)),
+        "joints_with_primary_vertices": int(len(primary_counts)),
+        "weight_sum_min": round(float(np.min(w_sums)), 6),
+        "weight_sum_max": round(float(np.max(w_sums)), 6),
+        "anatomical_group_vertex_counts": group_vert_counts,
+        "primary_vertex_counts_by_joint": primary_counts,
+        "binding_method": "preset_analytic_weights" if mesh_spec.lower().startswith("preset:") else "automatic_bone_capsule_gaussian_sigma_0.095m",
+        "manual_cleanup_advisories": (
+            []
+            if mesh_spec.lower().startswith("preset:")
+            else [
+                "Automatic bone-capsule skinning binds by Euclidean proximity; artists should inspect and smooth-paint tight creases (groin/axilla/neck-to-shoulder junction) for hero close-ups.",
+                "External studio OBJs must face +Z with +Y up to match the Iris rest pose; otherwise pre-rotate the OBJ in Blender/Maya before running swap-mesh.",
+                "Automatic UV generation is only used if the OBJ lacks per-vertex UV parity; provide unwrapped UVs and a custom studio diffuse/PBR texture for production look-dev.",
+                "Rigid appendages far from bones (e.g., long horns, large ears) are snapped to the nearest joint (Head) and do not have dedicated secondary-motion bones unless added manually.",
+            ]
+        ),
+    }
 
     # Export swapped glTF using identical skeleton & animation clip + swapped mesh geometry
     tex_path = _write_studio_texture(out_dir / f"studio_{mesh_label}_diffuse.png", tint)
@@ -500,6 +560,7 @@ def swap_studio_mesh(
             "joint_count": int(len(skeleton.joints)),
             "bone_count": int(len(skeleton.bones)),
         },
+        "bone_binding_audit": bone_binding_audit,
         "rig_preservation": fk_delta,
         "khronos_gltf": k_issues,
         "blender_and_fbx": blender_info,

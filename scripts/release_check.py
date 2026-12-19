@@ -92,6 +92,8 @@ def main() -> int:
         "tests/unit/test_skeleton.py",
         "tests/unit/test_motion.py",
         "tests/unit/test_rig_finalizer.py",
+        "tests/unit/test_product_workflow.py",
+        "tests/unit/test_v1_release_hardening.py",
         "-q",
     ])
     if not unit_res["passed"]:
@@ -163,6 +165,10 @@ def main() -> int:
         "m2_studio_rig": "outputs/milestone2_studio_rig/m2_studio_rig_report.json",
         "m3_engine_roundtrips": "outputs/milestone3_engine_roundtrips/m3_engine_roundtrip_report.json",
         "m4_creature_matrix": "outputs/milestone4_creature_matrix/m4_creature_matrix_report.json",
+        "v1_independent_ground_truth": "outputs/v1_ground_truth/v1_independent_gt_report.json",
+        "v1_supported_workflows": "outputs/v1_supported_validation/v1_supported_report.json",
+        "v1_custom_obj_cow_swap": "outputs/v1_custom_obj_cow_swap/studio_swap_report.json",
+        "v1_clean_checkout_audit": "outputs/v1_clean_audit/clean_checkout_audit_report.json",
     }
     milestone_status: Dict[str, Any] = {}
     docs: Dict[str, Dict[str, Any]] = {}
@@ -303,10 +309,11 @@ def main() -> int:
         "failures": failures,
         "release_blockers": release_blockers,
         "product_claims_scope": {
-            "human_mp4_to_studio_rig": "SUPPORTED (clean & dynamic clips pass strict thresholds)",
+            "human_mp4_to_rig_v1": "SUPPORTED (local ONNX BlazePose; COCO val2017 GT PCK@0.10=75.81%; Blender live verified; Unity/UE5 pending workstation)",
+            "quadruped_cow_mp4_to_rig_v1": "SUPPORTED (local ONNX YOLOX + AP-10K INT8; AP-10K GT PCK@0.10=79.02%; custom OBJ Highland Bull swap 24/24 bones PASSED; Blender live verified; Unity/UE5 pending workstation)",
             "bipedal_creature_image_to_rig": "SUPPORTED (clean front-view biped)",
-            "quadruped_avian_serpentine": "PARTIAL_TEMPLATE_ONLY",
-            "arbitrary_novel_nonhumanoid_image": "UNSUPPORTED",
+            "avian_serpentine_aquatic_insect_crab": "PARTIAL (not v1 production supported)",
+            "camouflaged_octopus_and_arbitrary_novel_creatures": "EXPERIMENTAL_OR_UNSUPPORTED",
             "live_engine_verification": engine_checks,
         },
         "environment": env_check,

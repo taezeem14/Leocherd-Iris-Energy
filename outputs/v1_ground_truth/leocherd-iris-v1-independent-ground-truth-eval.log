@@ -1,0 +1,15 @@
+[{"stream_name":"stdout","time":37.746195969,"data":"[DIAG COCO 000000185250.jpg] bbox=(115,195,103,291) pose_score=0.999\n"}
+,{"stream_name":"stdout","time":37.746267702,"data":"   nose: gt=(160.0, 224.0, 2) pred=(161.90026120049694, 228.16711210480426, 0.998852583502328)\n"}
+,{"stream_name":"stdout","time":37.746273845,"data":"   left_shoulder: gt=(191.0, 251.0, 2) pred=(194.59256208486414, 255.03987948214638, 0.9990945641237765)\n"}
+,{"stream_name":"stdout","time":37.746278499,"data":"   right_hip: gt=(152.0, 349.0, 2) pred=(147.8447872377366, 345.4993883023038, 0.9989760052696789)\n"}
+,{"stream_name":"stdout","time":37.746282874,"data":"   left_ankle: gt=(217.0, 460.0, 1) pred=(200.9901680286097, 423.9989033492282, 0.7488152727208952)\n"}
+,{"stream_name":"stdout","time":62.752923107,"data":"[OK] Wrote /kaggle/working/v1_independent_gt_report.json\n"}
+,{"stream_name":"stdout","time":62.752986233,"data":"COW AP-10K INT8 ONNX: {\"mean_err_px\": 33.26, \"median_err_px\": 17.32, \"p95_err_px\": 110.97, \"mean_nme\": 0.0793, \"median_nme\": 0.0485, \"p95_nme\": 0.2385, \"pck_at_0_05\": 0.5069, \"pck_at_0_10\": 0.7902, \"pck_at_0_10_strict_incl_missed\": 0.7878}\n"}
+,{"stream_name":"stdout","time":62.752997296,"data":"HUMAN COCO VAL2017 BLAZEPOSE ONNX: {\"mean_err_px\": 20.89, \"median_err_px\": 11.71, \"p95_err_px\": 66.18, \"mean_nme\": 0.0797, \"median_nme\": 0.0454, \"p95_nme\": 0.2731, \"pck_at_0_05\": 0.5397, \"pck_at_0_10\": 0.7581, \"pck_at_0_10_strict_incl_missed\": 0.7082, \"pck_at_0_20_torso\": 0.6402, \"pck_at_0_20_torso_strict_incl_missed\": 0.5981}\n"}
+,{"stream_name":"stderr","time":66.120203429,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":66.120246613,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":66.545809939,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":66.545852271,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":67.822690896,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":69.458583097,"data":"[NbConvertApp] Writing 387723 bytes to __results__.html\n"}
+]
