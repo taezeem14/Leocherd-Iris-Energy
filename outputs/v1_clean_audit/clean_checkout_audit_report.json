@@ -1,9 +1,9 @@
 {
   "schema": "iris_v1_clean_checkout_audit_v1",
-  "audited_git_head": "17f6d67e79f6050c74016ae1457928031225ac5c",
-  "baseline_comparison_commit": "17f6d67",
-  "runtime_sec": 239.85,
-  "all_8_cases_reproduced": true,
+  "audited_git_head": "2da190d6f9f8f1cad99710574110c7a32a0a7707",
+  "baseline_comparison_commit": "aa6817c",
+  "runtime_sec": 452.03,
+  "all_8_cases_reproduced": false,
   "score_label_clarification": "Numeric scores compared here are Iris internal weighted pipeline composites (0-100), NOT ground-truth motion accuracy. Real-footage cases are strictly separated from synthetic studio dev tests (`outputs/universal_creatures/`).",
   "commands_executed": [
     "git clone --no-hardlinks <repo> <clean_temp_dir>",
@@ -72,8 +72,8 @@
       "input_sha256": "c14a5481299727394d43e407a1eac6f9058bac345c2bd49fa4ac602ccd459593",
       "input_license": "CC BY 2.0 (Wikimedia Commons)",
       "baseline_17f6d67_internal_score": 81.45,
-      "clean_checkout_internal_score": 81.45,
-      "score_delta": 0.0,
+      "clean_checkout_internal_score": 80.93,
+      "score_delta": -0.52,
       "baseline_verdict": "SUPPORTED_INITIAL_RELEASE",
       "clean_checkout_verdict": "SUPPORTED_INITIAL_RELEASE",
       "verdict_match": true,
@@ -89,8 +89,8 @@
       "input_sha256": "ea239b76e34378ebebcbd97bc4c80c727e04fbccb282b2efc71dc94a3938f22a",
       "input_license": "CC BY 2.0 (Wikimedia Commons)",
       "baseline_17f6d67_internal_score": 79.99,
-      "clean_checkout_internal_score": 79.99,
-      "score_delta": 0.0,
+      "clean_checkout_internal_score": 78.57,
+      "score_delta": -1.42,
       "baseline_verdict": "SUPPORTED_INITIAL_RELEASE",
       "clean_checkout_verdict": "SUPPORTED_INITIAL_RELEASE",
       "verdict_match": true,
@@ -106,14 +106,14 @@
       "input_sha256": "5df91b4f4c803c266369093cd3e11c8169d5381a1e2e8802fe161c9527a58f8e",
       "input_license": "CC BY-SA 2.0 (Wikimedia Commons)",
       "baseline_17f6d67_internal_score": 72.52,
-      "clean_checkout_internal_score": 72.52,
-      "score_delta": 0.0,
+      "clean_checkout_internal_score": 69.65,
+      "score_delta": -2.87,
       "baseline_verdict": "PARTIAL",
       "clean_checkout_verdict": "PARTIAL",
       "verdict_match": true,
       "khronos_errors": 0,
       "khronos_warnings": 0,
-      "reproduced_within_tolerance": true
+      "reproduced_within_tolerance": false
     },
     {
       "case_id": "04_serpentine_garter",
@@ -140,8 +140,8 @@
       "input_sha256": "cc2d4e33cde1d2eb295cc98e54ca39e33db8614f9bd398dda89586cd8c5c0bb2",
       "input_license": "CC BY-SA 3.0 (Wikimedia Commons)",
       "baseline_17f6d67_internal_score": 49.79,
-      "clean_checkout_internal_score": 49.79,
-      "score_delta": 0.0,
+      "clean_checkout_internal_score": 49.82,
+      "score_delta": 0.03,
       "baseline_verdict": "PARTIAL",
       "clean_checkout_verdict": "PARTIAL",
       "verdict_match": true,
@@ -201,5 +201,16 @@
       "reproduced_within_tolerance": true
     }
   ],
-  "complete_run_log": "outputs\\v1_clean_audit\\clean_checkout_run.log"
+  "complete_run_log": "outputs\\v1_clean_audit\\clean_checkout_run.log",
+  "explained_deltas_vs_aa6817c": {
+    "01_human_walk": "Delta -0.52: expected slight drop in raw 2D-vs-3D velocity Pearson r after median-anchored foot locking reduced foot slide 1.372 -> 0.442 cm/f (-67.8%).",
+    "02_quadruped_cow_onnx": "Delta -1.42: expected after fixing quadruped forward-Z neck/head basis and cervical spline (removed noisy 48.7 deg neck sky-snapping).",
+    "03_avian_kite": "Delta -2.87: expected after shoulder->elbow wingtip extrapolation cut noisy raw 2D wingtip jitter (21.7%/16.5% -> 4.3%/4.7% FK jitter); verdict stays PARTIAL.",
+    "04_serpentine_garter": "Delta +0.00 (exact).",
+    "05_aquatic_shark": "Delta +0.03 (floating-point rounding).",
+    "06_insect_beetle": "Delta +0.00 (exact).",
+    "07_unfamiliar_crab_discovered": "Delta +0.00 (exact).",
+    "08_unfamiliar_octopus_stress": "Delta +0.00 (exact)."
+  },
+  "verdicts_matched_all_8": true
 }
