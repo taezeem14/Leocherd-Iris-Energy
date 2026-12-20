@@ -357,9 +357,11 @@ class FootLockingStabilizer:
             intervals.append((start_idx, T - 1))
 
         for start, end in intervals:
-            # Anchor at the first contact frame horizontal coordinate and ground elevation
+            # Anchor at the median horizontal position of the stance interval (eliminates touchdown snap bias)
+            # and keep a clean flat contact height.
+            med_xz = np.median(positions[start : end + 1, [0, 2]], axis=0)
             anchor = np.array(
-                [positions[start, 0], g_height, positions[start, 2]],
+                [float(med_xz[0]), g_height, float(med_xz[1])],
                 dtype=np.float32,
             )
 

@@ -1,0 +1,424 @@
+{
+  "schema": "iris_v1_multi_studio_obj_review_v1",
+  "overall_status": "PASSED",
+  "artist_review_sheet": "outputs\\v1_multi_studio_swap\\multi_obj_artist_review_sheet.png",
+  "meshes_tested": 3,
+  "remaining_manual_artist_cleanup": [
+    "High-curvature axilla/groin folds and heavy shoulder humps (e.g. broad_bison) benefit from a quick smooth-paint pass in Blender Weight Paint mode for hero close-ups.",
+    "Outlying rigid appendages (sweeping highland horns, long calf ears) snap cleanly to Head without secondary wiggle bones unless added by the rigging artist.",
+    "External OBJs authored without unwrapped UVs fall back to planar UVs; studio production look-dev should ship unwrapped UVs + PBR texture sets."
+  ],
+  "results": [
+    {
+      "schema": "iris_studio_mesh_swap_report_v1",
+      "status": "PASSED",
+      "source_dir": "D:\\download-chrome\\Leocherd-Project\\outputs\\integrated_cow_demo",
+      "replacement_mesh": "D:\\download-chrome\\Leocherd-Project\\data\\studio_meshes\\studio_highland_bull.obj",
+      "swapped_mesh_stats": {
+        "vertex_count": 420,
+        "triangle_count": 800,
+        "joint_count": 24,
+        "bone_count": 23
+      },
+      "bone_binding_audit": {
+        "total_vertices": 420,
+        "total_skeleton_joints": 24,
+        "joints_with_primary_vertices": 24,
+        "weight_sum_min": 1.0,
+        "weight_sum_max": 1.0,
+        "cross_side_bleed_vertices": 0,
+        "cross_side_bleed_pct": 0.0,
+        "mean_active_influences_per_vertex": 3.05,
+        "forward_axis_applied": "+Z",
+        "uv_range_min": [
+          0.0,
+          0.0
+        ],
+        "uv_range_max": [
+          0.9167,
+          1.0
+        ],
+        "texture_preserved_from_source": false,
+        "anatomical_group_vertex_counts": {
+          "spine_and_core": 44,
+          "head_and_neck": 157,
+          "tail_and_posterior": 35,
+          "limbs_and_appendages": 184
+        },
+        "primary_vertex_counts_by_joint": {
+          "BackLeft_Hip": 10,
+          "BackLeft_Hock": 8,
+          "BackLeft_Knee": 9,
+          "BackLeft_Paw": 17,
+          "BackRight_Hip": 10,
+          "BackRight_Hock": 8,
+          "BackRight_Knee": 9,
+          "BackRight_Paw": 17,
+          "FrontLeft_Ankle": 8,
+          "FrontLeft_Knee": 9,
+          "FrontLeft_Paw": 17,
+          "FrontLeft_Scapula": 14,
+          "FrontRight_Ankle": 8,
+          "FrontRight_Knee": 9,
+          "FrontRight_Paw": 17,
+          "FrontRight_Scapula": 14,
+          "Head": 127,
+          "Neck": 30,
+          "Pelvis": 20,
+          "Spine_Lumbar": 12,
+          "Spine_Thoracic": 12,
+          "Tail_Base": 10,
+          "Tail_Mid": 8,
+          "Tail_Tip": 17
+        },
+        "binding_method": "anatomical_region_bone_capsule_with_lr_and_ap_guards",
+        "manual_cleanup_advisories": [
+          "Automatic bone-capsule skinning binds by Euclidean proximity; artists should inspect and smooth-paint tight creases (groin/axilla/neck-to-shoulder junction) for hero close-ups.",
+          "External studio OBJs must face +Z with +Y up to match the Iris rest pose; otherwise pre-rotate the OBJ in Blender/Maya before running swap-mesh.",
+          "Automatic UV generation is only used if the OBJ lacks per-vertex UV parity; provide unwrapped UVs and a custom studio diffuse/PBR texture for production look-dev.",
+          "Rigid appendages far from bones (e.g., long horns, large ears) are snapped to the nearest joint (Head) and do not have dedicated secondary-motion bones unless added manually."
+        ]
+      },
+      "rig_preservation": {
+        "max_joint_pos_delta_m": 0.0,
+        "max_joint_rot_delta_deg": 3e-06,
+        "bone_order_identical": true,
+        "compared_joints": 24
+      },
+      "khronos_gltf": {
+        "numErrors": 0,
+        "numWarnings": 0,
+        "numInfos": 0,
+        "numHints": 0,
+        "messages": [],
+        "truncated": false
+      },
+      "blender_and_fbx": {
+        "ran": true,
+        "blend_exists": true,
+        "fbx_exists": true,
+        "fbx_bytes": 344508
+      },
+      "outputs": {
+        "manifest": "D:\\download-chrome\\Leocherd-Project\\outputs\\v1_multi_studio_swap\\highland_bull\\studio_rig_manifest.json",
+        "gltf": "D:\\download-chrome\\Leocherd-Project\\outputs\\v1_multi_studio_swap\\highland_bull\\studio_studio_highland_bull.gltf",
+        "blend": "D:\\download-chrome\\Leocherd-Project\\outputs\\v1_multi_studio_swap\\highland_bull\\studio_studio_highland_bull.blend",
+        "fbx": "D:\\download-chrome\\Leocherd-Project\\outputs\\v1_multi_studio_swap\\highland_bull\\studio_studio_highland_bull.fbx",
+        "texture": "D:\\download-chrome\\Leocherd-Project\\outputs\\v1_multi_studio_swap\\highland_bull\\studio_studio_highland_bull_diffuse.png"
+      },
+      "artist_review_notes": "Standard bovine proportions + sweeping wide horns (rigidly bound to Head; no dedicated horn secondary bones).",
+      "obj_sha256": "60708e9626fa71550008c6fe9a3bd4a6032ae75905d7b38e7042b4e7da1c7d75",
+      "skin_weight_improvement_vs_legacy": {
+        "legacy_uniform_cross_side_bleed_verts": 10,
+        "legacy_uniform_cross_side_bleed_pct": 2.381,
+        "new_region_guarded_cross_side_bleed_verts": 0,
+        "new_region_guarded_cross_side_bleed_pct": 0.0
+      },
+      "fbx_binary_audit": {
+        "bytes": 344508,
+        "kaydara_fbx_binary_header": true,
+        "embedded_png_present": true,
+        "embedded_png_count": 1,
+        "has_animation_stack": true,
+        "has_timespan_stop": true,
+        "has_skin_cluster_deformer": true,
+        "has_limb_nodes": true,
+        "stray_cube_marker_found": false
+      },
+      "blender_deformation": {
+        "early": {
+          "frame": 1,
+          "degenerate_faces": 0,
+          "max_vertex_displacement_from_f1_m": 0.0,
+          "mean_vertex_displacement_from_f1_m": 0.0
+        },
+        "middle": {
+          "frame": 32,
+          "degenerate_faces": 0,
+          "max_vertex_displacement_from_f1_m": 0.12625,
+          "mean_vertex_displacement_from_f1_m": 0.05773
+        },
+        "late": {
+          "frame": 63,
+          "degenerate_faces": 0,
+          "max_vertex_displacement_from_f1_m": 0.13911,
+          "mean_vertex_displacement_from_f1_m": 0.08723
+        }
+      }
+    },
+    {
+      "schema": "iris_studio_mesh_swap_report_v1",
+      "status": "PASSED",
+      "source_dir": "D:\\download-chrome\\Leocherd-Project\\outputs\\integrated_cow_demo",
+      "replacement_mesh": "D:\\download-chrome\\Leocherd-Project\\data\\studio_meshes\\studio_broad_bison.obj",
+      "swapped_mesh_stats": {
+        "vertex_count": 294,
+        "triangle_count": 556,
+        "joint_count": 24,
+        "bone_count": 23
+      },
+      "bone_binding_audit": {
+        "total_vertices": 294,
+        "total_skeleton_joints": 24,
+        "joints_with_primary_vertices": 24,
+        "weight_sum_min": 1.0,
+        "weight_sum_max": 1.0,
+        "cross_side_bleed_vertices": 0,
+        "cross_side_bleed_pct": 0.0,
+        "mean_active_influences_per_vertex": 3.29,
+        "forward_axis_applied": "+Z",
+        "uv_range_min": [
+          0.0,
+          0.0
+        ],
+        "uv_range_max": [
+          0.9167,
+          1.0
+        ],
+        "texture_preserved_from_source": true,
+        "anatomical_group_vertex_counts": {
+          "spine_and_core": 45,
+          "head_and_neck": 82,
+          "tail_and_posterior": 17,
+          "limbs_and_appendages": 150
+        },
+        "primary_vertex_counts_by_joint": {
+          "BackLeft_Hip": 10,
+          "BackLeft_Hock": 8,
+          "BackLeft_Knee": 10,
+          "BackLeft_Paw": 9,
+          "BackRight_Hip": 10,
+          "BackRight_Hock": 8,
+          "BackRight_Knee": 10,
+          "BackRight_Paw": 9,
+          "FrontLeft_Ankle": 8,
+          "FrontLeft_Knee": 9,
+          "FrontLeft_Paw": 9,
+          "FrontLeft_Scapula": 12,
+          "FrontRight_Ankle": 8,
+          "FrontRight_Knee": 9,
+          "FrontRight_Paw": 9,
+          "FrontRight_Scapula": 12,
+          "Head": 67,
+          "Neck": 15,
+          "Pelvis": 20,
+          "Spine_Lumbar": 14,
+          "Spine_Thoracic": 11,
+          "Tail_Base": 4,
+          "Tail_Mid": 6,
+          "Tail_Tip": 7
+        },
+        "binding_method": "anatomical_region_bone_capsule_with_lr_and_ap_guards",
+        "manual_cleanup_advisories": [
+          "Automatic bone-capsule skinning binds by Euclidean proximity; artists should inspect and smooth-paint tight creases (groin/axilla/neck-to-shoulder junction) for hero close-ups.",
+          "External studio OBJs must face +Z with +Y up to match the Iris rest pose; otherwise pre-rotate the OBJ in Blender/Maya before running swap-mesh.",
+          "Automatic UV generation is only used if the OBJ lacks per-vertex UV parity; provide unwrapped UVs and a custom studio diffuse/PBR texture for production look-dev.",
+          "Rigid appendages far from bones (e.g., long horns, large ears) are snapped to the nearest joint (Head) and do not have dedicated secondary-motion bones unless added manually."
+        ]
+      },
+      "rig_preservation": {
+        "max_joint_pos_delta_m": 0.0,
+        "max_joint_rot_delta_deg": 3e-06,
+        "bone_order_identical": true,
+        "compared_joints": 24
+      },
+      "khronos_gltf": {
+        "numErrors": 0,
+        "numWarnings": 0,
+        "numInfos": 0,
+        "numHints": 0,
+        "messages": [],
+        "truncated": false
+      },
+      "blender_and_fbx": {
+        "ran": true,
+        "blend_exists": true,
+        "fbx_exists": true,
+        "fbx_bytes": 337276
+      },
+      "outputs": {
+        "manifest": "D:\\download-chrome\\Leocherd-Project\\outputs\\v1_multi_studio_swap\\broad_bison\\studio_rig_manifest.json",
+        "gltf": "D:\\download-chrome\\Leocherd-Project\\outputs\\v1_multi_studio_swap\\broad_bison\\studio_studio_broad_bison.gltf",
+        "blend": "D:\\download-chrome\\Leocherd-Project\\outputs\\v1_multi_studio_swap\\broad_bison\\studio_studio_broad_bison.blend",
+        "fbx": "D:\\download-chrome\\Leocherd-Project\\outputs\\v1_multi_studio_swap\\broad_bison\\studio_studio_broad_bison.fbx",
+        "texture": "D:\\download-chrome\\Leocherd-Project\\outputs\\v1_multi_studio_swap\\broad_bison\\studio_studio_broad_bison_diffuse.png"
+      },
+      "artist_review_notes": "+38% wider chest & heavy shoulder hump + short stout legs + companion .mtl painted hide texture preserved.",
+      "obj_sha256": "ca4e6d79422fc062f14b58300c9138f5ccf115a5d495ea1a1801fd5d24b06f2f",
+      "skin_weight_improvement_vs_legacy": {
+        "legacy_uniform_cross_side_bleed_verts": 0,
+        "legacy_uniform_cross_side_bleed_pct": 0.0,
+        "new_region_guarded_cross_side_bleed_verts": 0,
+        "new_region_guarded_cross_side_bleed_pct": 0.0
+      },
+      "fbx_binary_audit": {
+        "bytes": 337276,
+        "kaydara_fbx_binary_header": true,
+        "embedded_png_present": true,
+        "embedded_png_count": 1,
+        "has_animation_stack": true,
+        "has_timespan_stop": true,
+        "has_skin_cluster_deformer": true,
+        "has_limb_nodes": true,
+        "stray_cube_marker_found": false
+      },
+      "blender_deformation": {
+        "early": {
+          "frame": 1,
+          "degenerate_faces": 0,
+          "max_vertex_displacement_from_f1_m": 0.0,
+          "mean_vertex_displacement_from_f1_m": 0.0
+        },
+        "middle": {
+          "frame": 32,
+          "degenerate_faces": 0,
+          "max_vertex_displacement_from_f1_m": 0.11751,
+          "mean_vertex_displacement_from_f1_m": 0.05775
+        },
+        "late": {
+          "frame": 63,
+          "degenerate_faces": 0,
+          "max_vertex_displacement_from_f1_m": 0.16063,
+          "mean_vertex_displacement_from_f1_m": 0.0928
+        }
+      }
+    },
+    {
+      "schema": "iris_studio_mesh_swap_report_v1",
+      "status": "PASSED",
+      "source_dir": "D:\\download-chrome\\Leocherd-Project\\outputs\\integrated_cow_demo",
+      "replacement_mesh": "D:\\download-chrome\\Leocherd-Project\\data\\studio_meshes\\studio_slender_calf.obj",
+      "swapped_mesh_stats": {
+        "vertex_count": 278,
+        "triangle_count": 524,
+        "joint_count": 24,
+        "bone_count": 23
+      },
+      "bone_binding_audit": {
+        "total_vertices": 278,
+        "total_skeleton_joints": 24,
+        "joints_with_primary_vertices": 24,
+        "weight_sum_min": 1.0,
+        "weight_sum_max": 1.0,
+        "cross_side_bleed_vertices": 0,
+        "cross_side_bleed_pct": 0.0,
+        "mean_active_influences_per_vertex": 3.27,
+        "forward_axis_applied": "+X",
+        "uv_range_min": [
+          0.0,
+          0.0
+        ],
+        "uv_range_max": [
+          0.9,
+          1.0
+        ],
+        "texture_preserved_from_source": true,
+        "anatomical_group_vertex_counts": {
+          "spine_and_core": 40,
+          "head_and_neck": 81,
+          "tail_and_posterior": 21,
+          "limbs_and_appendages": 136
+        },
+        "primary_vertex_counts_by_joint": {
+          "BackLeft_Hip": 9,
+          "BackLeft_Hock": 8,
+          "BackLeft_Knee": 8,
+          "BackLeft_Paw": 9,
+          "BackRight_Hip": 9,
+          "BackRight_Hock": 8,
+          "BackRight_Knee": 8,
+          "BackRight_Paw": 9,
+          "FrontLeft_Ankle": 8,
+          "FrontLeft_Knee": 8,
+          "FrontLeft_Paw": 9,
+          "FrontLeft_Scapula": 9,
+          "FrontRight_Ankle": 8,
+          "FrontRight_Knee": 8,
+          "FrontRight_Paw": 9,
+          "FrontRight_Scapula": 9,
+          "Head": 71,
+          "Neck": 10,
+          "Pelvis": 20,
+          "Spine_Lumbar": 10,
+          "Spine_Thoracic": 10,
+          "Tail_Base": 8,
+          "Tail_Mid": 6,
+          "Tail_Tip": 7
+        },
+        "binding_method": "anatomical_region_bone_capsule_with_lr_and_ap_guards",
+        "manual_cleanup_advisories": [
+          "Automatic bone-capsule skinning binds by Euclidean proximity; artists should inspect and smooth-paint tight creases (groin/axilla/neck-to-shoulder junction) for hero close-ups.",
+          "External studio OBJs must face +Z with +Y up to match the Iris rest pose; otherwise pre-rotate the OBJ in Blender/Maya before running swap-mesh.",
+          "Automatic UV generation is only used if the OBJ lacks per-vertex UV parity; provide unwrapped UVs and a custom studio diffuse/PBR texture for production look-dev.",
+          "Rigid appendages far from bones (e.g., long horns, large ears) are snapped to the nearest joint (Head) and do not have dedicated secondary-motion bones unless added manually."
+        ]
+      },
+      "rig_preservation": {
+        "max_joint_pos_delta_m": 0.0,
+        "max_joint_rot_delta_deg": 3e-06,
+        "bone_order_identical": true,
+        "compared_joints": 24
+      },
+      "khronos_gltf": {
+        "numErrors": 0,
+        "numWarnings": 0,
+        "numInfos": 0,
+        "numHints": 0,
+        "messages": [],
+        "truncated": false
+      },
+      "blender_and_fbx": {
+        "ran": true,
+        "blend_exists": true,
+        "fbx_exists": true,
+        "fbx_bytes": 335116
+      },
+      "outputs": {
+        "manifest": "D:\\download-chrome\\Leocherd-Project\\outputs\\v1_multi_studio_swap\\slender_calf\\studio_rig_manifest.json",
+        "gltf": "D:\\download-chrome\\Leocherd-Project\\outputs\\v1_multi_studio_swap\\slender_calf\\studio_studio_slender_calf.gltf",
+        "blend": "D:\\download-chrome\\Leocherd-Project\\outputs\\v1_multi_studio_swap\\slender_calf\\studio_studio_slender_calf.blend",
+        "fbx": "D:\\download-chrome\\Leocherd-Project\\outputs\\v1_multi_studio_swap\\slender_calf\\studio_studio_slender_calf.fbx",
+        "texture": "D:\\download-chrome\\Leocherd-Project\\outputs\\v1_multi_studio_swap\\slender_calf\\studio_studio_slender_calf_diffuse.png"
+      },
+      "artist_review_notes": "-25% narrower torso + taller slim legs + authored +X forward rotated cleanly to +Z + companion .mtl texture preserved.",
+      "obj_sha256": "9fd1e62ece430829c5dd4cd90a330fbad54c8166b7a6ce6b4687772af0131a3c",
+      "skin_weight_improvement_vs_legacy": {
+        "legacy_uniform_cross_side_bleed_verts": 1,
+        "legacy_uniform_cross_side_bleed_pct": 0.36,
+        "new_region_guarded_cross_side_bleed_verts": 0,
+        "new_region_guarded_cross_side_bleed_pct": 0.0
+      },
+      "fbx_binary_audit": {
+        "bytes": 335116,
+        "kaydara_fbx_binary_header": true,
+        "embedded_png_present": true,
+        "embedded_png_count": 1,
+        "has_animation_stack": true,
+        "has_timespan_stop": true,
+        "has_skin_cluster_deformer": true,
+        "has_limb_nodes": true,
+        "stray_cube_marker_found": false
+      },
+      "blender_deformation": {
+        "early": {
+          "frame": 1,
+          "degenerate_faces": 0,
+          "max_vertex_displacement_from_f1_m": 0.0,
+          "mean_vertex_displacement_from_f1_m": 0.0
+        },
+        "middle": {
+          "frame": 32,
+          "degenerate_faces": 0,
+          "max_vertex_displacement_from_f1_m": 0.10267,
+          "mean_vertex_displacement_from_f1_m": 0.06046
+        },
+        "late": {
+          "frame": 63,
+          "degenerate_faces": 0,
+          "max_vertex_displacement_from_f1_m": 0.1395,
+          "mean_vertex_displacement_from_f1_m": 0.09173
+        }
+      }
+    }
+  ]
+}

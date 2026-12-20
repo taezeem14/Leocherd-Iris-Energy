@@ -486,6 +486,8 @@ def cmd_swap_mesh(args: argparse.Namespace) -> None:
             output_dir=args.output_dir,
             auto_fit_obj=not args.no_auto_fit,
             run_blender=not args.skip_blender,
+            texture_override=getattr(args, "texture", None),
+            forward_axis=getattr(args, "forward_axis", "+Z"),
         )
     except Exception as exc:
         print(f"[ERROR] Studio mesh swap failed: {exc}")
@@ -820,6 +822,8 @@ def build_parser() -> argparse.ArgumentParser:
     p_swap.add_argument("--mesh", "-m", required=True, help="Path to custom studio .obj mesh OR preset:armored_ox / preset:stylized_studio")
     p_swap.add_argument("--output-dir", "-o", default="outputs/studio_swapped", help="Destination directory for swapped exports")
     p_swap.add_argument("--no-auto-fit", action="store_true", help="Do not auto-fit external OBJ bounds to skeleton rest pose")
+    p_swap.add_argument("--texture", default=None, help="Optional custom diffuse PNG texture override (auto-reads companion .mtl map_Kd if omitted)")
+    p_swap.add_argument("--forward-axis", choices=["+Z", "-Z", "+X", "-X"], default="+Z", help="Authored forward axis of external OBJ (default: +Z)")
     p_swap.add_argument("--skip-blender", action="store_true", help="Skip headless Blender .blend/.fbx export")
     p_swap.set_defaults(func=cmd_swap_mesh)
 

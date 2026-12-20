@@ -1,0 +1,30 @@
+{
+  "schema": "iris_v1_motion_before_after_v1",
+  "baseline_commit": "aa6817c",
+  "cow_grazing_fix": {
+    "before_neck_deg": 48.7,
+    "before_head_deg": 43.0,
+    "after_thor_neck_pitch_deg": [
+      -17.65,
+      -3.5
+    ],
+    "after_neck_head_pitch_deg": [
+      -37.67,
+      -16.65
+    ],
+    "after_head_y_range_m": [
+      0.391,
+      0.546
+    ],
+    "preview_sheet": "outputs\\v1_motion_before_after\\cow_grazing_before_after.png"
+  },
+  "human_foot_slide_fix": {
+    "clip1_clear_walk_before_cm_f": 1.372,
+    "clip1_clear_walk_after_cm_f": 0.442,
+    "clip2_dynamic_turns_before_cm_f": 2.217,
+    "clip2_dynamic_turns_after_cm_f": 1.231,
+    "clip3_fast_occlusion_before_cm_f": 7.457,
+    "clip3_fast_occlusion_after_cm_f": 7.424,
+    "preview_sheet": "outputs\\v1_motion_before_after\\human_turns_before_after.png"
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "schema": "iris_v1_unseen_and_angle_gt_v1",
+  "coco_unseen_slice_250_449": {
+    "benchmark": "COCO 2017 Val Unseen Secondary Full-Body Slice (indices 250..449, n=200 NEW people)",
+    "model": "blazepose-mediapipe-onnx v2023mar",
+    "sha256_verified": "9d89c599319a18fb7d2e28451a883476164543182bafca5f09eb2cf767ed2f3f",
+    "n_samples": 200,
+    "total_gt_keypoints": 2497,
+    "total_evaluated_keypoints": 2410,
+    "keypoint_recall": 0.9652,
+    "tracking_failure_count": 3,
+    "mean_err_px": 21.89,
+    "median_err_px": 11.95,
+    "mean_nme": 0.0748,
+    "pck_at_0_05": 0.5838,
+    "pck_at_0_10": 0.7971,
+    "visible_pck_at_0_10": 0.8118,
+    "occluded_pck_at_0_10": 0.4862,
+    "limb_hinge_angle_mae_deg": {
+      "left_knee": 20.95,
+      "right_knee": 20.57,
+      "left_elbow": 26.79,
+      "right_elbow": 23.8
+    },
+    "limb_hinge_angle_median_deg": {
+      "left_knee": 12.44,
+      "right_knee": 9.34,
+      "left_elbow": 13.06,
+      "right_elbow": 14.95
+    }
+  },
+  "acinoset_multiview_check": {
+    "status": "UNAVAILABLE_NETWORK_PATH",
+    "reason": "HTTP Error 404: Not Found"
+  }
+}

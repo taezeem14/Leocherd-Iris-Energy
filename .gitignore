@@ -37,6 +37,9 @@ outputs/product_workflow_validation/*/reconstruction_skinned_walking.*
 !outputs/v1_ground_truth/
 !outputs/v1_supported_validation/
 !outputs/v1_custom_obj_cow_swap/
+!outputs/v1_multi_studio_swap/
+!outputs/v1_motion_before_after/
+!outputs/v1_creature_expansion/
 !outputs/dance_fixed/
 outputs/dance_fixed/*
 !outputs/dance_fixed/reconstruction_77bd452d_anim_data.json
@@ -58,8 +61,11 @@ Thumbs.db
 *.log
 !outputs/v1_clean_audit/clean_checkout_run.log
 !outputs/v1_ground_truth/leocherd-iris-v1-independent-ground-truth-eval.log
+!outputs/v1_ground_truth/leocherd-iris-v1-unseen-gt-and-joint-angles.log
 *.blend1
 .pytest_temp/
+dist/
+build/
 
 # Node dependencies (Khronos glTF-Validator CLI runner)
 node_modules/

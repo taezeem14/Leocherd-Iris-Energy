@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "leocherd-iris-energy"
-version = "1.0.0rc1"
+version = "1.0.0"
 description = "Python-first video-to-3D rigging, skinned proxy mesh, and studio-replaceable asset pipeline (v1 validated for human and quadruped/cow footage)"
 readme = "README.md"
 requires-python = ">=3.10"

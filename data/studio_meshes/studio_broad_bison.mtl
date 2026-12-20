@@ -1,0 +1,4 @@
+# Apache-2.0 Studio Material
+newmtl StudioHide
+Kd 1.0 1.0 1.0
+map_Kd studio_broad_bison_tex.png

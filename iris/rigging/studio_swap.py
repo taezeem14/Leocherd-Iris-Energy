@@ -205,31 +205,77 @@ def _compute_vertex_normals(verts: np.ndarray, faces: np.ndarray) -> np.ndarray:
     return norms.astype(np.float32)
 
 
+def _bone_region_sigma(parent_name: str, child_name: str) -> float:
+    """Anatomically-aware capsule radius so shoulders/core blend smoothly while thin legs stay isolated."""
+    both = f"{parent_name} {child_name}".lower()
+    if any(k in both for k in ("paw", "foot", "ankle", "hock", "knee", "toe", "elbow", "wrist", "forearm")):
+        return 0.068
+    if "tail" in both:
+        return 0.058
+    if any(k in both for k in ("head", "neck")):
+        return 0.105
+    if any(k in both for k in ("scapula", "shoulder", "hip", "upleg")):
+        return 0.108
+    if any(k in both for k in ("pelvis", "spine", "thoracic", "lumbar", "chest")):
+        return 0.140
+    return 0.095
+
+
+def _joint_side(joint_name: str) -> str:
+    jl = joint_name.lower()
+    if "left" in jl:
+        return "L"
+    if "right" in jl:
+        return "R"
+    return "C"
+
+
+def _joint_ap_region(joint_name: str) -> str:
+    jl = joint_name.lower()
+    if jl.startswith("front"):
+        return "F"
+    if jl.startswith("back"):
+        return "B"
+    return "C"
+
+
 def compute_bone_capsule_skin_weights(
-    verts: np.ndarray, skeleton: Skeleton
+    verts: np.ndarray,
+    skeleton: Skeleton,
+    enable_symmetry_guard: bool = True,
 ) -> Tuple[np.ndarray, np.ndarray]:
     """
-    Binds ANY arbitrary studio mesh `(V, 3)` to `skeleton` using smooth inverse-distance
-    bone-capsule weighting (top-4 influences, normalized & sanitized for glTF 2.0 / DQS).
+    Binds ANY arbitrary studio mesh `(V, 3)` to `skeleton` using anatomically-aware
+    region-weighted bone capsules with bilateral L/R anti-bleed masking and fore/hind
+    leg separation (top-4 influences, normalized & sanitized for glTF 2.0 / DQS).
     """
     jnames = list(skeleton.joints.keys())
     j_map = {n: i for i, n in enumerate(jnames)}
     v_cnt = len(verts)
 
-    # Collect bone segments (parent_idx, child_idx, p0, p1)
-    segments: List[Tuple[int, int, np.ndarray, np.ndarray]] = []
+    # Compute skeleton longitudinal center Z for fore/hind leg anti-bleed separation
+    is_quadruped = any(n.startswith("FrontLeft_") for n in jnames) and any(n.startswith("BackLeft_") for n in jnames)
+    mid_z = 0.0
+    if is_quadruped:
+        front_z = np.mean([skeleton.joints[n].rest_world_pos[2] for n in jnames if n.startswith("Front")])
+        back_z = np.mean([skeleton.joints[n].rest_world_pos[2] for n in jnames if n.startswith("Back")])
+        mid_z = float(0.5 * (front_z + back_z))
+
+    # Collect bone segments (parent_idx, child_idx, p0, p1, sigma, side, ap_region)
+    segments: List[Tuple[int, int, np.ndarray, np.ndarray, float, str, str]] = []
     for be in skeleton.bones.values():
         p0 = skeleton.joints[be.parent_joint].rest_world_pos.astype(np.float32)
         p1 = skeleton.joints[be.child_joint].rest_world_pos.astype(np.float32)
-        segments.append((j_map[be.parent_joint], j_map[be.child_joint], p0, p1))
+        sigma = _bone_region_sigma(be.parent_joint, be.child_joint)
+        side = _joint_side(be.child_joint)
+        ap = _joint_ap_region(be.child_joint)
+        segments.append((j_map[be.parent_joint], j_map[be.child_joint], p0, p1, sigma, side, ap))
 
-    # Accumulate smooth Gaussian-decay influence weights onto joints.
-    # Tighter capsule sigma (0.095 m) minimizes cross-limb bleed between left/right legs and torso.
     all_w = np.zeros((v_cnt, len(jnames)), dtype=np.float32)
-    sigma = 0.095
-    inv_2s2 = 1.0 / (2.0 * sigma * sigma)
+    vx = verts[:, 0]
+    vz = verts[:, 2]
 
-    for ip, ic, p0, p1 in segments:
+    for ip, ic, p0, p1, sigma, side, ap in segments:
         ab = p1 - p0
         ab_len2 = float(np.dot(ab, ab))
         if ab_len2 < 1e-8:
@@ -238,14 +284,40 @@ def compute_bone_capsule_skin_weights(
             t = np.clip(np.sum((verts - p0) * ab, axis=1) / ab_len2, 0.0, 1.0)
         closest = p0[None, :] + t[:, None] * ab[None, :]
         dist2 = np.sum((verts - closest) ** 2, axis=1)
-        w_seg = np.exp(-dist2 * inv_2s2).astype(np.float32)
-        # Distribute segment weight smoothly between parent and child along t
-        all_w[:, ip] = np.maximum(all_w[:, ip], w_seg * (1.0 - 0.55 * t))
-        all_w[:, ic] = np.maximum(all_w[:, ic], w_seg * (0.45 + 0.55 * t))
+        w_seg = np.exp(-dist2 / (2.0 * sigma * sigma)).astype(np.float32)
 
-    # Guard far-outlying vertices (e.g., long horns or ears) that underflow exp(-dist2)
+        # Bilateral L/R midline anti-bleed guard so thin legs/arms never cross-influence opposite limbs
+        if enable_symmetry_guard and side in ("L", "R"):
+            if side == "L":
+                # Left joints sit at X < 0; smoothly suppress vertices across X > +0.015 m
+                mask = np.clip(1.0 - np.maximum(0.0, vx - 0.0) / 0.045, 0.02, 1.0).astype(np.float32)
+            else:
+                mask = np.clip(1.0 - np.maximum(0.0, -vx - 0.0) / 0.045, 0.02, 1.0).astype(np.float32)
+            w_seg *= mask
+
+        # Fore/hind anti-bleed guard on compact stocky quadrupeds
+        if is_quadruped and ap in ("F", "B"):
+            if ap == "F":
+                ap_mask = np.clip(1.0 - np.maximum(0.0, (mid_z - 0.04) - vz) / 0.10, 0.05, 1.0).astype(np.float32)
+            else:
+                ap_mask = np.clip(1.0 - np.maximum(0.0, vz - (mid_z + 0.04)) / 0.10, 0.05, 1.0).astype(np.float32)
+            w_seg *= ap_mask
+
+        # Smoother parent/child overlap around shoulders/neck/hips
+        p_share = (1.0 - 0.55 * t)
+        c_share = (0.45 + 0.55 * t)
+        # Keep distal segment weight focused on child while parent inherits proximal hinge
+        if _joint_side(jnames[ip]) == "C" and side in ("L", "R"):
+            # Smooth torso-to-shoulder / pelvis-to-hip collar blend
+            p_share = 0.65 * (1.0 - t)
+            c_share = 0.35 + 0.65 * t
+        all_w[:, ip] = np.maximum(all_w[:, ip], w_seg * p_share)
+        all_w[:, ic] = np.maximum(all_w[:, ic], w_seg * c_share)
+
+    # Guard far-outlying vertices (e.g., long horns or ears) that decay near zero
+    # BEFORE sanitize_skin_influences() can fall back to joint index 0 (BackLeft_Hip!).
     row_max = np.max(all_w, axis=1)
-    underflow = row_max < 1e-6
+    underflow = row_max < 1e-3
     if np.any(underflow):
         j_pts = np.array([skeleton.joints[n].rest_world_pos for n in jnames], dtype=np.float32)
         u_verts = verts[underflow]
@@ -259,13 +331,67 @@ def compute_bone_capsule_skin_weights(
     top_idx = np.argpartition(-all_w, kth=k - 1, axis=1)[:, :k]
     rows = np.arange(v_cnt)[:, None]
     top_w = all_w[rows, top_idx]
-    # Sort descending within top-k
     order = np.argsort(-top_w, axis=1)
     ji = np.zeros((v_cnt, 4), dtype=np.uint16)
     jw = np.zeros((v_cnt, 4), dtype=np.float32)
     ji[:, :k] = top_idx[rows, order].astype(np.uint16)
     jw[:, :k] = top_w[rows, order]
     return GltfExporter.sanitize_skin_influences(ji, jw)
+
+
+def audit_skin_weight_quality(verts: np.ndarray, ji: np.ndarray, jw: np.ndarray, skeleton: Skeleton) -> Dict[str, Any]:
+    """Quantifies bilateral cross-side bleed, core/limb distribution, and normalization integrity."""
+    jnames = list(skeleton.joints.keys())
+    sides = [_joint_side(jn) for jn in jnames]
+    bleed_verts = 0
+    for i in range(len(verts)):
+        x = float(verts[i, 0])
+        if abs(x) <= 0.06:
+            continue
+        expected_opp = "R" if x < 0 else "L"
+        for slot in range(4):
+            if float(jw[i, slot]) > 0.05 and sides[int(ji[i, slot])] == expected_opp:
+                bleed_verts += 1
+                break
+    return {
+        "cross_side_bleed_vertices": int(bleed_verts),
+        "cross_side_bleed_pct": round(100.0 * bleed_verts / max(1, len(verts)), 3),
+        "mean_active_influences_per_vertex": round(float(np.mean(np.sum(jw > 0.01, axis=1))), 2),
+    }
+
+
+def _find_obj_mtl_texture(obj_path: Path) -> Optional[Path]:
+    """Resolves a companion `mtllib` -> `map_Kd` diffuse texture next to an external `.obj`, if present."""
+    for line in obj_path.read_text(encoding="utf-8", errors="ignore").splitlines():
+        s = line.strip()
+        if s.startswith("mtllib "):
+            mtl_p = obj_path.parent / s.split(None, 1)[1].strip()
+            if mtl_p.exists():
+                for ml in mtl_p.read_text(encoding="utf-8", errors="ignore").splitlines():
+                    ms = ml.strip()
+                    if ms.startswith("map_Kd "):
+                        tex_p = mtl_p.parent / ms.split(None, 1)[1].strip()
+                        if tex_p.exists():
+                            return tex_p
+    return None
+
+
+def _rotate_forward_axis(verts: np.ndarray, forward_axis: str) -> np.ndarray:
+    """Rotates mesh around +Y so its authored `forward_axis` (`+Z`, `-Z`, `+X`, `-X`) aligns to Iris `+Z`."""
+    fa = (forward_axis or "+Z").upper().strip()
+    if fa == "+Z":
+        return verts
+    if fa == "-Z":
+        ang = math.pi
+    elif fa == "+X":
+        ang = -math.pi * 0.5
+    elif fa == "-X":
+        ang = math.pi * 0.5
+    else:
+        raise ValueError(f"Unsupported forward_axis '{forward_axis}'; choose from +Z, -Z, +X, -X.")
+    c, s = math.cos(ang), math.sin(ang)
+    rot = np.array([[c, 0.0, s], [0.0, 1.0, 0.0], [-s, 0.0, c]], dtype=np.float32)
+    return (verts @ rot.T).astype(np.float32)
 
 
 def build_studio_replacement_preset_mesh(
@@ -378,6 +504,8 @@ def swap_studio_mesh(
     output_dir: str | Path,
     auto_fit_obj: bool = True,
     run_blender: bool = True,
+    texture_override: Optional[str | Path] = None,
+    forward_axis: str = "+Z",
 ) -> Dict[str, Any]:
     """
     Replaces the proxy mesh on an exported Iris rig directory with a custom studio `.obj`
@@ -402,6 +530,9 @@ def swap_studio_mesh(
         skeleton, out_dir / "studio_rig_manifest.json", morphology=skeleton.name, fps=clip.fps, frame_count=clip.frame_count
     )
 
+    uv_preserved = True
+    preserved_tex_path: Optional[Path] = None
+
     if mesh_spec.lower().startswith("preset:"):
         preset_name = mesh_spec.split(":", 1)[1].strip()
         v, n, uv, f, ji, jw, tint = build_studio_replacement_preset_mesh(skeleton, preset_name)
@@ -411,6 +542,15 @@ def swap_studio_mesh(
         if not obj_p.exists():
             raise FileNotFoundError(f"Studio mesh file not found: {obj_p}")
         v, n, uv, f = load_obj_mesh(obj_p)
+        v = _rotate_forward_axis(v, forward_axis)
+        n = _compute_vertex_normals(v, f)
+        if texture_override:
+            tp = Path(texture_override).resolve()
+            if not tp.exists():
+                raise FileNotFoundError(f"Texture override file not found: {tp}")
+            preserved_tex_path = tp
+        else:
+            preserved_tex_path = _find_obj_mtl_texture(obj_p)
         if auto_fit_obj:
             # Align custom studio OBJ cleanly to skeleton rest bounding box while preserving
             # artist-authored alignment if the mesh already encapsulates the skeleton rest pose.
@@ -437,6 +577,8 @@ def swap_studio_mesh(
         tint = (138, 102, 74)
         mesh_label = obj_p.stem
 
+    weight_quality = audit_skin_weight_quality(v, ji, jw, skeleton)
+
     # Audit per-bone skin weight binding so reviewers can verify every anatomical region binds cleanly
     jnames = list(skeleton.joints.keys())
     primary_j = ji[:, 0]
@@ -458,9 +600,20 @@ def swap_studio_mesh(
         "joints_with_primary_vertices": int(len(primary_counts)),
         "weight_sum_min": round(float(np.min(w_sums)), 6),
         "weight_sum_max": round(float(np.max(w_sums)), 6),
+        "cross_side_bleed_vertices": weight_quality["cross_side_bleed_vertices"],
+        "cross_side_bleed_pct": weight_quality["cross_side_bleed_pct"],
+        "mean_active_influences_per_vertex": weight_quality["mean_active_influences_per_vertex"],
+        "forward_axis_applied": forward_axis,
+        "uv_range_min": [round(float(np.min(uv[:, 0])), 4), round(float(np.min(uv[:, 1])), 4)],
+        "uv_range_max": [round(float(np.max(uv[:, 0])), 4), round(float(np.max(uv[:, 1])), 4)],
+        "texture_preserved_from_source": preserved_tex_path is not None,
         "anatomical_group_vertex_counts": group_vert_counts,
         "primary_vertex_counts_by_joint": primary_counts,
-        "binding_method": "preset_analytic_weights" if mesh_spec.lower().startswith("preset:") else "automatic_bone_capsule_gaussian_sigma_0.095m",
+        "binding_method": (
+            "preset_analytic_weights"
+            if mesh_spec.lower().startswith("preset:")
+            else "anatomical_region_bone_capsule_with_lr_and_ap_guards"
+        ),
         "manual_cleanup_advisories": (
             []
             if mesh_spec.lower().startswith("preset:")
@@ -474,7 +627,13 @@ def swap_studio_mesh(
     }
 
     # Export swapped glTF using identical skeleton & animation clip + swapped mesh geometry
-    tex_path = _write_studio_texture(out_dir / f"studio_{mesh_label}_diffuse.png", tint)
+    import shutil
+
+    tex_path = out_dir / f"studio_{mesh_label}_diffuse.png"
+    if preserved_tex_path is not None:
+        shutil.copy2(preserved_tex_path, tex_path)
+    else:
+        _write_studio_texture(tex_path, tint)
     swapped_gltf = out_dir / f"studio_{mesh_label}.gltf"
     exporter = GltfExporter()
     exporter.export(

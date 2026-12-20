@@ -1,0 +1,36 @@
+[{"stream_name":"stdout","time":37.934073861,"data":"{\n"}
+,{"stream_name":"stdout","time":37.934175468,"data":"  \"benchmark\": \"COCO 2017 Val Unseen Secondary Full-Body Slice (indices 250..449, n=200 NEW people)\",\n"}
+,{"stream_name":"stdout","time":37.934227341,"data":"  \"model\": \"blazepose-mediapipe-onnx v2023mar\",\n"}
+,{"stream_name":"stdout","time":37.934238613,"data":"  \"sha256_verified\": \"9d89c599319a18fb7d2e28451a883476164543182bafca5f09eb2cf767ed2f3f\",\n"}
+,{"stream_name":"stdout","time":37.934243013,"data":"  \"n_samples\": 200,\n"}
+,{"stream_name":"stdout","time":37.93424729,"data":"  \"total_gt_keypoints\": 2497,\n"}
+,{"stream_name":"stdout","time":37.93425136,"data":"  \"total_evaluated_keypoints\": 2410,\n"}
+,{"stream_name":"stdout","time":37.93425552,"data":"  \"keypoint_recall\": 0.9652,\n"}
+,{"stream_name":"stdout","time":37.934259557,"data":"  \"tracking_failure_count\": 3,\n"}
+,{"stream_name":"stdout","time":37.934263381,"data":"  \"mean_err_px\": 21.89,\n"}
+,{"stream_name":"stdout","time":37.934267131,"data":"  \"median_err_px\": 11.95,\n"}
+,{"stream_name":"stdout","time":37.93427069,"data":"  \"mean_nme\": 0.0748,\n"}
+,{"stream_name":"stdout","time":37.934274233,"data":"  \"pck_at_0_05\": 0.5838,\n"}
+,{"stream_name":"stdout","time":37.934278266,"data":"  \"pck_at_0_10\": 0.7971,\n"}
+,{"stream_name":"stdout","time":37.934282105,"data":"  \"visible_pck_at_0_10\": 0.8118,\n"}
+,{"stream_name":"stdout","time":37.934284694,"data":"  \"occluded_pck_at_0_10\": 0.4862,\n"}
+,{"stream_name":"stdout","time":37.934287126,"data":"  \"limb_hinge_angle_mae_deg\": {\n"}
+,{"stream_name":"stdout","time":37.934289613,"data":"    \"left_knee\": 20.95,\n"}
+,{"stream_name":"stdout","time":37.934292133,"data":"    \"right_knee\": 20.57,\n"}
+,{"stream_name":"stdout","time":37.934294545,"data":"    \"left_elbow\": 26.79,\n"}
+,{"stream_name":"stdout","time":37.934297199,"data":"    \"right_elbow\": 23.8\n"}
+,{"stream_name":"stdout","time":37.934300004,"data":"  },\n"}
+,{"stream_name":"stdout","time":37.934302577,"data":"  \"limb_hinge_angle_median_deg\": {\n"}
+,{"stream_name":"stdout","time":37.934305129,"data":"    \"left_knee\": 12.44,\n"}
+,{"stream_name":"stdout","time":37.934307725,"data":"    \"right_knee\": 9.34,\n"}
+,{"stream_name":"stdout","time":37.934310149,"data":"    \"left_elbow\": 13.06,\n"}
+,{"stream_name":"stdout","time":37.934312672,"data":"    \"right_elbow\": 14.95\n"}
+,{"stream_name":"stdout","time":37.934315166,"data":"  }\n"}
+,{"stream_name":"stdout","time":37.934317529,"data":"}\n"}
+,{"stream_name":"stderr","time":40.911355014,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":40.911393619,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":41.320141156,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":41.320171913,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":42.79143385,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":44.231844558,"data":"[NbConvertApp] Writing 330237 bytes to __results__.html\n"}
+]

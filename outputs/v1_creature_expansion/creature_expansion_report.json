@@ -1,0 +1,94 @@
+{
+  "schema": "iris_v1_creature_expansion_report_v1",
+  "priority_order": [
+    "avian",
+    "serpentine",
+    "aquatic",
+    "insect",
+    "unfamiliar_discover"
+  ],
+  "avian_priority_upgrade": {
+    "clip": "data/real_creatures/real_avian_kite.mp4",
+    "license": "CC BY-SA 2.0 (Wikimedia Commons)",
+    "sha256": "5df91b4f4c803c266369093cd3e11c8169d5381a1e2e8802fe161c9527a58f8e",
+    "backend": "DeepLabCut superanimal_bird (Kaggle GPU) + Iris shoulder->elbow wingtip extrapolation",
+    "raw_2d_wingtip_jitter_pct_frame": {
+      "left_wing_tip": 21.716,
+      "right_wing_tip": 16.499
+    },
+    "after_3d_fk_wingtip_jitter_pct_wingspan": {
+      "LeftWing_Tip": 4.322,
+      "RightWing_Tip": 4.689
+    },
+    "inferred_wingtip_frames": {
+      "left": 72,
+      "right": 70
+    },
+    "inferred_or_occluded_joints": [
+      "LeftWing_Tip",
+      "RightWing_Tip"
+    ],
+    "khronos_gltf": {
+      "numErrors": 0,
+      "numWarnings": 0,
+      "numInfos": 0,
+      "numHints": 0,
+      "messages": [],
+      "truncated": false
+    },
+    "blender_deformation": {
+      "early": {
+        "frame": 1,
+        "degenerate_faces": 0,
+        "max_vertex_displacement_from_f1_m": 0.0,
+        "mean_vertex_displacement_from_f1_m": 0.0
+      },
+      "middle": {
+        "frame": 38,
+        "degenerate_faces": 0,
+        "max_vertex_displacement_from_f1_m": 1.95789,
+        "mean_vertex_displacement_from_f1_m": 1.9004
+      },
+      "late": {
+        "frame": 75,
+        "degenerate_faces": 0,
+        "max_vertex_displacement_from_f1_m": 0.80445,
+        "mean_vertex_displacement_from_f1_m": 0.75673
+      }
+    },
+    "contact_sheet": "outputs\\v1_creature_expansion\\01_avian_kite_upgraded\\avian_upgraded_contact_sheet.png",
+    "promoted_status": "PARTIAL",
+    "why_not_supported_yet": "No standalone local bird ONNX checkpoint yet (requires Kaggle GPU SuperAnimal), left/right wingtips drop below 0.25 conf on >70% of frames and are extrapolated from elbow/shoulder vectors, and no independent human-annotated bird-flight video GT benchmark exists yet.",
+    "estimated_effort_to_supported": "3-4 weeks (CUB-200/BirdPose local ONNX head + 3 held-out soaring/perched clips + GT evaluation)"
+  },
+  "remaining_creature_status_and_effort": [
+    {
+      "category": "serpentine",
+      "status": "PARTIAL",
+      "real_evidence": "real_serpentine_garter.mp4 (CLIPSeg + RAFT-Small, peak_prob=0.82, IoU=0.58)",
+      "key_failures_and_inferred": "Coiled body-axis length fluctuates (CV 31.8%); vertical sinusoidal lift uses procedural prior; no supervised snake keypoint head.",
+      "estimated_effort_to_supported": "4-6 weeks (dedicated snake centerline keypoint ONNX model + multi-species real clips)"
+    },
+    {
+      "category": "aquatic",
+      "status": "PARTIAL",
+      "real_evidence": "real_aquatic_shark.mp4 (CLIPSeg + RAFT-Small, 40% det rate, IoU=0.196)",
+      "key_failures_and_inferred": "Mottled coral & water glare drop segmentation heavily; pectoral fin depth & tail wave partially procedural.",
+      "estimated_effort_to_supported": "5-8 weeks (underwater detector + fish/shark keypoint dataset + refraction-tolerant tracking)"
+    },
+    {
+      "category": "insect",
+      "status": "EXPERIMENTAL",
+      "real_evidence": "real_insect_beetle.mp4 (thorax IoU=0.85, legs prior-driven) / real_insect_weevil.mp4 (FAIL: 4% det rate)",
+      "key_failures_and_inferred": "Thin 6-leg tarsi fall below segmentation resolution; tripod gait is entirely prior-driven.",
+      "estimated_effort_to_supported": "8-12 weeks (high-res macro crop + SLEAP/DeepLabCut insect keypoint models)"
+    },
+    {
+      "category": "unfamiliar_discover",
+      "status": "PARTIAL (crab) / EXPERIMENTAL_OR_FAILED (octopus)",
+      "real_evidence": "real_unfamiliar_crab.mp4 (CC0, 13J/12B zero template) / real_unfamiliar_octopus.mp4 (collapses to 3 lobes)",
+      "key_failures_and_inferred": "No semantic joint naming or supervised anatomical accuracy; camouflaged boneless arms collapse under occlusion.",
+      "estimated_effort_to_supported": "12-20+ weeks R&D (4D Gaussian/dynamic mesh rigging + foundation vision-3D priors)"
+    }
+  ]
+}

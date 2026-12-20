@@ -21,6 +21,16 @@ Leocherd Iris Energy turns a single-camera MP4 video into a rigged 3D skeleton, 
 
 ## 2. Clean Install (30 seconds)
 
+### Option A: From Release Wheel / Source Archive
+```bash
+python -m venv .venv
+# Windows PowerShell: .venv\Scripts\Activate.ps1
+# macOS / Linux:      source .venv/bin/activate
+pip install --upgrade pip
+pip install dist/leocherd_iris_energy-1.0.0-py3-none-any.whl
+```
+
+### Option B: From Git Checkout (Editable)
 ```bash
 git clone https://github.com/taezeem14/Leocherd-Iris-Energy.git
 cd Leocherd-Iris-Energy
@@ -82,10 +92,17 @@ python main.py creature-workflow data/real_creatures/real_cow_front.mp4 --morpho
 
 ### C. Replace the Proxy Mesh with Your Own Custom Studio `.obj`
 
-Keep the exact bone names, hierarchy, rest pose, and animation (`0.0000°` FK rotation delta) while swapping in a custom studio `.obj` mesh (Y-up, facing `+Z`):
+Keep the exact bone names, hierarchy, rest pose, and animation (`~3e-6°` FK rotation delta) while swapping in a custom studio `.obj` mesh (auto-reads companion `.mtl` `map_Kd` diffuse textures and supports `--forward-axis` alignment):
 
 ```bash
+# Standard proportions (+Z forward)
 python main.py swap-mesh outputs/my_cow_rig --mesh data/studio_meshes/studio_highland_bull.obj -o outputs/my_cow_custom_obj
+
+# Stocky broad bison with painted .mtl texture preserved
+python main.py swap-mesh outputs/my_cow_rig --mesh data/studio_meshes/studio_broad_bison.obj -o outputs/my_bison_obj
+
+# Slender tall calf authored facing +X (rotated cleanly to +Z)
+python main.py swap-mesh outputs/my_cow_rig --mesh data/studio_meshes/studio_slender_calf.obj --forward-axis +X -o outputs/my_calf_obj
 ```
 
 Output directory contains:

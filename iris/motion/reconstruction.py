@@ -39,18 +39,20 @@ class MotionProcessingStage(PipelineStage):
         positions: np.ndarray,
         confidences: np.ndarray,
         timestamps: np.ndarray,
-        max_spike_m: float = 0.35,
-        high_conf_bypass: float = 0.78,
+        max_spike_m: float = 0.28,
+        high_conf_bypass: float = 0.84,
     ) -> np.ndarray:
         """
-        Flags isolated single-frame tracking teleports (e.g. left/right limb swaps or
-        partial occlusion spikes) so `TrajectoryInterpolator` cleanly imputes them.
+        Flags isolated AND short multi-frame (<=4 frame) tracking teleports caused by
+        limb crossings, self-occlusion, or detector swaps so `TrajectoryInterpolator`
+        imputes them cleanly from adjacent high-confidence anchors.
         """
         T = len(positions)
         cleaned_conf = confidences.copy()
         if T < 3:
             return cleaned_conf
 
+        # Pass 1: single-frame linear-prediction spike rejection
         for t in range(1, T - 1):
             if cleaned_conf[t] <= 0.0 or cleaned_conf[t] >= high_conf_bypass:
                 continue
@@ -61,10 +63,71 @@ class MotionProcessingStage(PipelineStage):
             expected = (1.0 - frac) * positions[t - 1] + frac * positions[t + 1]
             err = float(np.linalg.norm(positions[t] - expected))
             neighbor_step = float(np.linalg.norm(positions[t + 1] - positions[t - 1]))
-            # Spike threshold scales conservatively with legitimate frame-to-frame travel
-            if err > max(max_spike_m, neighbor_step * 0.85):
+            if err > max(max_spike_m, neighbor_step * 0.80):
                 cleaned_conf[t] = 0.0
+
+        # Pass 2: multi-frame burst outlier rejection against nearest trusted anchors
+        max_speed_mps = 6.5
+        last_good = -1
+        for t in range(T):
+            if cleaned_conf[t] >= 0.55:
+                if last_good >= 0 and (t - last_good) <= 5:
+                    dt = max(1e-3, float(timestamps[t] - timestamps[last_good]))
+                    disp = float(np.linalg.norm(positions[t] - positions[last_good]))
+                    if (disp / dt) > max_speed_mps and cleaned_conf[t] < high_conf_bypass:
+                        cleaned_conf[t] = 0.0
+                        continue
+                last_good = t
         return cleaned_conf
+
+    @staticmethod
+    def _repair_bilateral_limb_swaps(
+        trajectories: Dict[str, JointTrajectory],
+        pairs: Optional[List[tuple]] = None,
+    ) -> int:
+        """
+        Detects and repairs sudden frame-to-frame Left/Right limb-label swaps during
+        occlusions or limb crossings (e.g., `LeftFoot`/`RightFoot` swapping identities
+        for one or more frames while moving near each other).
+        Returns the number of repaired frame swaps.
+        """
+        if pairs is None:
+            pairs = [
+                ("LeftFoot", "RightFoot"),
+                ("LeftLeg", "RightLeg"),
+                ("LeftHand", "RightHand"),
+                ("LeftForeArm", "RightForeArm"),
+            ]
+        repairs = 0
+        for jl, jr in pairs:
+            if jl not in trajectories or jr not in trajectories:
+                continue
+            pl = trajectories[jl].positions
+            pr = trajectories[jr].positions
+            cl = trajectories[jl].confidences
+            cr = trajectories[jr].confidences
+            T = min(len(pl), len(pr))
+            if T < 3:
+                continue
+            for t in range(1, T):
+                # Only evaluate when at least one side is not rock-solid confident
+                if min(float(cl[t]), float(cr[t])) >= 0.86:
+                    continue
+                d_keep = float(np.linalg.norm(pl[t] - pl[t - 1]) + np.linalg.norm(pr[t] - pr[t - 1]))
+                d_swap = float(np.linalg.norm(pr[t] - pl[t - 1]) + np.linalg.norm(pl[t] - pr[t - 1]))
+                # Trigger swap only when strongly closer and limbs are plausibly crossing (< 0.45 m apart)
+                if d_swap + 0.10 < d_keep and float(np.linalg.norm(pl[t] - pr[t])) < 0.45:
+                    tmp = pl[t].copy()
+                    pl[t] = pr[t].copy()
+                    pr[t] = tmp
+                    tmp_c = float(cl[t])
+                    cl[t] = float(cr[t])
+                    cr[t] = tmp_c
+                    repairs += 1
+            if repairs > 0:
+                trajectories[jl].compute_derivatives()
+                trajectories[jr].compute_derivatives()
+        return repairs
 
     @staticmethod
     def _recover_metric_root_travel(
@@ -229,23 +292,30 @@ class MotionProcessingStage(PipelineStage):
                 n_kf = float(np.linalg.norm(d_kf))
                 fk_foot[t] = fk_knee[t] + (d_kf / n_kf if n_kf > 1e-6 else np.array([0.0, -1.0, 0.0], dtype=np.float32)) * l2
 
-            # Match stance contact zone (low 25% elevation + low vertical speed)
+            # Match stance contact zone (low 25% elevation + bounded vertical speed).
+            # Bridge short (<=3 frame) low-confidence occlusion gaps flanked by stance contacts
+            # without dragging airborne swing feet to the floor.
             fy = fk_foot[:, 1]
             y_low = float(np.percentile(fy, 25))
             vy = np.zeros(T, dtype=np.float32)
             vy[1:] = np.abs(np.diff(fy) / max(dt, 1e-4))
             vy[0] = vy[1] if T > 1 else 0.0
-            conf_ok = (foot_traj.confidences >= 0.35) & (knee_traj.confidences >= 0.35)
             stabilizer = FootLockingStabilizer(
-                height_thresh=0.06,
-                vel_thresh=1.35,
+                height_thresh=0.065,
+                vel_thresh=1.45,
                 ground_height=y_low,
                 blend_frames=2,
             )
             vel_contacts = stabilizer.detect_contacts(
-                fk_foot, timestamps, height_thresh=0.06, vel_thresh=1.35, ground_height=y_low
+                fk_foot, timestamps, height_thresh=0.065, vel_thresh=1.45, ground_height=y_low
             )
-            contacts = vel_contacts & (vy <= 0.45) & conf_ok
+            contacts = vel_contacts & (vy <= 0.50) & (foot_traj.confidences >= 0.30)
+            # Morphological gap-closing: bridge 1-3 frame occlusion drops inside a stance phase
+            idx_c = np.where(contacts)[0]
+            if len(idx_c) >= 2:
+                for a, b in zip(idx_c[:-1], idx_c[1:]):
+                    if 1 < (b - a) <= 4 and float(np.max(fy[a : b + 1])) <= y_low + 0.09:
+                        contacts[a : b + 1] = True
             if not np.any(contacts):
                 continue
 
@@ -402,6 +472,7 @@ class MotionProcessingStage(PipelineStage):
                     if h_px > 0:
                         aspect_ratio = float(w_px) / float(h_px)
 
+            self._repair_bilateral_limb_swaps(trajectories)
             self._recover_metric_root_travel(poses, trajectories, timestamps, aspect_ratio=aspect_ratio)
             self._stabilize_human_stance_feet(trajectories, timestamps, morphology=morphology)
 

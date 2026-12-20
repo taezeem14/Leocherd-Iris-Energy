@@ -10,8 +10,10 @@
 **Leocherd Iris Energy** turns a single-camera MP4 video into an anatomy-appropriate 3D skeleton, a watertight skinned low-poly proxy mesh, and engine-ready animations (`.gltf`, `.bvh`, `.blend`, `.fbx`) with a `studio_rig_manifest.json` so studios can replace the proxy mesh with their own custom `.obj` while keeping bone names, hierarchy, rest pose, and animation intact.
 
 > **Start Here:**
-> - **Customer Quick-Start (install, models, one-command workflows):** [`docs/QUICKSTART.md`](docs/QUICKSTART.md)
-> - **v1 Priority Roadmap Audit & Acceptance Table (PASS/PARTIAL/FAIL):** [`docs/V1_RELEASE_AUDIT_REPORT.md`](docs/V1_RELEASE_AUDIT_REPORT.md)
+> - **Customer Quick-Start (wheel/editable install, models, one-command workflows):** [`docs/QUICKSTART.md`](docs/QUICKSTART.md)
+> - **v1.0.0 Final Acceptance Report & Next-Milestone Roadmap:** [`docs/V1_FINAL_ACCEPTANCE_REPORT.md`](docs/V1_FINAL_ACCEPTANCE_REPORT.md)
+> - **Commercial Asset Licensing & Supported Platforms:** [`docs/ASSET_LICENSING.md`](docs/ASSET_LICENSING.md)
+> - **Unity 6 & UE5 Workstation Setup Kit:** [`engines/WORKSTATION_SETUP.md`](engines/WORKSTATION_SETUP.md)
 > - **Honest Creature Capability Matrix:** [`docs/CREATURE_CAPABILITY_MATRIX.md`](docs/CREATURE_CAPABILITY_MATRIX.md)
 >
 > **Honest v1 Scope:**

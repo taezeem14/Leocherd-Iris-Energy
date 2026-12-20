@@ -1,0 +1,17 @@
+{
+  "id": "mtaezeemtariqmatta/leocherd-iris-v1-unseen-gt-and-angles",
+  "title": "Leocherd Iris v1 Unseen GT and Joint Angles",
+  "code_file": "eval_multiview_3d.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": "true",
+  "enable_gpu": "false",
+  "enable_tpu": "false",
+  "enable_internet": "true",
+  "dataset_sources": [
+    "asad11914/coco-2017-keypoints"
+  ],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "model_sources": []
+}

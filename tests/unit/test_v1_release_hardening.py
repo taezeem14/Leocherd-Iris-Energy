@@ -102,6 +102,12 @@ def test_custom_studio_highland_bull_obj_binds_to_cow_rig():
     # Verify all major regions (spine, head/neck, legs, tail) receive primary vertices
     unique_primary = set(int(i) for i in ji[:, 0])
     assert len(unique_primary) >= 20
+    # Regression guard: wide horn-tip vertices (y > 1.15m) must bind to Head, never joint 0 (BackLeft_Hip)!
+    jnames = list(skel.joints.keys())
+    horn_tips = np.where(v[:, 1] > 1.15)[0]
+    assert len(horn_tips) > 0
+    for idx in horn_tips:
+        assert jnames[int(ji[idx, 0])] == "Head"
 
 
 def test_cli_friendly_error_messages_for_bad_inputs():
@@ -130,3 +136,67 @@ def test_cli_friendly_error_messages_for_bad_inputs():
     )
     assert p3.returncode == 1
     assert "[ERROR] Source rig directory not found" in p3.stdout
+
+
+def test_quadruped_grazing_neck_head_aims_downward_not_upward():
+    from iris.pose.base import Joint3D, PoseFrame
+
+    skel = Skeleton.from_morphology(QuadrupedMorphology())
+    joints = {
+        jn: Joint3D(name=jn, x=float(node.rest_world_pos[0]), y=float(node.rest_world_pos[1]), z=float(node.rest_world_pos[2]), confidence=1.0)
+        for jn, node in skel.joints.items()
+    }
+    # Lower neck and head sharply downward (grazing posture)
+    joints["Neck"].y = 0.62
+    joints["Head"].y = 0.34
+    joints["Head"].z = 0.60
+    pf = PoseFrame(frame_index=0, timestamp_sec=0.0, morphology="quadruped", joints=joints)
+    skel.update_from_pose(pf, enforce_bone_lengths=True)
+    # Head MUST stay lower than Neck (must NOT snap straight up to +Y!)
+    assert skel.joints["Head"].world_pos[1] < skel.joints["Neck"].world_pos[1] - 0.08
+    assert skel.joints["Neck"].world_pos[1] < skel.joints["Spine_Thoracic"].world_pos[1] - 0.04
+
+
+def test_bilateral_limb_swap_repair_unswaps_crossing_feet():
+    from iris.motion.reconstruction import MotionProcessingStage
+    from iris.motion.representation import JointTrajectory
+
+    ts = np.array([0.0, 1.0 / 15.0, 2.0 / 15.0], dtype=np.float64)
+    # Frame 1 swaps LeftFoot and RightFoot while close during a crossing
+    lf = np.array([[-0.12, 0.1, 0.0], [0.10, 0.1, 0.0], [-0.10, 0.1, 0.0]], dtype=np.float32)
+    rf = np.array([[0.12, 0.1, 0.0], [-0.10, 0.1, 0.0], [0.10, 0.1, 0.0]], dtype=np.float32)
+    trajs = {
+        "LeftFoot": JointTrajectory(name="LeftFoot", timestamps=ts, positions=lf.copy(), confidences=np.array([0.9, 0.5, 0.9], dtype=np.float32)),
+        "RightFoot": JointTrajectory(name="RightFoot", timestamps=ts, positions=rf.copy(), confidences=np.array([0.9, 0.5, 0.9], dtype=np.float32)),
+    }
+    repairs = MotionProcessingStage._repair_bilateral_limb_swaps(trajs, pairs=[("LeftFoot", "RightFoot")])
+    assert repairs == 1
+    assert trajs["LeftFoot"].positions[1, 0] < 0.0
+    assert trajs["RightFoot"].positions[1, 0] > 0.0
+
+
+def test_multi_proportion_obj_and_mtl_texture_discovery():
+    from iris.rigging.studio_swap import _find_obj_mtl_texture, _rotate_forward_axis, audit_skin_weight_quality
+
+    skel = Skeleton.from_morphology(QuadrupedMorphology())
+    for fname, fwd in (("studio_broad_bison.obj", "+Z"), ("studio_slender_calf.obj", "+X")):
+        obj_p = PROJECT_ROOT / "data" / "studio_meshes" / fname
+        assert obj_p.exists()
+        assert _find_obj_mtl_texture(obj_p) is not None
+        v, _, _, _ = load_obj_mesh(obj_p)
+        vr = _rotate_forward_axis(v, fwd)
+        ji, jw = compute_bone_capsule_skin_weights(vr, skel)
+        aud = audit_skin_weight_quality(vr, ji, jw, skel)
+        assert aud["cross_side_bleed_pct"] < 2.0
+
+
+def test_avian_wingtip_extrapolation_and_inferred_tagging():
+    from iris.pose.learned_pose import LearnedCreaturePoseLifter
+
+    bird_json = PROJECT_ROOT / "outputs" / "kaggle_learned_pose" / "artifacts" / "learned_poses" / "dlc_superanimal_real_avian_kite.json"
+    if not bird_json.exists():
+        pytest.skip("Bird pose artifact not present")
+    seq, skel, diag = LearnedCreaturePoseLifter().lift_from_json(bird_json)
+    assert len(seq) >= 60
+    assert "inferred_wingtip_frames" in diag
+    assert "LeftWing_Tip" in diag["occluded_far_side_joints"] or "RightWing_Tip" in diag["occluded_far_side_joints"]

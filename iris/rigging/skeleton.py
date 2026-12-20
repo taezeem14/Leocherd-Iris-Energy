@@ -384,6 +384,25 @@ class Skeleton:
             b_cur = QuaternionMath.build_orthonormal_basis(y_cur, z_cur)
             q_world = QuaternionMath.rotation_between_bases(b_rest, b_cur)
 
+        elif name_lower == "neck" and "Head" in self.joints and "FrontLeft_Scapula" in self.joints and "FrontRight_Scapula" in self.joints:
+            # Quadruped neck aims forward (+Z) along Neck -> Head (never snapped to humanoid +Y parent_up!)
+            p_head = self.joints["Head"]
+            z_rest = p_head.rest_world_pos - node.rest_world_pos
+            z_cur_raw = p_head.world_pos - node.world_pos
+            parent_rot = self.joints[node.parent_name].world_rotation if node.parent_name else QuaternionMath.identity()
+            parent_fwd = QuaternionMath.rotate_vector(parent_rot, np.array([0.0, 0.0, 1.0], dtype=np.float32))
+            z_cur = parent_fwd if float(np.linalg.norm(z_cur_raw)) < 0.04 else z_cur_raw
+            lat_rest = self.joints["FrontRight_Scapula"].rest_world_pos - self.joints["FrontLeft_Scapula"].rest_world_pos
+            lat_cur = self.joints["FrontRight_Scapula"].world_pos - self.joints["FrontLeft_Scapula"].world_pos
+            # Dorsal up = cross(z, lat) for right-handed X-right, Y-up, Z-forward
+            y_rest = np.cross(z_rest, lat_rest)
+            y_cur = np.cross(z_cur, lat_cur)
+            if float(np.linalg.norm(y_cur)) < 1e-4:
+                y_cur = np.array([0.0, 1.0, 0.0], dtype=np.float32)
+            b_rest = QuaternionMath.build_orthonormal_basis(y_rest, z_rest)
+            b_cur = QuaternionMath.build_orthonormal_basis(y_cur, z_cur)
+            q_world = QuaternionMath.rotation_between_bases(b_rest, b_cur)
+
         elif name_lower == "neck" and "Head" in self.joints:
             p_head = self.joints["Head"]
             y_rest = p_head.rest_world_pos - node.rest_world_pos
@@ -395,9 +414,6 @@ class Skeleton:
                 lat_rest = self.joints["RightShoulder"].rest_world_pos - self.joints["LeftShoulder"].rest_world_pos
                 lat_raw = self.joints["RightShoulder"].world_pos - self.joints["LeftShoulder"].world_pos
                 lat_cur = parent_right if (float(np.linalg.norm(lat_raw)) < 0.04 or float(np.dot(QuaternionMath.normalize_vector(lat_raw), parent_right)) < -0.5) else lat_raw
-            elif "FrontLeft_Scapula" in self.joints and "FrontRight_Scapula" in self.joints:
-                lat_rest = self.joints["FrontRight_Scapula"].rest_world_pos - self.joints["FrontLeft_Scapula"].rest_world_pos
-                lat_cur = self.joints["FrontRight_Scapula"].world_pos - self.joints["FrontLeft_Scapula"].world_pos
             else:
                 lat_rest = np.array([1.0, 0.0, 0.0], dtype=np.float32)
                 lat_cur = parent_right
@@ -408,6 +424,24 @@ class Skeleton:
             y_raw = p_head.world_pos - node.world_pos
             y_cur = parent_up if (float(np.linalg.norm(y_raw)) < 0.04 or float(np.dot(QuaternionMath.normalize_vector(y_raw), parent_up)) < 0.15) else y_raw
             z_cur = np.cross(lat_cur, y_cur)
+            b_cur = QuaternionMath.build_orthonormal_basis(y_cur, z_cur)
+            q_world = QuaternionMath.rotation_between_bases(b_rest, b_cur)
+
+        elif name_lower == "head" and "Neck" in self.joints and "FrontLeft_Scapula" in self.joints and "FrontRight_Scapula" in self.joints:
+            # Quadruped head aims forward (+Z) along Neck -> Head without humanoid vertical snapping
+            p_neck = self.joints["Neck"]
+            z_rest = node.rest_world_pos - p_neck.rest_world_pos
+            z_cur_raw = node.world_pos - p_neck.world_pos
+            parent_rot = self.joints[node.parent_name].world_rotation if node.parent_name else QuaternionMath.identity()
+            parent_fwd = QuaternionMath.rotate_vector(parent_rot, np.array([0.0, 0.0, 1.0], dtype=np.float32))
+            z_cur = parent_fwd if float(np.linalg.norm(z_cur_raw)) < 0.04 else z_cur_raw
+            lat_rest = self.joints["FrontRight_Scapula"].rest_world_pos - self.joints["FrontLeft_Scapula"].rest_world_pos
+            lat_cur = self.joints["FrontRight_Scapula"].world_pos - self.joints["FrontLeft_Scapula"].world_pos
+            y_rest = np.cross(z_rest, lat_rest)
+            y_cur = np.cross(z_cur, lat_cur)
+            if float(np.linalg.norm(y_cur)) < 1e-4:
+                y_cur = np.array([0.0, 1.0, 0.0], dtype=np.float32)
+            b_rest = QuaternionMath.build_orthonormal_basis(y_rest, z_rest)
             b_cur = QuaternionMath.build_orthonormal_basis(y_cur, z_cur)
             q_world = QuaternionMath.rotation_between_bases(b_rest, b_cur)
 

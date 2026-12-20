@@ -245,10 +245,30 @@ class LearnedCreaturePoseLifter:
             # Approach +Z smoothly clamped
             z_travel = float(np.clip((bh_arr[t] / bh0 - 1.0) * 1.1, -0.35, 0.75))
 
-            head_x = float((xy["nose"][t, 0] - thorax_x_n) * scale * 0.85 + sway_x)
-            head_y = float(0.95 + (thorax_y_n - xy["nose"][t, 1]) * scale * 0.75 + bob_y * 0.4)
-            neck_x = float((xy["neck"][t, 0] - thorax_x_n) * scale * 0.65 + sway_x)
-            neck_y = float(0.84 + (thorax_y_n - xy["neck"][t, 1]) * scale * 0.65 + bob_y * 0.6)
+            # Anatomically regularized cow head/neck height (prevents low-confidence neck spikes
+            # & excessive pitch during steep head-down grazing or oblique front foreshortening).
+            thor_y = float(0.75 + bob_y)
+            nose_c = float(confs["nose"][t])
+            neck_c = float(confs["neck"][t])
+            # Observed vertical offset of nose relative to shoulders (positive = head raised, negative = grazing down)
+            raw_head_dy = float((thorax_y_n - xy["nose"][t, 1]) * scale * 0.65)
+            # Blend smoothly toward rest-neutral (+0.20 m) when nose confidence is low
+            nose_w = float(np.clip((nose_c - 0.15) / 0.45, 0.0, 1.0))
+            head_dy = nose_w * raw_head_dy + (1.0 - nose_w) * 0.20
+            # Clamp cow head relative to withers: grazing down to -0.52 m, raised alert up to +0.34 m
+            head_y = float(max(0.16, thor_y + float(np.clip(head_dy, -0.52, 0.34))))
+            head_x = float(np.clip((xy["nose"][t, 0] - thorax_x_n) * scale * 0.70, -0.35, 0.35) + sway_x)
+
+            # Cervical spline anchor prevents noisy low-conf AP-10K neck detections from spiking above the head
+            raw_neck_dy = float((thorax_y_n - xy["neck"][t, 1]) * scale * 0.50)
+            neck_w = float(np.clip((neck_c - 0.22) / 0.45, 0.0, 1.0))
+            spline_neck_y = 0.55 * thor_y + 0.45 * head_y + 0.03
+            obs_neck_y = thor_y + float(np.clip(raw_neck_dy, -0.28, 0.22))
+            neck_y = float(max(0.28, neck_w * obs_neck_y + (1.0 - neck_w) * spline_neck_y))
+            neck_x = float(0.55 * sway_x + 0.45 * head_x)
+            if neck_c >= 0.35:
+                obs_nx = float(np.clip((xy["neck"][t, 0] - thorax_x_n) * scale * 0.55, -0.24, 0.24) + sway_x)
+                neck_x = float(neck_w * obs_nx + (1.0 - neck_w) * neck_x)
 
             if front_facing:
                 fl_lift = float(np.clip((paw_y_ground - xy["fl_paw"][t, 1]) * scale, 0.0, 0.28))
@@ -324,6 +344,12 @@ class LearnedCreaturePoseLifter:
             )
             bl_mid, bl_end = bl_res.p_mid, bl_res.p_end
             br_mid, br_end = br_res.p_mid, br_res.p_end
+
+            # Clamp hooves cleanly above ground plane so paws never sink below Y=0.04m
+            fl_end = np.array([fl_end[0], max(0.04, float(fl_end[1])), fl_end[2]], dtype=np.float32)
+            fr_end = np.array([fr_end[0], max(0.04, float(fr_end[1])), fr_end[2]], dtype=np.float32)
+            bl_end = np.array([bl_end[0], max(0.04, float(bl_end[1])), bl_end[2]], dtype=np.float32)
+            br_end = np.array([br_end[0], max(0.04, float(br_end[1])), br_end[2]], dtype=np.float32)
 
             coords = {
                 "Pelvis": np.array([sway_x * 0.75, 0.70 + bob_y * 0.7, spine_z_back], dtype=np.float32),
@@ -430,9 +456,45 @@ class LearnedCreaturePoseLifter:
         }
         xy, confs, _ = self._extract_kpt_tracks(data, aliases)
         frames = data["frames"]
+        T = len(frames)
         skel = Skeleton.from_morphology(MorphologyRegistry.get("avian"))
         pose_seq: List[PoseFrame] = []
         base_joints = {n: j.rest_world_pos.copy() for n, j in skel.joints.items()}
+
+        # Reconstruct dropped/low-confidence wingtips from shoulder -> elbow/wrist anatomical
+        # extension vectors so fast-flapping wingtips don't jitter 80-110 px/frame^2 or collapse.
+        inferred_wing_frames = {"left": 0, "right": 0}
+        for side, s_k, m_k, t_k in (
+            ("left", "lw_base", "lw_mid", "lw_tip"),
+            ("right", "rw_base", "rw_mid", "rw_tip"),
+        ):
+            tip_raw = xy[t_k].copy()
+            mid_xy = xy[m_k]
+            base_xy = xy[s_k]
+            tc = confs[t_k]
+            mc = confs[m_k]
+            for t in range(T):
+                if float(tc[t]) < 0.25:
+                    inferred_wing_frames[side] += 1
+                    vec = mid_xy[t] - base_xy[t]
+                    vn = float(np.linalg.norm(vec))
+                    if float(mc[t]) >= 0.20 and vn > 0.02:
+                        # Anatomical primary-feather extension (~1.75x shoulder-to-elbow vector)
+                        tip_raw[t] = mid_xy[t] + vec * 0.78
+                    else:
+                        # Symmetric contralateral wing mirror fallback across spine midline
+                        opp_s = "rw_base" if side == "left" else "lw_base"
+                        opp_t = "rw_tip" if side == "left" else "lw_tip"
+                        opp_c = "rw_tip" if side == "left" else "lw_tip"
+                        if float(confs[opp_c][t]) >= 0.25:
+                            dx = -(xy[opp_t][t, 0] - xy[opp_s][t, 0])
+                            dy = xy[opp_t][t, 1] - xy[opp_s][t, 1]
+                            tip_raw[t] = np.array([base_xy[t, 0] + dx, base_xy[t, 1] + dy], dtype=np.float32)
+                        else:
+                            sgn = -1.0 if side == "left" else 1.0
+                            tip_raw[t] = base_xy[t] + np.array([sgn * 0.22, 0.0], dtype=np.float32)
+            # Temporal median + smooth clamp to suppress flapping spikes
+            xy[t_k] = _smooth_series(tip_raw, np.ones(T, dtype=np.float32), min_conf=0.1)
 
         cx0 = float(np.median(xy["back"][:, 0]))
         cy0 = float(np.median(xy["back"][:, 1]))
@@ -443,12 +505,12 @@ class LearnedCreaturePoseLifter:
             ts = float(fr.get("timestamp_sec", t / 15.0))
             bx = float((xy["back"][t, 0] - cx0) * scale)
             by = float((cy0 - xy["back"][t, 1]) * scale)
-            lw_lift = float((xy["lw_base"][t, 1] - xy["lw_tip"][t, 1]) * scale)
-            rw_lift = float((xy["rw_base"][t, 1] - xy["rw_tip"][t, 1]) * scale)
+            lw_lift = float(np.clip((xy["lw_base"][t, 1] - xy["lw_tip"][t, 1]) * scale, -0.55, 0.55))
+            rw_lift = float(np.clip((xy["rw_base"][t, 1] - xy["rw_tip"][t, 1]) * scale, -0.55, 0.55))
             lw_span = float(np.clip(abs(xy["lw_tip"][t, 0] - xy["lw_base"][t, 0]) * scale, 0.35, 0.85))
             rw_span = float(np.clip(abs(xy["rw_tip"][t, 0] - xy["rw_base"][t, 0]) * scale, 0.35, 0.85))
-            head_pitch = float((xy["back"][t, 1] - xy["head"][t, 1]) * scale * 0.5)
-            tail_pitch = float((xy["hips"][t, 1] - xy["tail"][t, 1]) * scale * 0.5)
+            head_pitch = float(np.clip((xy["back"][t, 1] - xy["head"][t, 1]) * scale * 0.5, -0.25, 0.25))
+            tail_pitch = float(np.clip((xy["hips"][t, 1] - xy["tail"][t, 1]) * scale * 0.5, -0.25, 0.25))
 
             joints: Dict[str, Joint3D] = {}
             for jn, rest in base_joints.items():
@@ -472,10 +534,14 @@ class LearnedCreaturePoseLifter:
                 elif jn.startswith("Tail_"):
                     k = int(jn.split("_")[1]) / 3.0
                     p[1] += tail_pitch * k
-                c_val = float(max(0.2, np.mean([confs["lw_tip"][t], confs["rw_tip"][t], confs["head"][t], confs["back"][t]])))
+                c_val = float(max(0.2, np.mean([confs["lw_base"][t], confs["rw_base"][t], confs["head"][t], confs["back"][t]])))
+                if jn in ("LeftWing_Tip", "RightWing_Tip"):
+                    tip_k = "lw_tip" if jn.startswith("Left") else "rw_tip"
+                    c_val = float(confs[tip_k][t])
                 joints[jn] = Joint3D(
                     name=jn, x=float(p[0]), y=float(p[1]), z=float(p[2]),
-                    confidence=min(1.0, c_val), visibility=min(1.0, c_val),
+                    confidence=min(1.0, max(0.05, c_val)),
+                    visibility=min(1.0, max(0.15, c_val)),
                 )
             pose_seq.append(PoseFrame(
                 frame_index=int(fr.get("frame_index", t)),
@@ -485,8 +551,19 @@ class LearnedCreaturePoseLifter:
                 joints=joints,
             ))
 
+        vis_map = {}
+        for j in skel.joints:
+            if j == "LeftWing_Tip" and inferred_wing_frames["left"] > T * 0.4:
+                vis_map[j] = VIS_OCCLUDED_INFERRED
+            elif j == "RightWing_Tip" and inferred_wing_frames["right"] > T * 0.4:
+                vis_map[j] = VIS_OCCLUDED_INFERRED
+            else:
+                vis_map[j] = VIS_DEPTH_INFERRED
+
         diag = self._base_diagnostics(data, "avian", {
-            "per_joint_visibility": {j: VIS_DEPTH_INFERRED for j in skel.joints},
+            "inferred_wingtip_frames": inferred_wing_frames,
+            "per_joint_visibility": vis_map,
+            "occluded_far_side_joints": [k for k, v in vis_map.items() if v == VIS_OCCLUDED_INFERRED],
         })
         return pose_seq, skel, diag
 
