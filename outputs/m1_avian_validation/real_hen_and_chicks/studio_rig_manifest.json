@@ -1,0 +1,334 @@
+{
+  "schema": "iris_studio_rig_manifest_v1",
+  "morphology": "avian",
+  "skeleton_name": "avian",
+  "root_joint": "Hips",
+  "joint_count": 25,
+  "bone_count": 24,
+  "bone_order": [
+    "Beak",
+    "Chest",
+    "Head",
+    "Hips",
+    "LeftAnkle",
+    "LeftFoot",
+    "LeftKnee",
+    "LeftThigh",
+    "LeftToes",
+    "LeftWing_Base",
+    "LeftWing_Mid",
+    "LeftWing_Tip",
+    "Neck",
+    "RightAnkle",
+    "RightFoot",
+    "RightKnee",
+    "RightThigh",
+    "RightToes",
+    "RightWing_Base",
+    "RightWing_Mid",
+    "RightWing_Tip",
+    "Spine",
+    "Tail_1",
+    "Tail_2",
+    "Tail_3"
+  ],
+  "hierarchy": {
+    "parent_map": {
+      "Beak": "Head",
+      "Chest": "Spine",
+      "Head": "Neck",
+      "Hips": null,
+      "LeftAnkle": "LeftKnee",
+      "LeftFoot": "LeftAnkle",
+      "LeftKnee": "LeftThigh",
+      "LeftThigh": "Hips",
+      "LeftToes": "LeftFoot",
+      "LeftWing_Base": "Chest",
+      "LeftWing_Mid": "LeftWing_Base",
+      "LeftWing_Tip": "LeftWing_Mid",
+      "Neck": "Chest",
+      "RightAnkle": "RightKnee",
+      "RightFoot": "RightAnkle",
+      "RightKnee": "RightThigh",
+      "RightThigh": "Hips",
+      "RightToes": "RightFoot",
+      "RightWing_Base": "Chest",
+      "RightWing_Mid": "RightWing_Base",
+      "RightWing_Tip": "RightWing_Mid",
+      "Spine": "Hips",
+      "Tail_1": "Hips",
+      "Tail_2": "Tail_1",
+      "Tail_3": "Tail_2"
+    },
+    "children_map": {
+      "Beak": [],
+      "Chest": [
+        "Neck",
+        "LeftWing_Base",
+        "RightWing_Base"
+      ],
+      "Head": [
+        "Beak"
+      ],
+      "Hips": [
+        "Spine",
+        "LeftThigh",
+        "RightThigh",
+        "Tail_1"
+      ],
+      "LeftAnkle": [
+        "LeftFoot"
+      ],
+      "LeftFoot": [
+        "LeftToes"
+      ],
+      "LeftKnee": [
+        "LeftAnkle"
+      ],
+      "LeftThigh": [
+        "LeftKnee"
+      ],
+      "LeftToes": [],
+      "LeftWing_Base": [
+        "LeftWing_Mid"
+      ],
+      "LeftWing_Mid": [
+        "LeftWing_Tip"
+      ],
+      "LeftWing_Tip": [],
+      "Neck": [
+        "Head"
+      ],
+      "RightAnkle": [
+        "RightFoot"
+      ],
+      "RightFoot": [
+        "RightToes"
+      ],
+      "RightKnee": [
+        "RightAnkle"
+      ],
+      "RightThigh": [
+        "RightKnee"
+      ],
+      "RightToes": [],
+      "RightWing_Base": [
+        "RightWing_Mid"
+      ],
+      "RightWing_Mid": [
+        "RightWing_Tip"
+      ],
+      "RightWing_Tip": [],
+      "Spine": [
+        "Chest"
+      ],
+      "Tail_1": [
+        "Tail_2"
+      ],
+      "Tail_2": [
+        "Tail_3"
+      ],
+      "Tail_3": []
+    }
+  },
+  "rest_pose_world_m": {
+    "Beak": [
+      0.0,
+      0.464,
+      0.236
+    ],
+    "Chest": [
+      0.0,
+      0.315,
+      0.095
+    ],
+    "Head": [
+      0.0,
+      0.475,
+      0.175
+    ],
+    "Hips": [
+      0.0,
+      0.255,
+      -0.055
+    ],
+    "LeftAnkle": [
+      -0.064,
+      0.108,
+      -0.018
+    ],
+    "LeftFoot": [
+      -0.064,
+      0.018,
+      0.008
+    ],
+    "LeftKnee": [
+      -0.064,
+      0.194,
+      0.024
+    ],
+    "LeftThigh": [
+      -0.064,
+      0.242,
+      -0.024
+    ],
+    "LeftToes": [
+      -0.064,
+      0.01,
+      0.072
+    ],
+    "LeftWing_Base": [
+      -0.088,
+      0.322,
+      0.086
+    ],
+    "LeftWing_Mid": [
+      -0.106,
+      0.275,
+      0.016
+    ],
+    "LeftWing_Tip": [
+      -0.09,
+      0.24,
+      -0.096
+    ],
+    "Neck": [
+      0.0,
+      0.405,
+      0.145
+    ],
+    "RightAnkle": [
+      0.064,
+      0.108,
+      -0.018
+    ],
+    "RightFoot": [
+      0.064,
+      0.018,
+      0.008
+    ],
+    "RightKnee": [
+      0.064,
+      0.194,
+      0.024
+    ],
+    "RightThigh": [
+      0.064,
+      0.242,
+      -0.024
+    ],
+    "RightToes": [
+      0.064,
+      0.01,
+      0.072
+    ],
+    "RightWing_Base": [
+      0.088,
+      0.322,
+      0.086
+    ],
+    "RightWing_Mid": [
+      0.106,
+      0.275,
+      0.016
+    ],
+    "RightWing_Tip": [
+      0.09,
+      0.24,
+      -0.096
+    ],
+    "Spine": [
+      0.0,
+      0.285,
+      0.015
+    ],
+    "Tail_1": [
+      0.0,
+      0.282,
+      -0.105
+    ],
+    "Tail_2": [
+      0.0,
+      0.342,
+      -0.175
+    ],
+    "Tail_3": [
+      0.0,
+      0.415,
+      -0.222
+    ]
+  },
+  "bone_rest_lengths_m": {
+    "Bone_Hips_Spine": 0.076158,
+    "Bone_Spine_Chest": 0.08544,
+    "Bone_Chest_Neck": 0.102956,
+    "Bone_Neck_Head": 0.076158,
+    "Bone_Head_Beak": 0.061984,
+    "Bone_Chest_LWBase": 0.088736,
+    "Bone_LWBase_LWMid": 0.086215,
+    "Bone_LWMid_LWTip": 0.118427,
+    "Bone_Chest_RWBase": 0.088736,
+    "Bone_RWBase_RWMid": 0.086215,
+    "Bone_RWMid_RWTip": 0.118427,
+    "Bone_Hips_LThigh": 0.072291,
+    "Bone_LThigh_LKnee": 0.067882,
+    "Bone_LKnee_LAnkle": 0.095708,
+    "Bone_LAnkle_LFoot": 0.09368,
+    "Bone_LFoot_LToes": 0.064498,
+    "Bone_Hips_RThigh": 0.072291,
+    "Bone_RThigh_RKnee": 0.067882,
+    "Bone_RKnee_RAnkle": 0.095708,
+    "Bone_RAnkle_RFoot": 0.09368,
+    "Bone_RFoot_RToes": 0.064498,
+    "Bone_Hips_Tail1": 0.056824,
+    "Bone_Tail1_Tail2": 0.092195,
+    "Bone_Tail2_Tail3": 0.086822
+  },
+  "retarget_mapping": {
+    "root": "Hips",
+    "spine_and_core": [
+      "Chest",
+      "Hips",
+      "Spine"
+    ],
+    "head_and_neck": [
+      "Head",
+      "Neck"
+    ],
+    "tail_and_posterior": [
+      "Tail_1",
+      "Tail_2",
+      "Tail_3"
+    ],
+    "limbs_and_appendages": [
+      "Beak",
+      "LeftAnkle",
+      "LeftFoot",
+      "LeftKnee",
+      "LeftThigh",
+      "LeftToes",
+      "LeftWing_Base",
+      "LeftWing_Mid",
+      "LeftWing_Tip",
+      "RightAnkle",
+      "RightFoot",
+      "RightKnee",
+      "RightThigh",
+      "RightToes",
+      "RightWing_Base",
+      "RightWing_Mid",
+      "RightWing_Tip"
+    ]
+  },
+  "animation_spec": {
+    "fps": 15.00016975402832,
+    "frame_count": 45
+  },
+  "skinning_contract": {
+    "max_influences_per_vertex": 4,
+    "weights_normalized": true,
+    "recommended_deformer": "DualQuaternionSkinning (DQS)",
+    "gltf_coordinate_system": "Right-handed Y-up meters",
+    "blender_coordinate_system": "Right-handed Z-up meters"
+  }
+}

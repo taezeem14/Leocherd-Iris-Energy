@@ -57,7 +57,7 @@ class SkeletonReconstructionStage(PipelineStage):
                 morphology = MorphologyRegistry.get(inferred)
                 context.morphology = morphology
                 skeleton = Skeleton.from_morphology(morphology)
-        elif morphology_name == "tentacular" and context.skeleton is not None:
+        elif morphology_name in ("tentacular", "avian") and context.skeleton is not None:
             logger.info(
                 f"Preserving body-plan adapted skeleton '{context.skeleton.name}' ({len(context.skeleton.joints)} joints)."
             )

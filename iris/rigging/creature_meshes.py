@@ -91,7 +91,7 @@ def _make_limb_loft(
 
 
 class AvianMeshBuilder:
-    """Sculpted low-poly bird mesh with keel breast, pointed beak, airfoil wings, talons, and fan tail."""
+    """Sculpted low-poly chicken/bird mesh delegating to `iris.rigging.avian_mesh`."""
 
     @staticmethod
     def matches(skeleton: Skeleton) -> bool:
@@ -101,59 +101,9 @@ class AvianMeshBuilder:
 
     @classmethod
     def build(cls, skeleton: Skeleton):
-        jpos, jidx = _jhelpers(skeleton)
-        parts = []
+        from iris.rigging.avian_mesh import build_sculpted_avian_mesh
 
-        p_hips, p_sp, p_ch, p_nk, p_hd = jpos("Hips"), jpos("Spine"), jpos("Chest"), jpos("Neck"), jpos("Head")
-        # 1. Fusiform keel torso -> Neck -> Head -> Pointed Beak
-        beak_base = p_hd + np.array([0.0, -0.01, 0.09], dtype=np.float32)
-        beak_tip = p_hd + np.array([0.0, -0.03, 0.24], dtype=np.float32)
-        body_st = [
-            {"center": p_hips + np.array([0.0, 0.0, -0.08], dtype=np.float32), "tangent": p_sp - p_hips, "rx": 0.09, "ry_top": 0.08, "ry_bot": 0.11, "weights": [(jidx("Hips"), 1.0)]},
-            {"center": p_hips, "tangent": p_sp - p_hips, "rx": 0.13, "ry_top": 0.10, "ry_bot": 0.14, "weights": [(jidx("Hips"), 0.75), (jidx("Spine"), 0.25)]},
-            {"center": p_sp, "tangent": p_ch - p_hips, "rx": 0.16, "ry_top": 0.11, "ry_bot": 0.18, "pinch_bot_x": 0.65, "weights": [(jidx("Spine"), 0.68), (jidx("Chest"), 0.32)]},
-            {"center": p_ch, "tangent": p_nk - p_sp, "rx": 0.15, "ry_top": 0.10, "ry_bot": 0.16, "pinch_bot_x": 0.62, "weights": [(jidx("Chest"), 0.78), (jidx("Neck"), 0.22)]},
-            {"center": p_nk, "tangent": p_hd - p_ch, "rx": 0.068, "ry_top": 0.065, "ry_bot": 0.075, "weights": [(jidx("Neck"), 0.72), (jidx("Head"), 0.28)]},
-            {"center": p_hd, "tangent": beak_base - p_nk, "rx": 0.082, "ry_top": 0.075, "ry_bot": 0.072, "weights": [(jidx("Head"), 0.92), (jidx("Neck"), 0.08)]},
-            {"center": beak_base, "tangent": beak_tip - p_hd, "rx": 0.042, "ry_top": 0.036, "ry_bot": 0.028, "weights": [(jidx("Head"), 1.0)]},
-            {"center": beak_tip, "tangent": beak_tip - beak_base, "rx": 0.012, "ry_top": 0.010, "ry_bot": 0.010, "weights": [(jidx("Head"), 1.0)]},
-        ]
-        parts.append(build_closed_faceted_loft(body_st, slices=10, cap_offset_start=0.04, cap_offset_end=0.025))
-
-        # 2. Broad Airfoil Wing Blades (Base -> Mid -> Tip)
-        for side in ("Left", "Right"):
-            pb, pm, pt = jpos(f"{side}Wing_Base"), jpos(f"{side}Wing_Mid"), jpos(f"{side}Wing_Tip")
-            ib, im, it = jidx(f"{side}Wing_Base"), jidx(f"{side}Wing_Mid"), jidx(f"{side}Wing_Tip")
-            wing_st = [
-                {"center": pb, "tangent": pm - pb, "up_hint": np.array([0.0, 1.0, 0.0], dtype=np.float32), "rx": 0.14, "ry_top": 0.045, "ry_bot": 0.035, "weights": [(ib, 0.72), (jidx("Chest"), 0.28)]},
-                {"center": 0.5 * (pb + pm), "tangent": pm - pb, "up_hint": np.array([0.0, 1.0, 0.0], dtype=np.float32), "rx": 0.16, "ry_top": 0.032, "ry_bot": 0.024, "weights": [(ib, 0.45), (im, 0.55)]},
-                {"center": pm, "tangent": pt - pb, "up_hint": np.array([0.0, 1.0, 0.0], dtype=np.float32), "rx": 0.15, "ry_top": 0.025, "ry_bot": 0.018, "weights": [(im, 0.78), (it, 0.22)]},
-                {"center": 0.4 * pm + 0.6 * pt, "tangent": pt - pm, "up_hint": np.array([0.0, 1.0, 0.0], dtype=np.float32), "rx": 0.11, "ry_top": 0.018, "ry_bot": 0.014, "weights": [(im, 0.30), (it, 0.70)]},
-                {"center": pt, "tangent": pt - pm, "up_hint": np.array([0.0, 1.0, 0.0], dtype=np.float32), "rx": 0.045, "ry_top": 0.012, "ry_bot": 0.010, "weights": [(it, 1.0)]},
-            ]
-            parts.append(build_closed_faceted_loft(wing_st, slices=8, cap_offset_start=0.02, cap_offset_end=0.04))
-
-        # 3. Digitigrade Bird Legs + Talons
-        for side in ("Left", "Right"):
-            p1, p2, p3, p4 = jpos(f"{side}Thigh"), jpos(f"{side}Knee"), jpos(f"{side}Ankle"), jpos(f"{side}Foot")
-            i1, i2, i3, i4 = jidx(f"{side}Thigh"), jidx(f"{side}Knee"), jidx(f"{side}Ankle"), jidx(f"{side}Foot")
-            pts = [p1, 0.5 * (p1 + p2), p2, p3, p4, p4 + np.array([0.0, -0.02, 0.06], dtype=np.float32)]
-            idxs = [i1, i1, i2, i3, i4, i4]
-            rads = [(0.075, 0.085), (0.055, 0.065), (0.036, 0.038), (0.026, 0.028), (0.032, 0.022), (0.052, 0.016)]
-            parts.append(_make_limb_loft(pts, idxs, rads, slices=8))
-
-        # 4. Flared Avian Fan Tail
-        if {"Tail_1", "Tail_2", "Tail_3"}.issubset(set(skeleton.joints.keys())):
-            t1, t2, t3 = jpos("Tail_1"), jpos("Tail_2"), jpos("Tail_3")
-            it1, it2, it3 = jidx("Tail_1"), jidx("Tail_2"), jidx("Tail_3")
-            tail_st = [
-                {"center": t1, "tangent": t2 - t1, "up_hint": np.array([0.0, 1.0, 0.0], dtype=np.float32), "rx": 0.085, "ry_top": 0.035, "ry_bot": 0.032, "weights": [(it1, 0.78), (jidx("Hips"), 0.22)]},
-                {"center": t2, "tangent": t3 - t1, "up_hint": np.array([0.0, 1.0, 0.0], dtype=np.float32), "rx": 0.145, "ry_top": 0.022, "ry_bot": 0.020, "weights": [(it2, 0.80), (it1, 0.20)]},
-                {"center": t3, "tangent": t3 - t2, "up_hint": np.array([0.0, 1.0, 0.0], dtype=np.float32), "rx": 0.210, "ry_top": 0.014, "ry_bot": 0.014, "weights": [(it3, 1.0)]},
-            ]
-            parts.append(build_closed_faceted_loft(tail_st, slices=8, cap_offset_start=0.02, cap_offset_end=0.03))
-
-        return _merge_parts(parts)
+        return build_sculpted_avian_mesh(skeleton)
 
 
 class SerpentineMeshBuilder:

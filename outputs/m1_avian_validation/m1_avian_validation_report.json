@@ -1,0 +1,359 @@
+{
+  "benchmark": "M1 Avian / Chicken Real-Video Validation",
+  "mesh_audit": {
+    "morphology": "AvianMorphology (chicken / ground bird)",
+    "joints": 25,
+    "bones": 24,
+    "height_m": 0.5536,
+    "width_x_m": 0.2675,
+    "length_z_m": 0.4918,
+    "vertices": 672,
+    "faces": 1236,
+    "open_or_non_manifold_edges": 0,
+    "degenerate_faces_lt_1e7": 0,
+    "min_y_m": 0.0064,
+    "has_beak_joint": true,
+    "has_toes_joints": true
+  },
+  "clips_evaluated": 6,
+  "clips_passed": 6,
+  "results": [
+    {
+      "clip": "real_rooster_walking",
+      "status": "PASS",
+      "license": "CC BY-SA 4.0",
+      "source": "Wikimedia Commons: Rooster in viet nam walking nervously..mpg",
+      "input_sha256": "225e7a2f20b925da47ca959d40c5447213793699292c1770b736d3a203e16420",
+      "wall_seconds": 143.55,
+      "pose_backend": "local_onnx",
+      "posture_mode": "ground_walking_folded_wings",
+      "detector_hit_rate": 0.5333,
+      "mean_2d_confidence": 0.376,
+      "temporal_2d_jitter_pct": 6.1947,
+      "joint_count": 25,
+      "bone_count": 24,
+      "frame_count": 45,
+      "leg_max_rom_deg": 29.67,
+      "wing_max_rom_deg": 34.38,
+      "head_max_rom_deg": 2.39,
+      "khronos_gltf": {
+        "ran": true,
+        "errors": 0,
+        "warnings": 0,
+        "infos": 0
+      },
+      "khronos_glb": {
+        "ran": true,
+        "errors": 0,
+        "warnings": 0,
+        "infos": 0
+      },
+      "blender_audit": {
+        "ran": true,
+        "bones": 25,
+        "verts": 672,
+        "frames": 45,
+        "max_vert_disp_m": 0.07433
+      },
+      "exports": {
+        "blend": "outputs\\m1_avian_validation\\real_rooster_walking\\reconstruction_3fec3143.blend",
+        "fbx": "outputs\\m1_avian_validation\\real_rooster_walking\\real_rooster_walking.fbx",
+        "gltf": "outputs\\m1_avian_validation\\real_rooster_walking\\reconstruction_3fec3143.gltf",
+        "glb": "outputs\\m1_avian_validation\\real_rooster_walking\\reconstruction_3fec3143.glb"
+      },
+      "side_by_side_preview": {
+        "ok": true,
+        "frames_rendered": 45,
+        "side_by_side_mp4": "D:\\download-chrome\\Leocherd-Project\\outputs\\m1_avian_validation\\real_rooster_walking\\side_by_side_preview.mp4",
+        "contact_sheet_png": "D:\\download-chrome\\Leocherd-Project\\outputs\\m1_avian_validation\\real_rooster_walking\\contact_sheet_early_mid_late.png"
+      },
+      "occluded_or_inferred": [
+        "LeftWing_Tip",
+        "RightWing_Tip"
+      ]
+    },
+    {
+      "clip": "real_hen_and_chicks",
+      "status": "PASS",
+      "license": "CC BY-SA 4.0",
+      "source": "Wikimedia Commons: Native Hen and Chicks.webm",
+      "input_sha256": "6872b2e5915806137ebde78053819da71c7556dff5965a9de155367baa1721b2",
+      "wall_seconds": 147.18,
+      "pose_backend": "local_onnx",
+      "posture_mode": "ground_walking_folded_wings",
+      "detector_hit_rate": 0.6667,
+      "mean_2d_confidence": 0.3188,
+      "temporal_2d_jitter_pct": 9.2238,
+      "joint_count": 25,
+      "bone_count": 24,
+      "frame_count": 45,
+      "leg_max_rom_deg": 33.93,
+      "wing_max_rom_deg": 32.89,
+      "head_max_rom_deg": 3.38,
+      "khronos_gltf": {
+        "ran": true,
+        "errors": 0,
+        "warnings": 0,
+        "infos": 0
+      },
+      "khronos_glb": {
+        "ran": true,
+        "errors": 0,
+        "warnings": 0,
+        "infos": 0
+      },
+      "blender_audit": {
+        "ran": true,
+        "bones": 25,
+        "verts": 672,
+        "frames": 45,
+        "max_vert_disp_m": 0.04524
+      },
+      "exports": {
+        "blend": "outputs\\m1_avian_validation\\real_hen_and_chicks\\reconstruction_29d54cc5.blend",
+        "fbx": "outputs\\m1_avian_validation\\real_hen_and_chicks\\real_hen_and_chicks.fbx",
+        "gltf": "outputs\\m1_avian_validation\\real_hen_and_chicks\\reconstruction_29d54cc5.gltf",
+        "glb": "outputs\\m1_avian_validation\\real_hen_and_chicks\\reconstruction_29d54cc5.glb"
+      },
+      "side_by_side_preview": {
+        "ok": true,
+        "frames_rendered": 45,
+        "side_by_side_mp4": "D:\\download-chrome\\Leocherd-Project\\outputs\\m1_avian_validation\\real_hen_and_chicks\\side_by_side_preview.mp4",
+        "contact_sheet_png": "D:\\download-chrome\\Leocherd-Project\\outputs\\m1_avian_validation\\real_hen_and_chicks\\contact_sheet_early_mid_late.png"
+      },
+      "occluded_or_inferred": [
+        "LeftWing_Tip",
+        "RightWing_Tip"
+      ]
+    },
+    {
+      "clip": "real_bird_flapping_plos",
+      "status": "PASS",
+      "license": "CC BY 4.0",
+      "source": "Wikimedia Commons / PLOS ONE pone.0153446.s002",
+      "input_sha256": "7c7bc814db14f812f99ab4b375618a75b7c23203cb940a5db7e3bcd685c24d4e",
+      "wall_seconds": 149.08,
+      "pose_backend": "auto",
+      "posture_mode": null,
+      "detector_hit_rate": null,
+      "mean_2d_confidence": null,
+      "temporal_2d_jitter_pct": null,
+      "joint_count": 25,
+      "bone_count": 24,
+      "frame_count": 45,
+      "leg_max_rom_deg": 46.73,
+      "wing_max_rom_deg": 38.91,
+      "head_max_rom_deg": 16.07,
+      "khronos_gltf": {
+        "ran": true,
+        "errors": 0,
+        "warnings": 0,
+        "infos": 0
+      },
+      "khronos_glb": {
+        "ran": true,
+        "errors": 0,
+        "warnings": 0,
+        "infos": 0
+      },
+      "blender_audit": {
+        "ran": true,
+        "bones": 25,
+        "verts": 672,
+        "frames": 45,
+        "max_vert_disp_m": 0.09998
+      },
+      "exports": {
+        "blend": "outputs\\m1_avian_validation\\real_bird_flapping_plos\\reconstruction_9911a9ae.blend",
+        "fbx": "outputs\\m1_avian_validation\\real_bird_flapping_plos\\real_bird_flapping_plos.fbx",
+        "gltf": "outputs\\m1_avian_validation\\real_bird_flapping_plos\\reconstruction_9911a9ae.gltf",
+        "glb": "outputs\\m1_avian_validation\\real_bird_flapping_plos\\reconstruction_9911a9ae.glb"
+      },
+      "side_by_side_preview": {
+        "ok": true,
+        "frames_rendered": 45,
+        "side_by_side_mp4": "D:\\download-chrome\\Leocherd-Project\\outputs\\m1_avian_validation\\real_bird_flapping_plos\\side_by_side_preview.mp4",
+        "contact_sheet_png": "D:\\download-chrome\\Leocherd-Project\\outputs\\m1_avian_validation\\real_bird_flapping_plos\\contact_sheet_early_mid_late.png"
+      },
+      "occluded_or_inferred": [
+        "LeftThigh",
+        "LeftKnee",
+        "RightThigh",
+        "RightKnee",
+        "Tail_1",
+        "Tail_2",
+        "Tail_3"
+      ]
+    },
+    {
+      "clip": "real_hawk_hovering",
+      "status": "PASS",
+      "license": "CC BY-SA 3.0",
+      "source": "Wikimedia Commons: Hawk hovers.ogv",
+      "input_sha256": "a492275f5dcce6fd3f6a3abe71bd2cc5eb043d408715d83a1585ec3bcf0e035b",
+      "wall_seconds": 160.38,
+      "pose_backend": "local_onnx",
+      "posture_mode": "airborne_flapping",
+      "detector_hit_rate": 1.0,
+      "mean_2d_confidence": 0.7713,
+      "temporal_2d_jitter_pct": 1.2769,
+      "joint_count": 25,
+      "bone_count": 24,
+      "frame_count": 45,
+      "leg_max_rom_deg": 120.09,
+      "wing_max_rom_deg": 49.73,
+      "head_max_rom_deg": 1.16,
+      "khronos_gltf": {
+        "ran": true,
+        "errors": 0,
+        "warnings": 0,
+        "infos": 0
+      },
+      "khronos_glb": {
+        "ran": true,
+        "errors": 0,
+        "warnings": 0,
+        "infos": 0
+      },
+      "blender_audit": {
+        "ran": true,
+        "bones": 25,
+        "verts": 466,
+        "frames": 45,
+        "max_vert_disp_m": 0.19236
+      },
+      "exports": {
+        "blend": "outputs\\m1_avian_validation\\real_hawk_hovering\\reconstruction_cb6a1ae7.blend",
+        "fbx": "outputs\\m1_avian_validation\\real_hawk_hovering\\real_hawk_hovering.fbx",
+        "gltf": "outputs\\m1_avian_validation\\real_hawk_hovering\\reconstruction_cb6a1ae7.gltf",
+        "glb": "outputs\\m1_avian_validation\\real_hawk_hovering\\reconstruction_cb6a1ae7.glb"
+      },
+      "side_by_side_preview": {
+        "ok": true,
+        "frames_rendered": 45,
+        "side_by_side_mp4": "D:\\download-chrome\\Leocherd-Project\\outputs\\m1_avian_validation\\real_hawk_hovering\\side_by_side_preview.mp4",
+        "contact_sheet_png": "D:\\download-chrome\\Leocherd-Project\\outputs\\m1_avian_validation\\real_hawk_hovering\\contact_sheet_early_mid_late.png"
+      },
+      "occluded_or_inferred": [
+        "LeftKnee",
+        "LeftToes",
+        "LeftWing_Tip",
+        "RightKnee",
+        "RightToes",
+        "RightWing_Tip"
+      ]
+    },
+    {
+      "clip": "real_cock_and_hens_yard",
+      "status": "PASS",
+      "license": "CC BY-SA 4.0",
+      "source": "Wikimedia Commons: Short video of native cock and hens.webm",
+      "input_sha256": "398adc0c28b7b4e28c56a53da7fa72686a565809308639f8d3523e0c5757145a",
+      "wall_seconds": 144.83,
+      "pose_backend": "local_onnx",
+      "posture_mode": "ground_walking_folded_wings",
+      "detector_hit_rate": 1.0,
+      "mean_2d_confidence": 0.292,
+      "temporal_2d_jitter_pct": 4.3572,
+      "joint_count": 25,
+      "bone_count": 24,
+      "frame_count": 45,
+      "leg_max_rom_deg": 29.85,
+      "wing_max_rom_deg": 79.59,
+      "head_max_rom_deg": 4.05,
+      "khronos_gltf": {
+        "ran": true,
+        "errors": 0,
+        "warnings": 0,
+        "infos": 0
+      },
+      "khronos_glb": {
+        "ran": true,
+        "errors": 0,
+        "warnings": 0,
+        "infos": 0
+      },
+      "blender_audit": {
+        "ran": true,
+        "bones": 25,
+        "verts": 672,
+        "frames": 45,
+        "max_vert_disp_m": 0.21203
+      },
+      "exports": {
+        "blend": "outputs\\m1_avian_validation\\real_cock_and_hens_yard\\reconstruction_2ba59807.blend",
+        "fbx": "outputs\\m1_avian_validation\\real_cock_and_hens_yard\\real_cock_and_hens_yard.fbx",
+        "gltf": "outputs\\m1_avian_validation\\real_cock_and_hens_yard\\reconstruction_2ba59807.gltf",
+        "glb": "outputs\\m1_avian_validation\\real_cock_and_hens_yard\\reconstruction_2ba59807.glb"
+      },
+      "side_by_side_preview": {
+        "ok": true,
+        "frames_rendered": 45,
+        "side_by_side_mp4": "D:\\download-chrome\\Leocherd-Project\\outputs\\m1_avian_validation\\real_cock_and_hens_yard\\side_by_side_preview.mp4",
+        "contact_sheet_png": "D:\\download-chrome\\Leocherd-Project\\outputs\\m1_avian_validation\\real_cock_and_hens_yard\\contact_sheet_early_mid_late.png"
+      },
+      "occluded_or_inferred": [
+        "LeftKnee",
+        "LeftToes",
+        "LeftWing_Tip",
+        "RightKnee",
+        "RightToes",
+        "RightWing_Tip"
+      ]
+    },
+    {
+      "clip": "real_avian_kite",
+      "status": "PASS",
+      "license": "CC BY-SA 2.0",
+      "source": "Repo data/real_creatures/real_avian_kite.mp4",
+      "input_sha256": "5df91b4f4c803c266369093cd3e11c8169d5381a1e2e8802fe161c9527a58f8e",
+      "wall_seconds": 141.02,
+      "pose_backend": "local_onnx",
+      "posture_mode": "airborne_flapping",
+      "detector_hit_rate": 0.9111,
+      "mean_2d_confidence": 0.6615,
+      "temporal_2d_jitter_pct": 7.2336,
+      "joint_count": 25,
+      "bone_count": 24,
+      "frame_count": 45,
+      "leg_max_rom_deg": 119.1,
+      "wing_max_rom_deg": 64.3,
+      "head_max_rom_deg": 5.43,
+      "khronos_gltf": {
+        "ran": true,
+        "errors": 0,
+        "warnings": 0,
+        "infos": 0
+      },
+      "khronos_glb": {
+        "ran": true,
+        "errors": 0,
+        "warnings": 0,
+        "infos": 0
+      },
+      "blender_audit": {
+        "ran": true,
+        "bones": 25,
+        "verts": 466,
+        "frames": 45,
+        "max_vert_disp_m": 0.24082
+      },
+      "exports": {
+        "blend": "outputs\\m1_avian_validation\\real_avian_kite\\reconstruction_55df5232.blend",
+        "fbx": "outputs\\m1_avian_validation\\real_avian_kite\\real_avian_kite.fbx",
+        "gltf": "outputs\\m1_avian_validation\\real_avian_kite\\reconstruction_55df5232.gltf",
+        "glb": "outputs\\m1_avian_validation\\real_avian_kite\\reconstruction_55df5232.glb"
+      },
+      "side_by_side_preview": {
+        "ok": true,
+        "frames_rendered": 45,
+        "side_by_side_mp4": "D:\\download-chrome\\Leocherd-Project\\outputs\\m1_avian_validation\\real_avian_kite\\side_by_side_preview.mp4",
+        "contact_sheet_png": "D:\\download-chrome\\Leocherd-Project\\outputs\\m1_avian_validation\\real_avian_kite\\contact_sheet_early_mid_late.png"
+      },
+      "occluded_or_inferred": [
+        "LeftWing_Tip",
+        "RightWing_Tip"
+      ]
+    }
+  ]
+}

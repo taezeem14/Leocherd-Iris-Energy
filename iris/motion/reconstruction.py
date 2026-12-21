@@ -407,7 +407,7 @@ class MotionProcessingStage(PipelineStage):
                 morphology = MorphologyRegistry.get(inferred)
                 context.morphology = morphology
                 relaxed_dict = morphology.relaxed_pose if hasattr(morphology, "relaxed_pose") else morphology.rest_pose
-        elif morphology_name == "tentacular" and context.skeleton is not None:
+        elif morphology_name in ("tentacular", "avian", "quadruped") and context.skeleton is not None:
             morphology = context.morphology
             relaxed_dict = {j: n.rest_world_pos for j, n in context.skeleton.joints.items()}
         else:

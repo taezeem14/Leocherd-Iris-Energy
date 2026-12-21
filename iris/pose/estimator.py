@@ -110,6 +110,58 @@ class PoseEstimationStage(PipelineStage):
             context.pose_sequence = self.filter.filter_sequence(pose_sequence)
             return context
 
+        # Integrated Local ONNX Learned Avian Inference (`--pose-backend auto|local_onnx`)
+        if morph == "avian" and pose_backend in ("auto", "local_onnx"):
+            from pathlib import Path
+            try:
+                from iris.models.adapters.onnx_creature_pose import ONNXAvianPoseEstimator
+
+                avian_est = ONNXAvianPoseEstimator()
+                save_json = (
+                    Path(context.output_dir) / "learned_pose_2d.json"
+                    if context.output_dir
+                    else None
+                )
+                clip_name = Path(context.input_path).name if context.input_path else "bird.mp4"
+                pose_sequence, adapted_skel, diag = avian_est.estimate_video(
+                    batch,
+                    clip_name=clip_name,
+                    fps=float(context.target_fps or 15.0),
+                    save_pose_json=save_json,
+                )
+                if diag.get("detector_hit_rate", 0.0) > 0.0 or pose_backend == "local_onnx":
+                    context.skeleton = adapted_skel
+                    context.morphology_name = "avian"
+                    context.config_overrides["creature_tracking_diagnostics"] = diag
+                    context.pose_sequence = self.filter.filter_sequence(pose_sequence)
+                    logger.info(
+                        f"Integrated ONNX avian pose estimation complete: {len(context.pose_sequence)} frames "
+                        f"(det_rate={diag.get('detector_hit_rate')}, mode={diag.get('detected_posture_mode')}, "
+                        f"mean_conf={diag.get('mean_2d_keypoint_confidence')})."
+                    )
+                    if event_bus:
+                        event_bus.emit(
+                            PipelineEvent(
+                                event_type=EventType.STAGE_PROGRESS,
+                                stage_name=self.name,
+                                progress=1.0,
+                                message=f"Processed {total_frames} learned ONNX avian pose frames",
+                                payload={"frame_index": frames[-1].index if frames else 0},
+                            )
+                        )
+                    return context
+                logger.warning(
+                    "YOLOX found 0 bird detections (likely synthetic studio silhouette or X-ray); "
+                    "falling back to UniversalCreaturePoseEstimator in auto mode."
+                )
+            except Exception as exc:
+                if pose_backend == "local_onnx":
+                    raise PoseEstimationError(f"Local ONNX avian inference failed: {exc}") from exc
+                logger.warning(
+                    f"Integrated ONNX avian estimator unavailable ({exc}); "
+                    "falling back to silhouette tracker in auto mode."
+                )
+
         # Integrated Local ONNX Learned Quadruped Inference (`--pose-backend auto|local_onnx`)
         if morph == "quadruped" and pose_backend in ("auto", "local_onnx"):
             from pathlib import Path
@@ -210,6 +262,35 @@ class PoseEstimationStage(PipelineStage):
                 context.config_overrides["auto_morphology_metadata"] = auto_meta
                 logger.info(f"Auto-classified video body plan as '{target_morph}' ({auto_meta.get('reasons', [])}).")
                 context.morphology_name = target_morph
+
+            if target_morph == "avian" and morph == "auto" and pose_backend in ("auto", "local_onnx"):
+                from pathlib import Path
+                try:
+                    from iris.models.adapters.onnx_creature_pose import ONNXAvianPoseEstimator
+
+                    avian_est = ONNXAvianPoseEstimator()
+                    save_json = (
+                        Path(context.output_dir) / "learned_pose_2d.json"
+                        if context.output_dir
+                        else None
+                    )
+                    clip_name = Path(context.input_path).name if context.input_path else "bird.mp4"
+                    pose_sequence, adapted_skel, diag = avian_est.estimate_video(
+                        batch,
+                        clip_name=clip_name,
+                        fps=float(context.target_fps or 15.0),
+                        save_pose_json=save_json,
+                    )
+                    if diag.get("detector_hit_rate", 0.0) > 0.0 or pose_backend == "local_onnx":
+                        context.skeleton = adapted_skel
+                        context.morphology_name = "avian"
+                        context.config_overrides["creature_tracking_diagnostics"] = diag
+                        context.pose_sequence = self.filter.filter_sequence(pose_sequence)
+                        return context
+                except Exception as exc:
+                    if pose_backend == "local_onnx":
+                        raise PoseEstimationError(f"Local ONNX avian inference failed: {exc}") from exc
+                    logger.warning(f"Auto-classified avian ONNX fallback ({exc}); using silhouette tracker.")
 
             if target_morph == "quadruped" and morph == "auto" and pose_backend in ("auto", "local_onnx"):
                 from pathlib import Path

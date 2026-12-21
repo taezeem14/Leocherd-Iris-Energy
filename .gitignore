@@ -40,6 +40,10 @@ outputs/product_workflow_validation/*/reconstruction_skinned_walking.*
 !outputs/v1_multi_studio_swap/
 !outputs/v1_motion_before_after/
 !outputs/v1_creature_expansion/
+!outputs/m1_avian_validation/
+outputs/m1_avian_validation/*/reconstruction_skinned_walking.*
+!outputs/kaggle_m1_avian_v2/
+outputs/kaggle_m1_avian_v2/m1_avian_artifacts/*.onnx
 !outputs/dance_fixed/
 outputs/dance_fixed/*
 !outputs/dance_fixed/reconstruction_77bd452d_anim_data.json
@@ -62,6 +66,7 @@ Thumbs.db
 !outputs/v1_clean_audit/clean_checkout_run.log
 !outputs/v1_ground_truth/leocherd-iris-v1-independent-ground-truth-eval.log
 !outputs/v1_ground_truth/leocherd-iris-v1-unseen-gt-and-joint-angles.log
+!outputs/kaggle_m1_avian_v2/leocherd-iris-m1-avian-pose-gpu.log
 *.blend1
 .pytest_temp/
 dist/

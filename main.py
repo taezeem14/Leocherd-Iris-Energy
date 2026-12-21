@@ -577,7 +577,7 @@ def cmd_creature_workflow(args: argparse.Namespace) -> None:
     pipe.add_stage(MotionProcessingStage())
     pipe.add_stage(SkeletonReconstructionStage())
     pipe.add_stage(AnimationGenerationStage())
-    pipe.add_stage(AssetExportStage(formats=["gltf", "bvh", "blender"]))
+    pipe.add_stage(AssetExportStage(formats=["gltf", "glb", "bvh", "blender"]))
 
     try:
         res = pipe.execute(ctx)
@@ -598,10 +598,71 @@ def cmd_creature_workflow(args: argparse.Namespace) -> None:
     )
 
     gltf_path = Path(res.exported_assets["gltf"])
+    glb_path = Path(res.exported_assets["glb"]) if "glb" in res.exported_assets else None
     blend_path = Path(res.exported_assets["blender"])
     fbx_path = out_dir / f"{vid_p.stem}.fbx"
     rig_json = out_dir / f"{gltf_path.stem}_rig_data.json"
     anim_json = out_dir / f"{gltf_path.stem}_anim_data.json"
+
+    import json
+    import numpy as np
+
+    diag = (res.config_overrides or {}).get("creature_tracking_diagnostics", {})
+    # Compute reproducible motion-quality & confidence/limitations reports (Section 9 deliverable)
+    elapsed_sec = max(1e-4, float(res.end_time - res.start_time))
+    n_fr = int(res.animation.frame_count)
+    root_tr = np.asarray(res.animation.root_translations, dtype=np.float32)
+    root_disp = float(np.linalg.norm(root_tr[-1] - root_tr[0])) if n_fr >= 2 else 0.0
+    max_joint_rom = {}
+    for jn, qs in res.animation.rotations.items():
+        arr = np.asarray(qs, dtype=np.float32)
+        if len(arr) >= 2:
+            dots = np.clip(np.abs(np.sum(arr * arr[0:1], axis=1)), 0.0, 1.0)
+            angs = np.degrees(2.0 * np.arccos(dots))
+            max_joint_rom[jn] = round(float(np.max(angs)), 2)
+
+    mq_report = {
+        "input_video": str(vid_p.name),
+        "input_sha256": vid_sha,
+        "morphology": res.morphology_name,
+        "skeleton_name": res.skeleton.name,
+        "joint_count": len(res.skeleton.joints),
+        "bone_count": len(res.skeleton.bones),
+        "frame_count": n_fr,
+        "fps": float(res.animation.fps),
+        "processing_wall_sec": round(elapsed_sec, 2),
+        "processing_fps": round(n_fr / elapsed_sec, 2),
+        "root_displacement_m": round(root_disp, 4),
+        "detector_hit_rate": diag.get("detector_hit_rate"),
+        "mean_2d_keypoint_confidence": diag.get("mean_2d_keypoint_confidence"),
+        "temporal_2d_jitter_pct_frame": diag.get("temporal_2d_jitter_pct_frame"),
+        "detected_posture_mode": diag.get("detected_posture_mode"),
+        "per_joint_max_rotation_deg": max_joint_rom,
+        "metric_disclaimer": "Runtime workflow report reflects tracking continuity and rig kinematics, NOT independent ground-truth accuracy.",
+    }
+    mq_path = out_dir / "motion_quality_report.json"
+    mq_path.write_text(json.dumps(mq_report, indent=2), encoding="utf-8")
+
+    cl_report = {
+        "input_video": str(vid_p.name),
+        "input_sha256": vid_sha,
+        "morphology": res.morphology_name,
+        "pose_backend": diag.get("inference_backend", args.pose_backend),
+        "pose_model_file": diag.get("pose_model_file"),
+        "pose_model_sha256": diag.get("pose_model_sha256"),
+        "detector_model_file": diag.get("detector_model_file"),
+        "detected_viewpoint": diag.get("detected_viewpoint", diag.get("viewpoint", "monocular")),
+        "detected_posture_mode": diag.get("detected_posture_mode"),
+        "tracking_gap_frames": diag.get("tracking_gap_frames"),
+        "per_joint_visibility": diag.get("per_joint_visibility", {}),
+        "occluded_far_side_joints": diag.get("occluded_far_side_joints", diag.get("occluded_or_inferred_joints", [])),
+        "limitations": diag.get("limitations", [
+            "Monocular single-camera video cannot directly observe hidden depth or far-side occluded joints.",
+        ]),
+        "license_notice": diag.get("license_notice", "Check docs/ASSET_LICENSING.md for model/dataset commercial terms."),
+    }
+    cl_path = out_dir / "confidence_and_limitations_report.json"
+    cl_path.write_text(json.dumps(cl_report, indent=2), encoding="utf-8")
 
     blender_bin = Path(get_settings().blender_executable)
     baked_fbx = False
@@ -624,14 +685,17 @@ def cmd_creature_workflow(args: argparse.Namespace) -> None:
     elif not args.skip_blender:
         print(f" [NOTE] Blender not found at '{blender_bin}'. Exported glTF/BVH; set IRIS_BLENDER_EXECUTABLE to bake .blend/.fbx.")
 
-    diag = (res.config_overrides or {}).get("creature_tracking_diagnostics", {})
     print(f" [OK] Rig & Proxy : {res.skeleton.name} ({len(res.skeleton.joints)}J/{len(res.skeleton.bones)}B, {res.animation.frame_count}f @ {res.animation.fps:.0f}fps)")
     print(f" [OK] glTF        : {gltf_path}")
+    if glb_path and glb_path.exists():
+        print(f" [OK] GLB         : {glb_path}")
     print(f" [OK] BVH         : {res.exported_assets['bvh']}")
     if baked_fbx:
         print(f" [OK] Blender     : {blend_path}")
         print(f" [OK] FBX         : {fbx_path}")
     print(f" [OK] Manifest    : {out_dir / 'studio_rig_manifest.json'}")
+    print(f" [OK] Motion Rep  : {mq_path}")
+    print(f" [OK] Conf/Limits : {cl_path}")
     if diag.get("occluded_far_side_joints"):
         print(f" [INFO] Viewpoint : {diag.get('detected_viewpoint', 'monocular')} | Inferred/occluded joints: {', '.join(diag['occluded_far_side_joints'])}")
     print(" [INFO] Monocular : 3D depth is inferred from a single camera; check observed-vs-inferred diagnostics.")

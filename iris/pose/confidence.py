@@ -38,13 +38,19 @@ class ConfidenceFilter:
                         j[wrist_k].confidence = 0.0
 
         for name, joint in frame.joints.items():
-            if joint.confidence < self.min_confidence or joint.visibility < self.min_confidence:
+            eff_min = 0.15 if frame.morphology not in ("human", "biped") else self.min_confidence
+            if joint.confidence < eff_min or joint.visibility < eff_min:
                 low_confidence.append(name)
             else:
                 high_confidence.append(name)
 
         mean_conf = frame.mean_confidence()
-        is_usable = len(high_confidence) >= 6 and mean_conf >= self.min_confidence
+        if frame.morphology not in ("human", "biped"):
+            # Creature kinematic lifters already fill occluded/inferred joints honestly and tag them
+            # in diagnostics; only flag genuinely dead/untracked frames as unusable.
+            is_usable = len(high_confidence) >= 4 and mean_conf >= 0.15
+        else:
+            is_usable = len(high_confidence) >= 6 and mean_conf >= self.min_confidence
 
         return {
             "mean_confidence": round(mean_conf, 3),

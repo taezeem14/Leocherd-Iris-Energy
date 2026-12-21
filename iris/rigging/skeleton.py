@@ -546,6 +546,38 @@ class Skeleton:
                 b_cur = QuaternionMath.build_orthonormal_basis(v_aim_cur, up_ref)
                 node.world_rotation = QuaternionMath.rotation_between_bases(b_rest, b_cur)
 
+            # Avian wings: Chest/dorsal-UP continuous basis (prevents wing flip when unfolding from folded walk to flapping flight!)
+            elif "wing_" in name_lower:
+                up_ref = np.array([0.0, 1.0, 0.0], dtype=np.float32)
+                if "Chest" in self.joints:
+                    up_ref = QuaternionMath.rotate_vector(self.joints["Chest"].world_rotation, up_ref)
+                u_r = QuaternionMath.normalize_vector(v_aim_rest)
+                u_c = QuaternionMath.normalize_vector(v_aim_cur)
+                if abs(float(np.dot(u_r, up_ref))) > 0.90 or abs(float(np.dot(u_c, up_ref))) > 0.90:
+                    up_ref = np.array([0.0, 0.0, 1.0], dtype=np.float32)
+                b_rest = QuaternionMath.build_orthonormal_basis(v_aim_rest, up_ref)
+                b_cur = QuaternionMath.build_orthonormal_basis(v_aim_cur, up_ref)
+                node.world_rotation = QuaternionMath.rotation_between_bases(b_rest, b_cur)
+
+            # Avian digitigrade legs (Thigh/Knee/Ankle) use forward +Z pole lock; horizontal Foot->Toes (+Z) uses dorsal +Y lock
+            elif ("LeftWing_Base" in self.joints) and name_lower in (
+                "leftthigh", "rightthigh", "leftknee", "rightknee", "leftankle", "rightankle", "leftfoot", "rightfoot",
+                "spine", "chest", "neck", "head",
+            ):
+                if name_lower in ("spine", "chest", "neck", "head", "leftfoot", "rightfoot"):
+                    ref_v = np.array([0.0, 1.0, 0.0], dtype=np.float32)
+                    u_r = QuaternionMath.normalize_vector(v_aim_rest)
+                    u_c = QuaternionMath.normalize_vector(v_aim_cur)
+                    if abs(float(np.dot(u_r, ref_v))) > 0.90 or abs(float(np.dot(u_c, ref_v))) > 0.90:
+                        ref_v = np.array([0.0, 0.0, 1.0], dtype=np.float32)
+                else:
+                    ref_v = np.array([0.0, 0.0, 1.0], dtype=np.float32)
+                    if "Hips" in self.joints:
+                        ref_v = QuaternionMath.rotate_vector(self.joints["Hips"].world_rotation, ref_v)
+                b_rest = QuaternionMath.build_orthonormal_basis(v_aim_rest, ref_v)
+                b_cur = QuaternionMath.build_orthonormal_basis(v_aim_cur, ref_v)
+                node.world_rotation = QuaternionMath.rotation_between_bases(b_rest, b_cur)
+
             else:
                 # Generic creatures/tentacles: tri-axial aim + pole vector basis
                 v_sec_rest = None

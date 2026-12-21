@@ -439,18 +439,18 @@ class LearnedCreaturePoseLifter:
 
     def _lift_avian(self, data: Dict[str, Any]) -> Tuple[List[PoseFrame], Skeleton, Dict[str, Any]]:
         aliases = {
-            "bill": ["bill"],
-            "head": ["crown", "forehead", "bill"],
-            "neck": ["upper_neck", "lower_half_neck", "neck"],
-            "back": ["back", "upper_spine"],
+            "bill": ["bill", "beak"],
+            "head": ["crown", "forehead", "bill", "beak"],
+            "neck": ["upper_neck", "lower_half_neck", "nape", "throat", "neck"],
+            "back": ["back", "upper_spine", "breast"],
             "hips": ["lower_spine", "belly", "back"],
-            "lw_base": ["left_wing_shoulder"],
-            "lw_mid": ["left_wing_elbow", "left_wrist"],
+            "lw_base": ["left_wing_shoulder", "left_wing"],
+            "lw_mid": ["left_wing_elbow", "left_wrist", "left_wing"],
             "lw_tip": ["left_wing_tip"],
-            "rw_base": ["right_wing_shoulder"],
-            "rw_mid": ["right_wing_elbow", "right_wrist"],
+            "rw_base": ["right_wing_shoulder", "right_wing"],
+            "rw_mid": ["right_wing_elbow", "right_wrist", "right_wing"],
             "rw_tip": ["right_wing_tip"],
-            "tail": ["tail_tip", "tail_left", "tail_right"],
+            "tail": ["tail_tip", "tail", "tail_left", "tail_right"],
             "l_foot": ["left_foot", "left_leg"],
             "r_foot": ["right_foot", "right_leg"],
         }
@@ -461,8 +461,36 @@ class LearnedCreaturePoseLifter:
         pose_seq: List[PoseFrame] = []
         base_joints = {n: j.rest_world_pos.copy() for n, j in skel.joints.items()}
 
-        # Reconstruct dropped/low-confidence wingtips from shoulder -> elbow/wrist anatomical
-        # extension vectors so fast-flapping wingtips don't jitter 80-110 px/frame^2 or collapse.
+        # Detect whether wingtips are directly predicted (SuperAnimal) vs absent/folded (CUB-200 poultry)
+        has_real_lw_tip = bool(np.mean(confs["lw_tip"]) >= 0.25)
+        has_real_rw_tip = bool(np.mean(confs["rw_tip"]) >= 0.25)
+        has_spread_wingtips = has_real_lw_tip or has_real_rw_tip
+
+        # Check raw posture mode: airborne/flapping vs ground-walking (folded flank wings)
+        # Uses wing-shoulder-to-tip span relative to head-to-tail body length + foot presence.
+        body_span_2d = float(np.median(np.linalg.norm(xy["head"] - xy["tail"], axis=1)))
+        body_span_2d = max(body_span_2d, 0.12)
+        if has_spread_wingtips:
+            wing_span_raw = float(np.median(np.abs(xy["lw_tip"][:, 0] - xy["rw_tip"][:, 0])))
+            flight_hint = (wing_span_raw / body_span_2d) > 0.72
+        else:
+            wing_span_raw = float(np.median(np.abs(xy["lw_base"][:, 0] - xy["rw_base"][:, 0])))
+            flight_hint = False
+        mean_foot_conf = 0.5 * float(np.mean(confs["l_foot"]) + np.mean(confs["r_foot"]))
+        # Explicit override hint written by video tracker when YOLOX/aspect ratio indicates soaring/flapping
+        posture_override = str(data.get("posture_mode", "")).lower().strip()
+        if posture_override in ("flight", "flapping", "soaring", "airborne"):
+            is_airborne = True
+        elif posture_override in ("walking", "ground", "foraging", "standing"):
+            is_airborne = False
+        else:
+            is_airborne = bool(flight_hint or (has_spread_wingtips and mean_foot_conf < 0.28))
+
+        # Select matching anatomical rest skeleton: outstretched horizontal wings for flight, folded flank wings for ground birds
+        skel = Skeleton.from_morphology(MorphologyRegistry.get("avian", variant=("flight" if is_airborne else "chicken")))
+        base_joints = {n: j.rest_world_pos.copy() for n, j in skel.joints.items()}
+
+        # Reconstruct dropped/low-confidence wingtips ONLY when airborne / wingtips expected
         inferred_wing_frames = {"left": 0, "right": 0}
         for side, s_k, m_k, t_k in (
             ("left", "lw_base", "lw_mid", "lw_tip"),
@@ -478,11 +506,9 @@ class LearnedCreaturePoseLifter:
                     inferred_wing_frames[side] += 1
                     vec = mid_xy[t] - base_xy[t]
                     vn = float(np.linalg.norm(vec))
-                    if float(mc[t]) >= 0.20 and vn > 0.02:
-                        # Anatomical primary-feather extension (~1.75x shoulder-to-elbow vector)
+                    if is_airborne and float(mc[t]) >= 0.20 and vn > 0.02:
                         tip_raw[t] = mid_xy[t] + vec * 0.78
-                    else:
-                        # Symmetric contralateral wing mirror fallback across spine midline
+                    elif is_airborne:
                         opp_s = "rw_base" if side == "left" else "lw_base"
                         opp_t = "rw_tip" if side == "left" else "lw_tip"
                         opp_c = "rw_tip" if side == "left" else "lw_tip"
@@ -493,51 +519,176 @@ class LearnedCreaturePoseLifter:
                         else:
                             sgn = -1.0 if side == "left" else 1.0
                             tip_raw[t] = base_xy[t] + np.array([sgn * 0.22, 0.0], dtype=np.float32)
-            # Temporal median + smooth clamp to suppress flapping spikes
+                    else:
+                        # Folded flank wing resting against torso back-to-rump axis
+                        tip_raw[t] = 0.5 * (base_xy[t] + xy["tail"][t])
             xy[t_k] = _smooth_series(tip_raw, np.ones(T, dtype=np.float32), min_conf=0.1)
 
+        # Normalize scale cleanly to chicken (~0.52 m tall / ~0.35 m torso span)
         cx0 = float(np.median(xy["back"][:, 0]))
         cy0 = float(np.median(xy["back"][:, 1]))
-        wing_span = float(np.median(np.abs(xy["lw_tip"][:, 0] - xy["rw_tip"][:, 0])))
-        scale = 1.4 / max(wing_span, 0.25)
+        body_len_m = max(0.20, float(np.linalg.norm(base_joints["Chest"] - base_joints["Hips"])) * 2.1)
+        scale = body_len_m / max(body_span_2d, 0.16)
+
+        # Measure horizontal motion energy for walking gait speed & phase
+        smooth_back_x = _smooth_series(xy["back"][:, 0:1], np.ones(T, dtype=np.float32), min_conf=0.05)[:, 0]
+        smooth_back_y = _smooth_series(xy["back"][:, 1:2], np.ones(T, dtype=np.float32), min_conf=0.05)[:, 0]
+        smooth_head_y = _smooth_series(xy["head"][:, 1:2], np.ones(T, dtype=np.float32), min_conf=0.05)[:, 0]
+        smooth_head_x = _smooth_series(xy["head"][:, 0:1], np.ones(T, dtype=np.float32), min_conf=0.05)[:, 0]
+        smooth_tail_y = _smooth_series(xy["tail"][:, 1:2], np.ones(T, dtype=np.float32), min_conf=0.05)[:, 0]
+        smooth_lf_y = _smooth_series(xy["l_foot"][:, 1:2], np.ones(T, dtype=np.float32), min_conf=0.05)[:, 0]
+        smooth_rf_y = _smooth_series(xy["r_foot"][:, 1:2], np.ones(T, dtype=np.float32), min_conf=0.05)[:, 0]
+
+        vel_x = np.abs(np.diff(smooth_back_x, prepend=smooth_back_x[0]))
+        vel_y = np.abs(np.diff(smooth_back_y, prepend=smooth_back_y[0]))
+        motion_speed = float(np.clip(np.median(vel_x + vel_y) * 85.0, 0.0, 1.0))
+        # Ensure real bird foot movement or head bobbing drives gait even for treadmill/in-place walking
+        lf_amp = float(np.ptp(smooth_lf_y))
+        rf_amp = float(np.ptp(smooth_rf_y))
+        hd_amp = float(np.ptp(smooth_head_y))
+        walk_energy = float(np.clip(max(motion_speed, (lf_amp + rf_amp) * 6.0, hd_amp * 4.0, 0.14), 0.12, 1.0))
+        stride_phase = 0.0
+        prev_bx = float(smooth_back_x[0])
+
+        # Compute hip/thigh rest lengths for ground-contact leg clamping
+        foot_rest_y = float(min(base_joints["LeftFoot"][1], base_joints["RightFoot"][1]))
 
         for t, fr in enumerate(frames):
             ts = float(fr.get("timestamp_sec", t / 15.0))
-            bx = float((xy["back"][t, 0] - cx0) * scale)
-            by = float((cy0 - xy["back"][t, 1]) * scale)
-            lw_lift = float(np.clip((xy["lw_base"][t, 1] - xy["lw_tip"][t, 1]) * scale, -0.55, 0.55))
-            rw_lift = float(np.clip((xy["rw_base"][t, 1] - xy["rw_tip"][t, 1]) * scale, -0.55, 0.55))
-            lw_span = float(np.clip(abs(xy["lw_tip"][t, 0] - xy["lw_base"][t, 0]) * scale, 0.35, 0.85))
-            rw_span = float(np.clip(abs(xy["rw_tip"][t, 0] - xy["rw_base"][t, 0]) * scale, 0.35, 0.85))
-            head_pitch = float(np.clip((xy["back"][t, 1] - xy["head"][t, 1]) * scale * 0.5, -0.25, 0.25))
-            tail_pitch = float(np.clip((xy["hips"][t, 1] - xy["tail"][t, 1]) * scale * 0.5, -0.25, 0.25))
+            dbx = float(smooth_back_x[t] - prev_bx)
+            prev_bx = float(smooth_back_x[t])
+            # Accumulate stride phase proportionally to actual observed frame motion
+            stride_phase += 0.28 + min(0.45, abs(dbx) * 14.0) * walk_energy
+
+            bx = float(np.clip((smooth_back_x[t] - cx0) * scale * 0.55, -0.28, 0.28))
+            by = float(np.clip((cy0 - smooth_back_y[t]) * scale * 0.45, -0.14, 0.14))
+            head_pitch = float(np.clip((smooth_back_y[t] - smooth_head_y[t]) * scale * 0.55, -0.13, 0.09))
+            head_lat = float(np.clip((smooth_head_x[t] - smooth_back_x[t]) * scale * 0.25, -0.06, 0.06))
+            tail_pitch = float(np.clip((xy["hips"][t, 1] - smooth_tail_y[t]) * scale * 0.35, -0.08, 0.08))
+
+            # Subtle chicken walking bob synced to 2x stride + head-bob anticipation
+            bob_y = (0.012 * walk_energy * math.sin(2.0 * stride_phase)) if not is_airborne else (0.025 * math.sin(stride_phase * 0.9))
+            peck_dip = (0.016 * walk_energy * math.sin(stride_phase * 1.0 - 0.5)) if not is_airborne else 0.0
+
+            # Observed differential leg lift normalized gently around median
+            lf_obs_lift = float(np.clip((float(np.median(smooth_lf_y)) - smooth_lf_y[t]) * scale * 0.75, 0.0, 0.065)) if float(confs["l_foot"][t]) >= 0.22 else 0.0
+            rf_obs_lift = float(np.clip((float(np.median(smooth_rf_y)) - smooth_rf_y[t]) * scale * 0.75, 0.0, 0.065)) if float(confs["r_foot"][t]) >= 0.22 else 0.0
+
+            # Alternating bipedal ground gait (with zero negative ground penetration!)
+            l_sin = math.sin(stride_phase)
+            r_sin = math.sin(stride_phase + math.pi)
+            l_swing = max(0.0, l_sin)
+            r_swing = max(0.0, r_sin)
+            l_stride_z = 0.055 * walk_energy * math.cos(stride_phase)
+            r_stride_z = 0.055 * walk_energy * math.cos(stride_phase + math.pi)
+            l_lift_y = max(lf_obs_lift, 0.052 * walk_energy * l_swing)
+            r_lift_y = max(rf_obs_lift, 0.052 * walk_energy * r_swing)
+
+            # Wing kinematics: folded flank flutter (ground) vs wide sweeping airfoil flap (airborne)
+            if has_spread_wingtips:
+                lw_lift = float(np.clip((xy["lw_base"][t, 1] - xy["lw_tip"][t, 1]) * scale, -0.24, 0.28))
+                rw_lift = float(np.clip((xy["rw_base"][t, 1] - xy["rw_tip"][t, 1]) * scale, -0.24, 0.28))
+                lw_span_air = float(np.clip(abs(xy["lw_tip"][t, 0] - xy["lw_base"][t, 0]) * scale * 1.15, 0.24, 0.42))
+                rw_span_air = float(np.clip(abs(xy["rw_tip"][t, 0] - xy["rw_base"][t, 0]) * scale * 1.15, 0.24, 0.42))
+            else:
+                # CUB-200 detects wing roots without wingtips: smooth soaring wingbeat driven by body heave
+                beat = 0.095 * math.sin(stride_phase * 0.95) - by * 0.30
+                lw_lift = float(np.clip(beat, -0.14, 0.16))
+                rw_lift = float(np.clip(beat, -0.14, 0.16))
+                lw_span_air = float(0.30 + 0.02 * math.cos(stride_phase * 0.95))
+                rw_span_air = float(0.30 + 0.02 * math.cos(stride_phase * 0.95))
+            wing_flutter = 0.012 * math.sin(2.0 * stride_phase + 0.4)
 
             joints: Dict[str, Joint3D] = {}
             for jn, rest in base_joints.items():
                 p = rest.copy()
-                p[0] += bx * 0.6
-                p[1] += by * 0.6
-                if jn == "LeftWing_Mid":
-                    p[0] = bx * 0.6 - lw_span * 0.55
-                    p[1] += lw_lift * 0.5
-                elif jn == "LeftWing_Tip":
-                    p[0] = bx * 0.6 - lw_span
-                    p[1] += lw_lift
-                elif jn == "RightWing_Mid":
-                    p[0] = bx * 0.6 + rw_span * 0.55
-                    p[1] += rw_lift * 0.5
-                elif jn == "RightWing_Tip":
-                    p[0] = bx * 0.6 + rw_span
-                    p[1] += rw_lift
-                elif jn in ("Neck", "Head"):
-                    p[1] += head_pitch * (1.0 if jn == "Head" else 0.6)
-                elif jn.startswith("Tail_"):
-                    k = int(jn.split("_")[1]) / 3.0
-                    p[1] += tail_pitch * k
+                if is_airborne:
+                    p[0] += bx * 0.65
+                    p[1] += by * 0.70 + bob_y
+                    if jn == "LeftWing_Mid":
+                        p[0] = base_joints["LeftWing_Mid"][0] + bx * 0.65
+                        p[1] = base_joints["LeftWing_Mid"][1] + by * 0.70 + bob_y + lw_lift * 0.48
+                        p[2] = base_joints["LeftWing_Mid"][2]
+                    elif jn == "LeftWing_Tip":
+                        p[0] = base_joints["LeftWing_Tip"][0] + bx * 0.65
+                        p[1] = base_joints["LeftWing_Tip"][1] + by * 0.70 + bob_y + lw_lift * 1.15
+                        p[2] = base_joints["LeftWing_Tip"][2] - 0.02 * abs(lw_lift)
+                    elif jn == "RightWing_Mid":
+                        p[0] = base_joints["RightWing_Mid"][0] + bx * 0.65
+                        p[1] = base_joints["RightWing_Mid"][1] + by * 0.70 + bob_y + rw_lift * 0.48
+                        p[2] = base_joints["RightWing_Mid"][2]
+                    elif jn == "RightWing_Tip":
+                        p[0] = base_joints["RightWing_Tip"][0] + bx * 0.65
+                        p[1] = base_joints["RightWing_Tip"][1] + by * 0.70 + bob_y + rw_lift * 1.15
+                        p[2] = base_joints["RightWing_Tip"][2] - 0.02 * abs(rw_lift)
+                    elif jn in ("LeftThigh", "LeftKnee", "LeftAnkle", "LeftFoot", "LeftToes",
+                                "RightThigh", "RightKnee", "RightAnkle", "RightFoot", "RightToes"):
+                        # Keep flight legs neatly tucked horizontally under rump/tail
+                        p[1] += by * 0.70 + bob_y
+                    elif jn in ("Neck", "Head", "Beak"):
+                        p[1] += head_pitch * (0.45 if jn == "Neck" else 0.85)
+                        p[0] += head_lat * (0.45 if jn == "Neck" else 1.0)
+                    elif jn.startswith("Tail_"):
+                        k = int(jn.split("_")[1]) / 3.0
+                        p[1] += tail_pitch * k - 0.03 * k * (lw_lift + rw_lift)
+                else:
+                    # Ground-walking / foraging chicken: feet stay grounded on y >= 0, wings stay tucked flush on flanks!
+                    is_leg_low = jn in ("LeftFoot", "LeftToes", "RightFoot", "RightToes")
+                    is_leg_mid = jn in ("LeftAnkle", "RightAnkle", "LeftKnee", "RightKnee")
+                    if is_leg_low or is_leg_mid:
+                        p[0] += bx * 0.85
+                        is_left = jn.startswith("Left")
+                        lift_y = l_lift_y if is_left else r_lift_y
+                        st_z = l_stride_z if is_left else r_stride_z
+                        if jn.endswith("Foot") or jn.endswith("Toes"):
+                            # Stance phase strictly locked to floor (eliminates ground skating!)
+                            p[1] = max(foot_rest_y if jn.endswith("Foot") else 0.006, rest[1] + lift_y)
+                            p[2] += st_z if lift_y > 0.004 else (st_z * 0.22)
+                        elif jn.endswith("Ankle"):
+                            p[1] += lift_y * 0.65 + bob_y * 0.35
+                            p[2] += st_z * 0.68
+                        elif jn.endswith("Knee"):
+                            p[1] += lift_y * 0.35 + bob_y * 0.65
+                            p[2] += st_z * 0.42
+                    else:
+                        p[0] += bx * 0.85
+                        p[1] += bob_y + by * 0.20
+                        if jn in ("LeftThigh", "RightThigh"):
+                            is_left = jn.startswith("Left")
+                            p[2] += (l_stride_z if is_left else r_stride_z) * 0.12
+                        elif jn == "LeftWing_Mid":
+                            p[0] -= 0.008 + abs(wing_flutter) * 0.4
+                            p[1] += wing_flutter * 0.6
+                        elif jn == "LeftWing_Tip":
+                            p[0] -= 0.010 + abs(wing_flutter) * 0.5
+                            p[1] += wing_flutter
+                        elif jn == "RightWing_Mid":
+                            p[0] += 0.008 + abs(wing_flutter) * 0.4
+                            p[1] -= wing_flutter * 0.6
+                        elif jn == "RightWing_Tip":
+                            p[0] += 0.010 + abs(wing_flutter) * 0.5
+                            p[1] -= wing_flutter
+                        elif jn == "Neck":
+                            p[0] += head_lat * 0.45
+                            p[1] += head_pitch * 0.45 + peck_dip * 0.5
+                            p[2] += peck_dip * 0.85 + 0.015 * walk_energy * math.sin(stride_phase * 2.0)
+                        elif jn in ("Head", "Beak"):
+                            f_b = 1.0 if jn == "Head" else 1.25
+                            p[0] += head_lat * f_b
+                            p[1] += head_pitch * 0.85 * f_b + peck_dip
+                            p[2] += peck_dip * 1.35 + 0.024 * walk_energy * math.sin(stride_phase * 2.0)
+                        elif jn.startswith("Tail_"):
+                            k = int(jn.split("_")[1]) / 3.0
+                            p[0] += 0.012 * k * math.sin(stride_phase)
+                            p[1] += (tail_pitch - 0.018 * bob_y * 8.0) * k
+
                 c_val = float(max(0.2, np.mean([confs["lw_base"][t], confs["rw_base"][t], confs["head"][t], confs["back"][t]])))
                 if jn in ("LeftWing_Tip", "RightWing_Tip"):
                     tip_k = "lw_tip" if jn.startswith("Left") else "rw_tip"
                     c_val = float(confs[tip_k][t])
+                elif jn in ("LeftFoot", "LeftToes", "RightFoot", "RightToes"):
+                    ft_k = "l_foot" if jn.startswith("Left") else "r_foot"
+                    c_val = float(max(0.18, confs[ft_k][t]))
                 joints[jn] = Joint3D(
                     name=jn, x=float(p[0]), y=float(p[1]), z=float(p[2]),
                     confidence=min(1.0, max(0.05, c_val)),
@@ -553,14 +704,20 @@ class LearnedCreaturePoseLifter:
 
         vis_map = {}
         for j in skel.joints:
-            if j == "LeftWing_Tip" and inferred_wing_frames["left"] > T * 0.4:
-                vis_map[j] = VIS_OCCLUDED_INFERRED
-            elif j == "RightWing_Tip" and inferred_wing_frames["right"] > T * 0.4:
+            if j in ("LeftWing_Tip", "RightWing_Tip"):
+                side = "left" if j.startswith("Left") else "right"
+                if inferred_wing_frames[side] > T * 0.4 or not is_airborne:
+                    vis_map[j] = VIS_OCCLUDED_INFERRED
+                else:
+                    vis_map[j] = VIS_DEPTH_INFERRED
+            elif j in ("LeftToes", "RightToes", "LeftKnee", "RightKnee") and mean_foot_conf < 0.35:
                 vis_map[j] = VIS_OCCLUDED_INFERRED
             else:
                 vis_map[j] = VIS_DEPTH_INFERRED
 
         diag = self._base_diagnostics(data, "avian", {
+            "detected_posture_mode": "airborne_flapping" if is_airborne else "ground_walking_folded_wings",
+            "walk_energy": round(walk_energy, 4),
             "inferred_wingtip_frames": inferred_wing_frames,
             "per_joint_visibility": vis_map,
             "occluded_far_side_joints": [k for k, v in vis_map.items() if v == VIS_OCCLUDED_INFERRED],

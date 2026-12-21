@@ -13,7 +13,7 @@ from iris.core.pipeline import ExecutionContext, PipelineStage
 from iris.export.base import BaseAssetExporter
 from iris.export.blender import BlenderExporter
 from iris.export.bvh import BVHExporter
-from iris.export.gltf import GltfExporter
+from iris.export.gltf import GlbExporter, GltfExporter
 
 logger = get_logger("iris.export")
 
@@ -30,6 +30,7 @@ class AssetExportStage(PipelineStage):
         self.formats = [f.lower() for f in (formats or ["gltf", "bvh", "blender"])]
         self.exporters: Dict[str, BaseAssetExporter] = {
             "gltf": GltfExporter(),
+            "glb": GlbExporter(),
             "bvh": BVHExporter(),
             "blender": BlenderExporter(),
         }
@@ -56,16 +57,26 @@ class AssetExportStage(PipelineStage):
 
         if CreatureMeshDispatcher.is_sculpted_creature(context.skeleton):
             from PIL import Image
+            from iris.rigging.avian_mesh import generate_avian_chicken_texture
+            from iris.rigging.creature_meshes import AvianMeshBuilder
 
             tex_path = out_dir / f"{base_name}_diffuse.png"
-            Image.fromarray(generate_cow_studio_texture(512)).save(str(tex_path))
+            if AvianMeshBuilder.matches(context.skeleton):
+                tex_arr = generate_avian_chicken_texture(512)
+                mat_name = f"AvianPlumageMaterial_{context.skeleton.name}"
+                rough = 0.68
+            else:
+                tex_arr = generate_cow_studio_texture(512)
+                mat_name = f"CreatureStudioMaterial_{context.skeleton.name}"
+                rough = 0.72
+            Image.fromarray(tex_arr).save(str(tex_path))
             extra_gltf_kwargs["texture_path"] = str(tex_path)
             extra_gltf_kwargs["material"] = {
-                "name": f"CreatureStudioMaterial_{context.skeleton.name}",
+                "name": mat_name,
                 "pbrMetallicRoughness": {
-                    "baseColorFactor": [0.78, 0.80, 0.84, 1.0],
+                    "baseColorFactor": [1.0, 1.0, 1.0, 1.0] if AvianMeshBuilder.matches(context.skeleton) else [0.78, 0.80, 0.84, 1.0],
                     "metallicFactor": 0.05,
-                    "roughnessFactor": 0.72,
+                    "roughnessFactor": rough,
                 },
                 "doubleSided": True,
             }
@@ -87,7 +98,7 @@ class AssetExportStage(PipelineStage):
 
             target_path = out_dir / f"{base_name}{exporter.extension}"
             try:
-                fmt_kwargs = dict(extra_gltf_kwargs) if fmt == "gltf" else {}
+                fmt_kwargs = dict(extra_gltf_kwargs) if fmt in ("gltf", "glb") else {}
                 res_path = exporter.export(
                     skeleton=context.skeleton,
                     animation=context.animation,
@@ -125,6 +136,7 @@ class AssetExportStage(PipelineStage):
 __all__ = [
     "BaseAssetExporter",
     "GltfExporter",
+    "GlbExporter",
     "BVHExporter",
     "BlenderExporter",
     "AssetExportStage",

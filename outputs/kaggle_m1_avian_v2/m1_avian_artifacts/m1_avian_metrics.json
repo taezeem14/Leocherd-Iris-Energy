@@ -1,0 +1,490 @@
+{
+  "model_name": "avian-bird-resnet50-onnx",
+  "version": "2.0.0-int8",
+  "license_notice": "RESEARCH_BENCHMARK_ONLY (trained on CUB-200-2011; commercial clean-room retrain path uses CC BY 4.0 3D-POP + proprietary chicken captures)",
+  "training_dataset": "wenewone/cub2002011 (official train split ONLY minus 5% val)",
+  "evaluation_dataset": "wenewone/cub2002011 (official held-out test split)",
+  "cub_keypoints": [
+    "back",
+    "beak",
+    "belly",
+    "breast",
+    "crown",
+    "forehead",
+    "left_eye",
+    "left_leg",
+    "left_wing",
+    "nape",
+    "right_eye",
+    "right_leg",
+    "right_wing",
+    "tail",
+    "throat"
+  ],
+  "iris_keypoints": [
+    "back",
+    "bill",
+    "belly",
+    "breast",
+    "crown",
+    "forehead",
+    "left_eye",
+    "left_leg",
+    "left_wing_shoulder",
+    "nape",
+    "right_eye",
+    "right_leg",
+    "right_wing_shoulder",
+    "tail_tip",
+    "throat"
+  ],
+  "fit_count": 5694,
+  "val_count": 299,
+  "epochs": 32,
+  "training_seconds": 1344.68,
+  "eval_seconds": 224.06,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.046338,
+      "val_pck_0_10": 0.7607,
+      "val_pck_0_05": 0.395,
+      "val_lr_acc": 0.4739,
+      "val_tail_pck10": 0.6738,
+      "val_lleg_pck10": 0.653,
+      "val_lwing_pck10": 0.4855
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.011882
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.008112
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.007
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.006462
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.005947,
+      "val_pck_0_10": 0.9298,
+      "val_pck_0_05": 0.7841,
+      "val_lr_acc": 0.7678,
+      "val_tail_pck10": 0.914,
+      "val_lleg_pck10": 0.8265,
+      "val_lwing_pck10": 0.8439
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.005723
+    },
+    {
+      "epoch": 8,
+      "train_loss": 0.00566
+    },
+    {
+      "epoch": 9,
+      "train_loss": 0.005515
+    },
+    {
+      "epoch": 10,
+      "train_loss": 0.005308
+    },
+    {
+      "epoch": 11,
+      "train_loss": 0.005145
+    },
+    {
+      "epoch": 12,
+      "train_loss": 0.004788,
+      "val_pck_0_10": 0.9663,
+      "val_pck_0_05": 0.8685,
+      "val_lr_acc": 0.891,
+      "val_tail_pck10": 0.9498,
+      "val_lleg_pck10": 0.9269,
+      "val_lwing_pck10": 0.896
+    },
+    {
+      "epoch": 13,
+      "train_loss": 0.004528
+    },
+    {
+      "epoch": 14,
+      "train_loss": 0.004383
+    },
+    {
+      "epoch": 15,
+      "train_loss": 0.004295
+    },
+    {
+      "epoch": 16,
+      "train_loss": 0.004047
+    },
+    {
+      "epoch": 17,
+      "train_loss": 0.003928
+    },
+    {
+      "epoch": 18,
+      "train_loss": 0.003716,
+      "val_pck_0_10": 0.9766,
+      "val_pck_0_05": 0.8855,
+      "val_lr_acc": 0.9431,
+      "val_tail_pck10": 0.9713,
+      "val_lleg_pck10": 0.9406,
+      "val_lwing_pck10": 0.9306
+    },
+    {
+      "epoch": 19,
+      "train_loss": 0.003577
+    },
+    {
+      "epoch": 20,
+      "train_loss": 0.003355
+    },
+    {
+      "epoch": 21,
+      "train_loss": 0.00322
+    },
+    {
+      "epoch": 22,
+      "train_loss": 0.003094
+    },
+    {
+      "epoch": 23,
+      "train_loss": 0.002964
+    },
+    {
+      "epoch": 24,
+      "train_loss": 0.002789,
+      "val_pck_0_10": 0.9822,
+      "val_pck_0_05": 0.9028,
+      "val_lr_acc": 0.9431,
+      "val_tail_pck10": 0.9857,
+      "val_lleg_pck10": 0.9589,
+      "val_lwing_pck10": 0.9595
+    },
+    {
+      "epoch": 25,
+      "train_loss": 0.002681
+    },
+    {
+      "epoch": 26,
+      "train_loss": 0.002602
+    },
+    {
+      "epoch": 27,
+      "train_loss": 0.002559
+    },
+    {
+      "epoch": 28,
+      "train_loss": 0.002503,
+      "val_pck_0_10": 0.9841,
+      "val_pck_0_05": 0.9039,
+      "val_lr_acc": 0.9573,
+      "val_tail_pck10": 0.9928,
+      "val_lleg_pck10": 0.9498,
+      "val_lwing_pck10": 0.9538
+    },
+    {
+      "epoch": 29,
+      "train_loss": 0.002477
+    },
+    {
+      "epoch": 30,
+      "train_loss": 0.002454
+    },
+    {
+      "epoch": 31,
+      "train_loss": 0.002444
+    },
+    {
+      "epoch": 32,
+      "train_loss": 0.002431,
+      "val_pck_0_10": 0.9827,
+      "val_pck_0_05": 0.9036,
+      "val_lr_acc": 0.9479,
+      "val_tail_pck10": 0.9892,
+      "val_lleg_pck10": 0.9498,
+      "val_lwing_pck10": 0.948
+    }
+  ],
+  "pytorch_heldout_test_1000": {
+    "n_images": 1000,
+    "n_visible_keypoints": 11945,
+    "pck_at_0_05": 0.8948,
+    "pck_at_0_10": 0.9787,
+    "nme": 0.0285,
+    "lr_pair_id_accuracy": 0.926,
+    "lr_pairs_evaluated": 676,
+    "per_keypoint": {
+      "back": {
+        "count": 761,
+        "pck_at_0_10": 0.9829,
+        "nme": 0.0327
+      },
+      "beak": {
+        "count": 997,
+        "pck_at_0_10": 0.996,
+        "nme": 0.0188
+      },
+      "belly": {
+        "count": 860,
+        "pck_at_0_10": 0.9756,
+        "nme": 0.037
+      },
+      "breast": {
+        "count": 920,
+        "pck_at_0_10": 0.9891,
+        "nme": 0.0309
+      },
+      "crown": {
+        "count": 982,
+        "pck_at_0_10": 0.9959,
+        "nme": 0.0222
+      },
+      "forehead": {
+        "count": 984,
+        "pck_at_0_10": 0.9959,
+        "nme": 0.019
+      },
+      "left_eye": {
+        "count": 477,
+        "pck_at_0_10": 0.9979,
+        "nme": 0.0171
+      },
+      "left_leg": {
+        "count": 714,
+        "pck_at_0_10": 0.9356,
+        "nme": 0.0371
+      },
+      "left_wing": {
+        "count": 561,
+        "pck_at_0_10": 0.9519,
+        "nme": 0.0425
+      },
+      "nape": {
+        "count": 963,
+        "pck_at_0_10": 0.9896,
+        "nme": 0.025
+      },
+      "right_eye": {
+        "count": 525,
+        "pck_at_0_10": 0.9943,
+        "nme": 0.018
+      },
+      "right_leg": {
+        "count": 727,
+        "pck_at_0_10": 0.934,
+        "nme": 0.0375
+      },
+      "right_wing": {
+        "count": 563,
+        "pck_at_0_10": 0.9574,
+        "nme": 0.0425
+      },
+      "tail": {
+        "count": 929,
+        "pck_at_0_10": 0.9612,
+        "nme": 0.0348
+      },
+      "throat": {
+        "count": 982,
+        "pck_at_0_10": 0.9969,
+        "nme": 0.0213
+      }
+    }
+  },
+  "fp32_onnx": {
+    "filename": "avian_bird_resnet50_v1_fp32.onnx",
+    "size_mb": 129.63,
+    "sha256": "6993230a84dfe33f29d3e04a989e7c0e03f9a9f565d8f99d92613fdee2a1e924",
+    "max_abs_diff_vs_pytorch": 0.0,
+    "heldout_test_400": {
+      "n_images": 400,
+      "n_visible_keypoints": 4777,
+      "pck_at_0_05": 0.9031,
+      "pck_at_0_10": 0.9799,
+      "nme": 0.0278,
+      "lr_pair_id_accuracy": 0.9336,
+      "lr_pairs_evaluated": 271,
+      "per_keypoint": {
+        "back": {
+          "count": 312,
+          "pck_at_0_10": 0.9904,
+          "nme": 0.0316
+        },
+        "beak": {
+          "count": 399,
+          "pck_at_0_10": 0.995,
+          "nme": 0.0184
+        },
+        "belly": {
+          "count": 334,
+          "pck_at_0_10": 0.979,
+          "nme": 0.0343
+        },
+        "breast": {
+          "count": 358,
+          "pck_at_0_10": 0.9916,
+          "nme": 0.0303
+        },
+        "crown": {
+          "count": 395,
+          "pck_at_0_10": 0.9949,
+          "nme": 0.0225
+        },
+        "forehead": {
+          "count": 396,
+          "pck_at_0_10": 0.9949,
+          "nme": 0.0187
+        },
+        "left_eye": {
+          "count": 192,
+          "pck_at_0_10": 1.0,
+          "nme": 0.0165
+        },
+        "left_leg": {
+          "count": 282,
+          "pck_at_0_10": 0.9291,
+          "nme": 0.0358
+        },
+        "left_wing": {
+          "count": 227,
+          "pck_at_0_10": 0.9427,
+          "nme": 0.0433
+        },
+        "nape": {
+          "count": 390,
+          "pck_at_0_10": 0.9949,
+          "nme": 0.0242
+        },
+        "right_eye": {
+          "count": 207,
+          "pck_at_0_10": 0.9952,
+          "nme": 0.0166
+        },
+        "right_leg": {
+          "count": 289,
+          "pck_at_0_10": 0.9273,
+          "nme": 0.0389
+        },
+        "right_wing": {
+          "count": 224,
+          "pck_at_0_10": 0.9777,
+          "nme": 0.0399
+        },
+        "tail": {
+          "count": 376,
+          "pck_at_0_10": 0.9628,
+          "nme": 0.034
+        },
+        "throat": {
+          "count": 396,
+          "pck_at_0_10": 0.9975,
+          "nme": 0.0209
+        }
+      }
+    }
+  },
+  "int8_onnx": {
+    "filename": "avian_bird_resnet50_v1_int8.onnx",
+    "size_mb": 62.6,
+    "sha256": "4a7c6d28b39f4e77fcd89dac948e195172643d39ef9df5e566e39775d2fb9940",
+    "max_abs_diff_vs_pytorch": 0.005201,
+    "heldout_test_400": {
+      "n_images": 400,
+      "n_visible_keypoints": 4777,
+      "pck_at_0_05": 0.8976,
+      "pck_at_0_10": 0.9789,
+      "nme": 0.0285,
+      "lr_pair_id_accuracy": 0.9225,
+      "lr_pairs_evaluated": 271,
+      "per_keypoint": {
+        "back": {
+          "count": 312,
+          "pck_at_0_10": 0.9872,
+          "nme": 0.0329
+        },
+        "beak": {
+          "count": 399,
+          "pck_at_0_10": 0.9925,
+          "nme": 0.019
+        },
+        "belly": {
+          "count": 334,
+          "pck_at_0_10": 0.979,
+          "nme": 0.0349
+        },
+        "breast": {
+          "count": 358,
+          "pck_at_0_10": 0.9916,
+          "nme": 0.031
+        },
+        "crown": {
+          "count": 395,
+          "pck_at_0_10": 0.9949,
+          "nme": 0.023
+        },
+        "forehead": {
+          "count": 396,
+          "pck_at_0_10": 0.9949,
+          "nme": 0.0191
+        },
+        "left_eye": {
+          "count": 192,
+          "pck_at_0_10": 1.0,
+          "nme": 0.0168
+        },
+        "left_leg": {
+          "count": 282,
+          "pck_at_0_10": 0.922,
+          "nme": 0.0384
+        },
+        "left_wing": {
+          "count": 227,
+          "pck_at_0_10": 0.9295,
+          "nme": 0.0452
+        },
+        "nape": {
+          "count": 390,
+          "pck_at_0_10": 0.9949,
+          "nme": 0.0247
+        },
+        "right_eye": {
+          "count": 207,
+          "pck_at_0_10": 0.9952,
+          "nme": 0.0168
+        },
+        "right_leg": {
+          "count": 289,
+          "pck_at_0_10": 0.9308,
+          "nme": 0.0383
+        },
+        "right_wing": {
+          "count": 224,
+          "pck_at_0_10": 0.9732,
+          "nme": 0.0408
+        },
+        "tail": {
+          "count": 376,
+          "pck_at_0_10": 0.9707,
+          "nme": 0.0336
+        },
+        "throat": {
+          "count": 396,
+          "pck_at_0_10": 0.9949,
+          "nme": 0.0214
+        }
+      }
+    }
+  },
+  "chickenact_zero_shot_sanity": [],
+  "recommended_deployment_artifact": "avian_bird_resnet50_v1_int8.onnx"
+}

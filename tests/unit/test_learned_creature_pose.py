@@ -124,7 +124,7 @@ def test_quadruped_ap10k_schema_aliases_work(tmp_path: Path) -> None:
         (
             "avian",
             ["bill", "crown", "back", "lower_spine", "left_wing_shoulder", "left_wing_tip", "right_wing_shoulder", "right_wing_tip", "tail_tip"],
-            22,
+            25,
         ),
         ("serpentine", [f"spine_{i}" for i in range(12)], 12),
         ("insect", ["head", "thorax", "abdomen_mid", "abdomen_tip", "ant_l", "ant_r"], 24),

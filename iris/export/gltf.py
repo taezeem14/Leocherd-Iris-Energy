@@ -463,14 +463,32 @@ class GltfExporter(BaseAssetExporter):
                 }
             ]
 
-        # Connect diffuse texture if provided
+        # Connect diffuse texture if provided (embedded inside GLB binary chunk when binary=True)
         texture_path = kwargs.get("texture_path", kwargs.get("texture_uri", None))
+        binary_glb = bool(kwargs.get("binary", self.extension == ".glb"))
         gltf_images = []
         gltf_samplers = []
         gltf_textures = []
         if texture_path:
-            tex_name = Path(texture_path).name
-            gltf_images.append({"uri": tex_name})
+            tex_p = Path(texture_path)
+            if binary_glb and tex_p.exists():
+                tex_bytes = tex_p.read_bytes()
+                offset = len(raw_buffer)
+                pad = (4 - (offset % 4)) % 4
+                if pad > 0:
+                    raw_buffer.extend(b"\x00" * pad)
+                    offset += pad
+                raw_buffer.extend(tex_bytes)
+                img_bv_idx = len(buffer_views)
+                buffer_views.append({
+                    "buffer": 0,
+                    "byteOffset": offset,
+                    "byteLength": len(tex_bytes),
+                })
+                mime = "image/jpeg" if tex_p.suffix.lower() in (".jpg", ".jpeg") else "image/png"
+                gltf_images.append({"bufferView": img_bv_idx, "mimeType": mime})
+            else:
+                gltf_images.append({"uri": tex_p.name})
             gltf_samplers.append({
                 "magFilter": 9729,  # LINEAR
                 "minFilter": 9987,  # LINEAR_MIPMAP_LINEAR
@@ -492,14 +510,11 @@ class GltfExporter(BaseAssetExporter):
             "skin": 0,
         })
 
-        # 4. Assemble glTF Document with Base64 embedded URI
-        b64_buffer = base64.b64encode(raw_buffer).decode("ascii")
-        data_uri = f"data:application/octet-stream;base64,{b64_buffer}"
-
-        gltf_doc = {
+        # 4. Assemble glTF Document (embedded Base64 URI for .gltf, binary BIN chunk for .glb)
+        gltf_doc: Dict[str, Any] = {
             "asset": {
                 "version": "2.0",
-                "generator": "Leocherd Iris Energy 0.1.0 Universal glTF Exporter",
+                "generator": "Leocherd Iris Energy 1.1.0 Universal glTF/GLB Exporter",
             },
             "scene": 0,
             "scenes": [{"nodes": [root_idx, mesh_node_idx]}],
@@ -522,9 +537,11 @@ class GltfExporter(BaseAssetExporter):
                 }
             ],
             "buffers": [
-                {
+                {"byteLength": len(raw_buffer)}
+                if binary_glb
+                else {
                     "byteLength": len(raw_buffer),
-                    "uri": data_uri,
+                    "uri": f"data:application/octet-stream;base64,{base64.b64encode(raw_buffer).decode('ascii')}",
                 }
             ],
             "bufferViews": buffer_views,
@@ -536,12 +553,40 @@ class GltfExporter(BaseAssetExporter):
             gltf_doc["samplers"] = gltf_samplers
             gltf_doc["textures"] = gltf_textures
 
-        with open(out_file, "w", encoding="utf-8") as f:
-            json.dump(gltf_doc, f, indent=2)
-
-        logger.info(f"Successfully generated glTF 2.0 asset ({len(nodes)} nodes, {len(channels)} animation tracks)")
+        if binary_glb:
+            # Strict glTF 2.0 binary container (.glb): 12-byte header + JSON chunk (0x4E4F534A) + BIN chunk (0x004E4942)
+            json_bytes = json.dumps(gltf_doc, separators=(",", ":")).encode("utf-8")
+            j_pad = (4 - (len(json_bytes) % 4)) % 4
+            if j_pad:
+                json_bytes += b" " * j_pad
+            bin_bytes = bytes(raw_buffer)
+            b_pad = (4 - (len(bin_bytes) % 4)) % 4
+            if b_pad:
+                bin_bytes += b"\x00" * b_pad
+            total_len = 12 + 8 + len(json_bytes) + 8 + len(bin_bytes)
+            with open(out_file, "wb") as f:
+                f.write(struct.pack("<III", 0x46546C67, 2, total_len))
+                f.write(struct.pack("<II", len(json_bytes), 0x4E4F534A))
+                f.write(json_bytes)
+                f.write(struct.pack("<II", len(bin_bytes), 0x004E4942))
+                f.write(bin_bytes)
+            logger.info(f"Successfully generated binary GLB asset ({len(nodes)} nodes, {len(channels)} tracks, {total_len} bytes)")
+        else:
+            with open(out_file, "w", encoding="utf-8") as f:
+                json.dump(gltf_doc, f, indent=2)
+            logger.info(f"Successfully generated glTF 2.0 asset ({len(nodes)} nodes, {len(channels)} animation tracks)")
         return out_file
+
+
+class GlbExporter(GltfExporter):
+    """Exports self-contained binary glTF 2.0 (.glb) assets with embedded PNG textures."""
+
+    def __init__(self) -> None:
+        super().__init__()
+        self.name = "GlbExporter"
+        self.extension = ".glb"
 
 
 # Alias for backward/forward compatibility
 GLTFExporter = GltfExporter
+GLBExporter = GlbExporter

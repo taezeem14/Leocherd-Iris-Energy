@@ -1,0 +1,69 @@
+{
+  "source": "learned_2d_pose_json",
+  "model": "local_onnx:avian_bird_resnet50_v1_int8.onnx",
+  "clip": "real_hawk_hovering.mp4",
+  "morphology": "avian",
+  "frame_count": 45,
+  "coordinate_separation": {
+    "observed_2d_axes": [
+      "screen_x",
+      "screen_y"
+    ],
+    "monocular_inferred_axis": "z_depth",
+    "depth_ground_truth_verified": false,
+    "multi_view_required_for_metric_3d": true
+  },
+  "detected_posture_mode": "airborne_flapping",
+  "walk_energy": 1.0,
+  "inferred_wingtip_frames": {
+    "left": 45,
+    "right": 45
+  },
+  "per_joint_visibility": {
+    "Beak": "2D_TRACKED_DEPTH_INFERRED",
+    "Chest": "2D_TRACKED_DEPTH_INFERRED",
+    "Head": "2D_TRACKED_DEPTH_INFERRED",
+    "Hips": "2D_TRACKED_DEPTH_INFERRED",
+    "LeftAnkle": "2D_TRACKED_DEPTH_INFERRED",
+    "LeftFoot": "2D_TRACKED_DEPTH_INFERRED",
+    "LeftKnee": "OCCLUDED_INFERRED_FROM_GAIT_AND_SYMMETRY",
+    "LeftThigh": "2D_TRACKED_DEPTH_INFERRED",
+    "LeftToes": "OCCLUDED_INFERRED_FROM_GAIT_AND_SYMMETRY",
+    "LeftWing_Base": "2D_TRACKED_DEPTH_INFERRED",
+    "LeftWing_Mid": "2D_TRACKED_DEPTH_INFERRED",
+    "LeftWing_Tip": "OCCLUDED_INFERRED_FROM_GAIT_AND_SYMMETRY",
+    "Neck": "2D_TRACKED_DEPTH_INFERRED",
+    "RightAnkle": "2D_TRACKED_DEPTH_INFERRED",
+    "RightFoot": "2D_TRACKED_DEPTH_INFERRED",
+    "RightKnee": "OCCLUDED_INFERRED_FROM_GAIT_AND_SYMMETRY",
+    "RightThigh": "2D_TRACKED_DEPTH_INFERRED",
+    "RightToes": "OCCLUDED_INFERRED_FROM_GAIT_AND_SYMMETRY",
+    "RightWing_Base": "2D_TRACKED_DEPTH_INFERRED",
+    "RightWing_Mid": "2D_TRACKED_DEPTH_INFERRED",
+    "RightWing_Tip": "OCCLUDED_INFERRED_FROM_GAIT_AND_SYMMETRY",
+    "Spine": "2D_TRACKED_DEPTH_INFERRED",
+    "Tail_1": "2D_TRACKED_DEPTH_INFERRED",
+    "Tail_2": "2D_TRACKED_DEPTH_INFERRED",
+    "Tail_3": "2D_TRACKED_DEPTH_INFERRED"
+  },
+  "occluded_far_side_joints": [
+    "LeftKnee",
+    "LeftToes",
+    "LeftWing_Tip",
+    "RightKnee",
+    "RightToes",
+    "RightWing_Tip"
+  ],
+  "inference_backend": "local_onnx",
+  "pose_model_file": "avian_bird_resnet50_v1_int8.onnx",
+  "pose_model_sha256": "4a7c6d28b39f4e77fcd89dac948e195172643d39ef9df5e566e39775d2fb9940",
+  "detector_model_file": "object_detection_yolox_2022nov.onnx",
+  "detector_model_sha256": "c5c2d13e59ae883e6af3b45daea64af4833a4951c92d116ec270d9ddbe998063",
+  "detector_hit_rate": 1.0,
+  "tracking_gap_frames": 0,
+  "mean_2d_keypoint_confidence": 0.7713,
+  "fraction_2d_keypoints_ge_0_2": 0.9867,
+  "temporal_2d_jitter_pct_frame": 1.2769,
+  "license_notice": "RESEARCH_BENCHMARK_ONLY (CUB-200-2011; commercial path uses CC BY 4.0 3D-POP)",
+  "saved_learned_pose_json": "D:\\download-chrome\\Leocherd-Project\\outputs\\m1_avian_validation\\real_hawk_hovering\\learned_pose_2d.json"
+}

@@ -6,10 +6,10 @@ from typing import Any, Dict, List, Optional, Type
 
 from iris.core.exceptions import MorphologyError
 from iris.morphology.aquatic import AquaticMorphology
+from iris.morphology.avian import AvianMorphology
 from iris.morphology.base import BaseMorphology, BoneDefinition, JointLimit
 from iris.morphology.biped import BipedMorphology
 from iris.morphology.classifier import (
-    AvianMorphology,
     MorphologyClassificationStage,
     MorphologyClassifier,
     MorphologyPrediction,
@@ -32,7 +32,7 @@ class MorphologyRegistry:
         "biped": BipedMorphology,
         "serpentine": SerpentineMorphology,
         "tentacular": TentacularMorphology,
-        "avian": BipedMorphology,
+        "avian": AvianMorphology,
         "insect": InsectMorphology,
         "aquatic": AquaticMorphology,
     }

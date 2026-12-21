@@ -2,7 +2,7 @@
   "uri": "studio_athletic_runner.gltf",
   "mimeType": "model/gltf+json",
   "validatorVersion": "2.0.0-dev.3.10",
-  "validatedAt": "2026-12-20T11:56:23.523Z",
+  "validatedAt": "2026-12-21T20:02:55.682Z",
   "issues": {
     "numErrors": 0,
     "numWarnings": 0,
@@ -13,7 +13,7 @@
   },
   "info": {
     "version": "2.0",
-    "generator": "Leocherd Iris Energy 0.1.0 Universal glTF Exporter",
+    "generator": "Leocherd Iris Energy 1.1.0 Universal glTF/GLB Exporter",
     "resources": [
       {
         "pointer": "/buffers/0",

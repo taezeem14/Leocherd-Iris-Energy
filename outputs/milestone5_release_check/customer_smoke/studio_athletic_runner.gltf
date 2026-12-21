@@ -1,7 +1,7 @@
 {
   "asset": {
     "version": "2.0",
-    "generator": "Leocherd Iris Energy 0.1.0 Universal glTF Exporter"
+    "generator": "Leocherd Iris Energy 1.1.0 Universal glTF/GLB Exporter"
   },
   "scene": 0,
   "scenes": [

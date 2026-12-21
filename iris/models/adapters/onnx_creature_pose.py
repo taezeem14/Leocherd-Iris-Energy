@@ -417,3 +417,217 @@ class ONNXQuadrupedPoseEstimator:
             diag["saved_learned_pose_json"] = str(save_pose_json)
 
         return pose_seq, skel, diag
+
+
+CUB_AVIAN_KEYPOINT_NAMES: List[str] = [
+    "back",
+    "bill",
+    "belly",
+    "breast",
+    "crown",
+    "forehead",
+    "left_eye",
+    "left_leg",
+    "left_wing_shoulder",
+    "nape",
+    "right_eye",
+    "right_leg",
+    "right_wing_shoulder",
+    "tail_tip",
+    "throat",
+]
+
+CUB_AVIAN_SKELETON_EDGES: List[List[int]] = [
+    [1, 5], [5, 4], [4, 9], [9, 0], [0, 13],
+    [1, 14], [14, 3], [3, 2], [2, 13],
+    [0, 8], [0, 12], [2, 7], [2, 11],
+]
+
+
+class ONNXAvianPoseEstimator:
+    """
+    Integrated local ONNX bird/chicken pose estimator combining:
+      - OpenCV Zoo YOLOX-s COCO bird detector (`yolox-coco-detector-onnx`, class_id=14)
+      - CUB-200-2011 fine-tuned ResNet-50 15-keypoint avian pose model (`avian-bird-resnet50-onnx`)
+      - `LearnedCreaturePoseLifter` with folded-wing ground-walk vs. airborne-flap routing.
+
+    Note: The CUB-200-2011 checkpoint is marked RESEARCH_BENCHMARK_ONLY (non-commercial
+    dataset license by default); commercial clean-room retraining uses CC BY 4.0 3D-POP.
+    """
+
+    def __init__(
+        self,
+        pose_model_path: Optional[Path] = None,
+        detector_model_path: Optional[Path] = None,
+    ) -> None:
+        import onnxruntime as ort
+
+        downloader = ModelDownloader()
+        if pose_model_path is None:
+            pose_model_path = downloader.ensure_model("avian-bird-resnet50-onnx")
+        if pose_model_path == Path("builtin") or not Path(pose_model_path).exists():
+            raise ModelLoadError(
+                "Avian ResNet-50 ONNX checkpoint unavailable. Place `avian_bird_resnet50_v1_int8.onnx` "
+                "in `data/models/` or run `python main.py models download`."
+            )
+
+        self.pose_model_path = Path(pose_model_path)
+        self.providers = _select_ort_providers()
+        self.pose_session = ort.InferenceSession(str(self.pose_model_path), providers=self.providers)
+        self.pose_in = self.pose_session.get_inputs()[0].name
+        self.pose_out = self.pose_session.get_outputs()[0].name
+        self.input_size = 256
+        self.detector = ONNXYoloXDetector(model_path=detector_model_path, conf_threshold=0.28)
+        self.lifter = LearnedCreaturePoseLifter()
+        self.pose_meta = MODEL_REGISTRY.get("avian-bird-resnet50-onnx")
+        self.det_meta = MODEL_REGISTRY.get("yolox-coco-detector-onnx")
+        logger.info(
+            f"Initialized ONNXAvianPoseEstimator ({self.pose_model_path.name}, providers={self.providers})"
+        )
+
+    def _infer_posture_mode(self, clip_name: str, kpts_all: np.ndarray, bboxes: List[List[float]], img_h: int, img_w: int) -> str:
+        low = clip_name.lower()
+        if any(tok in low for tok in ("hawk", "kite", "eagle", "hover", "soar", "flap", "flight", "fly")):
+            return "flight"
+        if any(tok in low for tok in ("chicken", "rooster", "hen", "cock", "poultry", "chick", "walk")):
+            return "walking"
+        # Geometry heuristic: airborne birds tend to have wide aspect ratio and low leg confidence near bottom
+        aspects = [(b[2] - b[0]) / max(b[3] - b[1], 1.0) for b in bboxes]
+        med_aspect = float(np.median(aspects)) if aspects else 1.0
+        leg_conf = 0.5 * float(np.mean(kpts_all[:, 7, 2]) + np.mean(kpts_all[:, 11, 2]))
+        if med_aspect >= 1.55 and leg_conf < 0.35:
+            return "flight"
+        return "walking"
+
+    def estimate_video(
+        self,
+        frames: List[Tuple[np.ndarray, int, float]],
+        clip_name: str = "bird.mp4",
+        fps: float = 15.0,
+        save_pose_json: Optional[Path] = None,
+        posture_mode: Optional[str] = None,
+    ) -> Tuple[List[PoseFrame], Skeleton, Dict[str, Any]]:
+        if not frames:
+            raise ValueError("Empty frame batch supplied to ONNXAvianPoseEstimator.")
+
+        h, w = frames[0][0].shape[:2]
+        prev_box: Optional[List[float]] = None
+        det_hits = 0
+        detected_labels: Dict[str, int] = {}
+        bboxes_used: List[List[float]] = []
+        frames_payload: List[Dict[str, Any]] = []
+        kpts_all = np.zeros((len(frames), len(CUB_AVIAN_KEYPOINT_NAMES), 3), dtype=np.float32)
+
+        for t, (rgb, f_idx, ts) in enumerate(frames):
+            dets = self.detector.detect(rgb, allowed_class_ids=AVIAN_COCO_IDS)
+            chosen_box: Optional[List[float]] = None
+            chosen_label = "fallback"
+
+            if dets:
+                if prev_box is not None:
+                    best_det = max(
+                        dets,
+                        key=lambda d: (0.65 * _bbox_iou(prev_box, d["bbox_xyxy"]) + 0.35 * d["score"]),
+                    )
+                else:
+                    best_det = dets[0]
+                chosen_box = best_det["bbox_xyxy"]
+                chosen_label = best_det["label"]
+                det_hits += 1
+                detected_labels[chosen_label] = detected_labels.get(chosen_label, 0) + 1
+                if prev_box is not None:
+                    chosen_box = [0.75 * c + 0.25 * p for c, p in zip(chosen_box, prev_box)]
+                prev_box = chosen_box
+            elif prev_box is not None:
+                chosen_box = prev_box
+            else:
+                chosen_box = [0.12 * w, 0.12 * h, 0.88 * w, 0.88 * h]
+
+            bboxes_used.append(chosen_box)
+            x1, y1, x2, y2 = chosen_box
+            bw, bh = max(24.0, x2 - x1), max(24.0, y2 - y1)
+            center = np.array([0.5 * (x1 + x2), 0.5 * (y1 + y2)], dtype=np.float32)
+            side = max(bw, bh) * 1.25
+            mat = _affine_crop_matrix(center, side, self.input_size)
+            patch = cv2.warpAffine(rgb, mat, (self.input_size, self.input_size), flags=cv2.INTER_LINEAR)
+            x_in = ((patch.astype(np.float32) / 255.0 - IMAGENET_MEAN) / IMAGENET_STD).transpose(2, 0, 1)[None]
+            hms = self.pose_session.run([self.pose_out], {self.pose_in: x_in})[0][0]
+            kpts = _decode_heatmaps(hms, cv2.invertAffineTransform(mat), self.input_size)
+            kpts_all[t] = kpts
+
+            kp_dict: Dict[str, Dict[str, float]] = {}
+            for k_i, k_name in enumerate(CUB_AVIAN_KEYPOINT_NAMES):
+                kx, ky, kc = float(kpts[k_i, 0]), float(kpts[k_i, 1]), float(kpts[k_i, 2])
+                kp_dict[k_name] = {
+                    "x_px": round(kx, 2),
+                    "y_px": round(ky, 2),
+                    "x_norm": round(kx / max(w, 1), 5),
+                    "y_norm": round(ky / max(h, 1), 5),
+                    "confidence": round(max(0.0, min(1.0, kc)), 4),
+                }
+
+            frames_payload.append({
+                "frame_index": int(f_idx),
+                "timestamp_sec": round(float(ts), 4),
+                "bbox_xyxy": [round(float(v), 2) for v in chosen_box],
+                "detector_label": chosen_label,
+                "keypoints_2d": kp_dict,
+            })
+
+        inferred_mode = posture_mode or self._infer_posture_mode(clip_name, kpts_all, bboxes_used, h, w)
+        confs = kpts_all[:, :, 2]
+        valid = confs >= 0.20
+        diag_ref = float(math.hypot(w, h))
+        jitter_vals = []
+        if len(frames) >= 3:
+            accel = kpts_all[2:, :, :2] - 2.0 * kpts_all[1:-1, :, :2] + kpts_all[:-2, :, :2]
+            v_tri = valid[2:] & valid[1:-1] & valid[:-2]
+            if np.any(v_tri):
+                jitter_vals = (np.linalg.norm(accel, axis=2) / max(diag_ref, 1.0))[v_tri].tolist()
+
+        pose_doc: Dict[str, Any] = {
+            "schema": "iris_learned_pose_2d_v1",
+            "clip": clip_name,
+            "model": f"local_onnx:{self.pose_model_path.name}",
+            "model_version": self.pose_meta.version if self.pose_meta else "1.0.0",
+            "model_sha256": self.pose_meta.sha256 if self.pose_meta else None,
+            "detector_model": self.detector.model_path.name,
+            "detector_sha256": self.det_meta.sha256 if self.det_meta else None,
+            "morphology": "avian",
+            "posture_mode": inferred_mode,
+            "width": int(w),
+            "height": int(h),
+            "fps": float(fps),
+            "frame_count": int(len(frames_payload)),
+            "keypoint_names": CUB_AVIAN_KEYPOINT_NAMES,
+            "skeleton_edges": CUB_AVIAN_SKELETON_EDGES,
+            "coordinate_space": "2D image pixels (depth NOT directly observed unless multi-view calibrated)",
+            "notes": {
+                "inference_mode": "integrated_local_onnx_cpu_or_cuda",
+                "license_notice": "RESEARCH_BENCHMARK_ONLY (CUB-200-2011; commercial path uses CC BY 4.0 3D-POP)",
+                "detector_hit_rate": round(det_hits / max(len(frames), 1), 4),
+                "detected_classes": detected_labels,
+            },
+            "frames": frames_payload,
+        }
+
+        if save_pose_json is not None:
+            save_pose_json.parent.mkdir(parents=True, exist_ok=True)
+            save_pose_json.write_text(json.dumps(pose_doc, indent=2), encoding="utf-8")
+
+        pose_seq, skel, diag = self.lifter.lift_from_dict(pose_doc, morphology_override="avian")
+        diag["inference_backend"] = "local_onnx"
+        diag["pose_model_file"] = self.pose_model_path.name
+        diag["pose_model_sha256"] = self.pose_meta.sha256 if self.pose_meta else None
+        diag["detector_model_file"] = self.detector.model_path.name
+        diag["detector_model_sha256"] = self.det_meta.sha256 if self.det_meta else None
+        diag["detector_hit_rate"] = round(det_hits / max(len(frames), 1), 4)
+        diag["tracking_gap_frames"] = int(len(frames) - det_hits)
+        diag["mean_2d_keypoint_confidence"] = round(float(np.mean(confs)), 4)
+        diag["fraction_2d_keypoints_ge_0_2"] = round(float(np.mean(valid)), 4)
+        diag["temporal_2d_jitter_pct_frame"] = round(float(np.mean(jitter_vals) * 100.0), 4) if jitter_vals else None
+        diag["license_notice"] = pose_doc["notes"]["license_notice"]
+        if save_pose_json is not None:
+            diag["saved_learned_pose_json"] = str(save_pose_json)
+
+        return pose_seq, skel, diag

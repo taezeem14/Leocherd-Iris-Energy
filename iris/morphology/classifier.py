@@ -13,6 +13,7 @@ import numpy as np
 
 from iris.core.exceptions import MorphologyError
 from iris.core.logging import get_logger
+from iris.morphology.avian import AvianMorphology
 from iris.morphology.base import BaseMorphology
 from iris.morphology.biped import BipedMorphology
 from iris.morphology.custom import CustomMorphology
@@ -24,8 +25,7 @@ from iris.pose.base import Joint3D, PoseFrame
 
 logger = get_logger("iris.morphology.classifier")
 
-# Type alias for Avian morphology
-AvianMorphology = BipedMorphology
+# Dedicated anatomically accurate Avian/Chicken morphology (subclasses BipedMorphology)
 
 
 class MorphologyType(str, Enum):
@@ -189,7 +189,7 @@ class MorphologyClassifier:
         elif pred_type == MorphologyType.TENTACULAR:
             return TentacularMorphology()
         elif pred_type == MorphologyType.AVIAN:
-            return BipedMorphology(with_tail=True)
+            return AvianMorphology(with_tail=True)
         elif pred_type == MorphologyType.CUSTOM:
             return CustomMorphology({"root_joint": "Root", "joints": {"Root": [0.0, 0.0, 0.0]}})
         else:

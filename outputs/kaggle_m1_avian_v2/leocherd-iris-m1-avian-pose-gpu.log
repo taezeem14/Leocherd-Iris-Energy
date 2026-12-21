@@ -1,0 +1,58 @@
+[{"stream_name":"stdout","time":23.259709436,"data":"Device: cuda | CUDA: True | Torch: 2.11.0+cu130\n"}
+,{"stream_name":"stdout","time":59.423386229,"data":"Located CUB_ROOT: /kaggle/input/datasets/wenewone/cub2002011/CUB_200_2011\n"}
+,{"stream_name":"stdout","time":60.34779339,"data":"CUB-200-2011 parsed: train=5993, official_test=5794\n"}
+,{"stream_name":"stdout","time":60.351862192,"data":"Splits: fit=5694, val=299, held_out_test_eval=1000\n"}
+,{"stream_name":"stdout","time":60.772866481,"data":"Downloading: \"https://download.pytorch.org/models/resnet50-11ad3fa6.pth\" to /root/.cache/torch/hub/checkpoints/resnet50-11ad3fa6.pth\n"}
+,{"stream_name":"stderr","time":61.570316084,"data":"\r  0%|          | 0.00/97.8M [00:00\u003c?, ?B/s]\r  4%|▍         | 4.38M/97.8M [00:00\u003c00:02, 45.8MB/s]\r 21%|██        | 20.4M/97.8M [00:00\u003c00:00, 117MB/s] \r 39%|███▉      | 38.2M/97.8M [00:00\u003c00:00, 149MB/s]\r 58%|█████▊    | 56.2M/97.8M [00:00\u003c00:00, 164MB/s]\r 76%|███████▋  | 74.6M/97.8M [00:00\u003c00:00, 175MB/s]\r 95%|█████████▌| 93.0M/97.8M [00:00\u003c00:00, 180MB/s]\r100%|██████████| 97.8M/97.8M [00:00\u003c00:00, 163MB/s]\n"}
+,{"stream_name":"stdout","time":261.469630293,"data":"[Epoch 01/32] loss=0.04634 | val_PCK@0.10=0.7607 | val_PCK@0.05=0.3950 | LR=0.4739 | tail=0.67 lleg=0.65 lwing=0.49\n"}
+,{"stream_name":"stdout","time":298.353288009,"data":"[Epoch 02/32] loss=0.01188\n"}
+,{"stream_name":"stdout","time":335.076069968,"data":"[Epoch 03/32] loss=0.00811\n"}
+,{"stream_name":"stdout","time":370.272222798,"data":"[Epoch 04/32] loss=0.00700\n"}
+,{"stream_name":"stdout","time":407.231068827,"data":"[Epoch 05/32] loss=0.00646\n"}
+,{"stream_name":"stdout","time":447.550128455,"data":"[Epoch 06/32] loss=0.00595 | val_PCK@0.10=0.9298 | val_PCK@0.05=0.7841 | LR=0.7678 | tail=0.91 lleg=0.83 lwing=0.84\n"}
+,{"stream_name":"stdout","time":483.664026318,"data":"[Epoch 07/32] loss=0.00572\n"}
+,{"stream_name":"stdout","time":520.107969611,"data":"[Epoch 08/32] loss=0.00566\n"}
+,{"stream_name":"stdout","time":556.301165469,"data":"[Epoch 09/32] loss=0.00552\n"}
+,{"stream_name":"stdout","time":592.385032997,"data":"[Epoch 10/32] loss=0.00531\n"}
+,{"stream_name":"stdout","time":628.787682333,"data":"[Epoch 11/32] loss=0.00515\n"}
+,{"stream_name":"stdout","time":669.417401245,"data":"[Epoch 12/32] loss=0.00479 | val_PCK@0.10=0.9663 | val_PCK@0.05=0.8685 | LR=0.8910 | tail=0.95 lleg=0.93 lwing=0.90\n"}
+,{"stream_name":"stdout","time":705.434587206,"data":"[Epoch 13/32] loss=0.00453\n"}
+,{"stream_name":"stdout","time":741.311944985,"data":"[Epoch 14/32] loss=0.00438\n"}
+,{"stream_name":"stdout","time":777.3483151,"data":"[Epoch 15/32] loss=0.00430\n"}
+,{"stream_name":"stdout","time":813.300610976,"data":"[Epoch 16/32] loss=0.00405\n"}
+,{"stream_name":"stdout","time":849.085920459,"data":"[Epoch 17/32] loss=0.00393\n"}
+,{"stream_name":"stdout","time":889.386370535,"data":"[Epoch 18/32] loss=0.00372 | val_PCK@0.10=0.9766 | val_PCK@0.05=0.8855 | LR=0.9431 | tail=0.97 lleg=0.94 lwing=0.93\n"}
+,{"stream_name":"stdout","time":925.615326664,"data":"[Epoch 19/32] loss=0.00358\n"}
+,{"stream_name":"stdout","time":961.443617439,"data":"[Epoch 20/32] loss=0.00335\n"}
+,{"stream_name":"stdout","time":997.431779215,"data":"[Epoch 21/32] loss=0.00322\n"}
+,{"stream_name":"stdout","time":1033.276307938,"data":"[Epoch 22/32] loss=0.00309\n"}
+,{"stream_name":"stdout","time":1069.041302955,"data":"[Epoch 23/32] loss=0.00296\n"}
+,{"stream_name":"stdout","time":1109.460172697,"data":"[Epoch 24/32] loss=0.00279 | val_PCK@0.10=0.9822 | val_PCK@0.05=0.9028 | LR=0.9431 | tail=0.99 lleg=0.96 lwing=0.96\n"}
+,{"stream_name":"stdout","time":1145.540981035,"data":"[Epoch 25/32] loss=0.00268\n"}
+,{"stream_name":"stdout","time":1181.606727174,"data":"[Epoch 26/32] loss=0.00260\n"}
+,{"stream_name":"stdout","time":1217.961568992,"data":"[Epoch 27/32] loss=0.00256\n"}
+,{"stream_name":"stdout","time":1258.577529756,"data":"[Epoch 28/32] loss=0.00250 | val_PCK@0.10=0.9841 | val_PCK@0.05=0.9039 | LR=0.9573 | tail=0.99 lleg=0.95 lwing=0.95\n"}
+,{"stream_name":"stdout","time":1294.425349225,"data":"[Epoch 29/32] loss=0.00248\n"}
+,{"stream_name":"stdout","time":1330.239129642,"data":"[Epoch 30/32] loss=0.00245\n"}
+,{"stream_name":"stdout","time":1366.267804268,"data":"[Epoch 31/32] loss=0.00244\n"}
+,{"stream_name":"stdout","time":1406.715201619,"data":"[Epoch 32/32] loss=0.00243 | val_PCK@0.10=0.9827 | val_PCK@0.05=0.9036 | LR=0.9479 | tail=0.99 lleg=0.95 lwing=0.95\n"}
+,{"stream_name":"stdout","time":1406.715255996,"data":"Training completed in 1344.68s; best val PCK@0.10=0.9841\n"}
+,{"stream_name":"stderr","time":1407.245777164,"data":"/kaggle/src/script.py:495: DeprecationWarning: You are using the legacy TorchScript-based ONNX export. Starting in PyTorch 2.9, the new torch.export-based ONNX exporter has become the default. Learn more about the new export logic: https://docs.pytorch.org/docs/stable/onnx_export.html. For exporting control flow: https://pytorch.org/tutorials/beginner/onnx/export_control_flow_model_to_onnx_tutorial.html\n"}
+,{"stream_name":"stderr","time":1407.245815644,"data":"  torch.onnx.export(\n"}
+,{"stream_name":"stderr","time":1410.013279705,"data":"WARNING:root:Please consider to run pre-processing before quantization. Refer to example: https://github.com/microsoft/onnxruntime-inference-examples/blob/main/quantization/image_classification/cpu/ReadMe.md \n"}
+,{"stream_name":"stdout","time":1637.82140912,"data":"{\n"}
+,{"stream_name":"stdout","time":1637.821446286,"data":"  \"pt_test_1000_pck10\": 0.9787,\n"}
+,{"stream_name":"stdout","time":1637.821452657,"data":"  \"pt_test_1000_lr_acc\": 0.926,\n"}
+,{"stream_name":"stdout","time":1637.821458058,"data":"  \"int8_test_400_pck10\": 0.9789,\n"}
+,{"stream_name":"stdout","time":1637.821463379,"data":"  \"int8_test_400_lr_acc\": 0.9225,\n"}
+,{"stream_name":"stdout","time":1637.821468675,"data":"  \"recommended\": \"avian_bird_resnet50_v1_int8.onnx\",\n"}
+,{"stream_name":"stdout","time":1637.821474092,"data":"  \"int8_size_mb\": 62.6,\n"}
+,{"stream_name":"stdout","time":1637.821479579,"data":"  \"int8_sha256\": \"4a7c6d28b39f4e77fcd89dac948e195172643d39ef9df5e566e39775d2fb9940\"\n"}
+,{"stream_name":"stdout","time":1637.821485407,"data":"}\n"}
+,{"stream_name":"stderr","time":1666.138214935,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":1666.138247129,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":1666.423283746,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":1666.423310361,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":1667.263180262,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":1668.466358235,"data":"[NbConvertApp] Writing 422823 bytes to __results__.html\n"}
+]

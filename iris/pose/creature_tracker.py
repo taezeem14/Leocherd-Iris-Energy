@@ -488,21 +488,26 @@ class UniversalCreaturePoseEstimator:
 
             for side, flap in (("Left", lw_flap), ("Right", rw_flap)):
                 pb = rest[f"{side}Wing_Base"] + root_shift
-                tip_tgt = rest[f"{side}Wing_Tip"] + root_shift + np.array([0.0, flap, -0.08 * abs(flap)], dtype=np.float32)
-                pole = pb + np.array([0.0, 0.35 + flap, 0.15], dtype=np.float32)
+                tip_tgt = rest[f"{side}Wing_Tip"] + root_shift + np.array([0.0, flap * 0.45, -0.04 * abs(flap)], dtype=np.float32)
+                pole = pb + np.array([0.0, 0.25 + flap, 0.12], dtype=np.float32)
                 ik = ik_wing.solve(pb, tip_tgt, pole, l1=l_w1, l2=l_w2)
                 world_map[f"{side}Wing_Base"] = (ik.p_root, 0.88, 0.90)
                 world_map[f"{side}Wing_Mid"] = (ik.p_mid, 0.90, 0.92)
                 world_map[f"{side}Wing_Tip"] = (ik.p_end, 0.92, 0.95)
 
-            # Legs tuck slightly during upstroke; tail pitches inversely for pitch stability
+            if "Beak" in rest:
+                world_map["Beak"] = (rest["Beak"] + root_shift + np.array([0.03 * np.sin(0.3 * t), head_dy, 0.0], dtype=np.float32), 0.85, 0.88)
+
+            # Legs alternate gently during walking; tail pitches inversely for pitch stability
             mean_flap = 0.5 * (lw_flap + rw_flap)
             for side, phase_s in (("Left", 1.0), ("Right", -1.0)):
-                step = 0.08 * max(0.0, math.sin(0.35 * t) * phase_s)
+                step = 0.05 * max(0.0, math.sin(0.35 * t) * phase_s)
                 world_map[f"{side}Thigh"] = (rest[f"{side}Thigh"] + root_shift, 0.35, 0.25)
-                world_map[f"{side}Knee"] = (rest[f"{side}Knee"] + root_shift + np.array([0.0, 0.05 * max(0.0, mean_flap) + step, 0.04 * step], dtype=np.float32), 0.35, 0.25)
-                world_map[f"{side}Ankle"] = (rest[f"{side}Ankle"] + root_shift + np.array([0.0, 0.08 * max(0.0, mean_flap) + 1.4 * step, 0.0], dtype=np.float32), 0.40, 0.30)
-                world_map[f"{side}Foot"] = (rest[f"{side}Foot"] + root_shift + np.array([0.0, 0.10 * max(0.0, mean_flap) + 1.8 * step, 0.0], dtype=np.float32), 0.42, 0.32)
+                world_map[f"{side}Knee"] = (rest[f"{side}Knee"] + root_shift + np.array([0.0, 0.03 * max(0.0, mean_flap) + step, 0.03 * step], dtype=np.float32), 0.35, 0.25)
+                world_map[f"{side}Ankle"] = (rest[f"{side}Ankle"] + root_shift + np.array([0.0, 0.04 * max(0.0, mean_flap) + 1.2 * step, 0.0], dtype=np.float32), 0.40, 0.30)
+                world_map[f"{side}Foot"] = (rest[f"{side}Foot"] + root_shift + np.array([0.0, 0.05 * max(0.0, mean_flap) + 1.5 * step, 0.0], dtype=np.float32), 0.42, 0.32)
+                if f"{side}Toes" in rest:
+                    world_map[f"{side}Toes"] = (rest[f"{side}Toes"] + root_shift + np.array([0.0, 0.05 * max(0.0, mean_flap) + 1.5 * step, 0.0], dtype=np.float32), 0.42, 0.32)
 
             for k in (1, 2, 3):
                 t_key = f"Tail_{k}"
