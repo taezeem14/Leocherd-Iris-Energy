@@ -1,0 +1,111 @@
+CPU rendering 12 BVH views into zoo/image/ ...
+libpng warning: eXIf: duplicate
+Using texture reconstruction_3fec3143_diffuse.png.png (512, 512, 3)
+
+exporting mesh:   0%|          | 0/90 [00:00<?, ?it/s]
+exporting mesh:  18%|█▊        | 16/90 [00:00<00:00, 150.65it/s]
+exporting mesh:  36%|███▌      | 32/90 [00:00<00:00, 150.20it/s]
+exporting mesh:  53%|█████▎    | 48/90 [00:00<00:00, 150.42it/s]
+exporting mesh:  71%|███████   | 64/90 [00:00<00:00, 148.56it/s]
+exporting mesh:  89%|████████▉ | 80/90 [00:00<00:00, 149.25it/s]
+exporting mesh: 100%|██████████| 90/90 [00:00<00:00, 149.65it/s]
+  rendered IrisChicken#IrisChicken-Walk/y0: 16 PNGs
+
+exporting mesh:   0%|          | 0/90 [00:00<?, ?it/s]
+exporting mesh:  18%|█▊        | 16/90 [00:00<00:00, 154.23it/s]
+exporting mesh:  36%|███▌      | 32/90 [00:00<00:00, 152.17it/s]
+exporting mesh:  53%|█████▎    | 48/90 [00:00<00:00, 153.14it/s]
+exporting mesh:  71%|███████   | 64/90 [00:00<00:00, 153.19it/s]
+exporting mesh:  89%|████████▉ | 80/90 [00:00<00:00, 152.83it/s]
+exporting mesh: 100%|██████████| 90/90 [00:00<00:00, 153.31it/s]
+  rendered IrisChicken#IrisChicken-Walk/y135: 16 PNGs
+
+exporting mesh:   0%|          | 0/90 [00:00<?, ?it/s]
+exporting mesh:  18%|█▊        | 16/90 [00:00<00:00, 151.59it/s]
+exporting mesh:  36%|███▌      | 32/90 [00:00<00:00, 152.35it/s]
+exporting mesh:  53%|█████▎    | 48/90 [00:00<00:00, 150.61it/s]
+exporting mesh:  71%|███████   | 64/90 [00:00<00:00, 151.88it/s]
+exporting mesh:  89%|████████▉ | 80/90 [00:00<00:00, 152.91it/s]
+exporting mesh: 100%|██████████| 90/90 [00:00<00:00, 152.52it/s]
+  rendered IrisChicken#IrisChicken-Walk/y15: 16 PNGs
+
+exporting mesh:   0%|          | 0/90 [00:00<?, ?it/s]
+exporting mesh:  18%|█▊        | 16/90 [00:00<00:00, 151.83it/s]
+exporting mesh:  36%|███▌      | 32/90 [00:00<00:00, 153.02it/s]
+exporting mesh:  53%|█████▎    | 48/90 [00:00<00:00, 153.08it/s]
+exporting mesh:  71%|███████   | 64/90 [00:00<00:00, 151.99it/s]
+exporting mesh:  89%|████████▉ | 80/90 [00:00<00:00, 153.30it/s]
+exporting mesh: 100%|██████████| 90/90 [00:00<00:00, 153.16it/s]
+  rendered IrisChicken#IrisChicken-Walk/y180: 16 PNGs
+
+exporting mesh:   0%|          | 0/90 [00:00<?, ?it/s]
+exporting mesh:  18%|█▊        | 16/90 [00:00<00:00, 152.59it/s]
+exporting mesh:  36%|███▌      | 32/90 [00:00<00:00, 153.32it/s]
+exporting mesh:  53%|█████▎    | 48/90 [00:00<00:00, 153.39it/s]
+exporting mesh:  71%|███████   | 64/90 [00:00<00:00, 153.67it/s]
+exporting mesh:  89%|████████▉ | 80/90 [00:00<00:00, 153.20it/s]
+exporting mesh: 100%|██████████| 90/90 [00:00<00:00, 153.39it/s]
+  rendered IrisChicken#IrisChicken-Walk/y225: 16 PNGs
+
+exporting mesh:   0%|          | 0/90 [00:00<?, ?it/s]
+exporting mesh:  18%|█▊        | 16/90 [00:00<00:00, 155.03it/s]
+exporting mesh:  36%|███▌      | 32/90 [00:00<00:00, 153.24it/s]
+exporting mesh:  53%|█████▎    | 48/90 [00:00<00:00, 152.64it/s]
+exporting mesh:  71%|███████   | 64/90 [00:00<00:00, 153.05it/s]
+exporting mesh:  89%|████████▉ | 80/90 [00:00<00:00, 151.66it/s]
+exporting mesh: 100%|██████████| 90/90 [00:00<00:00, 152.09it/s]
+  rendered IrisChicken#IrisChicken-Walk/y270: 16 PNGs
+
+exporting mesh:   0%|          | 0/90 [00:00<?, ?it/s]
+exporting mesh:  18%|█▊        | 16/90 [00:00<00:00, 153.86it/s]
+exporting mesh:  36%|███▌      | 32/90 [00:00<00:00, 154.35it/s]
+exporting mesh:  53%|█████▎    | 48/90 [00:00<00:00, 153.33it/s]
+exporting mesh:  71%|███████   | 64/90 [00:00<00:00, 152.19it/s]
+exporting mesh:  89%|████████▉ | 80/90 [00:00<00:00, 152.88it/s]
+exporting mesh: 100%|██████████| 90/90 [00:00<00:00, 152.07it/s]
+  rendered IrisChicken#IrisChicken-Walk/y30: 16 PNGs
+
+exporting mesh:   0%|          | 0/90 [00:00<?, ?it/s]
+exporting mesh:  18%|█▊        | 16/90 [00:00<00:00, 150.63it/s]
+exporting mesh:  36%|███▌      | 32/90 [00:00<00:00, 145.26it/s]
+exporting mesh:  53%|█████▎    | 48/90 [00:00<00:00, 148.79it/s]
+exporting mesh:  71%|███████   | 64/90 [00:00<00:00, 150.18it/s]
+exporting mesh:  89%|████████▉ | 80/90 [00:00<00:00, 139.29it/s]
+exporting mesh: 100%|██████████| 90/90 [00:00<00:00, 142.62it/s]
+  rendered IrisChicken#IrisChicken-Walk/y315: 16 PNGs
+
+exporting mesh:   0%|          | 0/90 [00:00<?, ?it/s]
+exporting mesh:  18%|█▊        | 16/90 [00:00<00:00, 151.12it/s]
+exporting mesh:  36%|███▌      | 32/90 [00:00<00:00, 150.77it/s]
+exporting mesh:  53%|█████▎    | 48/90 [00:00<00:00, 149.34it/s]
+exporting mesh:  71%|███████   | 64/90 [00:00<00:00, 149.79it/s]
+exporting mesh:  88%|████████▊ | 79/90 [00:00<00:00, 149.73it/s]
+exporting mesh: 100%|██████████| 90/90 [00:00<00:00, 149.66it/s]
+  rendered IrisChicken#IrisChicken-Walk/y45: 16 PNGs
+
+exporting mesh:   0%|          | 0/90 [00:00<?, ?it/s]
+exporting mesh:  17%|█▋        | 15/90 [00:00<00:00, 149.54it/s]
+exporting mesh:  33%|███▎      | 30/90 [00:00<00:00, 148.86it/s]
+exporting mesh:  51%|█████     | 46/90 [00:00<00:00, 149.52it/s]
+exporting mesh:  68%|██████▊   | 61/90 [00:00<00:00, 148.83it/s]
+exporting mesh:  84%|████████▍ | 76/90 [00:00<00:00, 148.33it/s]
+exporting mesh: 100%|██████████| 90/90 [00:00<00:00, 148.63it/s]
+  rendered IrisChicken#IrisChicken-Walk/y60: 16 PNGs
+
+exporting mesh:   0%|          | 0/90 [00:00<?, ?it/s]
+exporting mesh:  17%|█▋        | 15/90 [00:00<00:00, 148.79it/s]
+exporting mesh:  33%|███▎      | 30/90 [00:00<00:00, 148.44it/s]
+exporting mesh:  50%|█████     | 45/90 [00:00<00:00, 148.46it/s]
+exporting mesh:  67%|██████▋   | 60/90 [00:00<00:00, 148.59it/s]
+exporting mesh:  84%|████████▍ | 76/90 [00:00<00:00, 149.46it/s]
+exporting mesh: 100%|██████████| 90/90 [00:00<00:00, 148.79it/s]
+  rendered IrisChicken#IrisChicken-Walk/y75: 16 PNGs
+
+exporting mesh:   0%|          | 0/90 [00:00<?, ?it/s]
+exporting mesh:  17%|█▋        | 15/90 [00:00<00:00, 145.19it/s]
+exporting mesh:  34%|███▍      | 31/90 [00:00<00:00, 148.95it/s]
+exporting mesh:  51%|█████     | 46/90 [00:00<00:00, 148.84it/s]
+exporting mesh:  68%|██████▊   | 61/90 [00:00<00:00, 148.80it/s]
+exporting mesh:  84%|████████▍ | 76/90 [00:00<00:00, 148.59it/s]
+exporting mesh: 100%|██████████| 90/90 [00:00<00:00, 148.46it/s]
+  rendered IrisChicken#IrisChicken-Walk/y90: 16 PNGs

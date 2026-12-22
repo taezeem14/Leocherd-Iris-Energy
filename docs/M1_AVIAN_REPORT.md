@@ -109,15 +109,24 @@ Command executed: `python scripts/verify_m1_avian.py --max-frames 45` (local leg
 - **`real_hen_and_chicks` & `real_rooster_walking`:** Washed-out / foliage-occluded bills produce `median_bill_confidence = 0.063–0.093` (honestly shown as red dots on the 3-panel contact sheets) and occasional pitch noise (`rooster_walking f1/f12`).
 - **`real_cock_and_hens_yard`:** Overhead multi-bird ID switch at `f34` and extreme neck recoil at `f45` from top-down camera angle.
 
-### 5.3 `MoCapAnything V2` Experiment Status (Private Kaggle GPU) & License Audit
-- **Runner & private dataset:** `experiments/kaggle/mocapanything_v2_chicken/run_mocapanything_v2.py` (`is_private: true`, Tesla T4, dataset `mtaezeemtariqmatta/iris-chicken-mocap-test` containing `IrisChicken.fbx` verified facing Blender `-Y = [0, -1, 0]`, `IrisChicken-Walk.fbx`, and the 3 public Wikimedia chicken clips). Comparison stitcher ready at `scripts/build_mocap_comparison_video.py`.
-- **v1 execution result (`outputs/mocapanything_v2_chicken/kaggle_pull_v1/leocherd-iris-mocapanything-v2-chicken-private.log`):**
-  - `01_install_blender` (Blender 4.2.3 Linux x64): **`rc=0` (24.81s)**
-  - `02_clone_repo` (`phongdaot/MocapAnything`): **`rc=0` (2.24s)**
-  - `03_pip_deps`: **`rc=0` (5.35s)**
-  - `04_download_weights` (`kehong/MoCapAnythingV2-weights/video2pos2rot_epoch60.pt`): **`rc=0` (5.53s)**
-  - `05_write_front_npy` (`[0, -1, 0]`): **`rc=0` (0.21s)**
-  - `06_custom_rig_preprocess` (`bash examples/custom_rig/run.sh IrisChicken`): started at `50.24s`; worker stopped with `KernelWorkerStatus.CANCEL_ACKNOWLEDGED` before `run.sh` flushed buffered stdout.
-- **v2 status:** Re-pushed with live line-by-line stdout streaming (`Popen`, `PYTHONUNBUFFERED=1`) and `blender --version` check; currently **`QUEUED`** on Kaggle T4 (awaiting GPU slot as of `2026-12-22 14:33 UTC`). Will append the side-by-side comparison MP4 & V2 qualitative findings (or exact stage error log) as soon as v2 finishes.
-- **License audit (`phongdaot/MocapAnything`):** Core code & V2 weights are **MIT**, `facebook/dinov2-large` is **Apache-2.0**, **BUT** two third-party blockers forbid unmodified commercial bundling: `preprocess/briarmbg.py` (`briaai/RMBG-1.4`, © BRIA AI — **non-commercial without separate BRIA license**) and **Truebones Zoo** training motion data (**NOT MIT**, restricts redistribution).
-- **Unity / Unreal Engine 5 screenshots:** Dev laptop (Intel Pentium B950, no AVX/GPU) cannot run Unity 6 or UE5 live editors; `.blend` and `.fbx` were verified in Blender `4.2.3 LTS` (`25` bones, `672` verts, embedded texture `True`, identical vertex deformation). Live Unity/UE5 captures require a GPU workstation (`engines/WORKSTATION_SETUP.md`).
+### 5.3 `MoCapAnything V2` Completed Benchmark (Private Kaggle Tesla T4) & License Audit
+- **Runner & private dataset:** `experiments/kaggle/mocapanything_v2_chicken/run_mocapanything_v2.py` (`is_private: true`, Tesla T4, PyTorch `2.11.0+cu130`, `phongdaot/MocapAnything` commit `c99fb22c2f6001958c73c197065322b98ca0b93b`, dataset `mtaezeemtariqmatta/iris-chicken-mocap-test` containing `IrisChicken.fbx` verified facing Blender `-Y = [0, -1, 0]`, `IrisChicken-Walk.fbx`, and the 3 public Wikimedia chicken clips).
+- **Engineering fix from v2 -> v3:** v1/v2 proved Stages 1–8 passed in `~79–103s`, then hung/canceled in Stage 9 (`render_bvh_videos_fast.py`) spawning headless Blender EEVEE OpenGL. Replacing Stage 9 with a pure-Python CPU painter's Z-buffer renderer (`06b_cpu_render_zoo_images`, `16.81s`) and disabling EEVEE inside `inference.yaml` (`blender_path: null`) completed **all 3 clips with `rc=0` (`成功 3 / 失败 0`)**:
+  - `06_preprocess_stages_1_to_8`: `rc=0` (`79.23s`)
+  - `06b_cpu_render_zoo_images`: `rc=0` (`16.81s`, 12 yaw views × 16 PNGs)
+  - `06c_preprocess_image_only`: `rc=0` (`85.51s`, DINOv2-large + RMBG-1.4 on T4)
+  - `07_video2pose2rot_inference`: `rc=0` (`145.81s`, **21/21 prediction files** downloaded via `%23` URL encoding; saved locally with `__` replacing `#` under `outputs/mocapanything_v2_chicken/predictions/`).
+- **Side-by-side comparison (`Source | Iris No-Sine | MoCapAnything V2`) & BVH audit (`outputs/mocapanything_v2_chicken/comparisons/`, `v2_comparison_summary.json`):**
+
+| Real Chicken Clip | V2 Bones / Frames / BVH FPS | V2 `Head` / `Neck` / `Leg` / `Wing` ROM | V2 Visual Behavior (Inspected Contact Sheets) | Comparison Verdict |
+|---|---|:---:|---|---|
+| `real_rooster_clear` | `25` / `42` / `30.0` *(src `15.0`)* | `0.0°` / `2.6°` / `20.7°` / `8.3°` | Upright bipedal skeleton, calm folded wings (`8.3°`), subtle walking legs, **but splayed frog-like wide stance, `Head=0.0°`, root pinned (`0.0`), 2× FPS tag** | **Iris No-Sine wins** (`Head->Beak 27.9°`, grounded digitigrade feet, `0.576 cm/f` slide, textured mesh + `.blend`/`.fbx`/`.glb`) |
+| `real_chicken_kanagawa_2025` | `25` / `90` / `30.0` *(src `15.0`)* | `0.0°` / `8.5°` / `60.2°` / `34.5°` | `f1–f31`: splayed limbs; **`f46–f60`: skeleton collapses into a tangled ball** (RMBG-1.4 mixes multiple white birds on concrete without a detector box) | **Iris No-Sine wins** (stays structurally intact & bows down to peck at `f46/f60`, `glb Head.y r=+0.940`; ID-switch documented) |
+| `real_hen_and_chicks` | `25` / `75` / `30.0` *(src `15.0`)* | `0.0°` / `32.1°` / `108.6°` / `29.7°` | **Flattened horizontally across the whole clip** (`RMBG-1.4` fails on low-contrast white hen + dirt + chicks + title text) | **Iris No-Sine wins** (stays upright/grounded & tilts down on foraging frames; low `0.063` bill conf documented) |
+
+- **Direct answers to Mateen's 4 comparison questions:**
+  1. *Does V2's head go down when the real bird pecks?* **No** (`Head = 0.0°` on all 3 BVHs; no visible downward peck in `kanagawa` or `hen_and_chicks` — `kanagawa` collapses at `f46–f60` and `hen_and_chicks` flattens horizontally).
+  2. *Do V2's feet step at the same moments?* Only loosely on the clean high-contrast `real_rooster_clear` clip (splayed stance, `20.7°` leg ROM); **no** usable stepping on the multi-bird or low-contrast clips.
+  3. *What failed / manual cleanup needed?* Unmodified `examples/custom_rig/` fails on headless Kaggle OpenGL (`render_bvh_videos_fast.py`), writes `30 FPS` BVH tags for `15 FPS` videos, pins root translation to `0.0`, wraps `Hips` Euler `±180°` (`359°`), outputs `Head = 0.0°`, and collapses/flattens whenever `RMBG-1.4` matting breaks on cluttered/multi-bird scenes. Fixing those clips would require manual keyframe re-authoring plus replacing `RMBG-1.4` with a tracked single-bird detector crop.
+  4. *Licenses blocking sale:* `phongdaot/MocapAnything` code & V2 weights are **MIT** (`facebook/dinov2-large` is **Apache-2.0**), **BUT** two third-party blockers forbid unmodified commercial bundling: `preprocess/briarmbg.py` (`briaai/RMBG-1.4`, © BRIA AI — **non-commercial without separate BRIA license**) and **Truebones Zoo** training motion data (**NOT MIT**, restricts redistribution).
+- **Note on `real_rooster_clear` re-exported files & engines:** Use `outputs/m1_avian_causal_eval/real_rooster_clear/real_rooster_clear.fbx` / `reconstruction_30689a10.{blend,glb,gltf}` (verified in Blender `4.2.3 LTS`: `25` bones, `672` verts, texture=`True`, `0.06007 m` deformation). Dev laptop (Pentium B950, no AVX/GPU) cannot run Unity 6 or UE5 live editors (`engines/WORKSTATION_SETUP.md`).

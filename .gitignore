@@ -75,6 +75,7 @@ Thumbs.db
 !outputs/v1_ground_truth/leocherd-iris-v1-unseen-gt-and-joint-angles.log
 !outputs/kaggle_m1_avian_v2/leocherd-iris-m1-avian-pose-gpu.log
 !outputs/mocapanything_v2_chicken/kaggle_pull_v1/leocherd-iris-mocapanything-v2-chicken-private.log
+!outputs/mocapanything_v2_chicken/kaggle_pull_v3/mocapanything_v2_out/*.log
 *.blend1
 .pytest_temp/
 dist/

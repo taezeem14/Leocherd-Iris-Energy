@@ -1,0 +1,78 @@
+
+============================================================
+[14b] preprocess_image_only (DINOv2 only, GPU)
+============================================================
+Root Dir:   zoo
+ -> Image:  zoo/image
+ -> Output: zoo/npz_train_image_only
+Loading background remover from briaai/RMBG-1.4
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading facebook/dinov2-large directly (TripoSG not available).
+[INFO] shard 0/1, will process 12 sequences
+
+Shard 0:   0%|          | 0/12 [00:00<?, ?seq/s]/kaggle/working/MocapAnything/preprocess/image_process.py:106: UserWarning: Only one label was provided to `remove_small_objects`. Did you mean to use a boolean array?
+  cleaned_alpha = remove_small_objects(labeled_alpha, min_size=200)
+
+                                                
+[DONE] zoo/image/IrisChicken#IrisChicken-Walk/y0 -> zoo/npz_train_image_only/IrisChicken#IrisChicken-Walk/y0.npz, 16 frames
+
+Shard 0:   0%|          | 0/12 [00:11<?, ?seq/s]
+Shard 0:   8%|▊         | 1/12 [00:11<02:01, 11.06s/seq]
+                                                        
+[DONE] zoo/image/IrisChicken#IrisChicken-Walk/y135 -> zoo/npz_train_image_only/IrisChicken#IrisChicken-Walk/y135.npz, 16 frames
+
+Shard 0:   8%|▊         | 1/12 [00:14<02:01, 11.06s/seq]
+Shard 0:  17%|█▋        | 2/12 [00:14<01:06,  6.69s/seq]
+                                                        
+[DONE] zoo/image/IrisChicken#IrisChicken-Walk/y15 -> zoo/npz_train_image_only/IrisChicken#IrisChicken-Walk/y15.npz, 16 frames
+
+Shard 0:  17%|█▋        | 2/12 [00:18<01:06,  6.69s/seq]
+Shard 0:  25%|██▌       | 3/12 [00:18<00:47,  5.30s/seq]
+                                                        
+[DONE] zoo/image/IrisChicken#IrisChicken-Walk/y180 -> zoo/npz_train_image_only/IrisChicken#IrisChicken-Walk/y180.npz, 16 frames
+
+Shard 0:  25%|██▌       | 3/12 [00:21<00:47,  5.30s/seq]
+Shard 0:  33%|███▎      | 4/12 [00:21<00:37,  4.63s/seq]
+                                                        
+[DONE] zoo/image/IrisChicken#IrisChicken-Walk/y225 -> zoo/npz_train_image_only/IrisChicken#IrisChicken-Walk/y225.npz, 16 frames
+
+Shard 0:  33%|███▎      | 4/12 [00:25<00:37,  4.63s/seq]
+Shard 0:  42%|████▏     | 5/12 [00:25<00:29,  4.28s/seq]
+                                                        
+[DONE] zoo/image/IrisChicken#IrisChicken-Walk/y270 -> zoo/npz_train_image_only/IrisChicken#IrisChicken-Walk/y270.npz, 16 frames
+
+Shard 0:  42%|████▏     | 5/12 [00:29<00:29,  4.28s/seq]
+Shard 0:  50%|█████     | 6/12 [00:29<00:24,  4.08s/seq]
+                                                        
+[DONE] zoo/image/IrisChicken#IrisChicken-Walk/y30 -> zoo/npz_train_image_only/IrisChicken#IrisChicken-Walk/y30.npz, 16 frames
+
+Shard 0:  50%|█████     | 6/12 [00:32<00:24,  4.08s/seq]
+Shard 0:  58%|█████▊    | 7/12 [00:32<00:19,  3.95s/seq]
+                                                        
+[DONE] zoo/image/IrisChicken#IrisChicken-Walk/y315 -> zoo/npz_train_image_only/IrisChicken#IrisChicken-Walk/y315.npz, 16 frames
+
+Shard 0:  58%|█████▊    | 7/12 [00:36<00:19,  3.95s/seq]
+Shard 0:  67%|██████▋   | 8/12 [00:36<00:15,  3.87s/seq]
+                                                        
+[DONE] zoo/image/IrisChicken#IrisChicken-Walk/y45 -> zoo/npz_train_image_only/IrisChicken#IrisChicken-Walk/y45.npz, 16 frames
+
+Shard 0:  67%|██████▋   | 8/12 [00:40<00:15,  3.87s/seq]
+Shard 0:  75%|███████▌  | 9/12 [00:40<00:11,  3.83s/seq]
+                                                        
+[DONE] zoo/image/IrisChicken#IrisChicken-Walk/y60 -> zoo/npz_train_image_only/IrisChicken#IrisChicken-Walk/y60.npz, 16 frames
+
+Shard 0:  75%|███████▌  | 9/12 [00:44<00:11,  3.83s/seq]
+Shard 0:  83%|████████▎ | 10/12 [00:44<00:07,  3.80s/seq]
+                                                         
+[DONE] zoo/image/IrisChicken#IrisChicken-Walk/y75 -> zoo/npz_train_image_only/IrisChicken#IrisChicken-Walk/y75.npz, 16 frames
+
+Shard 0:  83%|████████▎ | 10/12 [00:47<00:07,  3.80s/seq]
+Shard 0:  92%|█████████▏| 11/12 [00:47<00:03,  3.79s/seq]
+                                                         
+[DONE] zoo/image/IrisChicken#IrisChicken-Walk/y90 -> zoo/npz_train_image_only/IrisChicken#IrisChicken-Walk/y90.npz, 16 frames
+
+Shard 0:  92%|█████████▏| 11/12 [00:51<00:03,  3.79s/seq]
+Shard 0: 100%|██████████| 12/12 [00:51<00:00,  3.78s/seq]
+Shard 0: 100%|██████████| 12/12 [00:51<00:00,  4.31s/seq]
+
+Pipeline complete.

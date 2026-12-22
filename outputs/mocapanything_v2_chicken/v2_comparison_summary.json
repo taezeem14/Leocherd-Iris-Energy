@@ -1,0 +1,176 @@
+{
+  "real_rooster_clear": {
+    "side_video": {
+      "ok": true,
+      "frames": 42,
+      "mp4": "outputs\\mocapanything_v2_chicken\\comparisons\\real_rooster_clear_source_iris_v2_side.mp4",
+      "sheet": "outputs\\mocapanything_v2_chicken\\comparisons\\real_rooster_clear_contact_sheet_side.png"
+    },
+    "cam_video": {
+      "ok": true,
+      "frames": 42,
+      "mp4": "outputs\\mocapanything_v2_chicken\\comparisons\\real_rooster_clear_source_iris_v2_camera.mp4",
+      "sheet": "outputs\\mocapanything_v2_chicken\\comparisons\\real_rooster_clear_contact_sheet_camera.png"
+    },
+    "v2_bvh_stats": {
+      "bones": 25,
+      "frames": 42,
+      "fps": 30.0,
+      "root_disp_raw": 0.0,
+      "head_max_rot_deg": 0.0,
+      "neck_max_rot_deg": 2.6,
+      "leg_max_rot_deg": 20.71,
+      "wing_max_rot_deg": 8.33,
+      "top_joints_by_range_deg": [
+        [
+          "Hips",
+          359.53
+        ],
+        [
+          "RightKnee",
+          20.71
+        ],
+        [
+          "LeftThigh",
+          18.92
+        ],
+        [
+          "RightThigh",
+          18.31
+        ],
+        [
+          "RightFoot",
+          14.62
+        ],
+        [
+          "LeftFoot",
+          14.11
+        ],
+        [
+          "RightAnkle",
+          10.95
+        ],
+        [
+          "LeftAnkle",
+          10.69
+        ]
+      ]
+    }
+  },
+  "real_chicken_kanagawa_2025": {
+    "side_video": {
+      "ok": true,
+      "frames": 60,
+      "mp4": "outputs\\mocapanything_v2_chicken\\comparisons\\real_chicken_kanagawa_2025_source_iris_v2_side.mp4",
+      "sheet": "outputs\\mocapanything_v2_chicken\\comparisons\\real_chicken_kanagawa_2025_contact_sheet_side.png"
+    },
+    "cam_video": {
+      "ok": true,
+      "frames": 60,
+      "mp4": "outputs\\mocapanything_v2_chicken\\comparisons\\real_chicken_kanagawa_2025_source_iris_v2_camera.mp4",
+      "sheet": "outputs\\mocapanything_v2_chicken\\comparisons\\real_chicken_kanagawa_2025_contact_sheet_camera.png"
+    },
+    "v2_bvh_stats": {
+      "bones": 25,
+      "frames": 90,
+      "fps": 30.0,
+      "root_disp_raw": 0.0,
+      "head_max_rot_deg": 0.0,
+      "neck_max_rot_deg": 8.5,
+      "leg_max_rot_deg": 60.19,
+      "wing_max_rot_deg": 34.47,
+      "top_joints_by_range_deg": [
+        [
+          "Hips",
+          359.18
+        ],
+        [
+          "RightFoot",
+          62.36
+        ],
+        [
+          "RightKnee",
+          60.19
+        ],
+        [
+          "RightThigh",
+          53.59
+        ],
+        [
+          "RightAnkle",
+          46.73
+        ],
+        [
+          "LeftThigh",
+          38.6
+        ],
+        [
+          "LeftAnkle",
+          34.91
+        ],
+        [
+          "LeftWing_Base",
+          34.47
+        ]
+      ]
+    }
+  },
+  "real_hen_and_chicks": {
+    "side_video": {
+      "ok": true,
+      "frames": 45,
+      "mp4": "outputs\\mocapanything_v2_chicken\\comparisons\\real_hen_and_chicks_source_iris_v2_side.mp4",
+      "sheet": "outputs\\mocapanything_v2_chicken\\comparisons\\real_hen_and_chicks_contact_sheet_side.png"
+    },
+    "cam_video": {
+      "ok": true,
+      "frames": 45,
+      "mp4": "outputs\\mocapanything_v2_chicken\\comparisons\\real_hen_and_chicks_source_iris_v2_camera.mp4",
+      "sheet": "outputs\\mocapanything_v2_chicken\\comparisons\\real_hen_and_chicks_contact_sheet_camera.png"
+    },
+    "v2_bvh_stats": {
+      "bones": 25,
+      "frames": 75,
+      "fps": 30.0,
+      "root_disp_raw": 0.0,
+      "head_max_rot_deg": 0.0,
+      "neck_max_rot_deg": 32.06,
+      "leg_max_rot_deg": 108.64,
+      "wing_max_rot_deg": 29.73,
+      "top_joints_by_range_deg": [
+        [
+          "Hips",
+          355.92
+        ],
+        [
+          "RightThigh",
+          108.64
+        ],
+        [
+          "LeftKnee",
+          63.23
+        ],
+        [
+          "LeftThigh",
+          50.33
+        ],
+        [
+          "Neck",
+          32.06
+        ],
+        [
+          "LeftWing_Mid",
+          29.73
+        ],
+        [
+          "LeftWing_Base",
+          24.03
+        ],
+        [
+          "RightKnee",
+          22.53
+        ]
+      ]
+    }
+  }
+}

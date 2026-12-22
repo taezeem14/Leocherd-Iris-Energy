@@ -54,9 +54,13 @@ def build_three_way(
         iw = ir.shape[1]
         p_i = cv2.resize(ir[:, (2 * iw) // 3 :], (tw, th))
         p_v = cv2.resize(v2[i], (tw, th))
-        cv2.putText(p_s, f"SOURCE: {label} f{i + 1}", (8, 22), cv2.FONT_HERSHEY_SIMPLEX, 0.48, (0, 255, 255), 2)
-        cv2.putText(p_i, "IRIS AVIAN (NO SINE)", (8, 22), cv2.FONT_HERSHEY_SIMPLEX, 0.48, (120, 255, 180), 2)
-        cv2.putText(p_v, "MOCAPANYTHING V2", (8, 22), cv2.FONT_HERSHEY_SIMPLEX, 0.48, (255, 180, 120), 2)
+        # Paint clean header strip so overlaid panel labels never collide with baked sub-panel titles
+        cv2.rectangle(p_s, (0, 0), (tw, 28), (18, 22, 28), -1)
+        cv2.rectangle(p_i, (0, 0), (tw, 28), (18, 22, 28), -1)
+        cv2.rectangle(p_v, (0, 0), (tw, 28), (18, 22, 28), -1)
+        cv2.putText(p_s, f"SOURCE: {label} f{i + 1}", (8, 20), cv2.FONT_HERSHEY_SIMPLEX, 0.48, (0, 255, 255), 1, cv2.LINE_AA)
+        cv2.putText(p_i, f"IRIS AVIAN (NO SINE) f{i + 1}", (8, 20), cv2.FONT_HERSHEY_SIMPLEX, 0.48, (120, 255, 180), 1, cv2.LINE_AA)
+        cv2.putText(p_v, f"MOCAPANYTHING V2 f{i + 1}", (8, 20), cv2.FONT_HERSHEY_SIMPLEX, 0.48, (255, 190, 120), 1, cv2.LINE_AA)
         row = np.hstack([p_s, p_i, p_v])
         vw.write(row)
         rows.append(row)
