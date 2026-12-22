@@ -1,8 +1,36 @@
 [
   {
+    "name": "real_rooster_clear",
+    "file": "real_rooster_clear.mp4",
+    "category": "chicken_walking_side_view",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons: A Rooster.webm",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/7/75/A_Rooster.webm",
+    "sha256": "b60c3d532911043304806075156c439156b74411111040d3872bcef21b468e63",
+    "width": 640,
+    "height": 360,
+    "fps": 15.0,
+    "frames": 42,
+    "size_kb": 1371.2
+  },
+  {
+    "name": "real_chicken_kanagawa_2025",
+    "file": "real_chicken_kanagawa_2025.mp4",
+    "category": "chicken_walking_turning_wing_ruffle",
+    "license": "CC BY 4.0",
+    "source": "Wikimedia Commons: Gallus gallus domesticus - Kanagawa 2025 2 15.webm",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/3/32/Gallus_gallus_domesticus_-_Kanagawa_2025_2_15.webm",
+    "sha256": "5b182e62745beaa00d59076365cb2706efcc1563a14b8b0f6b20a4f4d99c02b8",
+    "width": 640,
+    "height": 360,
+    "fps": 15.0,
+    "frames": 90,
+    "size_kb": 1902.9
+  },
+  {
     "name": "real_rooster_walking",
     "file": "real_rooster_walking.mp4",
-    "category": "rooster_walking_turning",
+    "category": "rooster_standing_front_foliage",
     "license": "CC BY-SA 4.0",
     "source": "Wikimedia Commons: Rooster in viet nam walking nervously..mpg",
     "url": "https://upload.wikimedia.org/wikipedia/commons/c/c6/Rooster_in_viet_nam_walking_nervously..mpg",
@@ -16,7 +44,7 @@
   {
     "name": "real_hen_and_chicks",
     "file": "real_hen_and_chicks.mp4",
-    "category": "hen_foraging_multi_bird",
+    "category": "hen_foraging_pecking_multi_bird",
     "license": "CC BY-SA 4.0",
     "source": "Wikimedia Commons: Native Hen and Chicks.webm",
     "url": "https://upload.wikimedia.org/wikipedia/commons/3/3b/Native_Hen_and_Chicks.webm",
@@ -28,9 +56,23 @@
     "size_kb": 289.7
   },
   {
+    "name": "real_cock_and_hens_yard",
+    "file": "real_cock_and_hens_yard.mp4",
+    "category": "rooster_walking_pecking_yard",
+    "license": "CC BY-SA 4.0",
+    "source": "Wikimedia Commons: Short video of native cock and hens.webm",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/c/c4/Short_video_of_native_cock_and_hens.webm",
+    "sha256": "398adc0c28b7b4e28c56a53da7fa72686a565809308639f8d3523e0c5757145a",
+    "width": 360,
+    "height": 640,
+    "fps": 15.0,
+    "frames": 75,
+    "size_kb": 487.7
+  },
+  {
     "name": "real_bird_flapping_plos",
     "file": "real_bird_flapping_plos.mp4",
-    "category": "wing_flapping",
+    "category": "wing_flapping_xray",
     "license": "CC BY 4.0",
     "source": "Wikimedia Commons / PLOS ONE pone.0153446.s002",
     "url": "https://upload.wikimedia.org/wikipedia/commons/4/4a/Flapping-before-Flight-High-Resolution-Three-Dimensional-SkeletalKinematics-of-Wings-and-Legs-pone.0153446.s002.ogv",
@@ -44,7 +86,7 @@
   {
     "name": "real_hawk_hovering",
     "file": "real_hawk_hovering.mp4",
-    "category": "flying_hovering",
+    "category": "flying_hovering_raptor",
     "license": "CC BY-SA 3.0",
     "source": "Wikimedia Commons: Hawk hovers.ogv",
     "url": "https://upload.wikimedia.org/wikipedia/commons/4/4e/Hawk_hovers.ogv",
@@ -54,19 +96,5 @@
     "fps": 15.0,
     "frames": 75,
     "size_kb": 219.3
-  },
-  {
-    "name": "real_cock_and_hens_yard",
-    "file": "real_cock_and_hens_yard.mp4",
-    "category": "chicken_walking_foraging",
-    "license": "CC BY-SA 4.0",
-    "source": "Wikimedia Commons: Short video of native cock and hens.webm",
-    "url": "https://upload.wikimedia.org/wikipedia/commons/c/c4/Short_video_of_native_cock_and_hens.webm",
-    "sha256": "398adc0c28b7b4e28c56a53da7fa72686a565809308639f8d3523e0c5757145a",
-    "width": 360,
-    "height": 640,
-    "fps": 15.0,
-    "frames": 75,
-    "size_kb": 487.7
   }
 ]

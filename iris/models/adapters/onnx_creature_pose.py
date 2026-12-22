@@ -499,6 +499,35 @@ class ONNXAvianPoseEstimator:
             return "flight"
         return "walking"
 
+    def _track_patch_box(
+        self,
+        prev_gray: np.ndarray,
+        cur_gray: np.ndarray,
+        prev_box: List[float],
+    ) -> List[float]:
+        """Tracks the last good bounding box across a missed YOLOX frame using normalized template matching."""
+        h, w = cur_gray.shape[:2]
+        x1, y1, x2, y2 = [int(round(v)) for v in prev_box]
+        x1, y1 = max(0, x1), max(0, y1)
+        x2, y2 = min(w, max(x1 + 12, x2)), min(h, max(y1 + 12, y2))
+        tpl = prev_gray[y1:y2, x1:x2]
+        if tpl.size < 100:
+            return list(prev_box)
+        bw, bh = x2 - x1, y2 - y1
+        pad_x, pad_y = max(36, int(bw * 0.75)), max(36, int(bh * 0.75))
+        sx1, sy1 = max(0, x1 - pad_x), max(0, y1 - pad_y)
+        sx2, sy2 = min(w, x2 + pad_x), min(h, y2 + pad_y)
+        search = cur_gray[sy1:sy2, sx1:sx2]
+        if search.shape[0] <= tpl.shape[0] or search.shape[1] <= tpl.shape[1]:
+            return list(prev_box)
+        res = cv2.matchTemplate(search, tpl, cv2.TM_CCOEFF_NORMED)
+        _, max_val, _, max_loc = cv2.minMaxLoc(res)
+        if max_val < 0.35:
+            return list(prev_box)  # Hold last good box cleanly instead of jumping to central crop
+        nx1 = float(sx1 + max_loc[0])
+        ny1 = float(sy1 + max_loc[1])
+        return [nx1, ny1, min(float(w), nx1 + bw), min(float(h), ny1 + bh)]
+
     def estimate_video(
         self,
         frames: List[Tuple[np.ndarray, int, float]],
@@ -506,23 +535,42 @@ class ONNXAvianPoseEstimator:
         fps: float = 15.0,
         save_pose_json: Optional[Path] = None,
         posture_mode: Optional[str] = None,
+        initial_box: Optional[Sequence[float]] = None,
     ) -> Tuple[List[PoseFrame], Skeleton, Dict[str, Any]]:
         if not frames:
             raise ValueError("Empty frame batch supplied to ONNXAvianPoseEstimator.")
 
         h, w = frames[0][0].shape[:2]
-        prev_box: Optional[List[float]] = None
+        grays = [cv2.cvtColor(rgb, cv2.COLOR_RGB2GRAY) for rgb, _, _ in frames]
+        # Pass 1: run YOLOX bird detector on every frame (replace central-crop fallback with tracked box!)
+        raw_dets: List[Optional[Dict[str, Any]]] = []
         det_hits = 0
         detected_labels: Dict[str, int] = {}
-        bboxes_used: List[List[float]] = []
-        frames_payload: List[Dict[str, Any]] = []
-        kpts_all = np.zeros((len(frames), len(CUB_AVIAN_KEYPOINT_NAMES), 3), dtype=np.float32)
-
-        for t, (rgb, f_idx, ts) in enumerate(frames):
+        box_sources: Dict[str, int] = {}
+        for t, (rgb, _, _) in enumerate(frames):
             dets = self.detector.detect(rgb, allowed_class_ids=AVIAN_COCO_IDS)
-            chosen_box: Optional[List[float]] = None
-            chosen_label = "fallback"
+            raw_dets.append(dets[0] if dets else None)
+            # Store all candidates inside attribute only when tracking
+            if dets:
+                det_hits += 1
+            raw_dets[-1] = dets  # type: ignore[assignment]
 
+        # Seed initial box from user override OR earliest valid detection (eliminates blind central crop!)
+        first_det_idx = next((i for i, ds in enumerate(raw_dets) if ds), None)
+        if initial_box is not None and len(initial_box) == 4:
+            seed_box: Optional[List[float]] = [float(v) for v in initial_box]
+        elif first_det_idx is not None:
+            seed_box = list(raw_dets[first_det_idx][0]["bbox_xyxy"])  # type: ignore[index]
+        else:
+            seed_box = None
+
+        bboxes_used: List[List[float]] = []
+        bbox_srcs: List[str] = []
+        prev_box: Optional[List[float]] = seed_box
+        prev_gray: Optional[np.ndarray] = grays[0] if seed_box is not None else None
+
+        for t in range(len(frames)):
+            dets = raw_dets[t] or []  # type: ignore[assignment]
             if dets:
                 if prev_box is not None:
                     best_det = max(
@@ -531,19 +579,38 @@ class ONNXAvianPoseEstimator:
                     )
                 else:
                     best_det = dets[0]
-                chosen_box = best_det["bbox_xyxy"]
+                chosen_box = list(best_det["bbox_xyxy"])
                 chosen_label = best_det["label"]
-                det_hits += 1
                 detected_labels[chosen_label] = detected_labels.get(chosen_label, 0) + 1
                 if prev_box is not None:
                     chosen_box = [0.75 * c + 0.25 * p for c, p in zip(chosen_box, prev_box)]
-                prev_box = chosen_box
-            elif prev_box is not None:
-                chosen_box = prev_box
+                src_tag = "yolox_detected"
+            elif prev_box is not None and prev_gray is not None:
+                if t == 0 and initial_box is not None:
+                    chosen_box = list(prev_box)
+                    src_tag = "user_initial_box"
+                elif first_det_idx is not None and t < first_det_idx and initial_box is None:
+                    chosen_box = list(prev_box)
+                    src_tag = "first_det_backheld"
+                else:
+                    chosen_box = self._track_patch_box(prev_gray, grays[t], prev_box)
+                    src_tag = "tracked_from_last_good"
             else:
                 chosen_box = [0.12 * w, 0.12 * h, 0.88 * w, 0.88 * h]
+                src_tag = "central_fallback_no_detection"
 
+            prev_box = chosen_box
+            prev_gray = grays[t]
             bboxes_used.append(chosen_box)
+            bbox_srcs.append(src_tag)
+            box_sources[src_tag] = box_sources.get(src_tag, 0) + 1
+
+        frames_payload: List[Dict[str, Any]] = []
+        kpts_all = np.zeros((len(frames), len(CUB_AVIAN_KEYPOINT_NAMES), 3), dtype=np.float32)
+
+        for t, (rgb, f_idx, ts) in enumerate(frames):
+            chosen_box = bboxes_used[t]
+            chosen_label = bbox_srcs[t]
             x1, y1, x2, y2 = chosen_box
             bw, bh = max(24.0, x2 - x1), max(24.0, y2 - y1)
             center = np.array([0.5 * (x1 + x2), 0.5 * (y1 + y2)], dtype=np.float32)
@@ -589,7 +656,7 @@ class ONNXAvianPoseEstimator:
             "schema": "iris_learned_pose_2d_v1",
             "clip": clip_name,
             "model": f"local_onnx:{self.pose_model_path.name}",
-            "model_version": self.pose_meta.version if self.pose_meta else "1.0.0",
+            "model_version": self.pose_meta.version if self.pose_meta else "2.0.0-int8",
             "model_sha256": self.pose_meta.sha256 if self.pose_meta else None,
             "detector_model": self.detector.model_path.name,
             "detector_sha256": self.det_meta.sha256 if self.det_meta else None,
@@ -604,8 +671,9 @@ class ONNXAvianPoseEstimator:
             "coordinate_space": "2D image pixels (depth NOT directly observed unless multi-view calibrated)",
             "notes": {
                 "inference_mode": "integrated_local_onnx_cpu_or_cuda",
-                "license_notice": "RESEARCH_BENCHMARK_ONLY (CUB-200-2011; commercial path uses CC BY 4.0 3D-POP)",
+                "license_notice": "RESEARCH_BENCHMARK_ONLY (CUB-200-2011; commercial retrain requires licensed chicken dataset + clean backbone)",
                 "detector_hit_rate": round(det_hits / max(len(frames), 1), 4),
+                "bbox_sources": box_sources,
                 "detected_classes": detected_labels,
             },
             "frames": frames_payload,
@@ -622,8 +690,10 @@ class ONNXAvianPoseEstimator:
         diag["detector_model_file"] = self.detector.model_path.name
         diag["detector_model_sha256"] = self.det_meta.sha256 if self.det_meta else None
         diag["detector_hit_rate"] = round(det_hits / max(len(frames), 1), 4)
+        diag["bbox_sources"] = box_sources
         diag["tracking_gap_frames"] = int(len(frames) - det_hits)
         diag["mean_2d_keypoint_confidence"] = round(float(np.mean(confs)), 4)
+        diag["median_bill_confidence"] = round(float(np.median(kpts_all[:, 1, 2])), 4)
         diag["fraction_2d_keypoints_ge_0_2"] = round(float(np.mean(valid)), 4)
         diag["temporal_2d_jitter_pct_frame"] = round(float(np.mean(jitter_vals) * 100.0), 4) if jitter_vals else None
         diag["license_notice"] = pose_doc["notes"]["license_notice"]

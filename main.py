@@ -562,6 +562,12 @@ def cmd_creature_workflow(args: argparse.Namespace) -> None:
         overrides["max_frames"] = args.max_frames
     if args.pose_json:
         overrides["learned_pose_json"] = args.pose_json
+    if getattr(args, "initial_box", None):
+        vals = [float(x.strip()) for x in str(args.initial_box).split(",") if x.strip()]
+        if len(vals) != 4:
+            print("[ERROR] --initial-box must be 4 comma-separated pixel coords: x1,y1,x2,y2")
+            sys.exit(1)
+        overrides["initial_box"] = vals
 
     ctx = ExecutionContext(
         input_path=str(vid_p),
@@ -634,7 +640,10 @@ def cmd_creature_workflow(args: argparse.Namespace) -> None:
         "processing_fps": round(n_fr / elapsed_sec, 2),
         "root_displacement_m": round(root_disp, 4),
         "detector_hit_rate": diag.get("detector_hit_rate"),
+        "bbox_sources": diag.get("bbox_sources"),
+        "motion_mode": diag.get("motion_mode"),
         "mean_2d_keypoint_confidence": diag.get("mean_2d_keypoint_confidence"),
+        "median_bill_confidence": diag.get("median_bill_confidence"),
         "temporal_2d_jitter_pct_frame": diag.get("temporal_2d_jitter_pct_frame"),
         "detected_posture_mode": diag.get("detected_posture_mode"),
         "per_joint_max_rotation_deg": max_joint_rom,
@@ -647,6 +656,7 @@ def cmd_creature_workflow(args: argparse.Namespace) -> None:
         "input_video": str(vid_p.name),
         "input_sha256": vid_sha,
         "morphology": res.morphology_name,
+        "motion_mode": diag.get("motion_mode"),
         "pose_backend": diag.get("inference_backend", args.pose_backend),
         "pose_model_file": diag.get("pose_model_file"),
         "pose_model_sha256": diag.get("pose_model_sha256"),
@@ -654,6 +664,10 @@ def cmd_creature_workflow(args: argparse.Namespace) -> None:
         "detected_viewpoint": diag.get("detected_viewpoint", diag.get("viewpoint", "monocular")),
         "detected_posture_mode": diag.get("detected_posture_mode"),
         "tracking_gap_frames": diag.get("tracking_gap_frames"),
+        "bbox_sources": diag.get("bbox_sources"),
+        "median_bill_confidence": diag.get("median_bill_confidence"),
+        "inferred_held_frame_counts": diag.get("inferred_held_frame_counts"),
+        "inferred_wingtip_frames": diag.get("inferred_wingtip_frames"),
         "per_joint_visibility": diag.get("per_joint_visibility", {}),
         "occluded_far_side_joints": diag.get("occluded_far_side_joints", diag.get("occluded_or_inferred_joints", [])),
         "limitations": diag.get("limitations", [
@@ -905,6 +919,7 @@ def build_parser() -> argparse.ArgumentParser:
     )
     p_cw.add_argument("--pose-backend", choices=["auto", "local_onnx", "kaggle_gpu", "silhouette"], default="auto")
     p_cw.add_argument("--pose-json", default=None, help="Optional pre-computed learned 2D pose JSON")
+    p_cw.add_argument("--initial-box", default=None, help="Optional initial bird/creature box x1,y1,x2,y2 (px) if frame 0 misses detection")
     p_cw.add_argument("--swap-mesh", default=None, help="Optional studio replacement mesh (.obj or preset:armored_ox / preset:stylized_studio)")
     p_cw.add_argument("--fps", type=int, default=15, help="Processing FPS (default: 15)")
     p_cw.add_argument("--max-frames", type=int, default=None, help="Optional frame cap")

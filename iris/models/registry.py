@@ -70,7 +70,7 @@ MODEL_REGISTRY: Dict[str, ModelMetadata] = {
         name="avian-bird-resnet50-onnx",
         version="2.0.0-int8",
         source_url="https://github.com/taezeem14/Leocherd-Iris-Energy/releases/download/v1.1.0-models/avian_bird_resnet50_v1_int8.onnx",
-        license="RESEARCH_BENCHMARK_ONLY (CUB-200-2011 non-commercial; clean-room commercial retrain uses CC BY 4.0 3D-POP)",
+        license="RESEARCH_BENCHMARK_ONLY (CUB-200-2011 non-commercial; commercial retrain requires 200-300+ licensed chicken frames w/ legs & wingtips)",
         size_mb=62.6,
         sha256="4a7c6d28b39f4e77fcd89dac948e195172643d39ef9df5e566e39775d2fb9940",
         input_shape=[1, 3, 256, 256],
@@ -80,7 +80,7 @@ MODEL_REGISTRY: Dict[str, ModelMetadata] = {
         description=(
             "CUB-200-2011 fine-tuned ResNet-50 15-keypoint avian pose estimator (INT8 ONNX v2; "
             "held-out test n=400 PCK@0.10 = 0.9789, PCK@0.05 = 0.8976, NME = 0.0285, LR ID = 0.9225; "
-            "RESEARCH_BENCHMARK_ONLY)."
+            "RESEARCH_BENCHMARK_ONLY — no wingtips/toes in CUB-200)."
         ),
     ),
     "geometric-kinematic-tracker": ModelMetadata(

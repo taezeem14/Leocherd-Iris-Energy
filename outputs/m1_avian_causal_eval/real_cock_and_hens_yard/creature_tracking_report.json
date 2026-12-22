@@ -1,0 +1,93 @@
+{
+  "source": "learned_2d_pose_json",
+  "model": "local_onnx:avian_bird_resnet50_v1_int8.onnx",
+  "clip": "real_cock_and_hens_yard.mp4",
+  "morphology": "avian",
+  "frame_count": 45,
+  "coordinate_separation": {
+    "observed_2d_axes": [
+      "screen_x",
+      "screen_y"
+    ],
+    "monocular_inferred_axis": "z_depth",
+    "depth_ground_truth_verified": false,
+    "multi_view_required_for_metric_3d": true
+  },
+  "motion_mode": "measured_video_only_no_sine_generation",
+  "detected_posture_mode": "ground_walking_folded_wings",
+  "facing_sign_2d": -1.0,
+  "inferred_wingtip_frames": {
+    "left": 45,
+    "right": 45
+  },
+  "inferred_held_frame_counts": {
+    "bill": 39,
+    "head": 38,
+    "neck": 36,
+    "back": 1,
+    "hips": 1,
+    "lw_base": 0,
+    "lw_mid": 45,
+    "lw_tip": 45,
+    "rw_base": 1,
+    "rw_mid": 45,
+    "rw_tip": 45,
+    "tail": 0,
+    "l_foot": 24,
+    "r_foot": 20
+  },
+  "per_joint_visibility": {
+    "Beak": "OCCLUDED_INFERRED_FROM_GAIT_AND_SYMMETRY",
+    "Chest": "2D_TRACKED_DEPTH_INFERRED",
+    "Head": "2D_TRACKED_DEPTH_INFERRED",
+    "Hips": "2D_TRACKED_DEPTH_INFERRED",
+    "LeftAnkle": "2D_TRACKED_DEPTH_INFERRED",
+    "LeftFoot": "OCCLUDED_INFERRED_FROM_GAIT_AND_SYMMETRY",
+    "LeftKnee": "OCCLUDED_INFERRED_FROM_GAIT_AND_SYMMETRY",
+    "LeftThigh": "2D_TRACKED_DEPTH_INFERRED",
+    "LeftToes": "OCCLUDED_INFERRED_FROM_GAIT_AND_SYMMETRY",
+    "LeftWing_Base": "2D_TRACKED_DEPTH_INFERRED",
+    "LeftWing_Mid": "2D_TRACKED_DEPTH_INFERRED",
+    "LeftWing_Tip": "OCCLUDED_INFERRED_FROM_GAIT_AND_SYMMETRY",
+    "Neck": "2D_TRACKED_DEPTH_INFERRED",
+    "RightAnkle": "2D_TRACKED_DEPTH_INFERRED",
+    "RightFoot": "OCCLUDED_INFERRED_FROM_GAIT_AND_SYMMETRY",
+    "RightKnee": "OCCLUDED_INFERRED_FROM_GAIT_AND_SYMMETRY",
+    "RightThigh": "2D_TRACKED_DEPTH_INFERRED",
+    "RightToes": "OCCLUDED_INFERRED_FROM_GAIT_AND_SYMMETRY",
+    "RightWing_Base": "2D_TRACKED_DEPTH_INFERRED",
+    "RightWing_Mid": "2D_TRACKED_DEPTH_INFERRED",
+    "RightWing_Tip": "OCCLUDED_INFERRED_FROM_GAIT_AND_SYMMETRY",
+    "Spine": "2D_TRACKED_DEPTH_INFERRED",
+    "Tail_1": "2D_TRACKED_DEPTH_INFERRED",
+    "Tail_2": "2D_TRACKED_DEPTH_INFERRED",
+    "Tail_3": "2D_TRACKED_DEPTH_INFERRED"
+  },
+  "occluded_far_side_joints": [
+    "Beak",
+    "LeftFoot",
+    "LeftKnee",
+    "LeftToes",
+    "LeftWing_Tip",
+    "RightFoot",
+    "RightKnee",
+    "RightToes",
+    "RightWing_Tip"
+  ],
+  "inference_backend": "local_onnx",
+  "pose_model_file": "avian_bird_resnet50_v1_int8.onnx",
+  "pose_model_sha256": "4a7c6d28b39f4e77fcd89dac948e195172643d39ef9df5e566e39775d2fb9940",
+  "detector_model_file": "object_detection_yolox_2022nov.onnx",
+  "detector_model_sha256": "c5c2d13e59ae883e6af3b45daea64af4833a4951c92d116ec270d9ddbe998063",
+  "detector_hit_rate": 1.0,
+  "bbox_sources": {
+    "yolox_detected": 45
+  },
+  "tracking_gap_frames": 0,
+  "mean_2d_keypoint_confidence": 0.292,
+  "median_bill_confidence": 0.0515,
+  "fraction_2d_keypoints_ge_0_2": 0.4726,
+  "temporal_2d_jitter_pct_frame": 4.3572,
+  "license_notice": "RESEARCH_BENCHMARK_ONLY (CUB-200-2011; commercial retrain requires licensed chicken dataset + clean backbone)",
+  "saved_learned_pose_json": "D:\\download-chrome\\Leocherd-Project\\outputs\\m1_avian_causal_eval\\real_cock_and_hens_yard\\learned_pose_2d.json"
+}

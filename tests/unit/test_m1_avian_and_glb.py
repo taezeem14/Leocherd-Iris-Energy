@@ -107,8 +107,8 @@ def test_avian_lifter_ground_walking_vs_airborne_flapping():
             "nape": (0.54 + shift, 0.36 + bob),
             "throat": (0.57 + shift, 0.39 + bob),
             "tail_tip": (0.32 + shift, 0.39 + bob),
-            "left_leg": (0.51 + shift, 0.72 + 0.04 * np.sin(0.5 * t)),
-            "right_leg": (0.46 + shift, 0.72 - 0.04 * np.sin(0.5 * t)),
+            "left_leg": (0.51 + shift + 0.05 * np.cos(0.5 * t), 0.72 + 0.05 * np.sin(0.5 * t)),
+            "right_leg": (0.46 + shift - 0.05 * np.cos(0.5 * t), 0.72 - 0.05 * np.sin(0.5 * t)),
         }
         for kn in knames:
             x, y = base_map[kn]

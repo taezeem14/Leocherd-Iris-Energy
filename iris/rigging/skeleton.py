@@ -403,7 +403,7 @@ class Skeleton:
             b_cur = QuaternionMath.build_orthonormal_basis(y_cur, z_cur)
             q_world = QuaternionMath.rotation_between_bases(b_rest, b_cur)
 
-        elif name_lower == "neck" and "Head" in self.joints:
+        elif name_lower == "neck" and "Head" in self.joints and "LeftWing_Base" not in self.joints:
             p_head = self.joints["Head"]
             y_rest = p_head.rest_world_pos - node.rest_world_pos
             parent_rot = self.joints[node.parent_name].world_rotation if node.parent_name else QuaternionMath.identity()
@@ -445,7 +445,7 @@ class Skeleton:
             b_cur = QuaternionMath.build_orthonormal_basis(y_cur, z_cur)
             q_world = QuaternionMath.rotation_between_bases(b_rest, b_cur)
 
-        elif name_lower == "head" and "Neck" in self.joints:
+        elif name_lower == "head" and "Neck" in self.joints and "LeftWing_Base" not in self.joints:
             p_neck = self.joints["Neck"]
             y_rest = node.rest_world_pos - p_neck.rest_world_pos
             parent_rot = self.joints[node.parent_name].world_rotation if node.parent_name else QuaternionMath.identity()
@@ -628,12 +628,15 @@ class Skeleton:
             node.local_rotation = QuaternionMath.multiply(q_parent_inv, node.world_rotation)
             node.local_pos = node.world_pos - parent_node.world_pos
 
-            # Anatomical biomechanical limits to prevent extreme inside-out collapses while allowing expressive dance:
+            # Anatomical biomechanical limits (loosened on avian rigs so full ground pecking is possible!)
+            is_avian = "LeftWing_Base" in self.joints
             if name_lower == "neck":
-                node.local_rotation = QuaternionMath.clamp_rotation_angle(node.local_rotation, 0.85)  # ~48 deg cervical excursion
+                max_neck = 1.90 if is_avian else 0.85  # avian ~109 deg for ground pecking; human ~48 deg
+                node.local_rotation = QuaternionMath.clamp_rotation_angle(node.local_rotation, max_neck)
                 node.world_rotation = QuaternionMath.multiply(parent_node.world_rotation, node.local_rotation)
             elif name_lower == "head":
-                node.local_rotation = QuaternionMath.clamp_rotation_angle(node.local_rotation, 0.75)  # ~43 deg head-on-neck
+                max_head = 1.55 if is_avian else 0.75  # avian ~89 deg for full downward peck; human ~43 deg
+                node.local_rotation = QuaternionMath.clamp_rotation_angle(node.local_rotation, max_head)
                 node.world_rotation = QuaternionMath.multiply(parent_node.world_rotation, node.local_rotation)
             elif name_lower in ("leftshoulder", "rightshoulder"):
                 node.local_rotation = QuaternionMath.clamp_rotation_angle(node.local_rotation, 0.30)  # ~17 deg clavicle excursion

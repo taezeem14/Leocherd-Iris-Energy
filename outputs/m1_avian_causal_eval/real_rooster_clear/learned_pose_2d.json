@@ -1,0 +1,5056 @@
+{
+  "schema": "iris_learned_pose_2d_v1",
+  "clip": "real_rooster_clear.mp4",
+  "model": "local_onnx:avian_bird_resnet50_v1_int8.onnx",
+  "model_version": "2.0.0-int8",
+  "model_sha256": "4a7c6d28b39f4e77fcd89dac948e195172643d39ef9df5e566e39775d2fb9940",
+  "detector_model": "object_detection_yolox_2022nov.onnx",
+  "detector_sha256": "c5c2d13e59ae883e6af3b45daea64af4833a4951c92d116ec270d9ddbe998063",
+  "morphology": "avian",
+  "posture_mode": "walking",
+  "width": 640,
+  "height": 360,
+  "fps": 15.0,
+  "frame_count": 42,
+  "keypoint_names": [
+    "back",
+    "bill",
+    "belly",
+    "breast",
+    "crown",
+    "forehead",
+    "left_eye",
+    "left_leg",
+    "left_wing_shoulder",
+    "nape",
+    "right_eye",
+    "right_leg",
+    "right_wing_shoulder",
+    "tail_tip",
+    "throat"
+  ],
+  "skeleton_edges": [
+    [
+      1,
+      5
+    ],
+    [
+      5,
+      4
+    ],
+    [
+      4,
+      9
+    ],
+    [
+      9,
+      0
+    ],
+    [
+      0,
+      13
+    ],
+    [
+      1,
+      14
+    ],
+    [
+      14,
+      3
+    ],
+    [
+      3,
+      2
+    ],
+    [
+      2,
+      13
+    ],
+    [
+      0,
+      8
+    ],
+    [
+      0,
+      12
+    ],
+    [
+      2,
+      7
+    ],
+    [
+      2,
+      11
+    ]
+  ],
+  "coordinate_space": "2D image pixels (depth NOT directly observed unless multi-view calibrated)",
+  "notes": {
+    "inference_mode": "integrated_local_onnx_cpu_or_cuda",
+    "license_notice": "RESEARCH_BENCHMARK_ONLY (CUB-200-2011; commercial retrain requires licensed chicken dataset + clean backbone)",
+    "detector_hit_rate": 1.0,
+    "bbox_sources": {
+      "yolox_detected": 42
+    },
+    "detected_classes": {
+      "bird": 42
+    }
+  },
+  "frames": [
+    {
+      "frame_index": 0,
+      "timestamp_sec": 0.0,
+      "bbox_xyxy": [
+        109.63,
+        2.37,
+        604.02,
+        353.22
+      ],
+      "detector_label": "yolox_detected",
+      "keypoints_2d": {
+        "back": {
+          "x_px": 310.96,
+          "y_px": 98.13,
+          "x_norm": 0.48587,
+          "y_norm": 0.27259,
+          "confidence": 0.7703
+        },
+        "bill": {
+          "x_px": 146.8,
+          "y_px": 78.82,
+          "x_norm": 0.22938,
+          "y_norm": 0.21894,
+          "confidence": 0.7924
+        },
+        "belly": {
+          "x_px": 224.05,
+          "y_px": 257.46,
+          "x_norm": 0.35008,
+          "y_norm": 0.71516,
+          "confidence": 0.8084
+        },
+        "breast": {
+          "x_px": 166.12,
+          "y_px": 160.9,
+          "x_norm": 0.25956,
+          "y_norm": 0.44693,
+          "confidence": 0.8805
+        },
+        "crown": {
+          "x_px": 175.77,
+          "y_px": 45.02,
+          "x_norm": 0.27464,
+          "y_norm": 0.12506,
+          "confidence": 0.8526
+        },
+        "forehead": {
+          "x_px": 156.46,
+          "y_px": 54.68,
+          "x_norm": 0.24447,
+          "y_norm": 0.15189,
+          "confidence": 0.8952
+        },
+        "left_eye": {
+          "x_px": 180.6,
+          "y_px": 64.34,
+          "x_norm": 0.28219,
+          "y_norm": 0.17871,
+          "confidence": 0.7914
+        },
+        "left_leg": {
+          "x_px": 262.68,
+          "y_px": 344.36,
+          "x_norm": 0.41043,
+          "y_norm": 0.95656,
+          "confidence": 0.945
+        },
+        "left_wing_shoulder": {
+          "x_px": 344.75,
+          "y_px": 185.04,
+          "x_norm": 0.53868,
+          "y_norm": 0.51399,
+          "confidence": 0.5956
+        },
+        "nape": {
+          "x_px": 228.88,
+          "y_px": 78.82,
+          "x_norm": 0.35763,
+          "y_norm": 0.21894,
+          "confidence": 0.7996
+        },
+        "right_eye": {
+          "x_px": 146.8,
+          "y_px": 64.34,
+          "x_norm": 0.22938,
+          "y_norm": 0.17871,
+          "confidence": 0.8051
+        },
+        "right_leg": {
+          "x_px": 470.28,
+          "y_px": 252.63,
+          "x_norm": 0.73481,
+          "y_norm": 0.70174,
+          "confidence": 0.9003
+        },
+        "right_wing_shoulder": {
+          "x_px": 393.03,
+          "y_px": 146.41,
+          "x_norm": 0.61411,
+          "y_norm": 0.4067,
+          "confidence": 0.3939
+        },
+        "tail_tip": {
+          "x_px": 378.55,
+          "y_px": 320.22,
+          "x_norm": 0.59148,
+          "y_norm": 0.8895,
+          "confidence": 0.5531
+        },
+        "throat": {
+          "x_px": 166.12,
+          "y_px": 102.96,
+          "x_norm": 0.25956,
+          "y_norm": 0.286,
+          "confidence": 0.9073
+        }
+      }
+    },
+    {
+      "frame_index": 1,
+      "timestamp_sec": 0.0667,
+      "bbox_xyxy": [
+        114.12,
+        8.9,
+        610.68,
+        355.44
+      ],
+      "detector_label": "yolox_detected",
+      "keypoints_2d": {
+        "back": {
+          "x_px": 321.18,
+          "y_px": 107.0,
+          "x_norm": 0.50184,
+          "y_norm": 0.29723,
+          "confidence": 0.8021
+        },
+        "bill": {
+          "x_px": 146.61,
+          "y_px": 82.76,
+          "x_norm": 0.22907,
+          "y_norm": 0.22988,
+          "confidence": 0.8891
+        },
+        "belly": {
+          "x_px": 229.04,
+          "y_px": 267.03,
+          "x_norm": 0.35788,
+          "y_norm": 0.74175,
+          "confidence": 0.7765
+        },
+        "breast": {
+          "x_px": 170.85,
+          "y_px": 165.19,
+          "x_norm": 0.26696,
+          "y_norm": 0.45887,
+          "confidence": 0.8645
+        },
+        "crown": {
+          "x_px": 190.25,
+          "y_px": 48.81,
+          "x_norm": 0.29727,
+          "y_norm": 0.13559,
+          "confidence": 0.8273
+        },
+        "forehead": {
+          "x_px": 166.0,
+          "y_px": 58.51,
+          "x_norm": 0.25938,
+          "y_norm": 0.16253,
+          "confidence": 0.9306
+        },
+        "left_eye": {
+          "x_px": 190.25,
+          "y_px": 73.06,
+          "x_norm": 0.29727,
+          "y_norm": 0.20294,
+          "confidence": 0.8076
+        },
+        "left_leg": {
+          "x_px": 243.59,
+          "y_px": 354.31,
+          "x_norm": 0.38061,
+          "y_norm": 0.98421,
+          "confidence": 0.7176
+        },
+        "left_wing_shoulder": {
+          "x_px": 369.67,
+          "y_px": 184.59,
+          "x_norm": 0.57761,
+          "y_norm": 0.51276,
+          "confidence": 0.7483
+        },
+        "nape": {
+          "x_px": 243.59,
+          "y_px": 87.61,
+          "x_norm": 0.38061,
+          "y_norm": 0.24335,
+          "confidence": 0.8021
+        },
+        "right_eye": {
+          "x_px": 151.46,
+          "y_px": 68.21,
+          "x_norm": 0.23665,
+          "y_norm": 0.18947,
+          "confidence": 0.8095
+        },
+        "right_leg": {
+          "x_px": 233.89,
+          "y_px": 344.62,
+          "x_norm": 0.36546,
+          "y_norm": 0.95727,
+          "confidence": 0.8525
+        },
+        "right_wing_shoulder": {
+          "x_px": 398.77,
+          "y_px": 160.35,
+          "x_norm": 0.62307,
+          "y_norm": 0.4454,
+          "confidence": 0.4794
+        },
+        "tail_tip": {
+          "x_px": 558.79,
+          "y_px": 53.66,
+          "x_norm": 0.87311,
+          "y_norm": 0.14906,
+          "confidence": 0.6764
+        },
+        "throat": {
+          "x_px": 166.0,
+          "y_px": 107.0,
+          "x_norm": 0.25938,
+          "y_norm": 0.29723,
+          "confidence": 0.9442
+        }
+      }
+    },
+    {
+      "frame_index": 2,
+      "timestamp_sec": 0.1333,
+      "bbox_xyxy": [
+        119.21,
+        7.8,
+        609.98,
+        358.86
+      ],
+      "detector_label": "yolox_detected",
+      "keypoints_2d": {
+        "back": {
+          "x_px": 333.44,
+          "y_px": 109.04,
+          "x_norm": 0.521,
+          "y_norm": 0.3029,
+          "confidence": 0.802
+        },
+        "bill": {
+          "x_px": 160.9,
+          "y_px": 75.49,
+          "x_norm": 0.25141,
+          "y_norm": 0.20971,
+          "confidence": 0.9217
+        },
+        "belly": {
+          "x_px": 266.34,
+          "y_px": 257.62,
+          "x_norm": 0.41616,
+          "y_norm": 0.7156,
+          "confidence": 0.5955
+        },
+        "breast": {
+          "x_px": 170.49,
+          "y_px": 171.35,
+          "x_norm": 0.26639,
+          "y_norm": 0.47597,
+          "confidence": 0.8262
+        },
+        "crown": {
+          "x_px": 204.04,
+          "y_px": 56.32,
+          "x_norm": 0.31881,
+          "y_norm": 0.15645,
+          "confidence": 0.88
+        },
+        "forehead": {
+          "x_px": 180.07,
+          "y_px": 61.12,
+          "x_norm": 0.28137,
+          "y_norm": 0.16977,
+          "confidence": 0.8994
+        },
+        "left_eye": {
+          "x_px": 208.83,
+          "y_px": 75.49,
+          "x_norm": 0.3263,
+          "y_norm": 0.20971,
+          "confidence": 0.8088
+        },
+        "left_leg": {
+          "x_px": 352.61,
+          "y_px": 272.0,
+          "x_norm": 0.55096,
+          "y_norm": 0.75554,
+          "confidence": 0.8788
+        },
+        "left_wing_shoulder": {
+          "x_px": 376.58,
+          "y_px": 185.73,
+          "x_norm": 0.5884,
+          "y_norm": 0.51591,
+          "confidence": 0.8006
+        },
+        "nape": {
+          "x_px": 251.97,
+          "y_px": 94.67,
+          "x_norm": 0.3937,
+          "y_norm": 0.26296,
+          "confidence": 0.8454
+        },
+        "right_eye": {
+          "x_px": 156.11,
+          "y_px": 70.7,
+          "x_norm": 0.24392,
+          "y_norm": 0.19639,
+          "confidence": 0.7964
+        },
+        "right_leg": {
+          "x_px": 333.44,
+          "y_px": 291.17,
+          "x_norm": 0.521,
+          "y_norm": 0.8088,
+          "confidence": 0.4972
+        },
+        "right_wing_shoulder": {
+          "x_px": 525.15,
+          "y_px": 185.73,
+          "x_norm": 0.82055,
+          "y_norm": 0.51591,
+          "confidence": 0.5391
+        },
+        "tail_tip": {
+          "x_px": 443.67,
+          "y_px": 339.09,
+          "x_norm": 0.69324,
+          "y_norm": 0.94193,
+          "confidence": 0.7508
+        },
+        "throat": {
+          "x_px": 175.28,
+          "y_px": 109.04,
+          "x_norm": 0.27388,
+          "y_norm": 0.3029,
+          "confidence": 0.9536
+        }
+      }
+    },
+    {
+      "frame_index": 3,
+      "timestamp_sec": 0.2,
+      "bbox_xyxy": [
+        112.22,
+        11.86,
+        625.18,
+        359.71
+      ],
+      "detector_label": "yolox_detected",
+      "keypoints_2d": {
+        "back": {
+          "x_px": 321.11,
+          "y_px": 113.15,
+          "x_norm": 0.50174,
+          "y_norm": 0.31431,
+          "confidence": 0.8343
+        },
+        "bill": {
+          "x_px": 155.8,
+          "y_px": 83.1,
+          "x_norm": 0.24344,
+          "y_norm": 0.23082,
+          "confidence": 0.8402
+        },
+        "belly": {
+          "x_px": 261.0,
+          "y_px": 303.51,
+          "x_norm": 0.40781,
+          "y_norm": 0.84308,
+          "confidence": 0.5016
+        },
+        "breast": {
+          "x_px": 160.81,
+          "y_px": 173.26,
+          "x_norm": 0.25127,
+          "y_norm": 0.48129,
+          "confidence": 0.8516
+        },
+        "crown": {
+          "x_px": 190.87,
+          "y_px": 63.06,
+          "x_norm": 0.29823,
+          "y_norm": 0.17516,
+          "confidence": 0.8021
+        },
+        "forehead": {
+          "x_px": 165.82,
+          "y_px": 63.06,
+          "x_norm": 0.2591,
+          "y_norm": 0.17516,
+          "confidence": 0.832
+        },
+        "left_eye": {
+          "x_px": 190.87,
+          "y_px": 73.08,
+          "x_norm": 0.29823,
+          "y_norm": 0.20299,
+          "confidence": 0.7311
+        },
+        "left_leg": {
+          "x_px": 346.16,
+          "y_px": 288.48,
+          "x_norm": 0.54087,
+          "y_norm": 0.80133,
+          "confidence": 0.7097
+        },
+        "left_wing_shoulder": {
+          "x_px": 376.22,
+          "y_px": 193.3,
+          "x_norm": 0.58784,
+          "y_norm": 0.53695,
+          "confidence": 0.7506
+        },
+        "nape": {
+          "x_px": 235.95,
+          "y_px": 93.11,
+          "x_norm": 0.36868,
+          "y_norm": 0.25865,
+          "confidence": 0.8119
+        },
+        "right_eye": {
+          "x_px": 150.79,
+          "y_px": 73.08,
+          "x_norm": 0.23562,
+          "y_norm": 0.20299,
+          "confidence": 0.7227
+        },
+        "right_leg": {
+          "x_px": 321.11,
+          "y_px": 323.55,
+          "x_norm": 0.50174,
+          "y_norm": 0.89874,
+          "confidence": 0.3865
+        },
+        "right_wing_shoulder": {
+          "x_px": 546.53,
+          "y_px": 173.26,
+          "x_norm": 0.85396,
+          "y_norm": 0.48129,
+          "confidence": 0.4589
+        },
+        "tail_tip": {
+          "x_px": 581.6,
+          "y_px": 83.1,
+          "x_norm": 0.90875,
+          "y_norm": 0.23082,
+          "confidence": 0.6894
+        },
+        "throat": {
+          "x_px": 170.83,
+          "y_px": 113.15,
+          "x_norm": 0.26692,
+          "y_norm": 0.31431,
+          "confidence": 0.9795
+        }
+      }
+    },
+    {
+      "frame_index": 4,
+      "timestamp_sec": 0.2667,
+      "bbox_xyxy": [
+        98.39,
+        14.72,
+        618.93,
+        359.93
+      ],
+      "detector_label": "yolox_detected",
+      "keypoints_2d": {
+        "back": {
+          "x_px": 305.29,
+          "y_px": 118.7,
+          "x_norm": 0.47701,
+          "y_norm": 0.32972,
+          "confidence": 0.7326
+        },
+        "bill": {
+          "x_px": 122.29,
+          "y_px": 72.95,
+          "x_norm": 0.19107,
+          "y_norm": 0.20263,
+          "confidence": 0.8795
+        },
+        "belly": {
+          "x_px": 249.37,
+          "y_px": 266.11,
+          "x_norm": 0.38964,
+          "y_norm": 0.73921,
+          "confidence": 0.6616
+        },
+        "breast": {
+          "x_px": 152.79,
+          "y_px": 174.61,
+          "x_norm": 0.23873,
+          "y_norm": 0.48504,
+          "confidence": 0.83
+        },
+        "crown": {
+          "x_px": 162.95,
+          "y_px": 47.53,
+          "x_norm": 0.25461,
+          "y_norm": 0.13203,
+          "confidence": 0.9354
+        },
+        "forehead": {
+          "x_px": 137.54,
+          "y_px": 52.61,
+          "x_norm": 0.2149,
+          "y_norm": 0.14615,
+          "confidence": 0.9241
+        },
+        "left_eye": {
+          "x_px": 168.04,
+          "y_px": 62.78,
+          "x_norm": 0.26256,
+          "y_norm": 0.17439,
+          "confidence": 0.8819
+        },
+        "left_leg": {
+          "x_px": 340.87,
+          "y_px": 286.45,
+          "x_norm": 0.53261,
+          "y_norm": 0.79569,
+          "confidence": 0.8143
+        },
+        "left_wing_shoulder": {
+          "x_px": 366.29,
+          "y_px": 194.95,
+          "x_norm": 0.57232,
+          "y_norm": 0.54152,
+          "confidence": 0.7691
+        },
+        "nape": {
+          "x_px": 208.7,
+          "y_px": 88.2,
+          "x_norm": 0.3261,
+          "y_norm": 0.24499,
+          "confidence": 0.9005
+        },
+        "right_eye": {
+          "x_px": 117.2,
+          "y_px": 62.78,
+          "x_norm": 0.18313,
+          "y_norm": 0.17439,
+          "confidence": 0.8056
+        },
+        "right_leg": {
+          "x_px": 310.37,
+          "y_px": 301.7,
+          "x_norm": 0.48495,
+          "y_norm": 0.83805,
+          "confidence": 0.5046
+        },
+        "right_wing_shoulder": {
+          "x_px": 564.53,
+          "y_px": 189.86,
+          "x_norm": 0.88208,
+          "y_norm": 0.5274,
+          "confidence": 0.6635
+        },
+        "tail_tip": {
+          "x_px": 503.53,
+          "y_px": 332.2,
+          "x_norm": 0.78677,
+          "y_norm": 0.92277,
+          "confidence": 0.9292
+        },
+        "throat": {
+          "x_px": 142.62,
+          "y_px": 103.45,
+          "x_norm": 0.22284,
+          "y_norm": 0.28736,
+          "confidence": 0.9318
+        }
+      }
+    },
+    {
+      "frame_index": 5,
+      "timestamp_sec": 0.3333,
+      "bbox_xyxy": [
+        83.36,
+        14.49,
+        610.95,
+        358.89
+      ],
+      "detector_label": "yolox_detected",
+      "keypoints_2d": {
+        "back": {
+          "x_px": 298.21,
+          "y_px": 122.29,
+          "x_norm": 0.46595,
+          "y_norm": 0.33968,
+          "confidence": 0.77
+        },
+        "bill": {
+          "x_px": 112.73,
+          "y_px": 60.46,
+          "x_norm": 0.17614,
+          "y_norm": 0.16794,
+          "confidence": 0.8129
+        },
+        "belly": {
+          "x_px": 231.23,
+          "y_px": 302.62,
+          "x_norm": 0.3613,
+          "y_norm": 0.8406,
+          "confidence": 0.6733
+        },
+        "breast": {
+          "x_px": 153.95,
+          "y_px": 184.11,
+          "x_norm": 0.24054,
+          "y_norm": 0.51143,
+          "confidence": 0.8261
+        },
+        "crown": {
+          "x_px": 143.64,
+          "y_px": 39.85,
+          "x_norm": 0.22444,
+          "y_norm": 0.11069,
+          "confidence": 0.8582
+        },
+        "forehead": {
+          "x_px": 128.18,
+          "y_px": 45.0,
+          "x_norm": 0.20029,
+          "y_norm": 0.125,
+          "confidence": 0.8853
+        },
+        "left_eye": {
+          "x_px": 148.79,
+          "y_px": 50.15,
+          "x_norm": 0.23249,
+          "y_norm": 0.13932,
+          "confidence": 0.8014
+        },
+        "left_leg": {
+          "x_px": 323.97,
+          "y_px": 292.31,
+          "x_norm": 0.5062,
+          "y_norm": 0.81198,
+          "confidence": 0.8497
+        },
+        "left_wing_shoulder": {
+          "x_px": 354.88,
+          "y_px": 204.72,
+          "x_norm": 0.55451,
+          "y_norm": 0.56867,
+          "confidence": 0.7961
+        },
+        "nape": {
+          "x_px": 184.86,
+          "y_px": 81.07,
+          "x_norm": 0.28884,
+          "y_norm": 0.22519,
+          "confidence": 0.8853
+        },
+        "right_eye": {
+          "x_px": 102.42,
+          "y_px": 55.31,
+          "x_norm": 0.16004,
+          "y_norm": 0.15363,
+          "confidence": 0.836
+        },
+        "right_leg": {
+          "x_px": 293.06,
+          "y_px": 302.62,
+          "x_norm": 0.4579,
+          "y_norm": 0.8406,
+          "confidence": 0.3722
+        },
+        "right_wing_shoulder": {
+          "x_px": 535.21,
+          "y_px": 199.57,
+          "x_norm": 0.83627,
+          "y_norm": 0.55436,
+          "confidence": 0.5125
+        },
+        "tail_tip": {
+          "x_px": 509.45,
+          "y_px": 328.38,
+          "x_norm": 0.79602,
+          "y_norm": 0.91216,
+          "confidence": 0.7212
+        },
+        "throat": {
+          "x_px": 128.18,
+          "y_px": 96.52,
+          "x_norm": 0.20029,
+          "y_norm": 0.26812,
+          "confidence": 0.8834
+        }
+      }
+    },
+    {
+      "frame_index": 6,
+      "timestamp_sec": 0.4,
+      "bbox_xyxy": [
+        72.23,
+        13.52,
+        595.06,
+        357.11
+      ],
+      "detector_label": "yolox_detected",
+      "keypoints_2d": {
+        "back": {
+          "x_px": 305.57,
+          "y_px": 121.49,
+          "x_norm": 0.47745,
+          "y_norm": 0.33748,
+          "confidence": 0.7386
+        },
+        "bill": {
+          "x_px": 96.23,
+          "y_px": 65.33,
+          "x_norm": 0.15036,
+          "y_norm": 0.18147,
+          "confidence": 0.7844
+        },
+        "belly": {
+          "x_px": 223.87,
+          "y_px": 305.3,
+          "x_norm": 0.3498,
+          "y_norm": 0.84806,
+          "confidence": 0.6679
+        },
+        "breast": {
+          "x_px": 137.08,
+          "y_px": 177.66,
+          "x_norm": 0.21418,
+          "y_norm": 0.49349,
+          "confidence": 0.8091
+        },
+        "crown": {
+          "x_px": 137.08,
+          "y_px": 39.8,
+          "x_norm": 0.21418,
+          "y_norm": 0.11056,
+          "confidence": 0.9565
+        },
+        "forehead": {
+          "x_px": 111.55,
+          "y_px": 39.8,
+          "x_norm": 0.17429,
+          "y_norm": 0.11056,
+          "confidence": 0.875
+        },
+        "left_eye": {
+          "x_px": 131.97,
+          "y_px": 50.01,
+          "x_norm": 0.2062,
+          "y_norm": 0.13893,
+          "confidence": 0.8317
+        },
+        "left_leg": {
+          "x_px": 315.78,
+          "y_px": 300.19,
+          "x_norm": 0.4934,
+          "y_norm": 0.83387,
+          "confidence": 0.8235
+        },
+        "left_wing_shoulder": {
+          "x_px": 351.52,
+          "y_px": 203.19,
+          "x_norm": 0.54924,
+          "y_norm": 0.5644,
+          "confidence": 0.8036
+        },
+        "nape": {
+          "x_px": 172.82,
+          "y_px": 80.65,
+          "x_norm": 0.27003,
+          "y_norm": 0.22402,
+          "confidence": 0.9221
+        },
+        "right_eye": {
+          "x_px": 96.23,
+          "y_px": 50.01,
+          "x_norm": 0.15036,
+          "y_norm": 0.13893,
+          "confidence": 0.7677
+        },
+        "right_leg": {
+          "x_px": 295.35,
+          "y_px": 325.72,
+          "x_norm": 0.46149,
+          "y_norm": 0.90479,
+          "confidence": 0.3518
+        },
+        "right_wing_shoulder": {
+          "x_px": 520.01,
+          "y_px": 213.4,
+          "x_norm": 0.81251,
+          "y_norm": 0.59277,
+          "confidence": 0.597
+        },
+        "tail_tip": {
+          "x_px": 499.58,
+          "y_px": 330.83,
+          "x_norm": 0.7806,
+          "y_norm": 0.91897,
+          "confidence": 0.6232
+        },
+        "throat": {
+          "x_px": 116.65,
+          "y_px": 95.97,
+          "x_norm": 0.18227,
+          "y_norm": 0.26657,
+          "confidence": 0.8294
+        }
+      }
+    },
+    {
+      "frame_index": 7,
+      "timestamp_sec": 0.4667,
+      "bbox_xyxy": [
+        68.83,
+        8.07,
+        562.04,
+        359.28
+      ],
+      "detector_label": "yolox_detected",
+      "keypoints_2d": {
+        "back": {
+          "x_px": 293.76,
+          "y_px": 123.47,
+          "x_norm": 0.459,
+          "y_norm": 0.34297,
+          "confidence": 0.758
+        },
+        "bill": {
+          "x_px": 96.29,
+          "y_px": 60.85,
+          "x_norm": 0.15045,
+          "y_norm": 0.16904,
+          "confidence": 0.9005
+        },
+        "belly": {
+          "x_px": 211.88,
+          "y_px": 311.31,
+          "x_norm": 0.33106,
+          "y_norm": 0.86475,
+          "confidence": 0.7398
+        },
+        "breast": {
+          "x_px": 139.63,
+          "y_px": 171.63,
+          "x_norm": 0.21818,
+          "y_norm": 0.47676,
+          "confidence": 0.808
+        },
+        "crown": {
+          "x_px": 139.63,
+          "y_px": 41.59,
+          "x_norm": 0.21818,
+          "y_norm": 0.11552,
+          "confidence": 0.8796
+        },
+        "forehead": {
+          "x_px": 115.55,
+          "y_px": 41.59,
+          "x_norm": 0.18055,
+          "y_norm": 0.11552,
+          "confidence": 0.9719
+        },
+        "left_eye": {
+          "x_px": 139.63,
+          "y_px": 56.04,
+          "x_norm": 0.21818,
+          "y_norm": 0.15566,
+          "confidence": 0.8858
+        },
+        "left_leg": {
+          "x_px": 308.21,
+          "y_px": 292.04,
+          "x_norm": 0.48158,
+          "y_norm": 0.81123,
+          "confidence": 0.7366
+        },
+        "left_wing_shoulder": {
+          "x_px": 346.74,
+          "y_px": 205.35,
+          "x_norm": 0.54178,
+          "y_norm": 0.57041,
+          "confidence": 0.8354
+        },
+        "nape": {
+          "x_px": 182.98,
+          "y_px": 80.12,
+          "x_norm": 0.28591,
+          "y_norm": 0.22256,
+          "confidence": 0.8065
+        },
+        "right_eye": {
+          "x_px": 96.29,
+          "y_px": 56.04,
+          "x_norm": 0.15045,
+          "y_norm": 0.15566,
+          "confidence": 0.7742
+        },
+        "right_leg": {
+          "x_px": 279.31,
+          "y_px": 335.39,
+          "x_norm": 0.43642,
+          "y_norm": 0.93165,
+          "confidence": 0.1434
+        },
+        "right_wing_shoulder": {
+          "x_px": 539.4,
+          "y_px": 205.35,
+          "x_norm": 0.84281,
+          "y_norm": 0.57041,
+          "confidence": 0.467
+        },
+        "tail_tip": {
+          "x_px": 529.77,
+          "y_px": 99.39,
+          "x_norm": 0.82776,
+          "y_norm": 0.27607,
+          "confidence": 0.551
+        },
+        "throat": {
+          "x_px": 120.37,
+          "y_px": 94.57,
+          "x_norm": 0.18807,
+          "y_norm": 0.26269,
+          "confidence": 0.9037
+        }
+      }
+    },
+    {
+      "frame_index": 8,
+      "timestamp_sec": 0.5333,
+      "bbox_xyxy": [
+        74.97,
+        8.86,
+        587.46,
+        358.03
+      ],
+      "detector_label": "yolox_detected",
+      "keypoints_2d": {
+        "back": {
+          "x_px": 303.69,
+          "y_px": 125.89,
+          "x_norm": 0.47451,
+          "y_norm": 0.34969,
+          "confidence": 0.7847
+        },
+        "bill": {
+          "x_px": 118.51,
+          "y_px": 65.83,
+          "x_norm": 0.18517,
+          "y_norm": 0.18287,
+          "confidence": 0.8592
+        },
+        "belly": {
+          "x_px": 218.61,
+          "y_px": 306.06,
+          "x_norm": 0.34157,
+          "y_norm": 0.85017,
+          "confidence": 0.7367
+        },
+        "breast": {
+          "x_px": 148.54,
+          "y_px": 180.94,
+          "x_norm": 0.23209,
+          "y_norm": 0.50262,
+          "confidence": 0.8053
+        },
+        "crown": {
+          "x_px": 153.54,
+          "y_px": 40.81,
+          "x_norm": 0.23991,
+          "y_norm": 0.11336,
+          "confidence": 0.9277
+        },
+        "forehead": {
+          "x_px": 133.52,
+          "y_px": 45.81,
+          "x_norm": 0.20863,
+          "y_norm": 0.12726,
+          "confidence": 0.9202
+        },
+        "left_eye": {
+          "x_px": 163.55,
+          "y_px": 60.83,
+          "x_norm": 0.25555,
+          "y_norm": 0.16896,
+          "confidence": 0.8615
+        },
+        "left_leg": {
+          "x_px": 333.72,
+          "y_px": 296.05,
+          "x_norm": 0.52143,
+          "y_norm": 0.82237,
+          "confidence": 0.8496
+        },
+        "left_wing_shoulder": {
+          "x_px": 348.73,
+          "y_px": 205.97,
+          "x_norm": 0.54489,
+          "y_norm": 0.57213,
+          "confidence": 0.8231
+        },
+        "nape": {
+          "x_px": 203.59,
+          "y_px": 90.86,
+          "x_norm": 0.31811,
+          "y_norm": 0.25238,
+          "confidence": 0.799
+        },
+        "right_eye": {
+          "x_px": 113.5,
+          "y_px": 60.83,
+          "x_norm": 0.17735,
+          "y_norm": 0.16896,
+          "confidence": 0.827
+        },
+        "right_leg": {
+          "x_px": 293.68,
+          "y_px": 326.08,
+          "x_norm": 0.45887,
+          "y_norm": 0.90578,
+          "confidence": 0.2378
+        },
+        "right_wing_shoulder": {
+          "x_px": 508.88,
+          "y_px": 185.95,
+          "x_norm": 0.79513,
+          "y_norm": 0.51652,
+          "confidence": 0.5198
+        },
+        "tail_tip": {
+          "x_px": 513.89,
+          "y_px": 251.01,
+          "x_norm": 0.80295,
+          "y_norm": 0.69725,
+          "confidence": 0.3486
+        },
+        "throat": {
+          "x_px": 133.52,
+          "y_px": 100.87,
+          "x_norm": 0.20863,
+          "y_norm": 0.28018,
+          "confidence": 0.9158
+        }
+      }
+    },
+    {
+      "frame_index": 9,
+      "timestamp_sec": 0.6,
+      "bbox_xyxy": [
+        82.7,
+        6.23,
+        567.49,
+        356.72
+      ],
+      "detector_label": "yolox_detected",
+      "keypoints_2d": {
+        "back": {
+          "x_px": 299.05,
+          "y_px": 127.03,
+          "x_norm": 0.46727,
+          "y_norm": 0.35286,
+          "confidence": 0.8238
+        },
+        "bill": {
+          "x_px": 123.88,
+          "y_px": 65.48,
+          "x_norm": 0.19357,
+          "y_norm": 0.1819,
+          "confidence": 0.8667
+        },
+        "belly": {
+          "x_px": 209.1,
+          "y_px": 311.67,
+          "x_norm": 0.32672,
+          "y_norm": 0.86575,
+          "confidence": 0.7829
+        },
+        "breast": {
+          "x_px": 147.56,
+          "y_px": 174.37,
+          "x_norm": 0.23056,
+          "y_norm": 0.48437,
+          "confidence": 0.7979
+        },
+        "crown": {
+          "x_px": 166.49,
+          "y_px": 46.55,
+          "x_norm": 0.26015,
+          "y_norm": 0.12929,
+          "confidence": 0.907
+        },
+        "forehead": {
+          "x_px": 142.82,
+          "y_px": 51.28,
+          "x_norm": 0.22316,
+          "y_norm": 0.14244,
+          "confidence": 0.8972
+        },
+        "left_eye": {
+          "x_px": 171.23,
+          "y_px": 60.75,
+          "x_norm": 0.26754,
+          "y_norm": 0.16875,
+          "confidence": 0.8636
+        },
+        "left_leg": {
+          "x_px": 317.99,
+          "y_px": 311.67,
+          "x_norm": 0.49686,
+          "y_norm": 0.86575,
+          "confidence": 0.7856
+        },
+        "left_wing_shoulder": {
+          "x_px": 341.66,
+          "y_px": 202.78,
+          "x_norm": 0.53385,
+          "y_norm": 0.56327,
+          "confidence": 0.8197
+        },
+        "nape": {
+          "x_px": 209.1,
+          "y_px": 89.15,
+          "x_norm": 0.32672,
+          "y_norm": 0.24765,
+          "confidence": 0.7918
+        },
+        "right_eye": {
+          "x_px": 123.88,
+          "y_px": 60.75,
+          "x_norm": 0.19357,
+          "y_norm": 0.16875,
+          "confidence": 0.7534
+        },
+        "right_leg": {
+          "x_px": 308.52,
+          "y_px": 325.87,
+          "x_norm": 0.48207,
+          "y_norm": 0.9052,
+          "confidence": 0.3611
+        },
+        "right_wing_shoulder": {
+          "x_px": 535.77,
+          "y_px": 198.04,
+          "x_norm": 0.83714,
+          "y_norm": 0.55012,
+          "confidence": 0.4903
+        },
+        "tail_tip": {
+          "x_px": 545.24,
+          "y_px": 84.42,
+          "x_norm": 0.85194,
+          "y_norm": 0.2345,
+          "confidence": 0.558
+        },
+        "throat": {
+          "x_px": 147.56,
+          "y_px": 98.62,
+          "x_norm": 0.23056,
+          "y_norm": 0.27395,
+          "confidence": 0.8886
+        }
+      }
+    },
+    {
+      "frame_index": 10,
+      "timestamp_sec": 0.6667,
+      "bbox_xyxy": [
+        92.47,
+        6.49,
+        577.55,
+        357.16
+      ],
+      "detector_label": "yolox_detected",
+      "keypoints_2d": {
+        "back": {
+          "x_px": 308.95,
+          "y_px": 127.35,
+          "x_norm": 0.48274,
+          "y_norm": 0.35374,
+          "confidence": 0.8231
+        },
+        "bill": {
+          "x_px": 138.42,
+          "y_px": 65.76,
+          "x_norm": 0.21628,
+          "y_norm": 0.18268,
+          "confidence": 0.8867
+        },
+        "belly": {
+          "x_px": 218.95,
+          "y_px": 321.57,
+          "x_norm": 0.34211,
+          "y_norm": 0.89324,
+          "confidence": 0.7272
+        },
+        "breast": {
+          "x_px": 152.63,
+          "y_px": 174.72,
+          "x_norm": 0.23848,
+          "y_norm": 0.48533,
+          "confidence": 0.8057
+        },
+        "crown": {
+          "x_px": 181.05,
+          "y_px": 46.82,
+          "x_norm": 0.28289,
+          "y_norm": 0.13004,
+          "confidence": 0.8797
+        },
+        "forehead": {
+          "x_px": 157.37,
+          "y_px": 46.82,
+          "x_norm": 0.24588,
+          "y_norm": 0.13004,
+          "confidence": 0.8946
+        },
+        "left_eye": {
+          "x_px": 181.05,
+          "y_px": 61.03,
+          "x_norm": 0.28289,
+          "y_norm": 0.16952,
+          "confidence": 0.8862
+        },
+        "left_leg": {
+          "x_px": 327.9,
+          "y_px": 316.83,
+          "x_norm": 0.51235,
+          "y_norm": 0.88008,
+          "confidence": 0.7092
+        },
+        "left_wing_shoulder": {
+          "x_px": 342.11,
+          "y_px": 207.88,
+          "x_norm": 0.53455,
+          "y_norm": 0.57744,
+          "confidence": 0.7787
+        },
+        "nape": {
+          "x_px": 223.68,
+          "y_px": 94.19,
+          "x_norm": 0.34951,
+          "y_norm": 0.26163,
+          "confidence": 0.7984
+        },
+        "right_eye": {
+          "x_px": 133.68,
+          "y_px": 61.03,
+          "x_norm": 0.20887,
+          "y_norm": 0.16952,
+          "confidence": 0.7306
+        },
+        "right_leg": {
+          "x_px": 323.16,
+          "y_px": 326.3,
+          "x_norm": 0.50494,
+          "y_norm": 0.9064,
+          "confidence": 0.4056
+        },
+        "right_wing_shoulder": {
+          "x_px": 498.44,
+          "y_px": 174.72,
+          "x_norm": 0.77881,
+          "y_norm": 0.48533,
+          "confidence": 0.3926
+        },
+        "tail_tip": {
+          "x_px": 541.07,
+          "y_px": 84.71,
+          "x_norm": 0.84542,
+          "y_norm": 0.23531,
+          "confidence": 0.4642
+        },
+        "throat": {
+          "x_px": 157.37,
+          "y_px": 98.92,
+          "x_norm": 0.24588,
+          "y_norm": 0.27479,
+          "confidence": 0.9408
+        }
+      }
+    },
+    {
+      "frame_index": 11,
+      "timestamp_sec": 0.7333,
+      "bbox_xyxy": [
+        104.42,
+        4.01,
+        579.9,
+        358.15
+      ],
+      "detector_label": "yolox_detected",
+      "keypoints_2d": {
+        "back": {
+          "x_px": 311.98,
+          "y_px": 123.04,
+          "x_norm": 0.48746,
+          "y_norm": 0.34179,
+          "confidence": 0.8355
+        },
+        "bill": {
+          "x_px": 135.53,
+          "y_px": 71.97,
+          "x_norm": 0.21177,
+          "y_norm": 0.19991,
+          "confidence": 0.9261
+        },
+        "belly": {
+          "x_px": 233.04,
+          "y_px": 294.85,
+          "x_norm": 0.36413,
+          "y_norm": 0.81902,
+          "confidence": 0.6341
+        },
+        "breast": {
+          "x_px": 163.39,
+          "y_px": 169.48,
+          "x_norm": 0.2553,
+          "y_norm": 0.47077,
+          "confidence": 0.8103
+        },
+        "crown": {
+          "x_px": 181.96,
+          "y_px": 44.11,
+          "x_norm": 0.28432,
+          "y_norm": 0.12252,
+          "confidence": 0.9122
+        },
+        "forehead": {
+          "x_px": 154.1,
+          "y_px": 53.39,
+          "x_norm": 0.24079,
+          "y_norm": 0.14831,
+          "confidence": 0.9202
+        },
+        "left_eye": {
+          "x_px": 177.32,
+          "y_px": 62.68,
+          "x_norm": 0.27706,
+          "y_norm": 0.17411,
+          "confidence": 0.8874
+        },
+        "left_leg": {
+          "x_px": 325.91,
+          "y_px": 304.13,
+          "x_norm": 0.50923,
+          "y_norm": 0.84481,
+          "confidence": 0.8787
+        },
+        "left_wing_shoulder": {
+          "x_px": 358.41,
+          "y_px": 201.98,
+          "x_norm": 0.56002,
+          "y_norm": 0.56105,
+          "confidence": 0.8322
+        },
+        "nape": {
+          "x_px": 223.75,
+          "y_px": 85.9,
+          "x_norm": 0.34962,
+          "y_norm": 0.2386,
+          "confidence": 0.8267
+        },
+        "right_eye": {
+          "x_px": 140.17,
+          "y_px": 62.68,
+          "x_norm": 0.21902,
+          "y_norm": 0.17411,
+          "confidence": 0.7396
+        },
+        "right_leg": {
+          "x_px": 311.98,
+          "y_px": 308.78,
+          "x_norm": 0.48746,
+          "y_norm": 0.85771,
+          "confidence": 0.4483
+        },
+        "right_wing_shoulder": {
+          "x_px": 562.72,
+          "y_px": 201.98,
+          "x_norm": 0.87924,
+          "y_norm": 0.56105,
+          "confidence": 0.5366
+        },
+        "tail_tip": {
+          "x_px": 553.43,
+          "y_px": 85.9,
+          "x_norm": 0.86473,
+          "y_norm": 0.2386,
+          "confidence": 0.5292
+        },
+        "throat": {
+          "x_px": 158.75,
+          "y_px": 99.83,
+          "x_norm": 0.24804,
+          "y_norm": 0.27729,
+          "confidence": 0.9305
+        }
+      }
+    },
+    {
+      "frame_index": 12,
+      "timestamp_sec": 0.8,
+      "bbox_xyxy": [
+        100.61,
+        6.83,
+        568.29,
+        359.54
+      ],
+      "detector_label": "yolox_detected",
+      "keypoints_2d": {
+        "back": {
+          "x_px": 318.47,
+          "y_px": 121.53,
+          "x_norm": 0.49761,
+          "y_norm": 0.33758,
+          "confidence": 0.8586
+        },
+        "bill": {
+          "x_px": 131.21,
+          "y_px": 75.86,
+          "x_norm": 0.20502,
+          "y_norm": 0.21072,
+          "confidence": 0.897
+        },
+        "belly": {
+          "x_px": 236.26,
+          "y_px": 272.25,
+          "x_norm": 0.36915,
+          "y_norm": 0.75624,
+          "confidence": 0.6303
+        },
+        "breast": {
+          "x_px": 172.32,
+          "y_px": 176.34,
+          "x_norm": 0.26925,
+          "y_norm": 0.48982,
+          "confidence": 0.8276
+        },
+        "crown": {
+          "x_px": 172.32,
+          "y_px": 48.46,
+          "x_norm": 0.26925,
+          "y_norm": 0.1346,
+          "confidence": 0.875
+        },
+        "forehead": {
+          "x_px": 149.48,
+          "y_px": 53.02,
+          "x_norm": 0.23357,
+          "y_norm": 0.14728,
+          "confidence": 0.92
+        },
+        "left_eye": {
+          "x_px": 176.89,
+          "y_px": 62.16,
+          "x_norm": 0.27638,
+          "y_norm": 0.17266,
+          "confidence": 0.8545
+        },
+        "left_leg": {
+          "x_px": 350.44,
+          "y_px": 308.78,
+          "x_norm": 0.54756,
+          "y_norm": 0.85773,
+          "confidence": 0.8253
+        },
+        "left_wing_shoulder": {
+          "x_px": 377.84,
+          "y_px": 203.74,
+          "x_norm": 0.59038,
+          "y_norm": 0.56594,
+          "confidence": 0.8318
+        },
+        "nape": {
+          "x_px": 217.99,
+          "y_px": 80.43,
+          "x_norm": 0.34061,
+          "y_norm": 0.2234,
+          "confidence": 0.8668
+        },
+        "right_eye": {
+          "x_px": 135.78,
+          "y_px": 66.72,
+          "x_norm": 0.21216,
+          "y_norm": 0.18534,
+          "confidence": 0.6759
+        },
+        "right_leg": {
+          "x_px": 318.47,
+          "y_px": 308.78,
+          "x_norm": 0.49761,
+          "y_norm": 0.85773,
+          "confidence": 0.2587
+        },
+        "right_wing_shoulder": {
+          "x_px": 555.96,
+          "y_px": 199.17,
+          "x_norm": 0.86869,
+          "y_norm": 0.55325,
+          "confidence": 0.6057
+        },
+        "tail_tip": {
+          "x_px": 560.53,
+          "y_px": 80.43,
+          "x_norm": 0.87582,
+          "y_norm": 0.2234,
+          "confidence": 0.3373
+        },
+        "throat": {
+          "x_px": 154.05,
+          "y_px": 103.26,
+          "x_norm": 0.2407,
+          "y_norm": 0.28684,
+          "confidence": 0.9376
+        }
+      }
+    },
+    {
+      "frame_index": 13,
+      "timestamp_sec": 0.8667,
+      "bbox_xyxy": [
+        98.98,
+        9.68,
+        589.54,
+        357.79
+      ],
+      "detector_label": "yolox_detected",
+      "keypoints_2d": {
+        "back": {
+          "x_px": 332.28,
+          "y_px": 119.07,
+          "x_norm": 0.51919,
+          "y_norm": 0.33074,
+          "confidence": 0.7971
+        },
+        "bill": {
+          "x_px": 135.87,
+          "y_px": 80.74,
+          "x_norm": 0.2123,
+          "y_norm": 0.22428,
+          "confidence": 0.7014
+        },
+        "belly": {
+          "x_px": 250.84,
+          "y_px": 262.78,
+          "x_norm": 0.39194,
+          "y_norm": 0.72995,
+          "confidence": 0.7877
+        },
+        "breast": {
+          "x_px": 188.57,
+          "y_px": 176.55,
+          "x_norm": 0.29463,
+          "y_norm": 0.49043,
+          "confidence": 0.7654
+        },
+        "crown": {
+          "x_px": 164.61,
+          "y_px": 42.42,
+          "x_norm": 0.25721,
+          "y_norm": 0.11783,
+          "confidence": 0.893
+        },
+        "forehead": {
+          "x_px": 150.24,
+          "y_px": 52.0,
+          "x_norm": 0.23475,
+          "y_norm": 0.14444,
+          "confidence": 0.8398
+        },
+        "left_eye": {
+          "x_px": 174.19,
+          "y_px": 56.79,
+          "x_norm": 0.27218,
+          "y_norm": 0.15775,
+          "confidence": 0.7469
+        },
+        "left_leg": {
+          "x_px": 356.24,
+          "y_px": 291.53,
+          "x_norm": 0.55662,
+          "y_norm": 0.8098,
+          "confidence": 0.8599
+        },
+        "left_wing_shoulder": {
+          "x_px": 399.35,
+          "y_px": 205.3,
+          "x_norm": 0.62398,
+          "y_norm": 0.57027,
+          "confidence": 0.8497
+        },
+        "nape": {
+          "x_px": 212.52,
+          "y_px": 71.16,
+          "x_norm": 0.33206,
+          "y_norm": 0.19767,
+          "confidence": 0.7719
+        },
+        "right_eye": {
+          "x_px": 135.87,
+          "y_px": 66.37,
+          "x_norm": 0.2123,
+          "y_norm": 0.18436,
+          "confidence": 0.804
+        },
+        "right_leg": {
+          "x_px": 327.49,
+          "y_px": 296.32,
+          "x_norm": 0.51171,
+          "y_norm": 0.8231,
+          "confidence": 0.3492
+        },
+        "right_wing_shoulder": {
+          "x_px": 562.23,
+          "y_px": 186.13,
+          "x_norm": 0.87848,
+          "y_norm": 0.51704,
+          "confidence": 0.3797
+        },
+        "tail_tip": {
+          "x_px": 571.81,
+          "y_px": 95.11,
+          "x_norm": 0.89345,
+          "y_norm": 0.2642,
+          "confidence": 0.6333
+        },
+        "throat": {
+          "x_px": 164.61,
+          "y_px": 104.69,
+          "x_norm": 0.25721,
+          "y_norm": 0.29082,
+          "confidence": 0.8339
+        }
+      }
+    },
+    {
+      "frame_index": 14,
+      "timestamp_sec": 0.9333,
+      "bbox_xyxy": [
+        114.29,
+        12.12,
+        614.84,
+        358.19
+      ],
+      "detector_label": "yolox_detected",
+      "keypoints_2d": {
+        "back": {
+          "x_px": 337.68,
+          "y_px": 114.28,
+          "x_norm": 0.52762,
+          "y_norm": 0.31744,
+          "confidence": 0.7951
+        },
+        "bill": {
+          "x_px": 142.15,
+          "y_px": 70.28,
+          "x_norm": 0.22211,
+          "y_norm": 0.19523,
+          "confidence": 0.8464
+        },
+        "belly": {
+          "x_px": 254.58,
+          "y_px": 265.81,
+          "x_norm": 0.39778,
+          "y_norm": 0.73837,
+          "confidence": 0.7784
+        },
+        "breast": {
+          "x_px": 195.92,
+          "y_px": 168.05,
+          "x_norm": 0.30612,
+          "y_norm": 0.4668,
+          "confidence": 0.8038
+        },
+        "crown": {
+          "x_px": 181.25,
+          "y_px": 40.96,
+          "x_norm": 0.28321,
+          "y_norm": 0.11376,
+          "confidence": 0.9549
+        },
+        "forehead": {
+          "x_px": 156.81,
+          "y_px": 45.84,
+          "x_norm": 0.24502,
+          "y_norm": 0.12734,
+          "confidence": 0.938
+        },
+        "left_eye": {
+          "x_px": 176.37,
+          "y_px": 55.62,
+          "x_norm": 0.27557,
+          "y_norm": 0.1545,
+          "confidence": 0.9113
+        },
+        "left_leg": {
+          "x_px": 362.12,
+          "y_px": 295.14,
+          "x_norm": 0.56581,
+          "y_norm": 0.81984,
+          "confidence": 0.8086
+        },
+        "left_wing_shoulder": {
+          "x_px": 386.56,
+          "y_px": 197.38,
+          "x_norm": 0.604,
+          "y_norm": 0.54827,
+          "confidence": 0.7327
+        },
+        "nape": {
+          "x_px": 225.25,
+          "y_px": 75.17,
+          "x_norm": 0.35195,
+          "y_norm": 0.20881,
+          "confidence": 0.8707
+        },
+        "right_eye": {
+          "x_px": 151.93,
+          "y_px": 55.62,
+          "x_norm": 0.23738,
+          "y_norm": 0.1545,
+          "confidence": 0.8003
+        },
+        "right_leg": {
+          "x_px": 244.8,
+          "y_px": 344.03,
+          "x_norm": 0.3825,
+          "y_norm": 0.95563,
+          "confidence": 0.9748
+        },
+        "right_wing_shoulder": {
+          "x_px": 523.43,
+          "y_px": 168.05,
+          "x_norm": 0.81786,
+          "y_norm": 0.4668,
+          "confidence": 0.6334
+        },
+        "tail_tip": {
+          "x_px": 562.54,
+          "y_px": 84.95,
+          "x_norm": 0.87896,
+          "y_norm": 0.23597,
+          "confidence": 0.4902
+        },
+        "throat": {
+          "x_px": 171.48,
+          "y_px": 94.73,
+          "x_norm": 0.26793,
+          "y_norm": 0.26313,
+          "confidence": 0.8846
+        }
+      }
+    },
+    {
+      "frame_index": 15,
+      "timestamp_sec": 1.0,
+      "bbox_xyxy": [
+        128.51,
+        10.87,
+        622.5,
+        356.44
+      ],
+      "detector_label": "yolox_detected",
+      "keypoints_2d": {
+        "back": {
+          "x_px": 348.97,
+          "y_px": 113.7,
+          "x_norm": 0.54527,
+          "y_norm": 0.31585,
+          "confidence": 0.7452
+        },
+        "bill": {
+          "x_px": 151.18,
+          "y_px": 70.29,
+          "x_norm": 0.23622,
+          "y_norm": 0.19524,
+          "confidence": 0.8347
+        },
+        "belly": {
+          "x_px": 257.31,
+          "y_px": 263.25,
+          "x_norm": 0.40205,
+          "y_norm": 0.73126,
+          "confidence": 0.7913
+        },
+        "breast": {
+          "x_px": 199.42,
+          "y_px": 161.95,
+          "x_norm": 0.3116,
+          "y_norm": 0.44985,
+          "confidence": 0.8058
+        },
+        "crown": {
+          "x_px": 194.6,
+          "y_px": 41.34,
+          "x_norm": 0.30406,
+          "y_norm": 0.11484,
+          "confidence": 0.9385
+        },
+        "forehead": {
+          "x_px": 165.65,
+          "y_px": 46.17,
+          "x_norm": 0.25883,
+          "y_norm": 0.12824,
+          "confidence": 0.9339
+        },
+        "left_eye": {
+          "x_px": 175.3,
+          "y_px": 50.99,
+          "x_norm": 0.27391,
+          "y_norm": 0.14164,
+          "confidence": 0.9192
+        },
+        "left_leg": {
+          "x_px": 368.27,
+          "y_px": 297.02,
+          "x_norm": 0.57542,
+          "y_norm": 0.82507,
+          "confidence": 0.8824
+        },
+        "left_wing_shoulder": {
+          "x_px": 387.57,
+          "y_px": 200.54,
+          "x_norm": 0.60557,
+          "y_norm": 0.55706,
+          "confidence": 0.6664
+        },
+        "nape": {
+          "x_px": 223.54,
+          "y_px": 75.11,
+          "x_norm": 0.34929,
+          "y_norm": 0.20864,
+          "confidence": 0.8957
+        },
+        "right_eye": {
+          "x_px": 160.83,
+          "y_px": 50.99,
+          "x_norm": 0.2513,
+          "y_norm": 0.14164,
+          "confidence": 0.7897
+        },
+        "right_leg": {
+          "x_px": 271.79,
+          "y_px": 350.09,
+          "x_norm": 0.42467,
+          "y_norm": 0.97247,
+          "confidence": 0.9021
+        },
+        "right_wing_shoulder": {
+          "x_px": 537.12,
+          "y_px": 171.6,
+          "x_norm": 0.83924,
+          "y_norm": 0.47665,
+          "confidence": 0.5697
+        },
+        "tail_tip": {
+          "x_px": 580.53,
+          "y_px": 79.94,
+          "x_norm": 0.90709,
+          "y_norm": 0.22204,
+          "confidence": 0.5768
+        },
+        "throat": {
+          "x_px": 180.13,
+          "y_px": 89.58,
+          "x_norm": 0.28145,
+          "y_norm": 0.24884,
+          "confidence": 0.8828
+        }
+      }
+    },
+    {
+      "frame_index": 16,
+      "timestamp_sec": 1.0667,
+      "bbox_xyxy": [
+        127.29,
+        6.49,
+        616.11,
+        354.92
+      ],
+      "detector_label": "yolox_detected",
+      "keypoints_2d": {
+        "back": {
+          "x_px": 345.44,
+          "y_px": 111.49,
+          "x_norm": 0.53976,
+          "y_norm": 0.30968,
+          "confidence": 0.8026
+        },
+        "bill": {
+          "x_px": 154.5,
+          "y_px": 68.52,
+          "x_norm": 0.2414,
+          "y_norm": 0.19034,
+          "confidence": 0.8632
+        },
+        "belly": {
+          "x_px": 259.52,
+          "y_px": 269.02,
+          "x_norm": 0.4055,
+          "y_norm": 0.74727,
+          "confidence": 0.8116
+        },
+        "breast": {
+          "x_px": 197.46,
+          "y_px": 159.22,
+          "x_norm": 0.30853,
+          "y_norm": 0.44228,
+          "confidence": 0.8416
+        },
+        "crown": {
+          "x_px": 197.46,
+          "y_px": 39.88,
+          "x_norm": 0.30853,
+          "y_norm": 0.11078,
+          "confidence": 0.937
+        },
+        "forehead": {
+          "x_px": 168.82,
+          "y_px": 44.65,
+          "x_norm": 0.26378,
+          "y_norm": 0.12404,
+          "confidence": 0.9527
+        },
+        "left_eye": {
+          "x_px": 187.91,
+          "y_px": 54.2,
+          "x_norm": 0.29361,
+          "y_norm": 0.15056,
+          "confidence": 0.9726
+        },
+        "left_leg": {
+          "x_px": 374.09,
+          "y_px": 292.89,
+          "x_norm": 0.58451,
+          "y_norm": 0.81357,
+          "confidence": 0.8371
+        },
+        "left_wing_shoulder": {
+          "x_px": 383.63,
+          "y_px": 197.41,
+          "x_norm": 0.59943,
+          "y_norm": 0.54837,
+          "confidence": 0.6052
+        },
+        "nape": {
+          "x_px": 235.65,
+          "y_px": 73.3,
+          "x_norm": 0.3682,
+          "y_norm": 0.2036,
+          "confidence": 0.8693
+        },
+        "right_eye": {
+          "x_px": 173.59,
+          "y_px": 54.2,
+          "x_norm": 0.27124,
+          "y_norm": 0.15056,
+          "confidence": 0.8303
+        },
+        "right_leg": {
+          "x_px": 378.86,
+          "y_px": 311.98,
+          "x_norm": 0.59197,
+          "y_norm": 0.86661,
+          "confidence": 0.4412
+        },
+        "right_wing_shoulder": {
+          "x_px": 541.17,
+          "y_px": 164.0,
+          "x_norm": 0.84557,
+          "y_norm": 0.45554,
+          "confidence": 0.5511
+        },
+        "tail_tip": {
+          "x_px": 560.26,
+          "y_px": 82.84,
+          "x_norm": 0.87541,
+          "y_norm": 0.23012,
+          "confidence": 0.5541
+        },
+        "throat": {
+          "x_px": 183.14,
+          "y_px": 87.62,
+          "x_norm": 0.28615,
+          "y_norm": 0.24338,
+          "confidence": 0.9115
+        }
+      }
+    },
+    {
+      "frame_index": 17,
+      "timestamp_sec": 1.1333,
+      "bbox_xyxy": [
+        129.28,
+        6.9,
+        615.01,
+        354.94
+      ],
+      "detector_label": "yolox_detected",
+      "keypoints_2d": {
+        "back": {
+          "x_px": 341.32,
+          "y_px": 107.4,
+          "x_norm": 0.53331,
+          "y_norm": 0.29832,
+          "confidence": 0.7343
+        },
+        "bill": {
+          "x_px": 161.07,
+          "y_px": 69.45,
+          "x_norm": 0.25166,
+          "y_norm": 0.19291,
+          "confidence": 0.8489
+        },
+        "belly": {
+          "x_px": 255.93,
+          "y_px": 249.7,
+          "x_norm": 0.3999,
+          "y_norm": 0.69361,
+          "confidence": 0.8223
+        },
+        "breast": {
+          "x_px": 199.01,
+          "y_px": 150.09,
+          "x_norm": 0.31096,
+          "y_norm": 0.41691,
+          "confidence": 0.8463
+        },
+        "crown": {
+          "x_px": 194.27,
+          "y_px": 40.99,
+          "x_norm": 0.30355,
+          "y_norm": 0.11386,
+          "confidence": 0.9381
+        },
+        "forehead": {
+          "x_px": 170.55,
+          "y_px": 50.47,
+          "x_norm": 0.26649,
+          "y_norm": 0.14021,
+          "confidence": 0.9016
+        },
+        "left_eye": {
+          "x_px": 184.78,
+          "y_px": 50.47,
+          "x_norm": 0.28872,
+          "y_norm": 0.14021,
+          "confidence": 0.8977
+        },
+        "left_leg": {
+          "x_px": 293.88,
+          "y_px": 354.05,
+          "x_norm": 0.45919,
+          "y_norm": 0.98348,
+          "confidence": 0.6108
+        },
+        "left_wing_shoulder": {
+          "x_px": 384.01,
+          "y_px": 188.03,
+          "x_norm": 0.60001,
+          "y_norm": 0.52232,
+          "confidence": 0.7197
+        },
+        "nape": {
+          "x_px": 232.22,
+          "y_px": 69.45,
+          "x_norm": 0.36284,
+          "y_norm": 0.19291,
+          "confidence": 0.9111
+        },
+        "right_eye": {
+          "x_px": 165.81,
+          "y_px": 55.22,
+          "x_norm": 0.25908,
+          "y_norm": 0.15338,
+          "confidence": 0.8208
+        },
+        "right_leg": {
+          "x_px": 289.14,
+          "y_px": 344.57,
+          "x_norm": 0.45178,
+          "y_norm": 0.95713,
+          "confidence": 0.8726
+        },
+        "right_wing_shoulder": {
+          "x_px": 521.57,
+          "y_px": 164.32,
+          "x_norm": 0.81495,
+          "y_norm": 0.45644,
+          "confidence": 0.5817
+        },
+        "tail_tip": {
+          "x_px": 402.98,
+          "y_px": 311.36,
+          "x_norm": 0.62966,
+          "y_norm": 0.8649,
+          "confidence": 0.7414
+        },
+        "throat": {
+          "x_px": 189.53,
+          "y_px": 83.68,
+          "x_norm": 0.29613,
+          "y_norm": 0.23244,
+          "confidence": 0.9423
+        }
+      }
+    },
+    {
+      "frame_index": 18,
+      "timestamp_sec": 1.2,
+      "bbox_xyxy": [
+        133.6,
+        7.44,
+        616.33,
+        355.47
+      ],
+      "detector_label": "yolox_detected",
+      "keypoints_2d": {
+        "back": {
+          "x_px": 292.47,
+          "y_px": 103.67,
+          "x_norm": 0.45698,
+          "y_norm": 0.28798,
+          "confidence": 0.6915
+        },
+        "bill": {
+          "x_px": 160.47,
+          "y_px": 56.53,
+          "x_norm": 0.25073,
+          "y_norm": 0.15703,
+          "confidence": 0.7188
+        },
+        "belly": {
+          "x_px": 240.61,
+          "y_px": 249.81,
+          "x_norm": 0.37595,
+          "y_norm": 0.69392,
+          "confidence": 0.8143
+        },
+        "breast": {
+          "x_px": 184.04,
+          "y_px": 141.38,
+          "x_norm": 0.28756,
+          "y_norm": 0.39274,
+          "confidence": 0.8586
+        },
+        "crown": {
+          "x_px": 198.18,
+          "y_px": 42.39,
+          "x_norm": 0.30966,
+          "y_norm": 0.11774,
+          "confidence": 0.8441
+        },
+        "forehead": {
+          "x_px": 169.9,
+          "y_px": 42.39,
+          "x_norm": 0.26546,
+          "y_norm": 0.11774,
+          "confidence": 0.8157
+        },
+        "left_eye": {
+          "x_px": 179.33,
+          "y_px": 47.1,
+          "x_norm": 0.2802,
+          "y_norm": 0.13084,
+          "confidence": 0.7987
+        },
+        "left_leg": {
+          "x_px": 292.47,
+          "y_px": 348.81,
+          "x_norm": 0.45698,
+          "y_norm": 0.96891,
+          "confidence": 0.8991
+        },
+        "left_wing_shoulder": {
+          "x_px": 382.03,
+          "y_px": 183.81,
+          "x_norm": 0.59693,
+          "y_norm": 0.51059,
+          "confidence": 0.5284
+        },
+        "nape": {
+          "x_px": 221.75,
+          "y_px": 70.67,
+          "x_norm": 0.34649,
+          "y_norm": 0.19631,
+          "confidence": 0.924
+        },
+        "right_eye": {
+          "x_px": 169.9,
+          "y_px": 47.1,
+          "x_norm": 0.26546,
+          "y_norm": 0.13084,
+          "confidence": 0.7084
+        },
+        "right_leg": {
+          "x_px": 297.18,
+          "y_px": 344.09,
+          "x_norm": 0.46434,
+          "y_norm": 0.95581,
+          "confidence": 0.5437
+        },
+        "right_wing_shoulder": {
+          "x_px": 523.46,
+          "y_px": 160.24,
+          "x_norm": 0.8179,
+          "y_norm": 0.44512,
+          "confidence": 0.5428
+        },
+        "tail_tip": {
+          "x_px": 382.03,
+          "y_px": 296.95,
+          "x_norm": 0.59693,
+          "y_norm": 0.82487,
+          "confidence": 0.5923
+        },
+        "throat": {
+          "x_px": 174.61,
+          "y_px": 80.1,
+          "x_norm": 0.27283,
+          "y_norm": 0.2225,
+          "confidence": 0.8439
+        }
+      }
+    },
+    {
+      "frame_index": 19,
+      "timestamp_sec": 1.2667,
+      "bbox_xyxy": [
+        140.74,
+        3.76,
+        619.45,
+        357.07
+      ],
+      "detector_label": "yolox_detected",
+      "keypoints_2d": {
+        "back": {
+          "x_px": 331.01,
+          "y_px": 98.6,
+          "x_norm": 0.51721,
+          "y_norm": 0.2739,
+          "confidence": 0.6246
+        },
+        "bill": {
+          "x_px": 162.72,
+          "y_px": 37.83,
+          "x_norm": 0.25424,
+          "y_norm": 0.10508,
+          "confidence": 0.7678
+        },
+        "belly": {
+          "x_px": 246.86,
+          "y_px": 238.85,
+          "x_norm": 0.38572,
+          "y_norm": 0.66347,
+          "confidence": 0.7673
+        },
+        "breast": {
+          "x_px": 186.09,
+          "y_px": 136.0,
+          "x_norm": 0.29077,
+          "y_norm": 0.37778,
+          "confidence": 0.8455
+        },
+        "crown": {
+          "x_px": 200.11,
+          "y_px": 37.83,
+          "x_norm": 0.31268,
+          "y_norm": 0.10508,
+          "confidence": 0.8474
+        },
+        "forehead": {
+          "x_px": 181.42,
+          "y_px": 33.15,
+          "x_norm": 0.28346,
+          "y_norm": 0.09209,
+          "confidence": 0.7698
+        },
+        "left_eye": {
+          "x_px": 190.76,
+          "y_px": 37.83,
+          "x_norm": 0.29807,
+          "y_norm": 0.10508,
+          "confidence": 0.7757
+        },
+        "left_leg": {
+          "x_px": 302.96,
+          "y_px": 346.37,
+          "x_norm": 0.47338,
+          "y_norm": 0.96215,
+          "confidence": 0.6631
+        },
+        "left_wing_shoulder": {
+          "x_px": 387.11,
+          "y_px": 182.75,
+          "x_norm": 0.60486,
+          "y_norm": 0.50764,
+          "confidence": 0.7402
+        },
+        "nape": {
+          "x_px": 223.49,
+          "y_px": 70.55,
+          "x_norm": 0.3492,
+          "y_norm": 0.19598,
+          "confidence": 0.8976
+        },
+        "right_eye": {
+          "x_px": 167.39,
+          "y_px": 37.83,
+          "x_norm": 0.26155,
+          "y_norm": 0.10508,
+          "confidence": 0.6639
+        },
+        "right_leg": {
+          "x_px": 331.01,
+          "y_px": 346.37,
+          "x_norm": 0.51721,
+          "y_norm": 0.96215,
+          "confidence": 0.6529
+        },
+        "right_wing_shoulder": {
+          "x_px": 518.01,
+          "y_px": 159.38,
+          "x_norm": 0.80939,
+          "y_norm": 0.44271,
+          "confidence": 0.5318
+        },
+        "tail_tip": {
+          "x_px": 569.43,
+          "y_px": 299.62,
+          "x_norm": 0.88974,
+          "y_norm": 0.83229,
+          "confidence": 0.4895
+        },
+        "throat": {
+          "x_px": 176.74,
+          "y_px": 65.88,
+          "x_norm": 0.27616,
+          "y_norm": 0.18299,
+          "confidence": 0.9318
+        }
+      }
+    },
+    {
+      "frame_index": 20,
+      "timestamp_sec": 1.3333,
+      "bbox_xyxy": [
+        144.13,
+        0.94,
+        605.88,
+        356.72
+      ],
+      "detector_label": "yolox_detected",
+      "keypoints_2d": {
+        "back": {
+          "x_px": 291.58,
+          "y_px": 99.92,
+          "x_norm": 0.4556,
+          "y_norm": 0.27755,
+          "confidence": 0.6241
+        },
+        "bill": {
+          "x_px": 187.87,
+          "y_px": 41.3,
+          "x_norm": 0.29354,
+          "y_norm": 0.11472,
+          "confidence": 0.498
+        },
+        "belly": {
+          "x_px": 246.49,
+          "y_px": 244.22,
+          "x_norm": 0.38514,
+          "y_norm": 0.67838,
+          "confidence": 0.8157
+        },
+        "breast": {
+          "x_px": 183.36,
+          "y_px": 135.99,
+          "x_norm": 0.2865,
+          "y_norm": 0.37776,
+          "confidence": 0.7883
+        },
+        "crown": {
+          "x_px": 210.41,
+          "y_px": 41.3,
+          "x_norm": 0.32877,
+          "y_norm": 0.11472,
+          "confidence": 0.5779
+        },
+        "forehead": {
+          "x_px": 192.38,
+          "y_px": 41.3,
+          "x_norm": 0.30059,
+          "y_norm": 0.11472,
+          "confidence": 0.4422
+        },
+        "left_eye": {
+          "x_px": 205.91,
+          "y_px": 45.81,
+          "x_norm": 0.32173,
+          "y_norm": 0.12725,
+          "confidence": 0.5062
+        },
+        "left_leg": {
+          "x_px": 296.09,
+          "y_px": 334.4,
+          "x_norm": 0.46264,
+          "y_norm": 0.92889,
+          "confidence": 0.9019
+        },
+        "left_wing_shoulder": {
+          "x_px": 269.03,
+          "y_px": 167.56,
+          "x_norm": 0.42037,
+          "y_norm": 0.46544,
+          "confidence": 0.5942
+        },
+        "nape": {
+          "x_px": 223.94,
+          "y_px": 72.86,
+          "x_norm": 0.34991,
+          "y_norm": 0.2024,
+          "confidence": 0.7944
+        },
+        "right_eye": {
+          "x_px": 178.85,
+          "y_px": 45.81,
+          "x_norm": 0.27945,
+          "y_norm": 0.12725,
+          "confidence": 0.4416
+        },
+        "right_leg": {
+          "x_px": 345.69,
+          "y_px": 334.4,
+          "x_norm": 0.54014,
+          "y_norm": 0.92889,
+          "confidence": 0.781
+        },
+        "right_wing_shoulder": {
+          "x_px": 503.52,
+          "y_px": 163.05,
+          "x_norm": 0.78674,
+          "y_norm": 0.45291,
+          "confidence": 0.6451
+        },
+        "tail_tip": {
+          "x_px": 363.73,
+          "y_px": 271.27,
+          "x_norm": 0.56833,
+          "y_norm": 0.75353,
+          "confidence": 0.4132
+        },
+        "throat": {
+          "x_px": 178.85,
+          "y_px": 72.86,
+          "x_norm": 0.27945,
+          "y_norm": 0.2024,
+          "confidence": 0.7031
+        }
+      }
+    },
+    {
+      "frame_index": 21,
+      "timestamp_sec": 1.4,
+      "bbox_xyxy": [
+        149.83,
+        0.23,
+        594.2,
+        356.57
+      ],
+      "detector_label": "yolox_detected",
+      "keypoints_2d": {
+        "back": {
+          "x_px": 326.45,
+          "y_px": 98.12,
+          "x_norm": 0.51008,
+          "y_norm": 0.27255,
+          "confidence": 0.65
+        },
+        "bill": {
+          "x_px": 196.27,
+          "y_px": 46.04,
+          "x_norm": 0.30666,
+          "y_norm": 0.1279,
+          "confidence": 0.6872
+        },
+        "belly": {
+          "x_px": 252.68,
+          "y_px": 236.99,
+          "x_norm": 0.39481,
+          "y_norm": 0.65829,
+          "confidence": 0.7652
+        },
+        "breast": {
+          "x_px": 200.6,
+          "y_px": 141.51,
+          "x_norm": 0.31344,
+          "y_norm": 0.3931,
+          "confidence": 0.8214
+        },
+        "crown": {
+          "x_px": 217.96,
+          "y_px": 41.7,
+          "x_norm": 0.34057,
+          "y_norm": 0.11585,
+          "confidence": 0.6708
+        },
+        "forehead": {
+          "x_px": 204.94,
+          "y_px": 41.7,
+          "x_norm": 0.32023,
+          "y_norm": 0.11585,
+          "confidence": 0.5812
+        },
+        "left_eye": {
+          "x_px": 222.3,
+          "y_px": 54.72,
+          "x_norm": 0.34735,
+          "y_norm": 0.15201,
+          "confidence": 0.6467
+        },
+        "left_leg": {
+          "x_px": 300.42,
+          "y_px": 332.46,
+          "x_norm": 0.4694,
+          "y_norm": 0.92349,
+          "confidence": 0.8684
+        },
+        "left_wing_shoulder": {
+          "x_px": 374.19,
+          "y_px": 176.23,
+          "x_norm": 0.58467,
+          "y_norm": 0.48953,
+          "confidence": 0.743
+        },
+        "nape": {
+          "x_px": 244.0,
+          "y_px": 76.42,
+          "x_norm": 0.38125,
+          "y_norm": 0.21228,
+          "confidence": 0.7807
+        },
+        "right_eye": {
+          "x_px": 183.25,
+          "y_px": 46.04,
+          "x_norm": 0.28632,
+          "y_norm": 0.1279,
+          "confidence": 0.6191
+        },
+        "right_leg": {
+          "x_px": 356.83,
+          "y_px": 323.78,
+          "x_norm": 0.55755,
+          "y_norm": 0.89938,
+          "confidence": 0.7482
+        },
+        "right_wing_shoulder": {
+          "x_px": 504.38,
+          "y_px": 158.87,
+          "x_norm": 0.78809,
+          "y_norm": 0.44131,
+          "confidence": 0.6887
+        },
+        "tail_tip": {
+          "x_px": 374.19,
+          "y_px": 276.04,
+          "x_norm": 0.58467,
+          "y_norm": 0.76678,
+          "confidence": 0.5719
+        },
+        "throat": {
+          "x_px": 191.93,
+          "y_px": 76.42,
+          "x_norm": 0.29988,
+          "y_norm": 0.21228,
+          "confidence": 0.7618
+        }
+      }
+    },
+    {
+      "frame_index": 22,
+      "timestamp_sec": 1.4667,
+      "bbox_xyxy": [
+        157.13,
+        0.83,
+        587.52,
+        353.2
+      ],
+      "detector_label": "yolox_detected",
+      "keypoints_2d": {
+        "back": {
+          "x_px": 302.98,
+          "y_px": 103.46,
+          "x_norm": 0.4734,
+          "y_norm": 0.2874,
+          "confidence": 0.6594
+        },
+        "bill": {
+          "x_px": 193.7,
+          "y_px": 44.62,
+          "x_norm": 0.30266,
+          "y_norm": 0.12395,
+          "confidence": 0.6344
+        },
+        "belly": {
+          "x_px": 239.93,
+          "y_px": 233.76,
+          "x_norm": 0.37489,
+          "y_norm": 0.64932,
+          "confidence": 0.7941
+        },
+        "breast": {
+          "x_px": 193.7,
+          "y_px": 132.89,
+          "x_norm": 0.30266,
+          "y_norm": 0.36913,
+          "confidence": 0.8317
+        },
+        "crown": {
+          "x_px": 227.32,
+          "y_px": 40.42,
+          "x_norm": 0.35519,
+          "y_norm": 0.11228,
+          "confidence": 0.6331
+        },
+        "forehead": {
+          "x_px": 202.11,
+          "y_px": 36.22,
+          "x_norm": 0.31579,
+          "y_norm": 0.1006,
+          "confidence": 0.5257
+        },
+        "left_eye": {
+          "x_px": 210.51,
+          "y_px": 44.62,
+          "x_norm": 0.32892,
+          "y_norm": 0.12395,
+          "confidence": 0.5313
+        },
+        "left_leg": {
+          "x_px": 302.98,
+          "y_px": 326.22,
+          "x_norm": 0.4734,
+          "y_norm": 0.90617,
+          "confidence": 0.904
+        },
+        "left_wing_shoulder": {
+          "x_px": 298.77,
+          "y_px": 170.71,
+          "x_norm": 0.46683,
+          "y_norm": 0.4742,
+          "confidence": 0.5817
+        },
+        "nape": {
+          "x_px": 235.73,
+          "y_px": 69.84,
+          "x_norm": 0.36833,
+          "y_norm": 0.194,
+          "confidence": 0.7948
+        },
+        "right_eye": {
+          "x_px": 189.5,
+          "y_px": 44.62,
+          "x_norm": 0.29609,
+          "y_norm": 0.12395,
+          "confidence": 0.546
+        },
+        "right_leg": {
+          "x_px": 361.82,
+          "y_px": 317.82,
+          "x_norm": 0.56534,
+          "y_norm": 0.88282,
+          "confidence": 0.7955
+        },
+        "right_wing_shoulder": {
+          "x_px": 492.11,
+          "y_px": 158.1,
+          "x_norm": 0.76892,
+          "y_norm": 0.43918,
+          "confidence": 0.684
+        },
+        "tail_tip": {
+          "x_px": 374.43,
+          "y_px": 267.38,
+          "x_norm": 0.58504,
+          "y_norm": 0.74272,
+          "confidence": 0.5525
+        },
+        "throat": {
+          "x_px": 189.5,
+          "y_px": 69.84,
+          "x_norm": 0.29609,
+          "y_norm": 0.194,
+          "confidence": 0.798
+        }
+      }
+    },
+    {
+      "frame_index": 23,
+      "timestamp_sec": 1.5333,
+      "bbox_xyxy": [
+        164.85,
+        1.9,
+        582.36,
+        349.45
+      ],
+      "detector_label": "yolox_detected",
+      "keypoints_2d": {
+        "back": {
+          "x_px": 359.33,
+          "y_px": 100.25,
+          "x_norm": 0.56146,
+          "y_norm": 0.27847,
+          "confidence": 0.7545
+        },
+        "bill": {
+          "x_px": 216.63,
+          "y_px": 35.01,
+          "x_norm": 0.33849,
+          "y_norm": 0.09726,
+          "confidence": 0.4608
+        },
+        "belly": {
+          "x_px": 249.25,
+          "y_px": 218.49,
+          "x_norm": 0.38945,
+          "y_norm": 0.60691,
+          "confidence": 0.7204
+        },
+        "breast": {
+          "x_px": 220.71,
+          "y_px": 132.87,
+          "x_norm": 0.34486,
+          "y_norm": 0.36907,
+          "confidence": 0.6691
+        },
+        "crown": {
+          "x_px": 224.79,
+          "y_px": 47.25,
+          "x_norm": 0.35123,
+          "y_norm": 0.13124,
+          "confidence": 0.1288
+        },
+        "forehead": {
+          "x_px": 212.55,
+          "y_px": 30.94,
+          "x_norm": 0.33212,
+          "y_norm": 0.08593,
+          "confidence": 0.1832
+        },
+        "left_eye": {
+          "x_px": 224.79,
+          "y_px": 22.78,
+          "x_norm": 0.35123,
+          "y_norm": 0.06328,
+          "confidence": 0.247
+        },
+        "left_leg": {
+          "x_px": 306.33,
+          "y_px": 324.49,
+          "x_norm": 0.47864,
+          "y_norm": 0.90137,
+          "confidence": 0.8405
+        },
+        "left_wing_shoulder": {
+          "x_px": 367.49,
+          "y_px": 173.64,
+          "x_norm": 0.5742,
+          "y_norm": 0.48233,
+          "confidence": 0.7515
+        },
+        "nape": {
+          "x_px": 232.94,
+          "y_px": 59.48,
+          "x_norm": 0.36397,
+          "y_norm": 0.16521,
+          "confidence": 0.2954
+        },
+        "right_eye": {
+          "x_px": 208.48,
+          "y_px": 43.17,
+          "x_norm": 0.32575,
+          "y_norm": 0.11991,
+          "confidence": 0.289
+        },
+        "right_leg": {
+          "x_px": 351.18,
+          "y_px": 320.42,
+          "x_norm": 0.54872,
+          "y_norm": 0.89005,
+          "confidence": 0.7929
+        },
+        "right_wing_shoulder": {
+          "x_px": 489.8,
+          "y_px": 161.41,
+          "x_norm": 0.76532,
+          "y_norm": 0.44835,
+          "confidence": 0.6671
+        },
+        "tail_tip": {
+          "x_px": 375.64,
+          "y_px": 271.49,
+          "x_norm": 0.58694,
+          "y_norm": 0.75414,
+          "confidence": 0.552
+        },
+        "throat": {
+          "x_px": 220.71,
+          "y_px": 59.48,
+          "x_norm": 0.34486,
+          "y_norm": 0.16521,
+          "confidence": 0.5023
+        }
+      }
+    },
+    {
+      "frame_index": 24,
+      "timestamp_sec": 1.6,
+      "bbox_xyxy": [
+        169.97,
+        1.38,
+        573.77,
+        344.88
+      ],
+      "detector_label": "yolox_detected",
+      "keypoints_2d": {
+        "back": {
+          "x_px": 365.96,
+          "y_px": 100.18,
+          "x_norm": 0.5718,
+          "y_norm": 0.27828,
+          "confidence": 0.6573
+        },
+        "bill": {
+          "x_px": 220.05,
+          "y_px": 33.14,
+          "x_norm": 0.34383,
+          "y_norm": 0.09207,
+          "confidence": 0.4593
+        },
+        "belly": {
+          "x_px": 259.48,
+          "y_px": 222.43,
+          "x_norm": 0.40544,
+          "y_norm": 0.61785,
+          "confidence": 0.7944
+        },
+        "breast": {
+          "x_px": 227.94,
+          "y_px": 139.61,
+          "x_norm": 0.35615,
+          "y_norm": 0.38782,
+          "confidence": 0.7171
+        },
+        "crown": {
+          "x_px": 223.99,
+          "y_px": 25.26,
+          "x_norm": 0.34999,
+          "y_norm": 0.07016,
+          "confidence": 0.1615
+        },
+        "forehead": {
+          "x_px": 216.11,
+          "y_px": 29.2,
+          "x_norm": 0.33767,
+          "y_norm": 0.08111,
+          "confidence": 0.2092
+        },
+        "left_eye": {
+          "x_px": 239.77,
+          "y_px": 29.2,
+          "x_norm": 0.37464,
+          "y_norm": 0.08111,
+          "confidence": 0.2826
+        },
+        "left_leg": {
+          "x_px": 306.8,
+          "y_px": 321.01,
+          "x_norm": 0.47938,
+          "y_norm": 0.89169,
+          "confidence": 0.8214
+        },
+        "left_wing_shoulder": {
+          "x_px": 373.84,
+          "y_px": 171.16,
+          "x_norm": 0.58413,
+          "y_norm": 0.47545,
+          "confidence": 0.7961
+        },
+        "nape": {
+          "x_px": 231.88,
+          "y_px": 60.75,
+          "x_norm": 0.36231,
+          "y_norm": 0.16874,
+          "confidence": 0.3079
+        },
+        "right_eye": {
+          "x_px": 212.16,
+          "y_px": 37.09,
+          "x_norm": 0.33151,
+          "y_norm": 0.10302,
+          "confidence": 0.289
+        },
+        "right_leg": {
+          "x_px": 322.58,
+          "y_px": 321.01,
+          "x_norm": 0.50403,
+          "y_norm": 0.89169,
+          "confidence": 0.7894
+        },
+        "right_wing_shoulder": {
+          "x_px": 492.14,
+          "y_px": 151.44,
+          "x_norm": 0.76897,
+          "y_norm": 0.42068,
+          "confidence": 0.7531
+        },
+        "tail_tip": {
+          "x_px": 223.99,
+          "y_px": 37.09,
+          "x_norm": 0.34999,
+          "y_norm": 0.10302,
+          "confidence": 0.5667
+        },
+        "throat": {
+          "x_px": 223.99,
+          "y_px": 60.75,
+          "x_norm": 0.34999,
+          "y_norm": 0.16874,
+          "confidence": 0.5071
+        }
+      }
+    },
+    {
+      "frame_index": 25,
+      "timestamp_sec": 1.6667,
+      "bbox_xyxy": [
+        173.7,
+        5.47,
+        575.78,
+        342.88
+      ],
+      "detector_label": "yolox_detected",
+      "keypoints_2d": {
+        "back": {
+          "x_px": 357.07,
+          "y_px": 105.46,
+          "x_norm": 0.55792,
+          "y_norm": 0.29295,
+          "confidence": 0.7656
+        },
+        "bill": {
+          "x_px": 223.56,
+          "y_px": 50.49,
+          "x_norm": 0.34932,
+          "y_norm": 0.14025,
+          "confidence": 0.7602
+        },
+        "belly": {
+          "x_px": 254.98,
+          "y_px": 215.41,
+          "x_norm": 0.3984,
+          "y_norm": 0.59835,
+          "confidence": 0.7769
+        },
+        "breast": {
+          "x_px": 227.49,
+          "y_px": 140.8,
+          "x_norm": 0.35545,
+          "y_norm": 0.39111,
+          "confidence": 0.7703
+        },
+        "crown": {
+          "x_px": 235.34,
+          "y_px": 42.64,
+          "x_norm": 0.36772,
+          "y_norm": 0.11843,
+          "confidence": 0.4147
+        },
+        "forehead": {
+          "x_px": 227.49,
+          "y_px": 46.56,
+          "x_norm": 0.35545,
+          "y_norm": 0.12934,
+          "confidence": 0.5508
+        },
+        "left_eye": {
+          "x_px": 251.05,
+          "y_px": 54.41,
+          "x_norm": 0.39227,
+          "y_norm": 0.15115,
+          "confidence": 0.5374
+        },
+        "left_leg": {
+          "x_px": 309.95,
+          "y_px": 317.5,
+          "x_norm": 0.4843,
+          "y_norm": 0.88194,
+          "confidence": 0.8251
+        },
+        "left_wing_shoulder": {
+          "x_px": 368.85,
+          "y_px": 176.14,
+          "x_norm": 0.57633,
+          "y_norm": 0.48928,
+          "confidence": 0.7736
+        },
+        "nape": {
+          "x_px": 270.68,
+          "y_px": 77.97,
+          "x_norm": 0.42294,
+          "y_norm": 0.2166,
+          "confidence": 0.4631
+        },
+        "right_eye": {
+          "x_px": 203.93,
+          "y_px": 54.41,
+          "x_norm": 0.31864,
+          "y_norm": 0.15115,
+          "confidence": 0.6147
+        },
+        "right_leg": {
+          "x_px": 349.22,
+          "y_px": 317.5,
+          "x_norm": 0.54565,
+          "y_norm": 0.88194,
+          "confidence": 0.7577
+        },
+        "right_wing_shoulder": {
+          "x_px": 490.57,
+          "y_px": 152.58,
+          "x_norm": 0.76652,
+          "y_norm": 0.42384,
+          "confidence": 0.7031
+        },
+        "tail_tip": {
+          "x_px": 372.78,
+          "y_px": 266.45,
+          "x_norm": 0.58246,
+          "y_norm": 0.74015,
+          "confidence": 0.5363
+        },
+        "throat": {
+          "x_px": 223.56,
+          "y_px": 77.97,
+          "x_norm": 0.34932,
+          "y_norm": 0.2166,
+          "confidence": 0.7115
+        }
+      }
+    },
+    {
+      "frame_index": 26,
+      "timestamp_sec": 1.7333,
+      "bbox_xyxy": [
+        178.13,
+        8.08,
+        572.18,
+        339.43
+      ],
+      "detector_label": "yolox_detected",
+      "keypoints_2d": {
+        "back": {
+          "x_px": 353.99,
+          "y_px": 106.41,
+          "x_norm": 0.55311,
+          "y_norm": 0.29559,
+          "confidence": 0.7692
+        },
+        "bill": {
+          "x_px": 227.0,
+          "y_px": 52.54,
+          "x_norm": 0.35469,
+          "y_norm": 0.14594,
+          "confidence": 0.854
+        },
+        "belly": {
+          "x_px": 253.94,
+          "y_px": 210.31,
+          "x_norm": 0.39678,
+          "y_norm": 0.5842,
+          "confidence": 0.7707
+        },
+        "breast": {
+          "x_px": 234.7,
+          "y_px": 144.89,
+          "x_norm": 0.36672,
+          "y_norm": 0.40248,
+          "confidence": 0.8322
+        },
+        "crown": {
+          "x_px": 234.7,
+          "y_px": 40.99,
+          "x_norm": 0.36672,
+          "y_norm": 0.11387,
+          "confidence": 0.6047
+        },
+        "forehead": {
+          "x_px": 230.85,
+          "y_px": 48.69,
+          "x_norm": 0.3607,
+          "y_norm": 0.13525,
+          "confidence": 0.724
+        },
+        "left_eye": {
+          "x_px": 250.09,
+          "y_px": 56.39,
+          "x_norm": 0.39077,
+          "y_norm": 0.15663,
+          "confidence": 0.6324
+        },
+        "left_leg": {
+          "x_px": 338.6,
+          "y_px": 310.37,
+          "x_norm": 0.52906,
+          "y_norm": 0.86213,
+          "confidence": 0.6967
+        },
+        "left_wing_shoulder": {
+          "x_px": 369.38,
+          "y_px": 171.83,
+          "x_norm": 0.57716,
+          "y_norm": 0.47731,
+          "confidence": 0.7867
+        },
+        "nape": {
+          "x_px": 269.33,
+          "y_px": 79.47,
+          "x_norm": 0.42083,
+          "y_norm": 0.22076,
+          "confidence": 0.618
+        },
+        "right_eye": {
+          "x_px": 211.61,
+          "y_px": 52.54,
+          "x_norm": 0.33064,
+          "y_norm": 0.14594,
+          "confidence": 0.7534
+        },
+        "right_leg": {
+          "x_px": 311.66,
+          "y_px": 310.37,
+          "x_norm": 0.48697,
+          "y_norm": 0.86213,
+          "confidence": 0.7906
+        },
+        "right_wing_shoulder": {
+          "x_px": 488.68,
+          "y_px": 160.29,
+          "x_norm": 0.76356,
+          "y_norm": 0.44524,
+          "confidence": 0.6682
+        },
+        "tail_tip": {
+          "x_px": 377.08,
+          "y_px": 264.19,
+          "x_norm": 0.58919,
+          "y_norm": 0.73385,
+          "confidence": 0.4596
+        },
+        "throat": {
+          "x_px": 227.0,
+          "y_px": 75.63,
+          "x_norm": 0.35469,
+          "y_norm": 0.21007,
+          "confidence": 0.8434
+        }
+      }
+    },
+    {
+      "frame_index": 27,
+      "timestamp_sec": 1.8,
+      "bbox_xyxy": [
+        177.45,
+        15.63,
+        555.13,
+        339.66
+      ],
+      "detector_label": "yolox_detected",
+      "keypoints_2d": {
+        "back": {
+          "x_px": 349.69,
+          "y_px": 105.72,
+          "x_norm": 0.54639,
+          "y_norm": 0.29367,
+          "confidence": 0.8139
+        },
+        "bill": {
+          "x_px": 220.6,
+          "y_px": 61.46,
+          "x_norm": 0.34469,
+          "y_norm": 0.17072,
+          "confidence": 0.8034
+        },
+        "belly": {
+          "x_px": 261.17,
+          "y_px": 220.06,
+          "x_norm": 0.40808,
+          "y_norm": 0.61127,
+          "confidence": 0.7642
+        },
+        "breast": {
+          "x_px": 235.35,
+          "y_px": 142.6,
+          "x_norm": 0.36774,
+          "y_norm": 0.39612,
+          "confidence": 0.8352
+        },
+        "crown": {
+          "x_px": 235.35,
+          "y_px": 46.71,
+          "x_norm": 0.36774,
+          "y_norm": 0.12974,
+          "confidence": 0.4603
+        },
+        "forehead": {
+          "x_px": 224.29,
+          "y_px": 50.39,
+          "x_norm": 0.35045,
+          "y_norm": 0.13998,
+          "confidence": 0.5631
+        },
+        "left_eye": {
+          "x_px": 250.11,
+          "y_px": 50.39,
+          "x_norm": 0.39079,
+          "y_norm": 0.13998,
+          "confidence": 0.5056
+        },
+        "left_leg": {
+          "x_px": 312.81,
+          "y_px": 308.58,
+          "x_norm": 0.48876,
+          "y_norm": 0.85717,
+          "confidence": 0.8913
+        },
+        "left_wing_shoulder": {
+          "x_px": 364.45,
+          "y_px": 172.11,
+          "x_norm": 0.56945,
+          "y_norm": 0.47808,
+          "confidence": 0.8023
+        },
+        "nape": {
+          "x_px": 272.24,
+          "y_px": 79.9,
+          "x_norm": 0.42537,
+          "y_norm": 0.22195,
+          "confidence": 0.5781
+        },
+        "right_eye": {
+          "x_px": 209.53,
+          "y_px": 61.46,
+          "x_norm": 0.3274,
+          "y_norm": 0.17072,
+          "confidence": 0.608
+        },
+        "right_leg": {
+          "x_px": 360.76,
+          "y_px": 301.2,
+          "x_norm": 0.56368,
+          "y_norm": 0.83667,
+          "confidence": 0.7447
+        },
+        "right_wing_shoulder": {
+          "x_px": 482.47,
+          "y_px": 153.67,
+          "x_norm": 0.75387,
+          "y_norm": 0.42686,
+          "confidence": 0.6996
+        },
+        "tail_tip": {
+          "x_px": 511.98,
+          "y_px": 72.52,
+          "x_norm": 0.79997,
+          "y_norm": 0.20146,
+          "confidence": 0.3042
+        },
+        "throat": {
+          "x_px": 227.98,
+          "y_px": 87.28,
+          "x_norm": 0.35621,
+          "y_norm": 0.24244,
+          "confidence": 0.8458
+        }
+      }
+    },
+    {
+      "frame_index": 28,
+      "timestamp_sec": 1.8667,
+      "bbox_xyxy": [
+        174.6,
+        20.88,
+        552.21,
+        338.77
+      ],
+      "detector_label": "yolox_detected",
+      "keypoints_2d": {
+        "back": {
+          "x_px": 346.81,
+          "y_px": 107.92,
+          "x_norm": 0.5419,
+          "y_norm": 0.29977,
+          "confidence": 0.7696
+        },
+        "bill": {
+          "x_px": 199.31,
+          "y_px": 71.04,
+          "x_norm": 0.31142,
+          "y_norm": 0.19734,
+          "confidence": 0.7778
+        },
+        "belly": {
+          "x_px": 262.0,
+          "y_px": 225.92,
+          "x_norm": 0.40937,
+          "y_norm": 0.62756,
+          "confidence": 0.7589
+        },
+        "breast": {
+          "x_px": 225.12,
+          "y_px": 148.48,
+          "x_norm": 0.35176,
+          "y_norm": 0.41245,
+          "confidence": 0.8532
+        },
+        "crown": {
+          "x_px": 228.81,
+          "y_px": 59.98,
+          "x_norm": 0.35752,
+          "y_norm": 0.16661,
+          "confidence": 0.634
+        },
+        "forehead": {
+          "x_px": 210.37,
+          "y_px": 59.98,
+          "x_norm": 0.32871,
+          "y_norm": 0.16661,
+          "confidence": 0.7065
+        },
+        "left_eye": {
+          "x_px": 221.44,
+          "y_px": 67.36,
+          "x_norm": 0.34599,
+          "y_norm": 0.1871,
+          "confidence": 0.5988
+        },
+        "left_leg": {
+          "x_px": 313.63,
+          "y_px": 307.05,
+          "x_norm": 0.49004,
+          "y_norm": 0.85291,
+          "confidence": 0.9323
+        },
+        "left_wing_shoulder": {
+          "x_px": 357.88,
+          "y_px": 177.98,
+          "x_norm": 0.55918,
+          "y_norm": 0.4944,
+          "confidence": 0.7094
+        },
+        "nape": {
+          "x_px": 258.31,
+          "y_px": 85.79,
+          "x_norm": 0.40361,
+          "y_norm": 0.23831,
+          "confidence": 0.711
+        },
+        "right_eye": {
+          "x_px": 203.0,
+          "y_px": 71.04,
+          "x_norm": 0.31718,
+          "y_norm": 0.19734,
+          "confidence": 0.6225
+        },
+        "right_leg": {
+          "x_px": 361.57,
+          "y_px": 299.67,
+          "x_norm": 0.56495,
+          "y_norm": 0.83243,
+          "confidence": 0.816
+        },
+        "right_wing_shoulder": {
+          "x_px": 479.57,
+          "y_px": 152.17,
+          "x_norm": 0.74933,
+          "y_norm": 0.42269,
+          "confidence": 0.7114
+        },
+        "tail_tip": {
+          "x_px": 505.38,
+          "y_px": 74.73,
+          "x_norm": 0.78966,
+          "y_norm": 0.20758,
+          "confidence": 0.4871
+        },
+        "throat": {
+          "x_px": 214.06,
+          "y_px": 89.48,
+          "x_norm": 0.33447,
+          "y_norm": 0.24856,
+          "confidence": 0.8879
+        }
+      }
+    },
+    {
+      "frame_index": 29,
+      "timestamp_sec": 1.9333,
+      "bbox_xyxy": [
+        174.91,
+        28.29,
+        547.39,
+        336.44
+      ],
+      "detector_label": "yolox_detected",
+      "keypoints_2d": {
+        "back": {
+          "x_px": 344.78,
+          "y_px": 107.79,
+          "x_norm": 0.53872,
+          "y_norm": 0.29943,
+          "confidence": 0.7222
+        },
+        "bill": {
+          "x_px": 199.28,
+          "y_px": 75.06,
+          "x_norm": 0.31137,
+          "y_norm": 0.20849,
+          "confidence": 0.6695
+        },
+        "belly": {
+          "x_px": 261.12,
+          "y_px": 224.19,
+          "x_norm": 0.40799,
+          "y_norm": 0.62276,
+          "confidence": 0.7545
+        },
+        "breast": {
+          "x_px": 224.74,
+          "y_px": 151.44,
+          "x_norm": 0.35116,
+          "y_norm": 0.42068,
+          "confidence": 0.7795
+        },
+        "crown": {
+          "x_px": 224.74,
+          "y_px": 67.78,
+          "x_norm": 0.35116,
+          "y_norm": 0.18828,
+          "confidence": 0.3686
+        },
+        "forehead": {
+          "x_px": 206.55,
+          "y_px": 67.78,
+          "x_norm": 0.32274,
+          "y_norm": 0.18828,
+          "confidence": 0.4525
+        },
+        "left_eye": {
+          "x_px": 217.47,
+          "y_px": 67.78,
+          "x_norm": 0.33979,
+          "y_norm": 0.18828,
+          "confidence": 0.4131
+        },
+        "left_leg": {
+          "x_px": 312.04,
+          "y_px": 307.86,
+          "x_norm": 0.48756,
+          "y_norm": 0.85516,
+          "confidence": 0.8946
+        },
+        "left_wing_shoulder": {
+          "x_px": 352.05,
+          "y_px": 173.27,
+          "x_norm": 0.55008,
+          "y_norm": 0.4813,
+          "confidence": 0.7152
+        },
+        "nape": {
+          "x_px": 250.2,
+          "y_px": 82.33,
+          "x_norm": 0.39094,
+          "y_norm": 0.2287,
+          "confidence": 0.5836
+        },
+        "right_eye": {
+          "x_px": 202.92,
+          "y_px": 75.06,
+          "x_norm": 0.31706,
+          "y_norm": 0.20849,
+          "confidence": 0.4068
+        },
+        "right_leg": {
+          "x_px": 362.97,
+          "y_px": 304.22,
+          "x_norm": 0.56713,
+          "y_norm": 0.84505,
+          "confidence": 0.8567
+        },
+        "right_wing_shoulder": {
+          "x_px": 475.73,
+          "y_px": 155.08,
+          "x_norm": 0.74332,
+          "y_norm": 0.43078,
+          "confidence": 0.7538
+        },
+        "tail_tip": {
+          "x_px": 497.55,
+          "y_px": 75.06,
+          "x_norm": 0.77743,
+          "y_norm": 0.20849,
+          "confidence": 0.5934
+        },
+        "throat": {
+          "x_px": 210.19,
+          "y_px": 93.24,
+          "x_norm": 0.32842,
+          "y_norm": 0.25901,
+          "confidence": 0.6971
+        }
+      }
+    },
+    {
+      "frame_index": 30,
+      "timestamp_sec": 2.0,
+      "bbox_xyxy": [
+        174.46,
+        29.52,
+        542.6,
+        335.48
+      ],
+      "detector_label": "yolox_detected",
+      "keypoints_2d": {
+        "back": {
+          "x_px": 338.76,
+          "y_px": 108.8,
+          "x_norm": 0.52931,
+          "y_norm": 0.30223,
+          "confidence": 0.7998
+        },
+        "bill": {
+          "x_px": 191.36,
+          "y_px": 83.64,
+          "x_norm": 0.299,
+          "y_norm": 0.23232,
+          "confidence": 0.7646
+        },
+        "belly": {
+          "x_px": 263.26,
+          "y_px": 231.03,
+          "x_norm": 0.41135,
+          "y_norm": 0.64176,
+          "confidence": 0.789
+        },
+        "breast": {
+          "x_px": 223.72,
+          "y_px": 151.94,
+          "x_norm": 0.34956,
+          "y_norm": 0.42206,
+          "confidence": 0.8467
+        },
+        "crown": {
+          "x_px": 212.93,
+          "y_px": 62.07,
+          "x_norm": 0.3327,
+          "y_norm": 0.1724,
+          "confidence": 0.7607
+        },
+        "forehead": {
+          "x_px": 198.55,
+          "y_px": 69.26,
+          "x_norm": 0.31023,
+          "y_norm": 0.19238,
+          "confidence": 0.7641
+        },
+        "left_eye": {
+          "x_px": 205.74,
+          "y_px": 72.85,
+          "x_norm": 0.32147,
+          "y_norm": 0.20236,
+          "confidence": 0.716
+        },
+        "left_leg": {
+          "x_px": 317.19,
+          "y_px": 310.12,
+          "x_norm": 0.4956,
+          "y_norm": 0.86146,
+          "confidence": 0.869
+        },
+        "left_wing_shoulder": {
+          "x_px": 360.33,
+          "y_px": 173.51,
+          "x_norm": 0.56301,
+          "y_norm": 0.48198,
+          "confidence": 0.7682
+        },
+        "nape": {
+          "x_px": 252.48,
+          "y_px": 83.64,
+          "x_norm": 0.39449,
+          "y_norm": 0.23232,
+          "confidence": 0.8164
+        },
+        "right_eye": {
+          "x_px": 191.36,
+          "y_px": 76.45,
+          "x_norm": 0.299,
+          "y_norm": 0.21235,
+          "confidence": 0.6716
+        },
+        "right_leg": {
+          "x_px": 360.33,
+          "y_px": 302.93,
+          "x_norm": 0.56301,
+          "y_norm": 0.84148,
+          "confidence": 0.8474
+        },
+        "right_wing_shoulder": {
+          "x_px": 478.96,
+          "y_px": 119.59,
+          "x_norm": 0.74838,
+          "y_norm": 0.33218,
+          "confidence": 0.8277
+        },
+        "tail_tip": {
+          "x_px": 558.06,
+          "y_px": 266.98,
+          "x_norm": 0.87196,
+          "y_norm": 0.74162,
+          "confidence": 0.5514
+        },
+        "throat": {
+          "x_px": 209.34,
+          "y_px": 98.02,
+          "x_norm": 0.32709,
+          "y_norm": 0.27227,
+          "confidence": 0.8838
+        }
+      }
+    },
+    {
+      "frame_index": 31,
+      "timestamp_sec": 2.0667,
+      "bbox_xyxy": [
+        176.79,
+        27.8,
+        541.95,
+        333.08
+      ],
+      "detector_label": "yolox_detected",
+      "keypoints_2d": {
+        "back": {
+          "x_px": 325.49,
+          "y_px": 107.34,
+          "x_norm": 0.50858,
+          "y_norm": 0.29816,
+          "confidence": 0.7048
+        },
+        "bill": {
+          "x_px": 200.68,
+          "y_px": 78.81,
+          "x_norm": 0.31356,
+          "y_norm": 0.21891,
+          "confidence": 0.7647
+        },
+        "belly": {
+          "x_px": 264.87,
+          "y_px": 228.58,
+          "x_norm": 0.41386,
+          "y_norm": 0.63495,
+          "confidence": 0.7805
+        },
+        "breast": {
+          "x_px": 225.64,
+          "y_px": 153.69,
+          "x_norm": 0.35257,
+          "y_norm": 0.42693,
+          "confidence": 0.8685
+        },
+        "crown": {
+          "x_px": 214.94,
+          "y_px": 64.54,
+          "x_norm": 0.33585,
+          "y_norm": 0.17929,
+          "confidence": 0.5856
+        },
+        "forehead": {
+          "x_px": 207.81,
+          "y_px": 68.11,
+          "x_norm": 0.32471,
+          "y_norm": 0.1892,
+          "confidence": 0.7009
+        },
+        "left_eye": {
+          "x_px": 218.51,
+          "y_px": 71.68,
+          "x_norm": 0.34142,
+          "y_norm": 0.1991,
+          "confidence": 0.6169
+        },
+        "left_leg": {
+          "x_px": 318.36,
+          "y_px": 307.03,
+          "x_norm": 0.49744,
+          "y_norm": 0.85287,
+          "confidence": 0.9015
+        },
+        "left_wing_shoulder": {
+          "x_px": 354.02,
+          "y_px": 167.96,
+          "x_norm": 0.55315,
+          "y_norm": 0.46655,
+          "confidence": 0.7175
+        },
+        "nape": {
+          "x_px": 254.17,
+          "y_px": 85.94,
+          "x_norm": 0.39714,
+          "y_norm": 0.23872,
+          "confidence": 0.6887
+        },
+        "right_eye": {
+          "x_px": 204.25,
+          "y_px": 75.24,
+          "x_norm": 0.31914,
+          "y_norm": 0.20901,
+          "confidence": 0.5997
+        },
+        "right_leg": {
+          "x_px": 361.15,
+          "y_px": 299.9,
+          "x_norm": 0.5643,
+          "y_norm": 0.83306,
+          "confidence": 0.8461
+        },
+        "right_wing_shoulder": {
+          "x_px": 471.7,
+          "y_px": 143.0,
+          "x_norm": 0.73703,
+          "y_norm": 0.39721,
+          "confidence": 0.7465
+        },
+        "tail_tip": {
+          "x_px": 485.96,
+          "y_px": 78.81,
+          "x_norm": 0.75931,
+          "y_norm": 0.21891,
+          "confidence": 0.4391
+        },
+        "throat": {
+          "x_px": 214.94,
+          "y_px": 96.64,
+          "x_norm": 0.33585,
+          "y_norm": 0.26844,
+          "confidence": 0.8392
+        }
+      }
+    },
+    {
+      "frame_index": 32,
+      "timestamp_sec": 2.1333,
+      "bbox_xyxy": [
+        177.4,
+        28.53,
+        536.25,
+        331.4
+      ],
+      "detector_label": "yolox_detected",
+      "keypoints_2d": {
+        "back": {
+          "x_px": 337.55,
+          "y_px": 108.12,
+          "x_norm": 0.52742,
+          "y_norm": 0.30034,
+          "confidence": 0.7661
+        },
+        "bill": {
+          "x_px": 197.38,
+          "y_px": 80.09,
+          "x_norm": 0.3084,
+          "y_norm": 0.22246,
+          "confidence": 0.6727
+        },
+        "belly": {
+          "x_px": 263.96,
+          "y_px": 230.77,
+          "x_norm": 0.41244,
+          "y_norm": 0.64104,
+          "confidence": 0.7654
+        },
+        "breast": {
+          "x_px": 225.41,
+          "y_px": 153.68,
+          "x_norm": 0.35221,
+          "y_norm": 0.42688,
+          "confidence": 0.847
+        },
+        "crown": {
+          "x_px": 218.4,
+          "y_px": 66.07,
+          "x_norm": 0.34126,
+          "y_norm": 0.18353,
+          "confidence": 0.6405
+        },
+        "forehead": {
+          "x_px": 207.89,
+          "y_px": 69.57,
+          "x_norm": 0.32483,
+          "y_norm": 0.19326,
+          "confidence": 0.6892
+        },
+        "left_eye": {
+          "x_px": 221.91,
+          "y_px": 73.08,
+          "x_norm": 0.34673,
+          "y_norm": 0.203,
+          "confidence": 0.6257
+        },
+        "left_leg": {
+          "x_px": 320.03,
+          "y_px": 304.37,
+          "x_norm": 0.50005,
+          "y_norm": 0.84546,
+          "confidence": 0.8832
+        },
+        "left_wing_shoulder": {
+          "x_px": 348.06,
+          "y_px": 171.2,
+          "x_norm": 0.54385,
+          "y_norm": 0.47556,
+          "confidence": 0.6018
+        },
+        "nape": {
+          "x_px": 253.45,
+          "y_px": 87.1,
+          "x_norm": 0.39601,
+          "y_norm": 0.24193,
+          "confidence": 0.7351
+        },
+        "right_eye": {
+          "x_px": 204.39,
+          "y_px": 76.58,
+          "x_norm": 0.31935,
+          "y_norm": 0.21273,
+          "confidence": 0.6027
+        },
+        "right_leg": {
+          "x_px": 358.58,
+          "y_px": 300.86,
+          "x_norm": 0.56028,
+          "y_norm": 0.83573,
+          "confidence": 0.8551
+        },
+        "right_wing_shoulder": {
+          "x_px": 474.22,
+          "y_px": 122.14,
+          "x_norm": 0.74097,
+          "y_norm": 0.33928,
+          "confidence": 0.6959
+        },
+        "tail_tip": {
+          "x_px": 551.32,
+          "y_px": 258.81,
+          "x_norm": 0.86143,
+          "y_norm": 0.71891,
+          "confidence": 0.6122
+        },
+        "throat": {
+          "x_px": 218.4,
+          "y_px": 94.1,
+          "x_norm": 0.34126,
+          "y_norm": 0.2614,
+          "confidence": 0.8394
+        }
+      }
+    },
+    {
+      "frame_index": 33,
+      "timestamp_sec": 2.2,
+      "bbox_xyxy": [
+        177.04,
+        28.98,
+        537.17,
+        334.37
+      ],
+      "detector_label": "yolox_detected",
+      "keypoints_2d": {
+        "back": {
+          "x_px": 309.63,
+          "y_px": 109.58,
+          "x_norm": 0.48379,
+          "y_norm": 0.30439,
+          "confidence": 0.748
+        },
+        "bill": {
+          "x_px": 204.12,
+          "y_px": 77.93,
+          "x_norm": 0.31894,
+          "y_norm": 0.21647,
+          "confidence": 0.5837
+        },
+        "belly": {
+          "x_px": 260.39,
+          "y_px": 229.15,
+          "x_norm": 0.40686,
+          "y_norm": 0.63654,
+          "confidence": 0.7756
+        },
+        "breast": {
+          "x_px": 214.67,
+          "y_px": 151.78,
+          "x_norm": 0.33543,
+          "y_norm": 0.42162,
+          "confidence": 0.8543
+        },
+        "crown": {
+          "x_px": 221.71,
+          "y_px": 67.38,
+          "x_norm": 0.34642,
+          "y_norm": 0.18716,
+          "confidence": 0.5384
+        },
+        "forehead": {
+          "x_px": 211.16,
+          "y_px": 67.38,
+          "x_norm": 0.32993,
+          "y_norm": 0.18716,
+          "confidence": 0.5423
+        },
+        "left_eye": {
+          "x_px": 218.19,
+          "y_px": 70.89,
+          "x_norm": 0.34092,
+          "y_norm": 0.19693,
+          "confidence": 0.5267
+        },
+        "left_leg": {
+          "x_px": 316.66,
+          "y_px": 303.01,
+          "x_norm": 0.49478,
+          "y_norm": 0.84169,
+          "confidence": 0.9141
+        },
+        "left_wing_shoulder": {
+          "x_px": 302.59,
+          "y_px": 183.43,
+          "x_norm": 0.4728,
+          "y_norm": 0.50954,
+          "confidence": 0.5081
+        },
+        "nape": {
+          "x_px": 246.32,
+          "y_px": 84.96,
+          "x_norm": 0.38488,
+          "y_norm": 0.23601,
+          "confidence": 0.7384
+        },
+        "right_eye": {
+          "x_px": 204.12,
+          "y_px": 74.41,
+          "x_norm": 0.31894,
+          "y_norm": 0.2067,
+          "confidence": 0.5149
+        },
+        "right_leg": {
+          "x_px": 355.35,
+          "y_px": 295.97,
+          "x_norm": 0.55523,
+          "y_norm": 0.82215,
+          "confidence": 0.8602
+        },
+        "right_wing_shoulder": {
+          "x_px": 464.37,
+          "y_px": 155.3,
+          "x_norm": 0.72558,
+          "y_norm": 0.43139,
+          "confidence": 0.7567
+        },
+        "tail_tip": {
+          "x_px": 478.44,
+          "y_px": 77.93,
+          "x_norm": 0.74756,
+          "y_norm": 0.21647,
+          "confidence": 0.7063
+        },
+        "throat": {
+          "x_px": 214.67,
+          "y_px": 95.51,
+          "x_norm": 0.33543,
+          "y_norm": 0.26531,
+          "confidence": 0.7903
+        }
+      }
+    },
+    {
+      "frame_index": 34,
+      "timestamp_sec": 2.2667,
+      "bbox_xyxy": [
+        170.85,
+        28.56,
+        527.37,
+        342.64
+      ],
+      "detector_label": "yolox_detected",
+      "keypoints_2d": {
+        "back": {
+          "x_px": 302.11,
+          "y_px": 110.75,
+          "x_norm": 0.47205,
+          "y_norm": 0.30764,
+          "confidence": 0.8295
+        },
+        "bill": {
+          "x_px": 183.74,
+          "y_px": 86.38,
+          "x_norm": 0.28709,
+          "y_norm": 0.23994,
+          "confidence": 0.8608
+        },
+        "belly": {
+          "x_px": 253.37,
+          "y_px": 225.64,
+          "x_norm": 0.39589,
+          "y_norm": 0.62679,
+          "confidence": 0.7908
+        },
+        "breast": {
+          "x_px": 208.11,
+          "y_px": 152.53,
+          "x_norm": 0.32517,
+          "y_norm": 0.42369,
+          "confidence": 0.8963
+        },
+        "crown": {
+          "x_px": 215.07,
+          "y_px": 62.01,
+          "x_norm": 0.33605,
+          "y_norm": 0.17224,
+          "confidence": 0.9397
+        },
+        "forehead": {
+          "x_px": 194.18,
+          "y_px": 72.45,
+          "x_norm": 0.30341,
+          "y_norm": 0.20126,
+          "confidence": 0.9129
+        },
+        "left_eye": {
+          "x_px": 215.07,
+          "y_px": 79.42,
+          "x_norm": 0.33605,
+          "y_norm": 0.2206,
+          "confidence": 0.912
+        },
+        "left_leg": {
+          "x_px": 319.52,
+          "y_px": 302.24,
+          "x_norm": 0.49925,
+          "y_norm": 0.83955,
+          "confidence": 0.7787
+        },
+        "left_wing_shoulder": {
+          "x_px": 340.41,
+          "y_px": 173.42,
+          "x_norm": 0.53189,
+          "y_norm": 0.48172,
+          "confidence": 0.6194
+        },
+        "nape": {
+          "x_px": 249.89,
+          "y_px": 89.86,
+          "x_norm": 0.39045,
+          "y_norm": 0.24961,
+          "confidence": 0.8687
+        },
+        "right_eye": {
+          "x_px": 183.74,
+          "y_px": 79.42,
+          "x_norm": 0.28709,
+          "y_norm": 0.2206,
+          "confidence": 0.712
+        },
+        "right_leg": {
+          "x_px": 350.85,
+          "y_px": 295.27,
+          "x_norm": 0.54821,
+          "y_norm": 0.82021,
+          "confidence": 0.8305
+        },
+        "right_wing_shoulder": {
+          "x_px": 465.75,
+          "y_px": 128.16,
+          "x_norm": 0.72773,
+          "y_norm": 0.35599,
+          "confidence": 0.7283
+        },
+        "tail_tip": {
+          "x_px": 472.71,
+          "y_px": 72.45,
+          "x_norm": 0.73861,
+          "y_norm": 0.20126,
+          "confidence": 0.7573
+        },
+        "throat": {
+          "x_px": 201.14,
+          "y_px": 107.27,
+          "x_norm": 0.31429,
+          "y_norm": 0.29797,
+          "confidence": 0.9654
+        }
+      }
+    },
+    {
+      "frame_index": 35,
+      "timestamp_sec": 2.3333,
+      "bbox_xyxy": [
+        160.18,
+        25.72,
+        528.1,
+        332.48
+      ],
+      "detector_label": "yolox_detected",
+      "keypoints_2d": {
+        "back": {
+          "x_px": 306.41,
+          "y_px": 109.04,
+          "x_norm": 0.47877,
+          "y_norm": 0.30289,
+          "confidence": 0.7407
+        },
+        "bill": {
+          "x_px": 177.07,
+          "y_px": 91.07,
+          "x_norm": 0.27666,
+          "y_norm": 0.25298,
+          "confidence": 0.7016
+        },
+        "belly": {
+          "x_px": 248.92,
+          "y_px": 216.83,
+          "x_norm": 0.38895,
+          "y_norm": 0.6023,
+          "confidence": 0.7765
+        },
+        "breast": {
+          "x_px": 205.81,
+          "y_px": 152.15,
+          "x_norm": 0.32158,
+          "y_norm": 0.42265,
+          "confidence": 0.8662
+        },
+        "crown": {
+          "x_px": 195.03,
+          "y_px": 65.92,
+          "x_norm": 0.30473,
+          "y_norm": 0.18312,
+          "confidence": 0.8098
+        },
+        "forehead": {
+          "x_px": 180.66,
+          "y_px": 73.11,
+          "x_norm": 0.28228,
+          "y_norm": 0.20308,
+          "confidence": 0.726
+        },
+        "left_eye": {
+          "x_px": 195.03,
+          "y_px": 76.7,
+          "x_norm": 0.30473,
+          "y_norm": 0.21306,
+          "confidence": 0.7363
+        },
+        "left_leg": {
+          "x_px": 324.38,
+          "y_px": 299.47,
+          "x_norm": 0.50684,
+          "y_norm": 0.83185,
+          "confidence": 0.8791
+        },
+        "left_wing_shoulder": {
+          "x_px": 338.75,
+          "y_px": 166.53,
+          "x_norm": 0.5293,
+          "y_norm": 0.46257,
+          "confidence": 0.6588
+        },
+        "nape": {
+          "x_px": 227.37,
+          "y_px": 83.89,
+          "x_norm": 0.35526,
+          "y_norm": 0.23302,
+          "confidence": 0.8926
+        },
+        "right_eye": {
+          "x_px": 177.07,
+          "y_px": 80.3,
+          "x_norm": 0.27666,
+          "y_norm": 0.22304,
+          "confidence": 0.6061
+        },
+        "right_leg": {
+          "x_px": 331.56,
+          "y_px": 295.87,
+          "x_norm": 0.51807,
+          "y_norm": 0.82187,
+          "confidence": 0.8314
+        },
+        "right_wing_shoulder": {
+          "x_px": 464.5,
+          "y_px": 119.82,
+          "x_norm": 0.72579,
+          "y_norm": 0.33283,
+          "confidence": 0.6895
+        },
+        "tail_tip": {
+          "x_px": 471.69,
+          "y_px": 76.7,
+          "x_norm": 0.73702,
+          "y_norm": 0.21306,
+          "confidence": 0.6985
+        },
+        "throat": {
+          "x_px": 195.03,
+          "y_px": 109.04,
+          "x_norm": 0.30473,
+          "y_norm": 0.30289,
+          "confidence": 0.7894
+        }
+      }
+    },
+    {
+      "frame_index": 36,
+      "timestamp_sec": 2.4,
+      "bbox_xyxy": [
+        155.16,
+        26.83,
+        524.25,
+        319.49
+      ],
+      "detector_label": "yolox_detected",
+      "keypoints_2d": {
+        "back": {
+          "x_px": 291.05,
+          "y_px": 110.09,
+          "x_norm": 0.45476,
+          "y_norm": 0.30579,
+          "confidence": 0.6547
+        },
+        "bill": {
+          "x_px": 172.1,
+          "y_px": 95.67,
+          "x_norm": 0.26891,
+          "y_norm": 0.26574,
+          "confidence": 0.7757
+        },
+        "belly": {
+          "x_px": 247.79,
+          "y_px": 221.82,
+          "x_norm": 0.38718,
+          "y_norm": 0.61617,
+          "confidence": 0.8004
+        },
+        "breast": {
+          "x_px": 197.33,
+          "y_px": 149.73,
+          "x_norm": 0.30833,
+          "y_norm": 0.41593,
+          "confidence": 0.8948
+        },
+        "crown": {
+          "x_px": 190.12,
+          "y_px": 63.23,
+          "x_norm": 0.29707,
+          "y_norm": 0.17564,
+          "confidence": 0.7883
+        },
+        "forehead": {
+          "x_px": 175.71,
+          "y_px": 77.65,
+          "x_norm": 0.27454,
+          "y_norm": 0.21568,
+          "confidence": 0.7786
+        },
+        "left_eye": {
+          "x_px": 186.52,
+          "y_px": 77.65,
+          "x_norm": 0.29144,
+          "y_norm": 0.21568,
+          "confidence": 0.7781
+        },
+        "left_leg": {
+          "x_px": 312.67,
+          "y_px": 297.51,
+          "x_norm": 0.48855,
+          "y_norm": 0.82642,
+          "confidence": 0.8876
+        },
+        "left_wing_shoulder": {
+          "x_px": 283.84,
+          "y_px": 167.76,
+          "x_norm": 0.44349,
+          "y_norm": 0.46599,
+          "confidence": 0.5896
+        },
+        "nape": {
+          "x_px": 222.56,
+          "y_px": 84.85,
+          "x_norm": 0.34775,
+          "y_norm": 0.23571,
+          "confidence": 0.8949
+        },
+        "right_eye": {
+          "x_px": 172.1,
+          "y_px": 81.25,
+          "x_norm": 0.26891,
+          "y_norm": 0.2257,
+          "confidence": 0.6762
+        },
+        "right_leg": {
+          "x_px": 319.88,
+          "y_px": 297.51,
+          "x_norm": 0.49981,
+          "y_norm": 0.82642,
+          "confidence": 0.7786
+        },
+        "right_wing_shoulder": {
+          "x_px": 449.64,
+          "y_px": 149.73,
+          "x_norm": 0.70256,
+          "y_norm": 0.41593,
+          "confidence": 0.6658
+        },
+        "tail_tip": {
+          "x_px": 467.66,
+          "y_px": 81.25,
+          "x_norm": 0.73072,
+          "y_norm": 0.2257,
+          "confidence": 0.485
+        },
+        "throat": {
+          "x_px": 190.12,
+          "y_px": 106.48,
+          "x_norm": 0.29707,
+          "y_norm": 0.29578,
+          "confidence": 0.796
+        }
+      }
+    },
+    {
+      "frame_index": 37,
+      "timestamp_sec": 2.4667,
+      "bbox_xyxy": [
+        155.81,
+        25.73,
+        520.33,
+        323.49
+      ],
+      "detector_label": "yolox_detected",
+      "keypoints_2d": {
+        "back": {
+          "x_px": 300.69,
+          "y_px": 112.32,
+          "x_norm": 0.46983,
+          "y_norm": 0.31199,
+          "confidence": 0.739
+        },
+        "bill": {
+          "x_px": 172.54,
+          "y_px": 90.96,
+          "x_norm": 0.26959,
+          "y_norm": 0.25266,
+          "confidence": 0.9055
+        },
+        "belly": {
+          "x_px": 236.61,
+          "y_px": 222.67,
+          "x_norm": 0.36971,
+          "y_norm": 0.61852,
+          "confidence": 0.8141
+        },
+        "breast": {
+          "x_px": 197.46,
+          "y_px": 151.47,
+          "x_norm": 0.30853,
+          "y_norm": 0.42076,
+          "confidence": 0.8714
+        },
+        "crown": {
+          "x_px": 193.9,
+          "y_px": 62.48,
+          "x_norm": 0.30297,
+          "y_norm": 0.17355,
+          "confidence": 0.8336
+        },
+        "forehead": {
+          "x_px": 179.66,
+          "y_px": 73.16,
+          "x_norm": 0.28072,
+          "y_norm": 0.20322,
+          "confidence": 0.9083
+        },
+        "left_eye": {
+          "x_px": 190.34,
+          "y_px": 76.72,
+          "x_norm": 0.2974,
+          "y_norm": 0.21311,
+          "confidence": 0.8433
+        },
+        "left_leg": {
+          "x_px": 254.41,
+          "y_px": 286.74,
+          "x_norm": 0.39752,
+          "y_norm": 0.79651,
+          "confidence": 0.7805
+        },
+        "left_wing_shoulder": {
+          "x_px": 332.73,
+          "y_px": 172.83,
+          "x_norm": 0.51989,
+          "y_norm": 0.48009,
+          "confidence": 0.5691
+        },
+        "nape": {
+          "x_px": 229.5,
+          "y_px": 87.4,
+          "x_norm": 0.35859,
+          "y_norm": 0.24277,
+          "confidence": 0.874
+        },
+        "right_eye": {
+          "x_px": 172.54,
+          "y_px": 76.72,
+          "x_norm": 0.26959,
+          "y_norm": 0.21311,
+          "confidence": 0.7579
+        },
+        "right_leg": {
+          "x_px": 322.05,
+          "y_px": 300.98,
+          "x_norm": 0.5032,
+          "y_norm": 0.83606,
+          "confidence": 0.8769
+        },
+        "right_wing_shoulder": {
+          "x_px": 446.64,
+          "y_px": 151.47,
+          "x_norm": 0.69787,
+          "y_norm": 0.42076,
+          "confidence": 0.6799
+        },
+        "tail_tip": {
+          "x_px": 468.0,
+          "y_px": 76.72,
+          "x_norm": 0.73125,
+          "y_norm": 0.21311,
+          "confidence": 0.7704
+        },
+        "throat": {
+          "x_px": 190.34,
+          "y_px": 101.64,
+          "x_norm": 0.2974,
+          "y_norm": 0.28232,
+          "confidence": 0.9101
+        }
+      }
+    },
+    {
+      "frame_index": 38,
+      "timestamp_sec": 2.5333,
+      "bbox_xyxy": [
+        156.36,
+        28.6,
+        515.64,
+        328.78
+      ],
+      "detector_label": "yolox_detected",
+      "keypoints_2d": {
+        "back": {
+          "x_px": 299.16,
+          "y_px": 110.27,
+          "x_norm": 0.46744,
+          "y_norm": 0.3063,
+          "confidence": 0.7327
+        },
+        "bill": {
+          "x_px": 169.35,
+          "y_px": 89.22,
+          "x_norm": 0.2646,
+          "y_norm": 0.24783,
+          "confidence": 0.7348
+        },
+        "belly": {
+          "x_px": 225.48,
+          "y_px": 208.51,
+          "x_norm": 0.35232,
+          "y_norm": 0.57919,
+          "confidence": 0.7356
+        },
+        "breast": {
+          "x_px": 190.4,
+          "y_px": 145.36,
+          "x_norm": 0.2975,
+          "y_norm": 0.40376,
+          "confidence": 0.8882
+        },
+        "crown": {
+          "x_px": 193.91,
+          "y_px": 64.66,
+          "x_norm": 0.30298,
+          "y_norm": 0.17961,
+          "confidence": 0.8056
+        },
+        "forehead": {
+          "x_px": 176.36,
+          "y_px": 75.18,
+          "x_norm": 0.27557,
+          "y_norm": 0.20884,
+          "confidence": 0.7502
+        },
+        "left_eye": {
+          "x_px": 190.4,
+          "y_px": 75.18,
+          "x_norm": 0.2975,
+          "y_norm": 0.20884,
+          "confidence": 0.7324
+        },
+        "left_leg": {
+          "x_px": 313.2,
+          "y_px": 299.73,
+          "x_norm": 0.48937,
+          "y_norm": 0.83259,
+          "confidence": 0.7643
+        },
+        "left_wing_shoulder": {
+          "x_px": 330.74,
+          "y_px": 173.42,
+          "x_norm": 0.51678,
+          "y_norm": 0.48173,
+          "confidence": 0.7452
+        },
+        "nape": {
+          "x_px": 221.97,
+          "y_px": 82.2,
+          "x_norm": 0.34683,
+          "y_norm": 0.22834,
+          "confidence": 0.8813
+        },
+        "right_eye": {
+          "x_px": 172.85,
+          "y_px": 78.69,
+          "x_norm": 0.27009,
+          "y_norm": 0.21859,
+          "confidence": 0.6124
+        },
+        "right_leg": {
+          "x_px": 323.72,
+          "y_px": 299.73,
+          "x_norm": 0.50582,
+          "y_norm": 0.83259,
+          "confidence": 0.8125
+        },
+        "right_wing_shoulder": {
+          "x_px": 446.52,
+          "y_px": 152.37,
+          "x_norm": 0.69769,
+          "y_norm": 0.42326,
+          "confidence": 0.6797
+        },
+        "tail_tip": {
+          "x_px": 460.56,
+          "y_px": 82.2,
+          "x_norm": 0.71962,
+          "y_norm": 0.22834,
+          "confidence": 0.6549
+        },
+        "throat": {
+          "x_px": 190.4,
+          "y_px": 96.24,
+          "x_norm": 0.2975,
+          "y_norm": 0.26732,
+          "confidence": 0.8984
+        }
+      }
+    },
+    {
+      "frame_index": 39,
+      "timestamp_sec": 2.6,
+      "bbox_xyxy": [
+        153.02,
+        27.18,
+        511.59,
+        329.11
+      ],
+      "detector_label": "yolox_detected",
+      "keypoints_2d": {
+        "back": {
+          "x_px": 295.54,
+          "y_px": 113.37,
+          "x_norm": 0.46178,
+          "y_norm": 0.31491,
+          "confidence": 0.7615
+        },
+        "bill": {
+          "x_px": 169.48,
+          "y_px": 85.35,
+          "x_norm": 0.26482,
+          "y_norm": 0.23709,
+          "confidence": 0.7328
+        },
+        "belly": {
+          "x_px": 218.5,
+          "y_px": 211.41,
+          "x_norm": 0.34141,
+          "y_norm": 0.58726,
+          "confidence": 0.6767
+        },
+        "breast": {
+          "x_px": 183.49,
+          "y_px": 144.88,
+          "x_norm": 0.2867,
+          "y_norm": 0.40245,
+          "confidence": 0.8911
+        },
+        "crown": {
+          "x_px": 201.0,
+          "y_px": 67.85,
+          "x_norm": 0.31406,
+          "y_norm": 0.18846,
+          "confidence": 0.7109
+        },
+        "forehead": {
+          "x_px": 179.99,
+          "y_px": 71.35,
+          "x_norm": 0.28123,
+          "y_norm": 0.19819,
+          "confidence": 0.7432
+        },
+        "left_eye": {
+          "x_px": 193.99,
+          "y_px": 74.85,
+          "x_norm": 0.30312,
+          "y_norm": 0.20791,
+          "confidence": 0.7761
+        },
+        "left_leg": {
+          "x_px": 316.55,
+          "y_px": 295.45,
+          "x_norm": 0.49461,
+          "y_norm": 0.8207,
+          "confidence": 0.8555
+        },
+        "left_wing_shoulder": {
+          "x_px": 320.05,
+          "y_px": 169.39,
+          "x_norm": 0.50008,
+          "y_norm": 0.47054,
+          "confidence": 0.8214
+        },
+        "nape": {
+          "x_px": 232.51,
+          "y_px": 88.86,
+          "x_norm": 0.3633,
+          "y_norm": 0.24682,
+          "confidence": 0.8463
+        },
+        "right_eye": {
+          "x_px": 183.49,
+          "y_px": 74.85,
+          "x_norm": 0.2867,
+          "y_norm": 0.20791,
+          "confidence": 0.6379
+        },
+        "right_leg": {
+          "x_px": 316.55,
+          "y_px": 298.95,
+          "x_norm": 0.49461,
+          "y_norm": 0.83042,
+          "confidence": 0.8274
+        },
+        "right_wing_shoulder": {
+          "x_px": 435.6,
+          "y_px": 151.88,
+          "x_norm": 0.68063,
+          "y_norm": 0.4219,
+          "confidence": 0.782
+        },
+        "tail_tip": {
+          "x_px": 463.62,
+          "y_px": 78.35,
+          "x_norm": 0.7244,
+          "y_norm": 0.21764,
+          "confidence": 0.3743
+        },
+        "throat": {
+          "x_px": 186.99,
+          "y_px": 99.36,
+          "x_norm": 0.29217,
+          "y_norm": 0.276,
+          "confidence": 0.9156
+        }
+      }
+    },
+    {
+      "frame_index": 40,
+      "timestamp_sec": 2.6667,
+      "bbox_xyxy": [
+        141.36,
+        29.47,
+        507.91,
+        316.33
+      ],
+      "detector_label": "yolox_detected",
+      "keypoints_2d": {
+        "back": {
+          "x_px": 304.95,
+          "y_px": 117.42,
+          "x_norm": 0.47649,
+          "y_norm": 0.32617,
+          "confidence": 0.7998
+        },
+        "bill": {
+          "x_px": 158.19,
+          "y_px": 88.78,
+          "x_norm": 0.24717,
+          "y_norm": 0.24662,
+          "confidence": 0.8208
+        },
+        "belly": {
+          "x_px": 204.72,
+          "y_px": 224.81,
+          "x_norm": 0.31988,
+          "y_norm": 0.62447,
+          "confidence": 0.784
+        },
+        "breast": {
+          "x_px": 165.35,
+          "y_px": 149.64,
+          "x_norm": 0.25835,
+          "y_norm": 0.41566,
+          "confidence": 0.8706
+        },
+        "crown": {
+          "x_px": 190.4,
+          "y_px": 67.3,
+          "x_norm": 0.29751,
+          "y_norm": 0.18696,
+          "confidence": 0.8643
+        },
+        "forehead": {
+          "x_px": 168.93,
+          "y_px": 70.88,
+          "x_norm": 0.26395,
+          "y_norm": 0.1969,
+          "confidence": 0.8846
+        },
+        "left_eye": {
+          "x_px": 183.24,
+          "y_px": 78.04,
+          "x_norm": 0.28632,
+          "y_norm": 0.21679,
+          "confidence": 0.8901
+        },
+        "left_leg": {
+          "x_px": 312.11,
+          "y_px": 303.56,
+          "x_norm": 0.48767,
+          "y_norm": 0.84322,
+          "confidence": 0.8047
+        },
+        "left_wing_shoulder": {
+          "x_px": 301.37,
+          "y_px": 178.27,
+          "x_norm": 0.47089,
+          "y_norm": 0.4952,
+          "confidence": 0.7775
+        },
+        "nape": {
+          "x_px": 219.04,
+          "y_px": 95.94,
+          "x_norm": 0.34225,
+          "y_norm": 0.2665,
+          "confidence": 0.8774
+        },
+        "right_eye": {
+          "x_px": 165.35,
+          "y_px": 74.46,
+          "x_norm": 0.25835,
+          "y_norm": 0.20684,
+          "confidence": 0.7113
+        },
+        "right_leg": {
+          "x_px": 315.69,
+          "y_px": 303.56,
+          "x_norm": 0.49327,
+          "y_norm": 0.84322,
+          "confidence": 0.8204
+        },
+        "right_wing_shoulder": {
+          "x_px": 419.5,
+          "y_px": 149.64,
+          "x_norm": 0.65547,
+          "y_norm": 0.41566,
+          "confidence": 0.7365
+        },
+        "tail_tip": {
+          "x_px": 491.09,
+          "y_px": 221.23,
+          "x_norm": 0.76733,
+          "y_norm": 0.61452,
+          "confidence": 0.284
+        },
+        "throat": {
+          "x_px": 176.08,
+          "y_px": 103.1,
+          "x_norm": 0.27513,
+          "y_norm": 0.28639,
+          "confidence": 0.8745
+        }
+      }
+    },
+    {
+      "frame_index": 41,
+      "timestamp_sec": 2.7333,
+      "bbox_xyxy": [
+        124.28,
+        35.96,
+        480.53,
+        320.89
+      ],
+      "detector_label": "yolox_detected",
+      "keypoints_2d": {
+        "back": {
+          "x_px": 255.44,
+          "y_px": 117.54,
+          "x_norm": 0.39912,
+          "y_norm": 0.3265,
+          "confidence": 0.7147
+        },
+        "bill": {
+          "x_px": 147.59,
+          "y_px": 82.75,
+          "x_norm": 0.2306,
+          "y_norm": 0.22986,
+          "confidence": 0.9033
+        },
+        "belly": {
+          "x_px": 178.9,
+          "y_px": 225.39,
+          "x_norm": 0.27953,
+          "y_norm": 0.62609,
+          "confidence": 0.7474
+        },
+        "breast": {
+          "x_px": 154.54,
+          "y_px": 159.29,
+          "x_norm": 0.24147,
+          "y_norm": 0.44247,
+          "confidence": 0.858
+        },
+        "crown": {
+          "x_px": 168.46,
+          "y_px": 72.31,
+          "x_norm": 0.26322,
+          "y_norm": 0.20087,
+          "confidence": 0.6152
+        },
+        "forehead": {
+          "x_px": 154.54,
+          "y_px": 72.31,
+          "x_norm": 0.24147,
+          "y_norm": 0.20087,
+          "confidence": 0.7357
+        },
+        "left_eye": {
+          "x_px": 171.94,
+          "y_px": 79.27,
+          "x_norm": 0.26865,
+          "y_norm": 0.2202,
+          "confidence": 0.6603
+        },
+        "left_leg": {
+          "x_px": 227.6,
+          "y_px": 308.89,
+          "x_norm": 0.35563,
+          "y_norm": 0.85802,
+          "confidence": 0.8515
+        },
+        "left_wing_shoulder": {
+          "x_px": 272.83,
+          "y_px": 176.68,
+          "x_norm": 0.4263,
+          "y_norm": 0.49079,
+          "confidence": 0.6374
+        },
+        "nape": {
+          "x_px": 199.77,
+          "y_px": 100.14,
+          "x_norm": 0.31214,
+          "y_norm": 0.27818,
+          "confidence": 0.7689
+        },
+        "right_eye": {
+          "x_px": 140.63,
+          "y_px": 79.27,
+          "x_norm": 0.21973,
+          "y_norm": 0.2202,
+          "confidence": 0.6935
+        },
+        "right_leg": {
+          "x_px": 318.06,
+          "y_px": 298.45,
+          "x_norm": 0.49697,
+          "y_norm": 0.82903,
+          "confidence": 0.9684
+        },
+        "right_wing_shoulder": {
+          "x_px": 401.56,
+          "y_px": 138.41,
+          "x_norm": 0.62743,
+          "y_norm": 0.38448,
+          "confidence": 0.8376
+        },
+        "tail_tip": {
+          "x_px": 297.18,
+          "y_px": 249.74,
+          "x_norm": 0.46435,
+          "y_norm": 0.69373,
+          "confidence": 0.1778
+        },
+        "throat": {
+          "x_px": 154.54,
+          "y_px": 107.1,
+          "x_norm": 0.24147,
+          "y_norm": 0.29751,
+          "confidence": 0.8987
+        }
+      }
+    }
+  ]
+}

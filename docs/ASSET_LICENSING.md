@@ -27,7 +27,8 @@ This document clearly separates **software code**, **neural model weights**, **v
 | `blazepose-mediapipe-onnx` | `2023mar` | OpenCV Zoo / Google MediaPipe (**Apache-2.0**) | Commercial use permitted under Apache-2.0 attribution. |
 | `yolox-coco-detector-onnx` | `2022nov` | OpenCV Zoo / Megvii YOLOX (**Apache-2.0**) | Commercial use permitted under Apache-2.0 attribution. |
 | `ap10k-cow-resnet50-onnx` | `1.0.0-int8` | Iris fine-tuned ResNet-50 on **AP-10K** (`CC-BY-SA-4.0`) + PyTorch ImageNet backbone | **ShareAlike / attribution notice:** AP-10K dataset carries `CC-BY-SA-4.0` (verify dataset weight terms with legal counsel before proprietary closed-source redistribution). |
-| `avian-bird-resnet50-onnx` *(M1 research prototype)* | `1.0.0-int8` | Iris fine-tuned ResNet-50 on **CUB-200-2011** (Caltech **non-commercial research/edu** by default) | **RESEARCH_BENCHMARK_ONLY — NOT cleared for paid redistribution.** Clean-room commercial retrain path uses **3D-POP** (`CC BY 4.0`, ~300K multi-view avian frames) + licensed chicken/poultry annotations. |
+| `avian-bird-resnet50-onnx` *(M1 research prototype)* | `2.0.0-int8` | Iris fine-tuned ResNet-50 on **CUB-200-2011** (Caltech **non-commercial research/edu** by default; published as pre-release `v1.1.0-models`) | **RESEARCH_BENCHMARK_ONLY — NOT cleared for paid redistribution.** Clean-room commercial retrain requires **200–300+ licensed chicken frames** (covering `bill, crown, neck base, back, tail, L/R hip, hock, foot, toe, shoulder, wrist, wingtip`) on a clean backbone. *Note: `3D-POP` is pigeon data with only 9 keypoints and NO legs or wingtips, so it cannot replace chicken keypoint labeling.* |
+| `MoCapAnything V2` *(evaluation benchmark only)* | `v2` (`video2pos2rot_epoch60.pt`) | `phongdaot/MocapAnything` code & V2 weights (**MIT**) + `facebook/dinov2-large` (**Apache-2.0**) | **Core code/weights MIT, BUT third-party blockers exist:** `preprocess/briarmbg.py` (`briaai/RMBG-1.4`, © BRIA AI) is **non-commercial without separate BRIA license**, and training motion data derives from **Truebones Zoo** (NOT MIT; restricts redistribution). Evaluation comparison only until cleared/replaced. |
 | `deeplabcut` / `superanimal_*` *(Kaggle research only)* | `3.0.3` | LGPL-3.0 library / **non-commercial** pretrained weights | Not bundled locally; commercial SuperAnimal weights require written license from Mathis Lab / EPFL TTO (`tto@epfl.ch`). |
 
 ---
@@ -45,7 +46,8 @@ This document clearly separates **software code**, **neural model weights**, **v
   - `real_insect_weevil.mp4`, `real_unfamiliar_crab.mp4` — **CC0 Public Domain**
   - `real_unfamiliar_octopus.mp4` — **CC BY-SA 3.0 nl**
 - **M1 Avian / Chicken Validation Clips (`data/real_creatures/avian_m1/PROVENANCE.md`):**
-  - `real_rooster_walking.mp4`, `real_hen_and_chicks.mp4`, `real_cock_and_hens_yard.mp4` — **CC BY-SA 4.0** (Wikimedia Commons)
+  - `real_rooster_clear.mp4`, `real_rooster_walking.mp4`, `real_hen_and_chicks.mp4`, `real_cock_and_hens_yard.mp4` — **CC BY-SA 4.0** (Wikimedia Commons)
+  - `real_chicken_kanagawa_2025.mp4` — **CC BY 4.0** (Wikimedia Commons)
   - `real_bird_flapping_plos.mp4` — **CC BY 4.0** (PLOS ONE `pone.0153446.s002` via Wikimedia Commons)
   - `real_hawk_hovering.mp4` — **CC BY-SA 3.0** (Wikimedia Commons)
 - **Excluded Legacy Review Fixtures (Do NOT Ship in Commercial Bundles):**

@@ -123,11 +123,13 @@ class PoseEstimationStage(PipelineStage):
                     else None
                 )
                 clip_name = Path(context.input_path).name if context.input_path else "bird.mp4"
+                init_box = context.config_overrides.get("initial_box")
                 pose_sequence, adapted_skel, diag = avian_est.estimate_video(
                     batch,
                     clip_name=clip_name,
                     fps=float(context.target_fps or 15.0),
                     save_pose_json=save_json,
+                    initial_box=init_box,
                 )
                 if diag.get("detector_hit_rate", 0.0) > 0.0 or pose_backend == "local_onnx":
                     context.skeleton = adapted_skel
@@ -275,11 +277,13 @@ class PoseEstimationStage(PipelineStage):
                         else None
                     )
                     clip_name = Path(context.input_path).name if context.input_path else "bird.mp4"
+                    init_box = context.config_overrides.get("initial_box")
                     pose_sequence, adapted_skel, diag = avian_est.estimate_video(
                         batch,
                         clip_name=clip_name,
                         fps=float(context.target_fps or 15.0),
                         save_pose_json=save_json,
+                        initial_box=init_box,
                     )
                     if diag.get("detector_hit_rate", 0.0) > 0.0 or pose_backend == "local_onnx":
                         context.skeleton = adapted_skel

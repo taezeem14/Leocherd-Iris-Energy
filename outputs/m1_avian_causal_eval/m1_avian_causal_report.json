@@ -1,0 +1,603 @@
+{
+  "benchmark": "M1 Avian No-Sine Causal & Tracking Evaluation",
+  "motion_mode": "measured_video_only_no_sine_generation",
+  "clips_evaluated": 5,
+  "clips_passed": 5,
+  "results": [
+    {
+      "clip": "real_rooster_clear",
+      "status": "PASS",
+      "license": "CC BY-SA 4.0",
+      "source": "Wikimedia Commons: A Rooster.webm",
+      "input_sha256": "b60c3d532911043304806075156c439156b74411111040d3872bcef21b468e63",
+      "wall_seconds": 0.0,
+      "motion_mode": "measured_video_only_no_sine_generation",
+      "posture_mode": "ground_walking_folded_wings",
+      "detector_hit_rate": 1.0,
+      "bbox_sources": {
+        "yolox_detected": 42
+      },
+      "mean_2d_confidence": 0.7381,
+      "median_bill_confidence": 0.7979,
+      "temporal_2d_jitter_pct": null,
+      "inferred_held_frame_counts": {
+        "bill": 0,
+        "head": 0,
+        "neck": 0,
+        "back": 0,
+        "hips": 0,
+        "lw_base": 0,
+        "lw_mid": 42,
+        "lw_tip": 42,
+        "rw_base": 0,
+        "rw_mid": 42,
+        "rw_tip": 42,
+        "tail": 1,
+        "l_foot": 0,
+        "r_foot": 1
+      },
+      "occluded_or_inferred": [
+        "LeftWing_Tip",
+        "RightWing_Tip"
+      ],
+      "leg_max_rom_deg": 37.31,
+      "wing_max_rom_deg": 55.49,
+      "head_max_rom_deg": 27.87,
+      "kinematics": {
+        "max_bone_length_cv_pct": 0.0,
+        "stance_foot_sliding_cm_per_frame": 0.576,
+        "per_foot_sliding_cm_per_frame": {
+          "LeftFoot": 0.503,
+          "RightFoot": 0.662
+        }
+      },
+      "pipeline_2d_to_3d_consistency_r": {
+        "head_y_vs_neg_2d_crown_y_r": -0.0363,
+        "hips_x_vs_2d_back_x_r": 0.542,
+        "left_foot_z_vs_2d_leg_x_abs_r": 0.1244,
+        "right_foot_z_vs_2d_leg_x_abs_r": 0.4297,
+        "head_minus_hips_y_vs_2d_back_minus_crown_r": -0.3013
+      },
+      "pipeline_consistency_disclaimer": "Measures agreement between 2D detections and lifted 3D rig (NOT independent human-labelled GT).",
+      "causal_invariance_checks": {
+        "ran": true,
+        "still_frame_max_rot_deg": 0.0,
+        "still_frame_root_disp_m": 0.0,
+        "still_frame_pass": true,
+        "reversed_head_y_corr": 1.0,
+        "reversed_root_max_err_m": 0.0,
+        "reversed_pass": true
+      },
+      "independent_hand_labels": {
+        "ran": false,
+        "note": "No independent hand-labelled frames provided for this public clip."
+      },
+      "khronos_gltf": {
+        "ran": true,
+        "errors": 0,
+        "warnings": 0,
+        "infos": 0
+      },
+      "khronos_glb": {
+        "ran": true,
+        "errors": 0,
+        "warnings": 0,
+        "infos": 0
+      },
+      "blender_blend_audit": {
+        "ran": true,
+        "returncode": 0,
+        "bones": 25,
+        "verts": 672,
+        "frame_start": 1,
+        "frame_end": 42,
+        "frames": 42,
+        "max_vert_disp_m": 0.06007,
+        "has_image_texture": true
+      },
+      "blender_fbx_audit": {
+        "ran": true,
+        "returncode": 0,
+        "bones": 25,
+        "verts": 672,
+        "frame_start": 2,
+        "frame_end": 43,
+        "frames": 42,
+        "max_vert_disp_m": 0.06007,
+        "has_image_texture": true
+      },
+      "exports": {
+        "blend": "outputs\\m1_avian_causal_eval\\real_rooster_clear\\reconstruction_30689a10.blend",
+        "fbx": "outputs\\m1_avian_causal_eval\\real_rooster_clear\\real_rooster_clear.fbx",
+        "gltf": "outputs\\m1_avian_causal_eval\\real_rooster_clear\\reconstruction_30689a10.gltf",
+        "glb": "outputs\\m1_avian_causal_eval\\real_rooster_clear\\reconstruction_30689a10.glb"
+      },
+      "preview": {
+        "ok": true,
+        "frames_rendered": 42,
+        "three_panel_mp4": "D:\\download-chrome\\Leocherd-Project\\outputs\\m1_avian_causal_eval\\real_rooster_clear\\three_panel_source_2d_3d.mp4",
+        "contact_sheet_png": "D:\\download-chrome\\Leocherd-Project\\outputs\\m1_avian_causal_eval\\real_rooster_clear\\contact_sheet_three_panel.png"
+      },
+      "central_fallback_frames": 0
+    },
+    {
+      "clip": "real_chicken_kanagawa_2025",
+      "status": "PASS",
+      "license": "CC BY 4.0",
+      "source": "Wikimedia Commons: Gallus gallus domesticus - Kanagawa 2025 2 15.webm",
+      "input_sha256": "5b182e62745beaa00d59076365cb2706efcc1563a14b8b0f6b20a4f4d99c02b8",
+      "wall_seconds": 0.0,
+      "motion_mode": "measured_video_only_no_sine_generation",
+      "posture_mode": "ground_walking_folded_wings",
+      "detector_hit_rate": 0.4,
+      "bbox_sources": {
+        "first_det_backheld": 12,
+        "yolox_detected": 24,
+        "tracked_from_last_good": 24
+      },
+      "mean_2d_confidence": 0.5643,
+      "median_bill_confidence": 0.8272,
+      "temporal_2d_jitter_pct": 5.0653,
+      "inferred_held_frame_counts": {
+        "bill": 23,
+        "head": 23,
+        "neck": 9,
+        "back": 0,
+        "hips": 0,
+        "lw_base": 0,
+        "lw_mid": 60,
+        "lw_tip": 60,
+        "rw_base": 1,
+        "rw_mid": 60,
+        "rw_tip": 60,
+        "tail": 0,
+        "l_foot": 0,
+        "r_foot": 0
+      },
+      "occluded_or_inferred": [
+        "LeftWing_Tip",
+        "RightWing_Tip"
+      ],
+      "leg_max_rom_deg": 88.8,
+      "wing_max_rom_deg": 130.89,
+      "head_max_rom_deg": 151.71,
+      "kinematics": {
+        "max_bone_length_cv_pct": 0.0,
+        "stance_foot_sliding_cm_per_frame": 1.233,
+        "per_foot_sliding_cm_per_frame": {
+          "LeftFoot": 1.304,
+          "RightFoot": 1.163
+        }
+      },
+      "pipeline_2d_to_3d_consistency_r": {
+        "head_y_vs_neg_2d_crown_y_r": 0.9403,
+        "hips_x_vs_2d_back_x_r": 0.9074,
+        "left_foot_z_vs_2d_leg_x_abs_r": 0.7025,
+        "right_foot_z_vs_2d_leg_x_abs_r": 0.4426,
+        "head_minus_hips_y_vs_2d_back_minus_crown_r": 0.2248
+      },
+      "pipeline_consistency_disclaimer": "Measures agreement between 2D detections and lifted 3D rig (NOT independent human-labelled GT).",
+      "causal_invariance_checks": {
+        "ran": true,
+        "still_frame_max_rot_deg": 0.0,
+        "still_frame_root_disp_m": 0.0,
+        "still_frame_pass": true,
+        "reversed_head_y_corr": 1.0,
+        "reversed_root_max_err_m": 0.0,
+        "reversed_pass": true
+      },
+      "independent_hand_labels": {
+        "ran": false,
+        "note": "No independent hand-labelled frames provided for this public clip."
+      },
+      "khronos_gltf": {
+        "ran": true,
+        "errors": 0,
+        "warnings": 0,
+        "infos": 0
+      },
+      "khronos_glb": {
+        "ran": true,
+        "errors": 0,
+        "warnings": 0,
+        "infos": 0
+      },
+      "blender_blend_audit": {
+        "ran": true,
+        "returncode": 0,
+        "bones": 25,
+        "verts": 672,
+        "frame_start": 1,
+        "frame_end": 60,
+        "frames": 60,
+        "max_vert_disp_m": 0.12229,
+        "has_image_texture": true
+      },
+      "blender_fbx_audit": {
+        "ran": true,
+        "returncode": 0,
+        "bones": 25,
+        "verts": 672,
+        "frame_start": 2,
+        "frame_end": 61,
+        "frames": 60,
+        "max_vert_disp_m": 0.12229,
+        "has_image_texture": true
+      },
+      "exports": {
+        "blend": "outputs\\m1_avian_causal_eval\\real_chicken_kanagawa_2025\\reconstruction_23ee0770.blend",
+        "fbx": "outputs\\m1_avian_causal_eval\\real_chicken_kanagawa_2025\\real_chicken_kanagawa_2025.fbx",
+        "gltf": "outputs\\m1_avian_causal_eval\\real_chicken_kanagawa_2025\\reconstruction_23ee0770.gltf",
+        "glb": "outputs\\m1_avian_causal_eval\\real_chicken_kanagawa_2025\\reconstruction_23ee0770.glb"
+      },
+      "preview": {
+        "ok": true,
+        "frames_rendered": 60,
+        "three_panel_mp4": "D:\\download-chrome\\Leocherd-Project\\outputs\\m1_avian_causal_eval\\real_chicken_kanagawa_2025\\three_panel_source_2d_3d.mp4",
+        "contact_sheet_png": "D:\\download-chrome\\Leocherd-Project\\outputs\\m1_avian_causal_eval\\real_chicken_kanagawa_2025\\contact_sheet_three_panel.png"
+      },
+      "central_fallback_frames": 0
+    },
+    {
+      "clip": "real_hen_and_chicks",
+      "status": "PASS",
+      "license": "CC BY-SA 4.0",
+      "source": "Wikimedia Commons: Native Hen and Chicks.webm",
+      "input_sha256": "6872b2e5915806137ebde78053819da71c7556dff5965a9de155367baa1721b2",
+      "wall_seconds": 0.0,
+      "motion_mode": "measured_video_only_no_sine_generation",
+      "posture_mode": "ground_walking_folded_wings",
+      "detector_hit_rate": 0.6667,
+      "bbox_sources": {
+        "first_det_backheld": 14,
+        "yolox_detected": 30,
+        "tracked_from_last_good": 1
+      },
+      "mean_2d_confidence": 0.3704,
+      "median_bill_confidence": 0.0628,
+      "temporal_2d_jitter_pct": 7.2481,
+      "inferred_held_frame_counts": {
+        "bill": 37,
+        "head": 35,
+        "neck": 29,
+        "back": 0,
+        "hips": 0,
+        "lw_base": 4,
+        "lw_mid": 45,
+        "lw_tip": 45,
+        "rw_base": 1,
+        "rw_mid": 45,
+        "rw_tip": 45,
+        "tail": 0,
+        "l_foot": 4,
+        "r_foot": 4
+      },
+      "occluded_or_inferred": [
+        "Beak",
+        "LeftWing_Tip",
+        "RightWing_Tip"
+      ],
+      "leg_max_rom_deg": 106.18,
+      "wing_max_rom_deg": 101.62,
+      "head_max_rom_deg": 114.23,
+      "kinematics": {
+        "max_bone_length_cv_pct": 0.0,
+        "stance_foot_sliding_cm_per_frame": 2.114,
+        "per_foot_sliding_cm_per_frame": {
+          "LeftFoot": 3.304,
+          "RightFoot": 1.718
+        }
+      },
+      "pipeline_2d_to_3d_consistency_r": {
+        "head_y_vs_neg_2d_crown_y_r": 0.4738,
+        "hips_x_vs_2d_back_x_r": 0.7788,
+        "left_foot_z_vs_2d_leg_x_abs_r": 0.898,
+        "right_foot_z_vs_2d_leg_x_abs_r": 0.9141,
+        "head_minus_hips_y_vs_2d_back_minus_crown_r": 0.0583
+      },
+      "pipeline_consistency_disclaimer": "Measures agreement between 2D detections and lifted 3D rig (NOT independent human-labelled GT).",
+      "causal_invariance_checks": {
+        "ran": true,
+        "still_frame_max_rot_deg": 0.0,
+        "still_frame_root_disp_m": 0.0,
+        "still_frame_pass": true,
+        "reversed_head_y_corr": 1.0,
+        "reversed_root_max_err_m": 0.0,
+        "reversed_pass": true
+      },
+      "independent_hand_labels": {
+        "ran": false,
+        "note": "No independent hand-labelled frames provided for this public clip."
+      },
+      "khronos_gltf": {
+        "ran": true,
+        "errors": 0,
+        "warnings": 0,
+        "infos": 0
+      },
+      "khronos_glb": {
+        "ran": true,
+        "errors": 0,
+        "warnings": 0,
+        "infos": 0
+      },
+      "blender_blend_audit": {
+        "ran": true,
+        "returncode": 0,
+        "bones": 25,
+        "verts": 672,
+        "frame_start": 1,
+        "frame_end": 45,
+        "frames": 45,
+        "max_vert_disp_m": 0.2392,
+        "has_image_texture": true
+      },
+      "blender_fbx_audit": {
+        "ran": true,
+        "returncode": 0,
+        "bones": 25,
+        "verts": 672,
+        "frame_start": 2,
+        "frame_end": 46,
+        "frames": 45,
+        "max_vert_disp_m": 0.2392,
+        "has_image_texture": true
+      },
+      "exports": {
+        "blend": "outputs\\m1_avian_causal_eval\\real_hen_and_chicks\\reconstruction_6b786a48.blend",
+        "fbx": "outputs\\m1_avian_causal_eval\\real_hen_and_chicks\\real_hen_and_chicks.fbx",
+        "gltf": "outputs\\m1_avian_causal_eval\\real_hen_and_chicks\\reconstruction_6b786a48.gltf",
+        "glb": "outputs\\m1_avian_causal_eval\\real_hen_and_chicks\\reconstruction_6b786a48.glb"
+      },
+      "preview": {
+        "ok": true,
+        "frames_rendered": 45,
+        "three_panel_mp4": "D:\\download-chrome\\Leocherd-Project\\outputs\\m1_avian_causal_eval\\real_hen_and_chicks\\three_panel_source_2d_3d.mp4",
+        "contact_sheet_png": "D:\\download-chrome\\Leocherd-Project\\outputs\\m1_avian_causal_eval\\real_hen_and_chicks\\contact_sheet_three_panel.png"
+      },
+      "central_fallback_frames": 0
+    },
+    {
+      "clip": "real_rooster_walking",
+      "status": "PASS",
+      "license": "CC BY-SA 4.0",
+      "source": "Wikimedia Commons: Rooster in viet nam walking nervously..mpg",
+      "input_sha256": "225e7a2f20b925da47ca959d40c5447213793699292c1770b736d3a203e16420",
+      "wall_seconds": 0.0,
+      "motion_mode": "measured_video_only_no_sine_generation",
+      "posture_mode": "ground_walking_folded_wings",
+      "detector_hit_rate": 0.5333,
+      "bbox_sources": {
+        "first_det_backheld": 14,
+        "yolox_detected": 24,
+        "tracked_from_last_good": 7
+      },
+      "mean_2d_confidence": 0.3643,
+      "median_bill_confidence": 0.0934,
+      "temporal_2d_jitter_pct": 5.2996,
+      "inferred_held_frame_counts": {
+        "bill": 33,
+        "head": 32,
+        "neck": 31,
+        "back": 3,
+        "hips": 0,
+        "lw_base": 0,
+        "lw_mid": 45,
+        "lw_tip": 45,
+        "rw_base": 0,
+        "rw_mid": 45,
+        "rw_tip": 45,
+        "tail": 0,
+        "l_foot": 0,
+        "r_foot": 0
+      },
+      "occluded_or_inferred": [
+        "Beak",
+        "LeftWing_Tip",
+        "RightWing_Tip"
+      ],
+      "leg_max_rom_deg": 35.04,
+      "wing_max_rom_deg": 158.98,
+      "head_max_rom_deg": 149.39,
+      "kinematics": {
+        "max_bone_length_cv_pct": 0.0,
+        "stance_foot_sliding_cm_per_frame": 0.502,
+        "per_foot_sliding_cm_per_frame": {
+          "LeftFoot": 0.488,
+          "RightFoot": 0.514
+        }
+      },
+      "pipeline_2d_to_3d_consistency_r": {
+        "head_y_vs_neg_2d_crown_y_r": 0.5716,
+        "hips_x_vs_2d_back_x_r": 0.1569,
+        "left_foot_z_vs_2d_leg_x_abs_r": 0.2559,
+        "right_foot_z_vs_2d_leg_x_abs_r": 0.0814,
+        "head_minus_hips_y_vs_2d_back_minus_crown_r": 0.2791
+      },
+      "pipeline_consistency_disclaimer": "Measures agreement between 2D detections and lifted 3D rig (NOT independent human-labelled GT).",
+      "causal_invariance_checks": {
+        "ran": true,
+        "still_frame_max_rot_deg": 0.0,
+        "still_frame_root_disp_m": 0.0,
+        "still_frame_pass": true,
+        "reversed_head_y_corr": 1.0,
+        "reversed_root_max_err_m": 0.0,
+        "reversed_pass": true
+      },
+      "independent_hand_labels": {
+        "ran": false,
+        "note": "No independent hand-labelled frames provided for this public clip."
+      },
+      "khronos_gltf": {
+        "ran": true,
+        "errors": 0,
+        "warnings": 0,
+        "infos": 0
+      },
+      "khronos_glb": {
+        "ran": true,
+        "errors": 0,
+        "warnings": 0,
+        "infos": 0
+      },
+      "blender_blend_audit": {
+        "ran": true,
+        "returncode": 0,
+        "bones": 25,
+        "verts": 672,
+        "frame_start": 1,
+        "frame_end": 45,
+        "frames": 45,
+        "max_vert_disp_m": 0.22693,
+        "has_image_texture": true
+      },
+      "blender_fbx_audit": {
+        "ran": true,
+        "returncode": 0,
+        "bones": 25,
+        "verts": 672,
+        "frame_start": 2,
+        "frame_end": 46,
+        "frames": 45,
+        "max_vert_disp_m": 0.22693,
+        "has_image_texture": true
+      },
+      "exports": {
+        "blend": "outputs\\m1_avian_causal_eval\\real_rooster_walking\\reconstruction_cd2b4e99.blend",
+        "fbx": "outputs\\m1_avian_causal_eval\\real_rooster_walking\\real_rooster_walking.fbx",
+        "gltf": "outputs\\m1_avian_causal_eval\\real_rooster_walking\\reconstruction_cd2b4e99.gltf",
+        "glb": "outputs\\m1_avian_causal_eval\\real_rooster_walking\\reconstruction_cd2b4e99.glb"
+      },
+      "preview": {
+        "ok": true,
+        "frames_rendered": 45,
+        "three_panel_mp4": "D:\\download-chrome\\Leocherd-Project\\outputs\\m1_avian_causal_eval\\real_rooster_walking\\three_panel_source_2d_3d.mp4",
+        "contact_sheet_png": "D:\\download-chrome\\Leocherd-Project\\outputs\\m1_avian_causal_eval\\real_rooster_walking\\contact_sheet_three_panel.png"
+      },
+      "central_fallback_frames": 0
+    },
+    {
+      "clip": "real_cock_and_hens_yard",
+      "status": "PASS",
+      "license": "CC BY-SA 4.0",
+      "source": "Wikimedia Commons: Short video of native cock and hens.webm",
+      "input_sha256": "398adc0c28b7b4e28c56a53da7fa72686a565809308639f8d3523e0c5757145a",
+      "wall_seconds": 0.0,
+      "motion_mode": "measured_video_only_no_sine_generation",
+      "posture_mode": "ground_walking_folded_wings",
+      "detector_hit_rate": 1.0,
+      "bbox_sources": {
+        "yolox_detected": 45
+      },
+      "mean_2d_confidence": 0.292,
+      "median_bill_confidence": 0.0515,
+      "temporal_2d_jitter_pct": 4.3572,
+      "inferred_held_frame_counts": {
+        "bill": 39,
+        "head": 38,
+        "neck": 36,
+        "back": 1,
+        "hips": 1,
+        "lw_base": 0,
+        "lw_mid": 45,
+        "lw_tip": 45,
+        "rw_base": 1,
+        "rw_mid": 45,
+        "rw_tip": 45,
+        "tail": 0,
+        "l_foot": 24,
+        "r_foot": 20
+      },
+      "occluded_or_inferred": [
+        "Beak",
+        "LeftFoot",
+        "LeftKnee",
+        "LeftToes",
+        "LeftWing_Tip",
+        "RightFoot",
+        "RightKnee",
+        "RightToes",
+        "RightWing_Tip"
+      ],
+      "leg_max_rom_deg": 54.74,
+      "wing_max_rom_deg": 118.15,
+      "head_max_rom_deg": 109.87,
+      "kinematics": {
+        "max_bone_length_cv_pct": 0.0,
+        "stance_foot_sliding_cm_per_frame": 1.532,
+        "per_foot_sliding_cm_per_frame": {
+          "LeftFoot": 1.429,
+          "RightFoot": 1.635
+        }
+      },
+      "pipeline_2d_to_3d_consistency_r": {
+        "head_y_vs_neg_2d_crown_y_r": 0.7302,
+        "hips_x_vs_2d_back_x_r": 0.9757,
+        "left_foot_z_vs_2d_leg_x_abs_r": 0.2816,
+        "right_foot_z_vs_2d_leg_x_abs_r": 0.5565,
+        "head_minus_hips_y_vs_2d_back_minus_crown_r": -0.3117
+      },
+      "pipeline_consistency_disclaimer": "Measures agreement between 2D detections and lifted 3D rig (NOT independent human-labelled GT).",
+      "causal_invariance_checks": {
+        "ran": true,
+        "still_frame_max_rot_deg": 0.0,
+        "still_frame_root_disp_m": 0.0,
+        "still_frame_pass": true,
+        "reversed_head_y_corr": 1.0,
+        "reversed_root_max_err_m": 0.0,
+        "reversed_pass": true
+      },
+      "independent_hand_labels": {
+        "ran": false,
+        "note": "No independent hand-labelled frames provided for this public clip."
+      },
+      "khronos_gltf": {
+        "ran": true,
+        "errors": 0,
+        "warnings": 0,
+        "infos": 0
+      },
+      "khronos_glb": {
+        "ran": true,
+        "errors": 0,
+        "warnings": 0,
+        "infos": 0
+      },
+      "blender_blend_audit": {
+        "ran": true,
+        "returncode": 0,
+        "bones": 25,
+        "verts": 672,
+        "frame_start": 1,
+        "frame_end": 45,
+        "frames": 45,
+        "max_vert_disp_m": 0.31353,
+        "has_image_texture": true
+      },
+      "blender_fbx_audit": {
+        "ran": true,
+        "returncode": 0,
+        "bones": 25,
+        "verts": 672,
+        "frame_start": 2,
+        "frame_end": 46,
+        "frames": 45,
+        "max_vert_disp_m": 0.31353,
+        "has_image_texture": true
+      },
+      "exports": {
+        "blend": "outputs\\m1_avian_causal_eval\\real_cock_and_hens_yard\\reconstruction_3e509358.blend",
+        "fbx": "outputs\\m1_avian_causal_eval\\real_cock_and_hens_yard\\real_cock_and_hens_yard.fbx",
+        "gltf": "outputs\\m1_avian_causal_eval\\real_cock_and_hens_yard\\reconstruction_3e509358.gltf",
+        "glb": "outputs\\m1_avian_causal_eval\\real_cock_and_hens_yard\\reconstruction_3e509358.glb"
+      },
+      "preview": {
+        "ok": true,
+        "frames_rendered": 45,
+        "three_panel_mp4": "D:\\download-chrome\\Leocherd-Project\\outputs\\m1_avian_causal_eval\\real_cock_and_hens_yard\\three_panel_source_2d_3d.mp4",
+        "contact_sheet_png": "D:\\download-chrome\\Leocherd-Project\\outputs\\m1_avian_causal_eval\\real_cock_and_hens_yard\\contact_sheet_three_panel.png"
+      },
+      "central_fallback_frames": 0
+    }
+  ]
+}

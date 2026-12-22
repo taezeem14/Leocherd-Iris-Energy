@@ -1,0 +1,34 @@
+[{"stream_name":"stdout","time":10.772286301,"data":"Found inputs: /kaggle/input/datasets/mtaezeemtariqmatta/iris-chicken-mocap-test/IrisChicken.fbx {'real_rooster_clear.mp4': '/kaggle/input/datasets/mtaezeemtariqmatta/iris-chicken-mocap-test/real_rooster_clear.mp4', 'real_hen_and_chicks.mp4': '/kaggle/input/datasets/mtaezeemtariqmatta/iris-chicken-mocap-test/real_hen_and_chicks.mp4', 'real_chicken_kanagawa_2025.mp4': '/kaggle/input/datasets/mtaezeemtariqmatta/iris-chicken-mocap-test/real_chicken_kanagawa_2025.mp4'}\n"}
+,{"stream_name":"stdout","time":10.772459518,"data":"\n"}
+,{"stream_name":"stdout","time":10.772481332,"data":"\u003e\u003e\u003e [01_install_blender] wget -q https://download.blender.org/release/Blender4.2/blender-4.2.3-linux-x64.tar.xz -O /tmp/blender.tar.xz \u0026\u0026 tar -xf /tmp/blender.tar.xz -C /kaggle/working/blender \u0026\u0026 rm -f /tmp/blender.tar.xz\n"}
+,{"stream_name":"stdout","time":35.586316521,"data":"\u003c\u003c\u003c [01_install_blender] rc=0 (24.81s)\n"}
+,{"stream_name":"stdout","time":35.586348132,"data":"\n"}
+,{"stream_name":"stdout","time":35.586564189,"data":"\n"}
+,{"stream_name":"stdout","time":35.586575334,"data":"\u003e\u003e\u003e [02_clone_repo] git clone --depth 1 https://github.com/phongdaot/MocapAnything.git /kaggle/working/MocapAnything\n"}
+,{"stream_name":"stdout","time":37.827492092,"data":"\u003c\u003c\u003c [02_clone_repo] rc=0 (2.24s)\n"}
+,{"stream_name":"stdout","time":37.827524985,"data":"Cloning into '/kaggle/working/MocapAnything'...\n"}
+,{"stream_name":"stdout","time":37.827528972,"data":"\n"}
+,{"stream_name":"stdout","time":37.827672423,"data":"\n"}
+,{"stream_name":"stdout","time":37.827679007,"data":"\u003e\u003e\u003e [03_pip_deps] /usr/bin/python3 -m pip install -q roma trimesh scikit-image huggingface_hub transformers imageio-ffmpeg pyyaml timm einops gradio matplotlib scipy opencv-python pillow tqdm\n"}
+,{"stream_name":"stdout","time":43.175628416,"data":"\u003c\u003c\u003c [03_pip_deps] rc=0 (5.35s)\n"}
+,{"stream_name":"stdout","time":43.175667781,"data":"ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.\n"}
+,{"stream_name":"stdout","time":43.175680356,"data":"dopamine-rl 4.1.2 requires gym\u003c=0.25.2, but you have gym 0.26.2 which is incompatible.\n"}
+,{"stream_name":"stdout","time":43.175684313,"data":"\n"}
+,{"stream_name":"stdout","time":43.175944014,"data":"\n"}
+,{"stream_name":"stdout","time":43.175956915,"data":"\u003e\u003e\u003e [04_download_weights] /usr/bin/python3 -c \"from huggingface_hub import snapshot_download; snapshot_download('kehong/MoCapAnythingV2-weights', local_dir='/kaggle/working/MocapAnything/checkpoints')\"\n"}
+,{"stream_name":"stdout","time":48.709973525,"data":"\u003c\u003c\u003c [04_download_weights] rc=0 (5.53s)\n"}
+,{"stream_name":"stdout","time":48.710004759,"data":"\n"}
+,{"stream_name":"stdout","time":48.710010481,"data":"Fetching 3 files:   0%|          | 0/3 [00:00\u003c?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stdout","time":48.710017627,"data":"\n"}
+,{"stream_name":"stdout","time":48.710022858,"data":"Fetching 3 files:  33%|███▎      | 1/3 [00:00\u003c00:00,  4.21it/s]\n"}
+,{"stream_name":"stdout","time":48.7100288,"data":"Fetching 3 files: 100%|██████████| 3/3 [00:04\u003c00:00,  1.46s/it]\n"}
+,{"stream_name":"stdout","time":48.710033809,"data":"Fetching 3 files: 100%|██████████| 3/3 [00:04\u003c00:00,  1.34s/it]\n"}
+,{"stream_name":"stdout","time":48.710038908,"data":"\n"}
+,{"stream_name":"stdout","time":48.71073646,"data":"Downloaded checkpoints: ['.gitattributes', 'README.md', 'video2pos2rot_epoch60.pt', '.gitignore', 'CACHEDIR.TAG', '4b8c28e69aea9e39610264818d83153d59219bd6.json', 'README.md.metadata', 'video2pos2rot_epoch60.pt.lock', 'video2pos2rot_epoch60.pt.metadata', '.gitattributes.metadata', '.gitattributes.lock', 'README.md.lock']\n"}
+,{"stream_name":"stdout","time":50.029240358,"data":"\n"}
+,{"stream_name":"stdout","time":50.029267598,"data":"\u003e\u003e\u003e [05_write_front_npy] /usr/bin/python3 -c \"import numpy as np; np.save('/kaggle/working/MocapAnything/examples/custom_rig/align_ref/IrisChicken/front.npy', np.array([0.0, -1.0, 0.0], dtype=np.float32))\"\n"}
+,{"stream_name":"stdout","time":50.238531865,"data":"\u003c\u003c\u003c [05_write_front_npy] rc=0 (0.21s)\n"}
+,{"stream_name":"stdout","time":50.238577288,"data":"\n"}
+,{"stream_name":"stdout","time":50.243287608,"data":"\n"}
+,{"stream_name":"stdout","time":50.243321206,"data":"\u003e\u003e\u003e [06_custom_rig_preprocess] bash examples/custom_rig/run.sh IrisChicken\n"}
+]

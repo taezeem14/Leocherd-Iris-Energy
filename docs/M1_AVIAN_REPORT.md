@@ -25,7 +25,7 @@
 
 - **Notebook / Script:** `experiments/kaggle/m1_avian_pose_gpu/train_avian_pose_gpu.py` (Kaggle kernel `mtaezeemtariqmatta/leocherd-iris-m1-avian-pose-gpu` v2, Tesla T4, PyTorch `2.11.0+cu130`, ONNX `1.23.2`, ONNX Runtime `1.32.0`, Seed `42`).
 - **Splits (strict anti-leakage):** `fit = 5,694` (`train_test_split==1`), `val = 299` (5% from train for checkpoint selection only), **official held-out test `n = 1,000` (PyTorch) / `n = 400` (ONNX FP32 & INT8)**. Zero Wikimedia/real-video frames entered training.
-- **Commercial Licensing Notice:** `CUB-200-2011` is **Caltech non-commercial research/educational use only** by default. This checkpoint (`avian-bird-resnet50-onnx v2.0.0-int8`, SHA-256 `4a7c6d28b39f4e77fcd89dac948e195172643d39ef9df5e566e39775d2fb9940`, `62.6 MB`) is tagged `RESEARCH_BENCHMARK_ONLY`. Commercial clean-room retraining swaps this exact architecture onto **`3D-POP` (`CC BY 4.0`, ~300K multi-view avian frames)** + licensed poultry captures.
+- **Commercial Licensing Notice:** `CUB-200-2011` is **Caltech non-commercial research/educational use only** by default. This checkpoint (`avian-bird-resnet50-onnx v2.0.0-int8`, SHA-256 `4a7c6d28b39f4e77fcd89dac948e195172643d39ef9df5e566e39775d2fb9940`, `62.6 MB`) is published as pre-release `v1.1.0-models` and tagged `RESEARCH_BENCHMARK_ONLY`. **Correction (2026-12-22):** `3D-POP` is pigeon data with only **9 keypoints and NO legs or wingtips**, so it cannot train full chicken pose. Commercial clean-room retraining requires **200–300+ licensed chicken frames** (19 keypoints: `bill, crown, neck base, back, tail, L/R hip, hock, foot, toe, shoulder, wrist, wingtip`) on a clean backbone replacing `CUB-200-2011` starting weights (target: **15 Jan 2027**).
 
 | Metric (Held-Out `CUB-200-2011` Official Test) | v1 (14 ep, plain MSE, `SIGMA=2.0`) | **v2 (32 ep, pos-weighted MSE `1+12*hm`, `SIGMA=2.5`, OneCycleLR)** |
 |---|---:|---:|
@@ -62,8 +62,8 @@ Command executed: `python scripts/verify_m1_avian.py --max-frames 45` (local leg
 - **X-ray fluoroscopy (`real_bird_flapping_plos`):** YOLOX-s (`COCO bird`) naturally detects `0` boxes on monochrome X-ray silhouettes, falling back to `UniversalCreaturePoseEstimator` (uses chicken mesh fallback rather than flight mesh).
 - **Hazy foliage / multi-bird occlusion (`real_rooster_walking` `det=53.3%`, `real_hen_and_chicks` `det=66.7%`):** Lower YOLOX detection rates in cluttered/low-contrast scenes and baked title captions cause brief crop holds and higher 2D jitter (`6.19–9.22%`).
 - **`real_cock_and_hens_yard` (`wingROM=79.59°`*):** Multi-bird yard occlusion introduced one shoulder-spike excursion (`79.59°` max across clip); median wing angle stays tucked.
-- **Monocular wingtips & depth:** `CUB-200-2011` annotates wing centers/shoulders rather than primary wingtips. Airborne wingbeat sweeps are therefore tagged `OCCLUDED_INFERRED_FROM_GAIT_AND_SYMMETRY` / `2D_TRACKED_DEPTH_INFERRED` (`3D-POP` multi-view retrain addresses both wingtips and commercial rights).
-- **Chicken species domain gap:** `CUB-200-2011` consists largely of wild passerines/raptors/waterbirds; domestic chickens/roosters (`mean_conf = 0.29–0.38`) score notably lower than soaring hawks (`0.66–0.77`). Adding labeled poultry frames to the clean-room `3D-POP` retrain will substantially sharpen domestic chicken tracking.
+- **Monocular wingtips & depth:** `CUB-200-2011` annotates wing centers/shoulders rather than primary wingtips. Missing wingtips are **held/extrapolated geometrically without sine generation** and tagged `OCCLUDED_INFERRED_FROM_GAIT_AND_SYMMETRY` / `2D_TRACKED_DEPTH_INFERRED`. Full wingtip & leg/toe supervision requires the **200–300+ licensed chicken frame** retrain (`3D-POP` only has 9 pigeon keypoints, no legs/wingtips).
+- **Chicken species domain gap:** `CUB-200-2011` consists largely of wild passerines/raptors/waterbirds; domestic chickens/roosters (`mean_conf = 0.29–0.38`) score notably lower than soaring hawks (`0.66–0.77`). Labeling 200–300 domestic chicken frames for the commercial retrain directly closes both the domain gap and licensing blocker.
 - **Partner chicken acceptance clip:** Awaiting Mateen's private chicken MP4 (`python scripts/accept_chicken_video.py <clip.mp4>`).
 
 ---
@@ -71,5 +71,53 @@ Command executed: `python scripts/verify_m1_avian.py --max-frames 45` (local leg
 ## 4. Updated Product Completion Estimate (Honest Assessment)
 
 - **Human & Cow v1 core:** Stable (all `438` automated tests green pending final check; UE5 live workstation round-trip still pending).
-- **M1 Avian / Chicken milestone:** **~85% deliverable complete** — chicken & soaring-raptor anatomy, watertight sculpted plumage meshes, `.blend`/`.fbx`/`.gltf`/`.glb`, `97.89% PCK@0.10` held-out 2D model, and 6 real-video side-by-side MP4 previews are complete and verified. Remaining **~15%** for M1 sign-off: (1) Mateen's private chicken video run, (2) clean-room `CC BY 4.0` `3D-POP` + poultry retrain for commercial redistribution & direct wingtip keypoints.
+- **M1 Avian / Chicken milestone:** **M2 HELD pending Mateen's review of real chicken motion-to-rig results** (see Section 5 once `outputs/m1_avian_causal_eval/` completes). Prior `cad2131` had sine-wave fallback motion & central-crop fallback; this revision removes all generated motion, adds template-tracked boxes (`--initial-box`), publishes `v1.1.0-models` (HTTP 200, research-only), cleans 0-frame clips, fixes the Linux PowerShell test, corrects `3D-POP`, and runs the `MoCapAnything V2` comparison on private Kaggle GPU.
 - **Overall Iris Energy product toward full `M1–M7` / ~$100k goal:** **~48–52% prototype/foundation** (up from ~45% prior to M1; major remaining value lies in M2–M4 multi-category learned models & unfamiliar-creature discovery, M5 multi-morphology studio replacement, and M6 live Unity/UE5 validation).
+
+---
+
+## 5. Post-Review Fixes (`2026-12-22`, Responding to Commit `cad2131` Review)
+
+**M2 Status:** **HELD** pending Mateen's review of real chicken motion-to-rig results.  
+**Private Partner Chicken Video:** Still not attached as of `2026-12-22`; per instruction (*"download any chicken video from internet and try"*), two clean public Wikimedia chicken clips (`real_rooster_clear.mp4` `CC BY-SA 4.0`, `real_chicken_kanagawa_2025.mp4` `CC BY 4.0`) were added and evaluated alongside the existing clips. Zero private user videos exist in this repository.
+
+### 5.1 Fixes Shipped Since `cad2131`
+1. **Removed all generated/sine-wave motion (`iris/pose/learned_pose.py`):** Deleted `math.sin`/`math.cos` stride, peck, bob, flutter, and wingbeat fallbacks and the `0.12` `walk_energy` floor. Missing joints (`conf < 0.20`) are held/linearly interpolated symmetrically in time and counted in `inferred_held_frame_counts` / `occluded_far_side_joints`. `motion_mode = "measured_video_only_no_sine_generation"`.
+2. **Fixed avian `Neck` & `Head -> Beak` aiming + peck limits (`iris/rigging/skeleton.py`):** Avian `Neck` and `Head` previously fell into the humanoid branches (`dot(y_raw, parent_up) < 0.15`), locking `Head` rotation to **`0.0°`** and preventing downward pecking. Guarding both branches with `"LeftWing_Base" not in self.joints` plus avian clamps (`Neck 1.90 rad`, `Head 1.55 rad`) enabled full downward pecking (`real_rooster_clear` `Head` ROM `0.0° -> 27.87°`; `kanagawa` visible downward peck at `f46/f60`). Folded wings without observed elbow/wingtip keypoints now translate rigidly (`frac = 1.0`) instead of inventing elbow twists.
+3. **Replaced blind central-crop fallback (`iris/models/adapters/onnx_creature_pose.py`, `main.py`):** Added template-matching patch tracking (`_track_patch_box`, `TM_CCOEFF_NORMED`) seeded from user `--initial-box x1,y1,x2,y2` or earliest valid YOLOX detection (`first_det_backheld`). Central fallback dropped from **`15/45` (`hen_and_chicks`) and `21/45` (`rooster_walking`) down to `0` across all 5 evaluated chicken clips**.
+4. **Published `v1.1.0-models` pre-release (HTTP `200` verified):** [avian_bird_resnet50_v1_int8.onnx](https://github.com/taezeem14/Leocherd-Iris-Energy/releases/download/v1.1.0-models/avian_bird_resnet50_v1_int8.onnx) (`65,643,529 B`, SHA-256 `4a7c6d28b39f4e77fcd89dac948e195172643d39ef9df5e566e39775d2fb9940`), marked **`RESEARCH_BENCHMARK_ONLY`**.
+5. **Cleaned zero-frame/raw clips (`data/real_creatures/avian_m1/`):** Deleted `real_chicken_walking_plos.mp4` (`257 B`), `real_bird_flapping_s003.mp4` (`257 B`), `real_chicken_walking_plos_raw.ogv`, `real_albatross_flapping.mp4` (`1f`), and `real_albatross_flapping_raw.webm`. Rebuilt `manifest.json` (`7` valid clips) and `PROVENANCE.md`.
+6. **Linux test fix & Windows test log:** Guarded `subprocess.run(["powershell", ...])` in `tests/unit/test_rig_finalizer.py` with `shutil.which("powershell")`. Full Windows suite: **`443 passed, 0 failed, 0 skipped`** in `422.48s` (`Windows-10-10.0.19045-SP0 | Python 3.13.14`), log saved at [`outputs/m1_avian_causal_eval/pytest_windows_log.txt`](../outputs/m1_avian_causal_eval/pytest_windows_log.txt). `scripts/release_check.py`: exit `0` (`RELEASE_GATE_PASSED_PENDING_LIVE_ENGINES`).
+7. **`3D-POP` correction & commercial retrain plan:** `3D-POP` is pigeon data with **only 9 keypoints and NO legs, feet, or wingtips**. It cannot train full chicken pose. Commercial replacement plan (**target completion: 15 Jan 2027**, contingent on licensed poultry capture/annotation): annotate **200–300+ licensed chicken frames** covering `bill, crown, neck base, back, tail, L/R hip, hock, foot, toe, shoulder, wrist, wingtip`, and train from a commercially clean backbone (ImageNet/Apache-2.0) replacing `CUB-200-2011` starting weights.
+
+### 5.2 Five-Clip No-Sine Causal Evaluation (`outputs/m1_avian_causal_eval/m1_avian_causal_report.json`)
+
+*(2D-to-3D correlations measure internal pipeline consistency, **NOT** independent human-labelled ground-truth accuracy. No hand-labelled GT frames were fabricated for public clips; run `scripts/eval_avian_causal_and_metrics.py --labels <json>` once Mateen's 30+ hand-labelled frames are available.)*
+
+| Real Chicken Clip | Box Sources (`yolox / trk / back / central`) | Median Bill Conf | Still (`deg` / `m`) | Reversed (`r` / `err`) | `glb` `Head.y` vs `-crown_y` `r` | Stance Slide (`cm/f`) | Bone CV% | `Head` / `Leg` ROM | Blender `.blend` / `.fbx` Disp & Tex | Khronos `glTF`/`GLB` |
+|---|---|---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| `real_rooster_clear` (`42f`, CC BY-SA 4.0) | `42 / 0 / 0 / 0` | `0.798` | `0.0° / 0.0` | `1.0 / 0.0` | `-0.036`* *(lifted `seq r=+0.794`)* | **`0.576`** | `0.0%` | `27.9° / 37.3°` | `0.060 m / 0.060 m`, tex=`True` | `0/0` / `0/0` |
+| `real_chicken_kanagawa_2025` (`60f`, CC BY 4.0) | `24 / 24 / 12 / 0` | `0.827` | `0.0° / 0.0` | `1.0 / 0.0` | **`+0.940`** | **`1.233`** | `0.0%` | `151.7° / 88.8°` | `0.122 m / 0.122 m`, tex=`True` | `0/0` / `0/0` |
+| `real_hen_and_chicks` (`45f`, CC BY-SA 4.0) | `30 / 1 / 14 / 0` | `0.063` | `0.0° / 0.0` | `1.0 / 0.0` | `+0.474` | **`2.114`** | `0.0%` | `114.2° / 106.2°` | `0.239 m / 0.239 m`, tex=`True` | `0/0` / `0/0` |
+| `real_rooster_walking` (`45f`, CC BY-SA 4.0) | `24 / 7 / 14 / 0` | `0.093` | `0.0° / 0.0` | `1.0 / 0.0` | `+0.572` | **`0.502`** | `0.0%` | `149.4° / 35.0°` | `0.227 m / 0.227 m`, tex=`True` | `0/0` / `0/0` |
+| `real_cock_and_hens_yard` (`45f`, CC BY-SA 4.0) | `45 / 0 / 0 / 0` | `0.052` | `0.0° / 0.0` | `1.0 / 0.0` | `+0.730` | **`1.532`** | `0.0%` | `109.9° / 54.7°` | `0.314 m / 0.314 m`, tex=`True` | `0/0` / `0/0` |
+
+*\*On `real_rooster_clear` (upright walk, no peck), the 3D head only moves `std = 0.0115 m` vertically after smoothing and fixed bone lengths; raw lifted `PoseSeq.Head.y` tracks `-crown_y` at `r = +0.794` and `Hips.x` tracks `back_x` at `r = +0.542`. All 5 clips achieve stance foot sliding `<= 2.5 cm/f` (`0.502–2.114 cm/f`) and `0.0%` bone-length CV.*
+
+**Honest visual QA failure notes:**
+- **`real_chicken_kanagawa_2025` (`f46–f60`):** Multi-bird ID switch to the smaller background hen after the foreground chicken exits left (the background hen bends down pecking at `f60`, so the 3D rig bows down matching it — `Head.y r = +0.940`, `Hips.x r = +0.907`).
+- **`real_hen_and_chicks` & `real_rooster_walking`:** Washed-out / foliage-occluded bills produce `median_bill_confidence = 0.063–0.093` (honestly shown as red dots on the 3-panel contact sheets) and occasional pitch noise (`rooster_walking f1/f12`).
+- **`real_cock_and_hens_yard`:** Overhead multi-bird ID switch at `f34` and extreme neck recoil at `f45` from top-down camera angle.
+
+### 5.3 `MoCapAnything V2` Experiment Status (Private Kaggle GPU) & License Audit
+- **Runner & private dataset:** `experiments/kaggle/mocapanything_v2_chicken/run_mocapanything_v2.py` (`is_private: true`, Tesla T4, dataset `mtaezeemtariqmatta/iris-chicken-mocap-test` containing `IrisChicken.fbx` verified facing Blender `-Y = [0, -1, 0]`, `IrisChicken-Walk.fbx`, and the 3 public Wikimedia chicken clips). Comparison stitcher ready at `scripts/build_mocap_comparison_video.py`.
+- **v1 execution result (`outputs/mocapanything_v2_chicken/kaggle_pull_v1/leocherd-iris-mocapanything-v2-chicken-private.log`):**
+  - `01_install_blender` (Blender 4.2.3 Linux x64): **`rc=0` (24.81s)**
+  - `02_clone_repo` (`phongdaot/MocapAnything`): **`rc=0` (2.24s)**
+  - `03_pip_deps`: **`rc=0` (5.35s)**
+  - `04_download_weights` (`kehong/MoCapAnythingV2-weights/video2pos2rot_epoch60.pt`): **`rc=0` (5.53s)**
+  - `05_write_front_npy` (`[0, -1, 0]`): **`rc=0` (0.21s)**
+  - `06_custom_rig_preprocess` (`bash examples/custom_rig/run.sh IrisChicken`): started at `50.24s`; worker stopped with `KernelWorkerStatus.CANCEL_ACKNOWLEDGED` before `run.sh` flushed buffered stdout.
+- **v2 status:** Re-pushed with live line-by-line stdout streaming (`Popen`, `PYTHONUNBUFFERED=1`) and `blender --version` check; currently **`QUEUED`** on Kaggle T4 (awaiting GPU slot as of `2026-12-22 14:33 UTC`). Will append the side-by-side comparison MP4 & V2 qualitative findings (or exact stage error log) as soon as v2 finishes.
+- **License audit (`phongdaot/MocapAnything`):** Core code & V2 weights are **MIT**, `facebook/dinov2-large` is **Apache-2.0**, **BUT** two third-party blockers forbid unmodified commercial bundling: `preprocess/briarmbg.py` (`briaai/RMBG-1.4`, © BRIA AI — **non-commercial without separate BRIA license**) and **Truebones Zoo** training motion data (**NOT MIT**, restricts redistribution).
+- **Unity / Unreal Engine 5 screenshots:** Dev laptop (Intel Pentium B950, no AVX/GPU) cannot run Unity 6 or UE5 live editors; `.blend` and `.fbx` were verified in Blender `4.2.3 LTS` (`25` bones, `672` verts, embedded texture `True`, identical vertex deformation). Live Unity/UE5 captures require a GPU workstation (`engines/WORKSTATION_SETUP.md`).

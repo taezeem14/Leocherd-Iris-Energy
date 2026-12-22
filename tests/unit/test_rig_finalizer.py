@@ -168,7 +168,10 @@ def test_powershell_harnesses_block_wait_and_parse_cleanly():
         assert "WaitForExit" in text or "-Wait" in text
         assert 'status -ne "PASSED"' in text
 
-        # Verify PowerShell parser checks both scripts with zero syntax errors
+        # Verify PowerShell parser checks both scripts with zero syntax errors when PowerShell is available
+        import shutil
+        if shutil.which("powershell") is None:
+            continue
         ps_cmd = (
             f"$errors = $null; "
             f"[void][System.Management.Automation.Language.Parser]::ParseFile('{script_path}', [ref]$null, [ref]$errors); "
