@@ -23,17 +23,25 @@ def main():
         sys.exit(1)
 
     fbx_path = Path(args[0]).resolve()
+    fps_override = None
+    if "--fps" in args:
+        fps_override = int(round(float(args[args.index("--fps") + 1])))
     if not fbx_path.exists():
         print(f"[ERROR] FBX file not found: {fbx_path}")
         sys.exit(1)
 
-    # Clear Blender's default startup Cube/Camera/Light
+    # Clear Blender's default startup Cube/Camera/Light (do NOT force 30 FPS; preserve FBX native rate unless --fps passed!)
     bpy.ops.wm.read_factory_settings(use_empty=True)
-    bpy.context.scene.render.fps = 30
-    bpy.context.scene.render.fps_base = 1.0
+    if fps_override is not None:
+        bpy.context.scene.render.fps = fps_override
+        bpy.context.scene.render.fps_base = 1.0
 
-    # Import FBX with exact 1-based keyframe alignment
+    # Import FBX with exact 1-based keyframe alignment (use_custom_props + auto FPS from FBX take)
     bpy.ops.import_scene.fbx(filepath=str(fbx_path), anim_offset=0.0)
+    if fps_override is not None:
+        bpy.context.scene.render.fps = fps_override
+        bpy.context.scene.render.fps_base = 1.0
+    eff_fps = float(bpy.context.scene.render.fps) / max(1e-6, float(bpy.context.scene.render.fps_base))
 
     # Sync scene playback range to full imported action range
     f_start, f_end = 1, 1
@@ -48,7 +56,7 @@ def main():
 
     print(f"[OK] Imported '{fbx_path.name}' cleanly into empty scene:")
     print(f"     Objects    : {[o.name for o in bpy.data.objects]}")
-    print(f"     Timeline   : {f_start}..{f_end} @ {bpy.context.scene.render.fps} FPS ({(f_end - f_start)/30.0:.2f}s)")
+    print(f"     Timeline   : {f_start}..{f_end} @ {eff_fps:.2f} FPS ({(f_end - f_start)/max(eff_fps, 1e-6):.2f}s)")
 
 
 if __name__ == "__main__":

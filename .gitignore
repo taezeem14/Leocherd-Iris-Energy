@@ -44,11 +44,18 @@ outputs/product_workflow_validation/*/reconstruction_skinned_walking.*
 outputs/m1_avian_validation/*/reconstruction_skinned_walking.*
 !outputs/m1_avian_causal_eval/
 outputs/m1_avian_causal_eval/*/reconstruction_skinned_walking.*
+!outputs/m1_avian_round2/
+outputs/m1_avian_round2/*/reconstruction_skinned_walking.*
 !outputs/mocapanything_v2_chicken/
 outputs/mocapanything_v2_chicken/**/*.npy
 outputs/mocapanything_v2_chicken/**/*.pt
 outputs/mocapanything_v2_chicken/**/*.onnx
 outputs/mocapanything_v2_chicken/**/*.tar*
+!outputs/mocapanything_v2_chicken_v4/
+outputs/mocapanything_v2_chicken_v4/**/*.npy
+outputs/mocapanything_v2_chicken_v4/**/*.pt
+outputs/mocapanything_v2_chicken_v4/**/*.onnx
+outputs/mocapanything_v2_chicken_v4/**/*.tar*
 !outputs/kaggle_m1_avian_v2/
 outputs/kaggle_m1_avian_v2/m1_avian_artifacts/*.onnx
 !outputs/dance_fixed/
@@ -76,6 +83,7 @@ Thumbs.db
 !outputs/kaggle_m1_avian_v2/leocherd-iris-m1-avian-pose-gpu.log
 !outputs/mocapanything_v2_chicken/kaggle_pull_v1/leocherd-iris-mocapanything-v2-chicken-private.log
 !outputs/mocapanything_v2_chicken/kaggle_pull_v3/mocapanything_v2_out/*.log
+!outputs/mocapanything_v2_chicken_v4/v4_audit_out/*.log
 *.blend1
 .pytest_temp/
 dist/

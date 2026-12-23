@@ -193,9 +193,10 @@ def _evaluate_clip(clip_path: Path, out_root: Path, label: str, max_frames: int,
             render_info = {"ok": False, "error": str(exc)}
 
     # Also verify exported .blend file opens cleanly in Blender 4.2.3 LTS and actually deforms
-    blender_bin = Path(get_settings().blender_executable)
+    blender_exe = get_settings().blender_executable
+    blender_bin = Path(blender_exe) if blender_exe else None
     blender_audit: Dict[str, Any] = {"ran": False}
-    if blend_p and blender_bin.exists():
+    if blend_p and blender_bin is not None and blender_bin.exists():
         audit_expr = (
             "import bpy, json; s=bpy.context.scene; "
             "arms=[o for o in s.objects if o.type=='ARMATURE']; "

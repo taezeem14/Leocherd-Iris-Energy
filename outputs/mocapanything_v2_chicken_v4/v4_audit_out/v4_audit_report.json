@@ -1,0 +1,438 @@
+{
+  "status": "COMPLETE",
+  "stages": [
+    {
+      "label": "01_install_blender",
+      "rc": 0,
+      "sec": 25.13,
+      "tail": ""
+    },
+    {
+      "label": "02_clone_repo",
+      "rc": 0,
+      "sec": 2.66,
+      "tail": "Cloning into '/kaggle/working/MocapAnything'...\n"
+    },
+    {
+      "label": "03_pip_deps",
+      "rc": 0,
+      "sec": 5.4,
+      "tail": ""
+    },
+    {
+      "label": "04_download_weights_and_demo",
+      "rc": 0,
+      "sec": 108.06,
+      "tail": "645 [01:38<00:04, 27.12it/s]\nFetching 2645 files:  96%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258c| 2538/2645 [01:38<00:04, 24.72it/s]\nFetching 2645 files:  96%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258c| 2541/2645 [01:38<00:04, 25.01it/s]\nFetching 2645 files:  96%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258c| 2545/2645 [01:38<00:03, 25.21it/s]\nFetching 2645 files:  96%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258b| 2548/2645 [01:39<00:04, 23.79it/s]\nFetching 2645 files:  96%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258b| 2552/2645 [01:39<00:03, 25.68it/s]\nFetching 2645 files:  97%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258b| 2555/2645 [01:39<00:03, 25.87it/s]\nFetching 2645 files:  97%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258b| 2558/2645 [01:39<00:03, 25.14it/s]\nFetching 2645 files:  97%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258b| 2563/2645 [01:39<00:02, 27.78it/s]\nFetching 2645 files:  97%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258b| 2566/2645 [01:39<00:03, 24.45it/s]\nFetching 2645 files:  97%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258b| 2571/2645 [01:39<00:02, 27.90it/s]\nFetching 2645 files:  97%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258b| 2574/2645 [01:40<00:02, 24.39it/s]\nFetching 2645 files:  97%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258b| 2578/2645 [01:40<00:02, 27.06it/s]\nFetching 2645 files:  98%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258a| 2581/2645 [01:40<00:02, 21.81it/s]\nFetching 2645 files:  98%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258a| 2586/2645 [01:40<00:02, 26.56it/s]\nFetching 2645 files:  98%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258a| 2589/2645 [01:40<00:02, 20.33it/s]\nFetching 2645 files:  98%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258a| 2595/2645 [01:40<00:01, 27.84it/s]\nFetching 2645 files:  98%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258a| 2599/2645 [01:41<00:01, 23.45it/s]\nFetching 2645 files:  98%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258a| 2604/2645 [01:41<00:01, 27.09it/s]\nFetching 2645 files:  99%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258a| 2608/2645 [01:41<00:01, 23.51it/s]\nFetching 2645 files:  99%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2589| 2613/2645 [01:41<00:01, 21.86it/s]\nFetching 2645 files:  99%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2589| 2620/2645 [01:41<00:00, 28.34it/s]\nFetching 2645 files:  99%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2589| 2624/2645 [01:42<00:00, 24.46it/s]\nFetching 2645 files:  99%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2589| 2629/2645 [01:42<00:00, 21.45it/s]\nFetching 2645 files: 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2589| 2634/2645 [01:42<00:00, 25.86it/s]\nFetching 2645 files: 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2589| 2638/2645 [01:42<00:00, 23.47it/s]\nFetching 2645 files: 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2589| 2643/2645 [01:42<00:00, 24.55it/s]\nFetching 2645 files: 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 2645/2645 [01:43<00:00, 25.63it/s]\n"
+    },
+    {
+      "label": "04b_verify_sam2_apache2",
+      "rc": 0,
+      "sec": 39.38,
+      "tail": "Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n[transformers] You are using a model of type `sam2_video` to instantiate a model of type `sam2`. This may be expected if you are loading a checkpoint that shares a subset of the architecture (e.g., loading a `sam2_video` checkpoint into `Sam2Model`), but is otherwise not supported and can yield errors. Please verify that the checkpoint is compatible with the model you are instantiating.\n[SAM2] Loaded facebook/sam2.1-hiera-small (Apache-2.0) on cuda\nSAM2_OK\n"
+    },
+    {
+      "label": "05_run_bundled_demo_zoo",
+      "rc": 0,
+      "sec": 303.64,
+      "tail": "s/zoo/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/Jaguar_Jaguar_pose_compare_camera.mp4', '-i', './demo_outputs/zoo/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/Jaguar_Jaguar_pose_compare_front.mp4', '-i', './demo_outputs/zoo/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/Jaguar_Jaguar_pose_compare_side.mp4', '-filter_complex', '[0:v][1:v][2:v][3:v]hstack=inputs=4[v]', '-map', '[v]', '-c:v', 'libx264', '-crf', '18', '-preset', 'fast', '-pix_fmt', 'yuv420p', './demo_outputs/zoo/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/Jaguar_Jaguar_pose_compare.mp4']' returned non-zero exit status 254.\n[INFO] Separate videos are still available.\n[DONE] Finished MP4 (NORMAL mode)\nDetected species: Jaguar\n--- Paths configured ---\nTemplate BVH path:   ./demo/data/zoo1030/characters_fix_facezplus/Jaguar/Jaguar_ffs.bvh\nBase mesh path:      ./demo/data/zoo1030/characters_fix_facezplus/Jaguar/base_mesh.obj\nSkin weight path:    ./demo/data/zoo1030/characters_fix_facezplus/Jaguar/skinning_weights.npy\nOutput BVH path:     ./demo_outputs/zoo/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/Jaguar_Jaguar_rot6d_pred.bvh\nBVH saved to ./demo_outputs/zoo/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/Jaguar_Jaguar_rot6d_pred.bvh\nDetected species: Jaguar\n--- Paths configured ---\nTemplate BVH path:   ./demo/data/zoo1030/characters_fix_facezplus/Jaguar/Jaguar_ffs.bvh\nBase mesh path:      ./demo/data/zoo1030/characters_fix_facezplus/Jaguar/base_mesh.obj\nSkin weight path:    ./demo/data/zoo1030/characters_fix_facezplus/Jaguar/skinning_weights.npy\nOutput BVH path:     ./demo_outputs/zoo/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/Jaguar_rot6d_gt.bvh\nBVH saved to ./demo_outputs/zoo/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/Jaguar_rot6d_gt.bvh\n12/23/2026 15:41:19 - WARNING - utils.logger - Blender path None does not exist. Skipping video export.\n12/23/2026 15:41:19 - INFO - utils.logger - [METRIC] MPJPE (mm): 0.034976\n12/23/2026 15:41:19 - INFO - utils.logger - [METRIC] MPJPE (mm): 0.055439\n12/23/2026 15:41:19 - INFO - utils.logger - [DONE] \u6210\u529f 5 / \u5931\u8d25 0\n"
+    },
+    {
+      "label": "06_iris_chicken_preprocess",
+      "rc": 0,
+      "sec": 36.31,
+      "tail": ".bvh -> y90.bvh\n[DONE] IrisChicken#IrisChicken-Walk.bvh -> y75.bvh\n[DONE] IrisChicken#IrisChicken-Walk.bvh -> y270.bvh\n[DONE] IrisChicken#IrisChicken-Walk.bvh -> y60.bvh\n[DONE] IrisChicken#IrisChicken-Walk.bvh -> y180.bvh\n\nRotating BVH: 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 12/12 [00:00<00:00, 38.31it/s]\n==> All BVH rotations completed.\n\n============================================================\n[6/15] extract_bvh_pose\n============================================================\n\nProcessing BVH files:   0%|          | 0/12 [00:00<?, ?it/s]\nProcessing BVH files:  50%|\u2588\u2588\u2588\u2588\u2588     | 6/12 [00:00<00:00, 55.38it/s]\nProcessing BVH files: 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 12/12 [00:00<00:00, 58.38it/s]\n\n============================================================\n[7/15] build_species_info (T5)\n============================================================\n[warn] no joint name map given \u2014 joint names will be cleaned automatically.\n       That is correct for obj1k-style data, but it will NOT reproduce the\n       curated canonical names used by the released zoo1030 species_info.\n\nskeletons:   0%|          | 0/1 [00:00<?, ?it/s]\nskeletons: 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 1/1 [00:00<00:00, 159.16it/s]\n1 species\nLoading T5 encoder: t5-base on cuda\nWarning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n\nspecies_info:   0%|          | 0/1 [00:00<?, ?it/s]\nspecies_info: 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 1/1 [00:00<00:00,  2.66it/s]\nspecies_info: 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 1/1 [00:00<00:00,  2.66it/s]\n1 species -> zoo/species_info_dict.npy\n\n============================================================\n[8/15] build_scale_cache\n============================================================\n[INFO] pos_field = position\n\nscale cache:   0%|          | 0/1 [00:00<?, ?it/s]  IrisChicken      global_scale=0.005099  (npz used=12)\n\nscale cache: 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 1/1 [00:00<00:00, 65.24it/s]\n\n\u2705 wrote scale cache for 1 species -> zoo/cache/__mesh2pose1002_species_scale_cache.pkl\n\nPipeline complete.\n"
+    },
+    {
+      "label": "06b_sam2_mask_videos",
+      "rc": 0,
+      "sec": 52.99,
+      "tail": "[transformers] You are using a model of type `sam2_video` to instantiate a model of type `sam2`. This may be expected if you are loading a checkpoint that shares a subset of the architecture (e.g., loading a `sam2_video` checkpoint into `Sam2Model`), but is otherwise not supported and can yield errors. Please verify that the checkpoint is compatible with the model you are instantiating.\n[SAM2] Loaded facebook/sam2.1-hiera-small (Apache-2.0) on cuda\n[SAM2] Masked IrisChicken#real_rooster_clear.mp4: 42 frames @ 15.0 FPS\n[SAM2] Masked IrisChicken#real_chicken_kanagawa_2025.mp4: 90 frames @ 15.0 FPS\n[SAM2] Masked IrisChicken#real_hen_and_chicks.mp4: 75 frames @ 15.0 FPS\n"
+    },
+    {
+      "label": "06c_cpu_render_zoo_images",
+      "rc": 0,
+      "sec": 14.21,
+      "tail": "t/s]\nexporting mesh:  20%|\u2588\u2588        | 18/90 [00:00<00:00, 174.10it/s]\nexporting mesh:  40%|\u2588\u2588\u2588\u2588      | 36/90 [00:00<00:00, 170.80it/s]\nexporting mesh:  61%|\u2588\u2588\u2588\u2588\u2588\u2588    | 55/90 [00:00<00:00, 175.50it/s]\nexporting mesh:  82%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258f | 74/90 [00:00<00:00, 177.94it/s]\nexporting mesh: 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 90/90 [00:00<00:00, 177.08it/s]\n\nexporting mesh:   0%|          | 0/90 [00:00<?, ?it/s]\nexporting mesh:  20%|\u2588\u2588        | 18/90 [00:00<00:00, 177.78it/s]\nexporting mesh:  41%|\u2588\u2588\u2588\u2588      | 37/90 [00:00<00:00, 179.47it/s]\nexporting mesh:  61%|\u2588\u2588\u2588\u2588\u2588\u2588    | 55/90 [00:00<00:00, 179.02it/s]\nexporting mesh:  81%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588  | 73/90 [00:00<00:00, 175.52it/s]\nexporting mesh: 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 90/90 [00:00<00:00, 175.33it/s]\n\nexporting mesh:   0%|          | 0/90 [00:00<?, ?it/s]\nexporting mesh:  20%|\u2588\u2588        | 18/90 [00:00<00:00, 173.98it/s]\nexporting mesh:  40%|\u2588\u2588\u2588\u2588      | 36/90 [00:00<00:00, 174.16it/s]\nexporting mesh:  60%|\u2588\u2588\u2588\u2588\u2588\u2588    | 54/90 [00:00<00:00, 174.45it/s]\nexporting mesh:  80%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588  | 72/90 [00:00<00:00, 175.56it/s]\nexporting mesh: 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 90/90 [00:00<00:00, 176.75it/s]\nexporting mesh: 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 90/90 [00:00<00:00, 175.75it/s]\n\nexporting mesh:   0%|          | 0/90 [00:00<?, ?it/s]\nexporting mesh:  21%|\u2588\u2588        | 19/90 [00:00<00:00, 181.27it/s]\nexporting mesh:  42%|\u2588\u2588\u2588\u2588\u258f     | 38/90 [00:00<00:00, 182.22it/s]\nexporting mesh:  63%|\u2588\u2588\u2588\u2588\u2588\u2588\u258e   | 57/90 [00:00<00:00, 181.54it/s]\nexporting mesh:  84%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258d | 76/90 [00:00<00:00, 180.71it/s]\nexporting mesh: 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 90/90 [00:00<00:00, 180.11it/s]\n\nexporting mesh:   0%|          | 0/90 [00:00<?, ?it/s]\nexporting mesh:  19%|\u2588\u2589        | 17/90 [00:00<00:00, 169.11it/s]\nexporting mesh:  38%|\u2588\u2588\u2588\u258a      | 34/90 [00:00<00:00, 166.10it/s]\nexporting mesh:  58%|\u2588\u2588\u2588\u2588\u2588\u258a    | 52/90 [00:00<00:00, 171.46it/s]\nexporting mesh:  78%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258a  | 70/90 [00:00<00:00, 174.73it/s]\nexporting mesh:  98%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258a| 88/90 [00:00<00:00, 173.94it/s]\nexporting mesh: 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 90/90 [00:00<00:00, 172.58it/s]\nCPU_RENDER_DONE\n"
+    },
+    {
+      "label": "06d_check_rmbg_refs",
+      "rc": 0,
+      "sec": 0.11,
+      "tail": "image_process len: 7882 v2p2r has rmbg: True\n"
+    },
+    {
+      "label": "06e_preprocess_image_only_sam2",
+      "rc": 0,
+      "sec": 23.2,
+      "tail": "12 frames\n\nShard 0:  42%|\u2588\u2588\u2588\u2588\u258f     | 5/12 [00:04<00:04,  1.60seq/s]\nShard 0:  50%|\u2588\u2588\u2588\u2588\u2588     | 6/12 [00:04<00:03,  1.65seq/s]\n                                                        \n[DONE] zoo/image/IrisChicken#IrisChicken-Walk/y30 -> zoo/npz_train_image_only/IrisChicken#IrisChicken-Walk/y30.npz, 12 frames\n\nShard 0:  50%|\u2588\u2588\u2588\u2588\u2588     | 6/12 [00:04<00:03,  1.65seq/s]\nShard 0:  58%|\u2588\u2588\u2588\u2588\u2588\u258a    | 7/12 [00:04<00:02,  1.68seq/s]\n                                                        \n[DONE] zoo/image/IrisChicken#IrisChicken-Walk/y315 -> zoo/npz_train_image_only/IrisChicken#IrisChicken-Walk/y315.npz, 12 frames\n\nShard 0:  58%|\u2588\u2588\u2588\u2588\u2588\u258a    | 7/12 [00:05<00:02,  1.68seq/s]\nShard 0:  67%|\u2588\u2588\u2588\u2588\u2588\u2588\u258b   | 8/12 [00:05<00:02,  1.70seq/s]\n                                                        \n[DONE] zoo/image/IrisChicken#IrisChicken-Walk/y45 -> zoo/npz_train_image_only/IrisChicken#IrisChicken-Walk/y45.npz, 12 frames\n\nShard 0:  67%|\u2588\u2588\u2588\u2588\u2588\u2588\u258b   | 8/12 [00:05<00:02,  1.70seq/s]\nShard 0:  75%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258c  | 9/12 [00:05<00:01,  1.72seq/s]\n                                                        \n[DONE] zoo/image/IrisChicken#IrisChicken-Walk/y60 -> zoo/npz_train_image_only/IrisChicken#IrisChicken-Walk/y60.npz, 12 frames\n\nShard 0:  75%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258c  | 9/12 [00:06<00:01,  1.72seq/s]\nShard 0:  83%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258e | 10/12 [00:06<00:01,  1.71seq/s]\n                                                         \n[DONE] zoo/image/IrisChicken#IrisChicken-Walk/y75 -> zoo/npz_train_image_only/IrisChicken#IrisChicken-Walk/y75.npz, 12 frames\n\nShard 0:  83%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258e | 10/12 [00:06<00:01,  1.71seq/s]\nShard 0:  92%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258f| 11/12 [00:06<00:00,  1.73seq/s]\n                                                         \n[DONE] zoo/image/IrisChicken#IrisChicken-Walk/y90 -> zoo/npz_train_image_only/IrisChicken#IrisChicken-Walk/y90.npz, 12 frames\n\nShard 0:  92%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258f| 11/12 [00:07<00:00,  1.73seq/s]\nShard 0: 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 12/12 [00:07<00:00,  1.75seq/s]\nShard 0: 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 12/12 [00:07<00:00,  1.61seq/s]\n\nPipeline complete.\n"
+    },
+    {
+      "label": "07_sam2_15fps_v2_inference",
+      "rc": 0,
+      "sec": 68.26,
+      "tail": "tory\nError opening input file ./outputs/custom_rig/videos/IrisChicken#real_rooster_clear/IrisChicken_IrisChicken_pose_compare_front.mp4.\nError opening input files: No such file or directory\n[WARN] ffmpeg concatenation failed: Command '['/usr/local/lib/python3.13/dist-packages/imageio_ffmpeg/binaries/ffmpeg-linux-x86_64-v7.0.2', '-y', '-i', './outputs/custom_rig/videos/IrisChicken#real_rooster_clear/IrisChicken_IrisChicken_pose_compare_image.mp4', '-i', './outputs/custom_rig/videos/IrisChicken#real_rooster_clear/IrisChicken_IrisChicken_pose_compare_camera.mp4', '-i', './outputs/custom_rig/videos/IrisChicken#real_rooster_clear/IrisChicken_IrisChicken_pose_compare_front.mp4', '-i', './outputs/custom_rig/videos/IrisChicken#real_rooster_clear/IrisChicken_IrisChicken_pose_compare_side.mp4', '-filter_complex', '[0:v][1:v][2:v][3:v]hstack=inputs=4[v]', '-map', '[v]', '-c:v', 'libx264', '-crf', '18', '-preset', 'fast', '-pix_fmt', 'yuv420p', './outputs/custom_rig/videos/IrisChicken#real_rooster_clear/IrisChicken_IrisChicken_pose_compare.mp4']' returned non-zero exit status 254.\n[INFO] Separate videos are still available.\n[DONE] Finished MP4 (WILD mode)\nDetected species: IrisChicken\n--- Paths configured ---\nTemplate BVH path:   ./zoo/characters_face_zplus/IrisChicken/IrisChicken_ffs.bvh\nBase mesh path:      ./zoo/characters_face_zplus/IrisChicken/base_mesh.obj\nSkin weight path:    ./zoo/characters_face_zplus/IrisChicken/skinning_weights.npy\nOutput BVH path:     ./outputs/custom_rig/videos/IrisChicken#real_rooster_clear/IrisChicken_IrisChicken_rot6d_pred.bvh\nBVH saved to ./outputs/custom_rig/videos/IrisChicken#real_rooster_clear/IrisChicken_IrisChicken_rot6d_pred.bvh\n12/23/2026 15:44:38 - WARNING - utils.logger - Blender path None does not exist. Skipping video export.\n12/23/2026 15:44:38 - INFO - utils.logger - [METRIC] MPJPE (mm): 0.000000\n12/23/2026 15:44:38 - INFO - utils.logger - [METRIC] MPJPE (mm): 0.000000\n12/23/2026 15:44:38 - INFO - utils.logger - [DONE] \u6210\u529f 3 / \u5931\u8d25 0\n"
+    }
+  ],
+  "licenses": {
+    "mask_model": "facebook/sam2.1-hiera-small (Apache-2.0 \u2014 commercial-friendly replacement for RMBG-1.4!)",
+    "rmbg_1_4_used": false,
+    "dinov2_large": "Apache-2.0 (Meta)",
+    "mocapanything_v2_code_and_weights": "MIT (note: Truebones Zoo training data is NOT MIT)"
+  },
+  "demo_bvh_samples": [
+    {
+      "file": "y0.bvh",
+      "joint_count": 25,
+      "sample_joints": [
+        "mixamorig:Hips",
+        "mixamorig:Spine",
+        "mixamorig:Spine1",
+        "mixamorig:Spine2",
+        "mixamorig:Neck",
+        "mixamorig:Head",
+        "mixamorig:HeadTop_End",
+        "mixamorig:LeftShoulder",
+        "mixamorig:LeftArm",
+        "mixamorig:LeftForeArm"
+      ],
+      "root_offset": [
+        0.0,
+        0.787638,
+        -0.076283
+      ],
+      "mean_bone_offset_len": 0.1771,
+      "max_bone_offset_len": 0.3603,
+      "frames": 140,
+      "frame_time": 0.033333,
+      "fps": 30.0,
+      "first_6_offsets": [
+        [
+          "mixamorig:Hips",
+          [
+            0.0,
+            0.787638,
+            -0.076283
+          ]
+        ],
+        [
+          "mixamorig:Spine",
+          [
+            0.0,
+            0.09194,
+            -0.009021
+          ]
+        ],
+        [
+          "mixamorig:Spine1",
+          [
+            0.0,
+            0.107263,
+            -0.010524
+          ]
+        ],
+        [
+          "mixamorig:Spine2",
+          [
+            0.0,
+            0.122586,
+            -0.012028
+          ]
+        ],
+        [
+          "mixamorig:Neck",
+          [
+            0.0,
+            0.13791,
+            -0.013531
+          ]
+        ],
+        [
+          "mixamorig:Head",
+          [
+            0.0,
+            0.029401,
+            0.013167
+          ]
+        ]
+      ]
+    },
+    {
+      "file": "y90.bvh",
+      "joint_count": 25,
+      "sample_joints": [
+        "mixamorig:Hips",
+        "mixamorig:Spine",
+        "mixamorig:Spine1",
+        "mixamorig:Spine2",
+        "mixamorig:Neck",
+        "mixamorig:Head",
+        "mixamorig:HeadTop_End",
+        "mixamorig:LeftShoulder",
+        "mixamorig:LeftArm",
+        "mixamorig:LeftForeArm"
+      ],
+      "root_offset": [
+        0.0,
+        0.787638,
+        -0.076283
+      ],
+      "mean_bone_offset_len": 0.1771,
+      "max_bone_offset_len": 0.3603,
+      "frames": 140,
+      "frame_time": 0.033333,
+      "fps": 30.0,
+      "first_6_offsets": [
+        [
+          "mixamorig:Hips",
+          [
+            0.0,
+            0.787638,
+            -0.076283
+          ]
+        ],
+        [
+          "mixamorig:Spine",
+          [
+            0.0,
+            0.09194,
+            -0.009021
+          ]
+        ],
+        [
+          "mixamorig:Spine1",
+          [
+            0.0,
+            0.107263,
+            -0.010524
+          ]
+        ],
+        [
+          "mixamorig:Spine2",
+          [
+            0.0,
+            0.122586,
+            -0.012028
+          ]
+        ],
+        [
+          "mixamorig:Neck",
+          [
+            0.0,
+            0.13791,
+            -0.013531
+          ]
+        ],
+        [
+          "mixamorig:Head",
+          [
+            0.0,
+            0.029401,
+            0.013167
+          ]
+        ]
+      ]
+    },
+    {
+      "file": "y0.bvh",
+      "joint_count": 67,
+      "sample_joints": [
+        "mixamorig:Hips",
+        "mixamorig:Spine",
+        "mixamorig:Spine1",
+        "mixamorig:Spine2",
+        "mixamorig:Neck",
+        "mixamorig:Head",
+        "mixamorig:HeadTop_End",
+        "mixamorig:LeftEye",
+        "mixamorig:RightEye",
+        "mixamorig:LeftShoulder"
+      ],
+      "root_offset": [
+        0.0,
+        0.996721,
+        0.002471
+      ],
+      "mean_bone_offset_len": 0.1093,
+      "max_bone_offset_len": 0.421,
+      "frames": 284,
+      "frame_time": 0.033333,
+      "fps": 30.0,
+      "first_6_offsets": [
+        [
+          "mixamorig:Hips",
+          [
+            0.0,
+            0.996721,
+            0.002471
+          ]
+        ],
+        [
+          "mixamorig:Spine",
+          [
+            0.0,
+            0.099235,
+            -0.012273
+          ]
+        ],
+        [
+          "mixamorig:Spine1",
+          [
+            -1e-06,
+            0.116454,
+            -0.014223
+          ]
+        ],
+        [
+          "mixamorig:Spine2",
+          [
+            1e-06,
+            0.133602,
+            -0.016265
+          ]
+        ],
+        [
+          "mixamorig:Neck",
+          [
+            0.0,
+            0.150325,
+            0.007929
+          ]
+        ],
+        [
+          "mixamorig:Head",
+          [
+            0.0,
+            0.103218,
+            0.031424
+          ]
+        ]
+      ]
+    }
+  ],
+  "demo_scale_cache_sample": {
+    "00160523-f3b6-5765-931a-351e339862d7": "{'global_scale': 0.46874064819967837, 'bbox_center': array([0., 0., 0.], dtype=float32)}",
+    "0024cbac-e629-5ac5-ae37-d1c5ad1a13a2": "{'global_scale': 0.5132080777478908, 'bbox_center': array([0., 0., 0.], dtype=float32)}",
+    "0026f1b2-0ae6-5177-bbee-1a3c9028eb83": "{'global_scale': 0.5357416459484018, 'bbox_center': array([0., 0., 0.], dtype=float32)}",
+    "002b2de3-a2ec-5fc7-bb0c-d26142236109": "{'global_scale': 0.6391934510285762, 'bbox_center': array([0., 0., 0.], dtype=float32)}",
+    "0036e78a-4017-5468-a170-2d845a1def01": "{'global_scale': 0.4861264378262641, 'bbox_center': array([0., 0., 0.], dtype=float32)}",
+    "005f27a2-47bf-5203-824f-2f3d42ab392d": "{'global_scale': 0.4933935612957416, 'bbox_center': array([0., 0., 0.], dtype=float32)}",
+    "00831582-7e6f-52fe-92c9-145284ff162f": "{'global_scale': 0.8899839110559875, 'bbox_center': array([0., 0., 0.], dtype=float32)}",
+    "00b5e67f-83aa-5621-89c8-e5cbc3df0b73": "{'global_scale': 0.39319858352829096, 'bbox_center': array([0., 0., 0.], dtype=float32)}"
+  },
+  "sam2_available": true,
+  "demo_zoo_outputs": [],
+  "iris_chicken_audit": {
+    "bvh": {
+      "file": "IrisChicken_ffs.bvh",
+      "joint_count": 25,
+      "sample_joints": [
+        "Hips",
+        "Spine",
+        "Chest",
+        "Neck",
+        "Head",
+        "Beak",
+        "LeftWing_Base",
+        "LeftWing_Mid",
+        "LeftWing_Tip",
+        "RightWing_Base"
+      ],
+      "root_offset": [
+        0.0,
+        0.00055,
+        0.00255
+      ],
+      "mean_bone_offset_len": 0.0008,
+      "max_bone_offset_len": 0.0012,
+      "frames": 90,
+      "frame_time": 0.033333,
+      "fps": 30.0,
+      "first_6_offsets": [
+        [
+          "Hips",
+          [
+            0.0,
+            0.00055,
+            0.00255
+          ]
+        ],
+        [
+          "Spine",
+          [
+            0.0,
+            -0.0007,
+            0.0003
+          ]
+        ],
+        [
+          "Chest",
+          [
+            0.0,
+            -0.0008,
+            0.0003
+          ]
+        ],
+        [
+          "Neck",
+          [
+            0.0,
+            -0.0005,
+            0.0009
+          ]
+        ],
+        [
+          "Head",
+          [
+            0.0,
+            -0.0003,
+            0.0007
+          ]
+        ],
+        [
+          "Beak",
+          [
+            0.0,
+            -0.00061,
+            -0.00011
+          ]
+        ]
+      ]
+    },
+    "scale_cache": {
+      "IrisChicken": "{'global_scale': 0.0050991011863938986, 'bbox_center': array([0., 0., 0.], dtype=float32)}"
+    },
+    "base_mesh_bbox_min": [
+      -0.1338,
+      0.0064,
+      -0.2472
+    ],
+    "base_mesh_bbox_max": [
+      0.1338,
+      0.5601,
+      0.2447
+    ],
+    "base_mesh_extents": [
+      0.2675,
+      0.5536,
+      0.4918
+    ]
+  },
+  "sam2_15fps_outputs": [
+    "videos/IrisChicken__real_rooster_clear_pose_compare.mp4",
+    "videos/IrisChicken__real_chicken_kanagawa_2025_pose_compare.mp4",
+    "videos/IrisChicken__real_hen_and_chicks_pose_compare.mp4",
+    "videos/IrisChicken__real_rooster_clear/IrisChicken_IrisChicken_pose_compare_image.mp4",
+    "videos/IrisChicken__real_rooster_clear/IrisChicken_IrisChicken_rot6d_pred.bvh",
+    "videos/IrisChicken__real_rooster_clear/IrisChicken_IrisChicken_pose_compare_side.mp4",
+    "videos/IrisChicken__real_rooster_clear/IrisChicken_IrisChicken_pose_compare_camera.mp4",
+    "videos/IrisChicken__real_chicken_kanagawa_2025/IrisChicken_IrisChicken_pose_compare_image.mp4",
+    "videos/IrisChicken__real_chicken_kanagawa_2025/IrisChicken_IrisChicken_rot6d_pred.bvh",
+    "videos/IrisChicken__real_chicken_kanagawa_2025/IrisChicken_IrisChicken_pose_compare_side.mp4",
+    "videos/IrisChicken__real_chicken_kanagawa_2025/IrisChicken_IrisChicken_pose_compare_camera.mp4",
+    "videos/IrisChicken__real_hen_and_chicks/IrisChicken_IrisChicken_pose_compare_image.mp4",
+    "videos/IrisChicken__real_hen_and_chicks/IrisChicken_IrisChicken_rot6d_pred.bvh",
+    "videos/IrisChicken__real_hen_and_chicks/IrisChicken_IrisChicken_pose_compare_side.mp4",
+    "videos/IrisChicken__real_hen_and_chicks/IrisChicken_IrisChicken_pose_compare_camera.mp4"
+  ]
+}

@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Iris Energy — Chicken Keypoint Labeler</title>
+<style>
+  body { font-family: system-ui, sans-serif; background: #14171c; color: #e6ebf2; margin: 16px; }
+  .bar { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 10px; }
+  button, select, input { padding: 6px 10px; border-radius: 6px; border: 1px solid #3a4250; background: #222832; color: #e6ebf2; }
+  button.active { background: #1f6feb; border-color: #58a6ff; }
+  canvas { border: 1px solid #3a4250; cursor: crosshair; max-width: 100%; background: #000; }
+  .hint { color: #9fb0c6; font-size: 13px; }
+</style>
+</head>
+<body>
+<h2>Iris Energy — Avian Keypoint Click-Labeler (bill, crown, nape, left_leg, right_leg)</h2>
+<div class="bar">
+  <label>Video: <input type="file" id="vidFile" accept="video/*"></label>
+  <label>Sample frames: <input type="number" id="nSamples" value="30" min="5" max="120" style="width:65px"></label>
+  <button id="prevBtn">&larr; Prev</button>
+  <span id="frameInfo">Load an MP4</span>
+  <button id="nextBtn">Next &rarr;</button>
+  <button id="exportBtn">Export JSON</button>
+</div>
+<div class="bar" id="kpButtons"></div>
+<p class="hint">Click on the canvas to place the active keypoint; it auto-advances to the next keypoint. Right-click (or Skip) marks occluded/hidden as <code>null</code>.</p>
+<canvas id="c" width="640" height="360"></canvas>
+<video id="v" style="display:none" muted playsinline></video>
+<script>
+const KPS = ["bill", "crown", "nape", "left_leg", "right_leg"];
+const COLORS = {bill:"#ff5555", crown:"#50fa7b", nape:"#8be9fd", left_leg:"#f1fa8c", right_leg:"#ff79c6"};
+let activeKp = 0, frames = [], idx = 0, labels = {}, vidW = 640, vidH = 360, clipName = "clip";
+const cv = document.getElementById("c"), ctx = cv.getContext("2d"), v = document.getElementById("v");
+const kpDiv = document.getElementById("kpButtons");
+function renderButtons() {
+  kpDiv.innerHTML = "";
+  KPS.forEach((k, i) => {
+    const b = document.createElement("button");
+    b.textContent = k;
+    if (i === activeKp) b.className = "active";
+    b.onclick = () => { activeKp = i; renderButtons(); };
+    kpDiv.appendChild(b);
+  });
+  const sk = document.createElement("button");
+  sk.textContent = "Mark null / skip";
+  sk.onclick = () => { ensure(); labels[frames[idx].fi].keypoints_px[KPS[activeKp]] = null; activeKp = (activeKp + 1) % KPS.length; renderButtons(); draw(); };
+  kpDiv.appendChild(sk);
+}
+function ensure() {
+  const fi = frames[idx].fi;
+  if (!labels[fi]) labels[fi] = {frame_index: fi, bbox_xyxy: [0, 0, vidW, vidH], keypoints_px: {}};
+}
+function draw() {
+  if (!frames.length) return;
+  const fr = frames[idx];
+  ctx.drawImage(fr.img, 0, 0, cv.width, cv.height);
+  const rec = labels[fr.fi]?.keypoints_px || {};
+  KPS.forEach(k => {
+    const pt = rec[k];
+    if (!pt) return;
+    ctx.fillStyle = COLORS[k];
+    ctx.beginPath(); ctx.arc(pt[0], pt[1], 5, 0, Math.PI*2); ctx.fill();
+    ctx.font = "12px monospace"; ctx.fillText(k, pt[0] + 7, pt[1] - 4);
+  });
+  document.getElementById("frameInfo").textContent = `Frame ${idx+1}/${frames.length} (video f${fr.fi})`;
+}
+document.getElementById("vidFile").onchange = async (e) => {
+  const file = e.target.files[0]; if (!file) return;
+  clipName = file.name.replace(/\.[^.]+$/, "");
+  v.src = URL.createObjectURL(file);
+  await new Promise(r => v.onloadedmetadata = r);
+  vidW = v.videoWidth; vidH = v.videoHeight; cv.width = vidW; cv.height = vidH;
+  const n = Math.min(parseInt(document.getElementById("nSamples").value, 10) || 30, Math.max(1, Math.floor(v.duration * 15)));
+  const estTotal = Math.max(1, Math.round(v.duration * 15));
+  frames = []; labels = {};
+  for (let i = 0; i < n; i++) {
+    const t = (v.duration - 0.05) * (i / Math.max(1, n - 1));
+    v.currentTime = t;
+    await new Promise(r => v.onseeked = r);
+    const off = document.createElement("canvas"); off.width = vidW; off.height = vidH;
+    off.getContext("2d").drawImage(v, 0, 0, vidW, vidH);
+    frames.push({fi: Math.round(i * (estTotal - 1) / Math.max(1, n - 1)), img: off});
+  }
+  idx = 0; activeKp = 0; renderButtons(); draw();
+};
+cv.onclick = (e) => {
+  if (!frames.length) return;
+  const r = cv.getBoundingClientRect();
+  const x = Math.round((e.clientX - r.left) * (cv.width / r.width));
+  const y = Math.round((e.clientY - r.top) * (cv.height / r.height));
+  ensure(); labels[frames[idx].fi].keypoints_px[KPS[activeKp]] = [x, y];
+  activeKp = (activeKp + 1) % KPS.length; renderButtons(); draw();
+};
+cv.oncontextmenu = (e) => {
+  e.preventDefault(); if (!frames.length) return;
+  ensure(); labels[frames[idx].fi].keypoints_px[KPS[activeKp]] = null;
+  activeKp = (activeKp + 1) % KPS.length; renderButtons(); draw();
+};
+document.getElementById("prevBtn").onclick = () => { if (idx > 0) { idx--; draw(); } };
+document.getElementById("nextBtn").onclick = () => { if (idx < frames.length - 1) { idx++; draw(); } };
+document.getElementById("exportBtn").onclick = () => {
+  const out = {clip: clipName, annotator: "human_click_verified", width: vidW, height: vidH,
+    frames: Object.values(labels).sort((a,b) => a.frame_index - b.frame_index)};
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(out, null, 2)], {type: "application/json"}));
+  a.download = `${clipName}_hand_labels.json`; a.click();
+};
+renderButtons();
+</script>
+</body>
+</html>

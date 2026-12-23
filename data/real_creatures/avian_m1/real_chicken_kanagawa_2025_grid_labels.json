@@ -1,0 +1,816 @@
+{
+  "clip": "real_chicken_kanagawa_2025",
+  "width": 640,
+  "height": 360,
+  "frame_count_annotated": 30,
+  "target_subject": "single_primary_foreground_bird",
+  "annotator": "ai_visually_inspected_40px_pixel_grid_pending_human_spot_check",
+  "provenance_note": "Pixel coordinates read manually from 40px coordinate-grid contact sheets and visually verified via re-plotted verification sheets. Not independent human-clicked GT; audit or replace via scripts/label_chicken_frames.html.",
+  "keypoints": [
+    "bill",
+    "crown",
+    "nape",
+    "left_leg",
+    "right_leg"
+  ],
+  "frames": [
+    {
+      "frame_index": 0,
+      "bbox_xyxy": [
+        240,
+        118,
+        514,
+        360
+      ],
+      "keypoints_px": {
+        "bill": [
+          246,
+          178
+        ],
+        "crown": [
+          272,
+          160
+        ],
+        "nape": [
+          306,
+          186
+        ],
+        "left_leg": [
+          392,
+          354
+        ],
+        "right_leg": null
+      }
+    },
+    {
+      "frame_index": 3,
+      "bbox_xyxy": [
+        240,
+        118,
+        512,
+        360
+      ],
+      "keypoints_px": {
+        "bill": [
+          246,
+          180
+        ],
+        "crown": [
+          272,
+          162
+        ],
+        "nape": [
+          306,
+          188
+        ],
+        "left_leg": [
+          392,
+          354
+        ],
+        "right_leg": null
+      }
+    },
+    {
+      "frame_index": 6,
+      "bbox_xyxy": [
+        240,
+        118,
+        510,
+        360
+      ],
+      "keypoints_px": {
+        "bill": [
+          246,
+          180
+        ],
+        "crown": [
+          272,
+          162
+        ],
+        "nape": [
+          306,
+          188
+        ],
+        "left_leg": [
+          392,
+          354
+        ],
+        "right_leg": null
+      }
+    },
+    {
+      "frame_index": 9,
+      "bbox_xyxy": [
+        240,
+        118,
+        508,
+        360
+      ],
+      "keypoints_px": {
+        "bill": [
+          244,
+          180
+        ],
+        "crown": [
+          270,
+          162
+        ],
+        "nape": [
+          304,
+          188
+        ],
+        "left_leg": [
+          392,
+          354
+        ],
+        "right_leg": null
+      }
+    },
+    {
+      "frame_index": 12,
+      "bbox_xyxy": [
+        240,
+        118,
+        506,
+        360
+      ],
+      "keypoints_px": {
+        "bill": [
+          244,
+          180
+        ],
+        "crown": [
+          270,
+          162
+        ],
+        "nape": [
+          304,
+          188
+        ],
+        "left_leg": [
+          392,
+          354
+        ],
+        "right_leg": null
+      }
+    },
+    {
+      "frame_index": 15,
+      "bbox_xyxy": [
+        240,
+        114,
+        502,
+        360
+      ],
+      "keypoints_px": {
+        "bill": [
+          244,
+          174
+        ],
+        "crown": [
+          270,
+          158
+        ],
+        "nape": [
+          304,
+          184
+        ],
+        "left_leg": [
+          390,
+          352
+        ],
+        "right_leg": null
+      }
+    },
+    {
+      "frame_index": 18,
+      "bbox_xyxy": [
+        236,
+        110,
+        500,
+        360
+      ],
+      "keypoints_px": {
+        "bill": [
+          242,
+          168
+        ],
+        "crown": [
+          268,
+          150
+        ],
+        "nape": [
+          302,
+          180
+        ],
+        "left_leg": [
+          386,
+          344
+        ],
+        "right_leg": null
+      }
+    },
+    {
+      "frame_index": 21,
+      "bbox_xyxy": [
+        232,
+        108,
+        496,
+        356
+      ],
+      "keypoints_px": {
+        "bill": [
+          238,
+          166
+        ],
+        "crown": [
+          264,
+          148
+        ],
+        "nape": [
+          298,
+          178
+        ],
+        "left_leg": [
+          374,
+          336
+        ],
+        "right_leg": null
+      }
+    },
+    {
+      "frame_index": 25,
+      "bbox_xyxy": [
+        230,
+        106,
+        488,
+        356
+      ],
+      "keypoints_px": {
+        "bill": [
+          236,
+          164
+        ],
+        "crown": [
+          262,
+          148
+        ],
+        "nape": [
+          298,
+          178
+        ],
+        "left_leg": [
+          344,
+          342
+        ],
+        "right_leg": null
+      }
+    },
+    {
+      "frame_index": 28,
+      "bbox_xyxy": [
+        230,
+        62,
+        486,
+        356
+      ],
+      "keypoints_px": {
+        "bill": [
+          232,
+          148
+        ],
+        "crown": [
+          254,
+          134
+        ],
+        "nape": [
+          296,
+          178
+        ],
+        "left_leg": [
+          338,
+          342
+        ],
+        "right_leg": null
+      }
+    },
+    {
+      "frame_index": 31,
+      "bbox_xyxy": [
+        204,
+        76,
+        474,
+        360
+      ],
+      "keypoints_px": {
+        "bill": [
+          212,
+          134
+        ],
+        "crown": [
+          236,
+          118
+        ],
+        "nape": [
+          276,
+          152
+        ],
+        "left_leg": [
+          332,
+          348
+        ],
+        "right_leg": null
+      }
+    },
+    {
+      "frame_index": 34,
+      "bbox_xyxy": [
+        165,
+        36,
+        466,
+        360
+      ],
+      "keypoints_px": {
+        "bill": [
+          178,
+          92
+        ],
+        "crown": [
+          202,
+          70
+        ],
+        "nape": [
+          240,
+          120
+        ],
+        "left_leg": [
+          310,
+          344
+        ],
+        "right_leg": null
+      }
+    },
+    {
+      "frame_index": 37,
+      "bbox_xyxy": [
+        106,
+        0,
+        420,
+        358
+      ],
+      "keypoints_px": {
+        "bill": [
+          112,
+          106
+        ],
+        "crown": [
+          142,
+          92
+        ],
+        "nape": [
+          184,
+          136
+        ],
+        "left_leg": [
+          292,
+          342
+        ],
+        "right_leg": null
+      }
+    },
+    {
+      "frame_index": 40,
+      "bbox_xyxy": [
+        48,
+        0,
+        368,
+        360
+      ],
+      "keypoints_px": {
+        "bill": [
+          54,
+          160
+        ],
+        "crown": [
+          78,
+          136
+        ],
+        "nape": [
+          124,
+          176
+        ],
+        "left_leg": [
+          202,
+          352
+        ],
+        "right_leg": null
+      }
+    },
+    {
+      "frame_index": 43,
+      "bbox_xyxy": [
+        8,
+        22,
+        342,
+        360
+      ],
+      "keypoints_px": {
+        "bill": [
+          14,
+          198
+        ],
+        "crown": [
+          42,
+          170
+        ],
+        "nape": [
+          88,
+          200
+        ],
+        "left_leg": [
+          188,
+          354
+        ],
+        "right_leg": null
+      }
+    },
+    {
+      "frame_index": 46,
+      "bbox_xyxy": [
+        8,
+        104,
+        326,
+        360
+      ],
+      "keypoints_px": {
+        "bill": [
+          14,
+          192
+        ],
+        "crown": [
+          42,
+          170
+        ],
+        "nape": [
+          84,
+          196
+        ],
+        "left_leg": [
+          182,
+          356
+        ],
+        "right_leg": null
+      }
+    },
+    {
+      "frame_index": 49,
+      "bbox_xyxy": [
+        6,
+        112,
+        320,
+        360
+      ],
+      "keypoints_px": {
+        "bill": [
+          12,
+          194
+        ],
+        "crown": [
+          40,
+          172
+        ],
+        "nape": [
+          82,
+          198
+        ],
+        "left_leg": null,
+        "right_leg": null
+      }
+    },
+    {
+      "frame_index": 52,
+      "bbox_xyxy": [
+        6,
+        116,
+        318,
+        360
+      ],
+      "keypoints_px": {
+        "bill": [
+          12,
+          192
+        ],
+        "crown": [
+          40,
+          172
+        ],
+        "nape": [
+          82,
+          198
+        ],
+        "left_leg": null,
+        "right_leg": null
+      }
+    },
+    {
+      "frame_index": 55,
+      "bbox_xyxy": [
+        6,
+        118,
+        318,
+        360
+      ],
+      "keypoints_px": {
+        "bill": [
+          12,
+          194
+        ],
+        "crown": [
+          40,
+          172
+        ],
+        "nape": [
+          82,
+          198
+        ],
+        "left_leg": null,
+        "right_leg": null
+      }
+    },
+    {
+      "frame_index": 58,
+      "bbox_xyxy": [
+        6,
+        118,
+        318,
+        360
+      ],
+      "keypoints_px": {
+        "bill": [
+          14,
+          192
+        ],
+        "crown": [
+          42,
+          170
+        ],
+        "nape": [
+          82,
+          196
+        ],
+        "left_leg": null,
+        "right_leg": null
+      }
+    },
+    {
+      "frame_index": 61,
+      "bbox_xyxy": [
+        6,
+        118,
+        318,
+        360
+      ],
+      "keypoints_px": {
+        "bill": [
+          14,
+          194
+        ],
+        "crown": [
+          42,
+          172
+        ],
+        "nape": [
+          82,
+          198
+        ],
+        "left_leg": null,
+        "right_leg": null
+      }
+    },
+    {
+      "frame_index": 64,
+      "bbox_xyxy": [
+        6,
+        118,
+        318,
+        360
+      ],
+      "keypoints_px": {
+        "bill": [
+          18,
+          194
+        ],
+        "crown": [
+          44,
+          174
+        ],
+        "nape": [
+          84,
+          200
+        ],
+        "left_leg": null,
+        "right_leg": null
+      }
+    },
+    {
+      "frame_index": 68,
+      "bbox_xyxy": [
+        6,
+        118,
+        318,
+        360
+      ],
+      "keypoints_px": {
+        "bill": [
+          16,
+          186
+        ],
+        "crown": [
+          38,
+          168
+        ],
+        "nape": [
+          84,
+          198
+        ],
+        "left_leg": null,
+        "right_leg": null
+      }
+    },
+    {
+      "frame_index": 71,
+      "bbox_xyxy": [
+        6,
+        118,
+        318,
+        360
+      ],
+      "keypoints_px": {
+        "bill": [
+          26,
+          188
+        ],
+        "crown": [
+          48,
+          168
+        ],
+        "nape": [
+          88,
+          198
+        ],
+        "left_leg": null,
+        "right_leg": null
+      }
+    },
+    {
+      "frame_index": 74,
+      "bbox_xyxy": [
+        34,
+        118,
+        326,
+        360
+      ],
+      "keypoints_px": {
+        "bill": [
+          72,
+          204
+        ],
+        "crown": [
+          76,
+          176
+        ],
+        "nape": [
+          104,
+          208
+        ],
+        "left_leg": null,
+        "right_leg": null
+      }
+    },
+    {
+      "frame_index": 77,
+      "bbox_xyxy": [
+        36,
+        120,
+        326,
+        360
+      ],
+      "keypoints_px": {
+        "bill": [
+          74,
+          206
+        ],
+        "crown": [
+          78,
+          176
+        ],
+        "nape": [
+          106,
+          210
+        ],
+        "left_leg": null,
+        "right_leg": null
+      }
+    },
+    {
+      "frame_index": 80,
+      "bbox_xyxy": [
+        42,
+        122,
+        326,
+        360
+      ],
+      "keypoints_px": {
+        "bill": [
+          80,
+          208
+        ],
+        "crown": [
+          84,
+          176
+        ],
+        "nape": [
+          112,
+          212
+        ],
+        "left_leg": null,
+        "right_leg": null
+      }
+    },
+    {
+      "frame_index": 83,
+      "bbox_xyxy": [
+        46,
+        122,
+        330,
+        360
+      ],
+      "keypoints_px": {
+        "bill": [
+          92,
+          206
+        ],
+        "crown": [
+          96,
+          176
+        ],
+        "nape": [
+          120,
+          212
+        ],
+        "left_leg": null,
+        "right_leg": null
+      }
+    },
+    {
+      "frame_index": 86,
+      "bbox_xyxy": [
+        48,
+        122,
+        330,
+        360
+      ],
+      "keypoints_px": {
+        "bill": [
+          102,
+          204
+        ],
+        "crown": [
+          104,
+          176
+        ],
+        "nape": [
+          126,
+          212
+        ],
+        "left_leg": null,
+        "right_leg": null
+      }
+    },
+    {
+      "frame_index": 89,
+      "bbox_xyxy": [
+        50,
+        122,
+        330,
+        360
+      ],
+      "keypoints_px": {
+        "bill": [
+          106,
+          204
+        ],
+        "crown": [
+          108,
+          176
+        ],
+        "nape": [
+          128,
+          212
+        ],
+        "left_leg": null,
+        "right_leg": null
+      }
+    }
+  ]
+}

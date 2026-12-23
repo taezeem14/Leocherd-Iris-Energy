@@ -553,38 +553,60 @@ class LearnedCreaturePoseLifter:
         rwm_xy = _sm_xy("rw_mid")
         rwt_xy = _sm_xy("rw_tip")
 
-        # Reference frame stats computed symmetrically (median across whole clip -> reversal-invariant!)
+        # Zoom-invariant per-frame body scale: prefers bbox height (immune to tail jitter!) else head-tail span
+        frame_spans = np.zeros(T, dtype=np.float32)
+        img_h_ref = max(1.0, float(data.get("height", 360.0)))
+        for t, fr in enumerate(frames):
+            bx = fr.get("bbox_xyxy")
+            if bx and len(bx) == 4 and (bx[3] - bx[1]) > 20.0:
+                frame_spans[t] = float(bx[3] - bx[1]) / img_h_ref
+            else:
+                frame_spans[t] = max(0.14, float(np.linalg.norm(head_xy[t] - tail_xy[t])))
+        frame_spans = _sym_smooth(np.clip(frame_spans, 0.14, 1.05), 5)
+        body_len_m = max(0.24, float(np.linalg.norm(base_joints["Chest"] - base_joints["Hips"])) * 2.2)
+        scale_t = body_len_m / np.maximum(frame_spans, 0.14)
+        scale = float(np.median(scale_t))
+
+        # Reference frame stats computed symmetrically in normalized body units (zoom- & reversal-invariant!)
         cx0 = float(np.median(back_xy[:, 0]))
         cy0 = float(np.median(back_xy[:, 1]))
-        body_len_m = max(0.20, float(np.linalg.norm(base_joints["Chest"] - base_joints["Hips"])) * 2.1)
-        scale = body_len_m / max(body_span_2d, 0.16)
-
-        # Facing sign from median (head_x - tail_x): +1 bird faces right in image, -1 faces left
         head_tail_dx = float(np.median(head_xy[:, 0] - tail_xy[:, 0]))
         facing_sign = 1.0 if head_tail_dx >= 0.0 else -1.0
 
-        # Median rest-relative offsets (so neutral posture matches rest pose, and real motion drives exact deltas)
-        neck_dy_ref = float(np.median(back_xy[:, 1] - neck_xy[:, 1])) if has_obs["neck"] else 0.0
-        head_dy_ref = float(np.median(back_xy[:, 1] - head_xy[:, 1])) if has_obs["head"] else 0.0
-        head_dx_ref = float(np.median((head_xy[:, 0] - back_xy[:, 0]) * facing_sign)) if has_obs["head"] else 0.0
-        bill_dy_ref = float(np.median(head_xy[:, 1] - bill_xy[:, 1])) if has_obs["bill"] else 0.0
-        tail_dy_ref = float(np.median(hips_xy[:, 1] - tail_xy[:, 1])) if has_obs["tail"] else 0.0
-        lf_x_ref = float(np.median((lf_xy[:, 0] - hips_xy[:, 0]) * facing_sign)) if has_obs["l_foot"] else 0.0
-        rf_x_ref = float(np.median((rf_xy[:, 0] - hips_xy[:, 0]) * facing_sign)) if has_obs["r_foot"] else 0.0
-        lf_y_ref = float(np.median(lf_xy[:, 1])) if has_obs["l_foot"] else 0.0
-        rf_y_ref = float(np.median(rf_xy[:, 1])) if has_obs["r_foot"] else 0.0
-        lwb_y_ref = float(np.median(lwb_xy[:, 1] - back_xy[:, 1])) if has_obs["lw_base"] else 0.0
-        rwb_y_ref = float(np.median(rwb_xy[:, 1] - back_xy[:, 1])) if has_obs["rw_base"] else 0.0
+        def _norm(arr: np.ndarray) -> np.ndarray:
+            return arr / np.maximum(frame_spans, 0.14)
+
+        neck_dy_ref = float(np.median(_norm(back_xy[:, 1] - neck_xy[:, 1]))) if has_obs["neck"] else 0.0
+        head_dy_ref = float(np.median(_norm(back_xy[:, 1] - head_xy[:, 1]))) if has_obs["head"] else 0.0
+        head_dx_ref = float(np.median(_norm((head_xy[:, 0] - back_xy[:, 0]) * facing_sign))) if has_obs["head"] else 0.0
+        bill_dy_ref = float(np.median(_norm(head_xy[:, 1] - bill_xy[:, 1]))) if has_obs["bill"] else 0.0
+        tail_dy_ref = float(np.median(_norm(hips_xy[:, 1] - tail_xy[:, 1]))) if has_obs["tail"] else 0.0
+        lf_x_ref = float(np.median(_norm((lf_xy[:, 0] - hips_xy[:, 0]) * facing_sign))) if has_obs["l_foot"] else 0.0
+        rf_x_ref = float(np.median(_norm((rf_xy[:, 0] - hips_xy[:, 0]) * facing_sign))) if has_obs["r_foot"] else 0.0
+        lwb_y_ref = float(np.median(_norm(lwb_xy[:, 1] - back_xy[:, 1]))) if has_obs["lw_base"] else 0.0
+        rwb_y_ref = float(np.median(_norm(rwb_xy[:, 1] - back_xy[:, 1]))) if has_obs["rw_base"] else 0.0
 
         foot_rest_y = float(min(base_joints["LeftFoot"][1], base_joints["RightFoot"][1]))
+        # Per-frame stance-foot floor baseline: whichever foot sits lower in image y at frame t defines ground!
+        # Removes camera zoom clamping AND preserves exact still-frame (0.0) & time-reversal (r=1.0) invariance!
+        if has_obs["l_foot"] and has_obs["r_foot"]:
+            floor_y_t = np.maximum(lf_xy[:, 1], rf_xy[:, 1])
+        elif has_obs["l_foot"]:
+            floor_y_t = np.full(T, float(np.median(lf_xy[:, 1])), dtype=np.float32)
+        elif has_obs["r_foot"]:
+            floor_y_t = np.full(T, float(np.median(rf_xy[:, 1])), dtype=np.float32)
+        else:
+            floor_y_t = np.zeros(T, dtype=np.float32)
+        lf_lift_ref = float(np.median(_norm(floor_y_t - lf_xy[:, 1]))) if has_obs["l_foot"] else 0.0
+        rf_lift_ref = float(np.median(_norm(floor_y_t - rf_xy[:, 1]))) if has_obs["r_foot"] else 0.0
+
         # Velocity-gated planted foot detection (symmetric centered finite difference -> exact time-reversal!)
         def _foot_speed(f_arr: np.ndarray) -> np.ndarray:
             if T < 2:
                 return np.zeros(T, dtype=np.float32)
             spd = np.zeros(T, dtype=np.float32)
             if T == 2:
-                d = float(np.linalg.norm(f_arr[1] - f_arr[0]))
-                spd[:] = d
+                spd[:] = float(np.linalg.norm(f_arr[1] - f_arr[0]))
                 return spd
             spd[0] = float(np.linalg.norm(f_arr[1] - f_arr[0]))
             spd[-1] = float(np.linalg.norm(f_arr[-1] - f_arr[-2]))
@@ -593,38 +615,40 @@ class LearnedCreaturePoseLifter:
 
         lf_spd = _foot_speed(lf_xy)
         rf_spd = _foot_speed(rf_xy)
-        plant_thresh = 0.008  # normalized screen units/frame
+        plant_thresh = 0.006  # normalized screen units/frame
         pose_seq: List[PoseFrame] = []
 
         for t, fr in enumerate(frames):
             ts = float(fr.get("timestamp_sec", t / 15.0))
-            bx = float(np.clip((back_xy[t, 0] - cx0) * scale * 0.70, -0.35, 0.35)) if has_obs["back"] else 0.0
-            by = float(np.clip((cy0 - back_xy[t, 1]) * scale * 0.65, -0.22, 0.22)) if has_obs["back"] else 0.0
+            st = float(scale_t[t])
+            sp = float(max(frame_spans[t], 0.14))
+            bx = float(np.clip((back_xy[t, 0] - cx0) * st * 0.70, -0.35, 0.35)) if has_obs["back"] else 0.0
+            by = float(np.clip((cy0 - back_xy[t, 1]) * st * 0.55, -0.22, 0.22)) if has_obs["back"] else 0.0
 
-            # Measured neck / head / bill vertical & forward pitch deltas (NO clamp preventing ground peck!)
-            neck_dy = float(np.clip(((back_xy[t, 1] - neck_xy[t, 1]) - neck_dy_ref) * scale * 0.95, -0.26, 0.16)) if has_obs["neck"] else 0.0
-            head_dy = float(np.clip(((back_xy[t, 1] - head_xy[t, 1]) - head_dy_ref) * scale * 1.10, -0.38, 0.18)) if has_obs["head"] else neck_dy
-            head_dz = float(np.clip(((head_xy[t, 0] - back_xy[t, 0]) * facing_sign - head_dx_ref) * scale * 0.90, -0.18, 0.22)) if has_obs["head"] else 0.0
-            bill_dy = float(np.clip(((head_xy[t, 1] - bill_xy[t, 1]) - bill_dy_ref) * scale * 1.00, -0.14, 0.12)) if has_obs["bill"] else 0.0
-            tail_dy = float(np.clip(((hips_xy[t, 1] - tail_xy[t, 1]) - tail_dy_ref) * scale * 0.80, -0.16, 0.16)) if has_obs["tail"] else 0.0
+            # Zoom-invariant neck / head / bill pitch deltas (amplified gently so true pecks reach full downward drop)
+            neck_dy = float(np.clip((((back_xy[t, 1] - neck_xy[t, 1]) / sp) - neck_dy_ref) * body_len_m * 1.15, -0.28, 0.18)) if has_obs["neck"] else 0.0
+            head_dy = float(np.clip((((back_xy[t, 1] - head_xy[t, 1]) / sp) - head_dy_ref) * body_len_m * 1.35, -0.40, 0.20)) if has_obs["head"] else neck_dy
+            head_dz = float(np.clip((((head_xy[t, 0] - back_xy[t, 0]) * facing_sign / sp) - head_dx_ref) * body_len_m * 1.05, -0.20, 0.24)) if has_obs["head"] else 0.0
+            bill_dy = float(np.clip((((head_xy[t, 1] - bill_xy[t, 1]) / sp) - bill_dy_ref) * body_len_m * 1.20, -0.18, 0.14)) if has_obs["bill"] else 0.0
+            tail_dy = float(np.clip((((hips_xy[t, 1] - tail_xy[t, 1]) / sp) - tail_dy_ref) * body_len_m * 0.85, -0.18, 0.18)) if has_obs["tail"] else 0.0
 
-            # Measured leg displacements relative to hip anchor (zero sine alternation!)
-            lf_dz = float(np.clip(((lf_xy[t, 0] - hips_xy[t, 0]) * facing_sign - lf_x_ref) * scale * 0.95, -0.14, 0.14)) if has_obs["l_foot"] else 0.0
-            rf_dz = float(np.clip(((rf_xy[t, 0] - hips_xy[t, 0]) * facing_sign - rf_x_ref) * scale * 0.95, -0.14, 0.14)) if has_obs["r_foot"] else 0.0
-            lf_dy = float(np.clip((lf_y_ref - lf_xy[t, 1]) * scale * 0.95, 0.0, 0.14)) if has_obs["l_foot"] else 0.0
-            rf_dy = float(np.clip((rf_y_ref - rf_xy[t, 1]) * scale * 0.95, 0.0, 0.14)) if has_obs["r_foot"] else 0.0
+            # Zoom-invariant leg swing & lift relative to per-frame stance floor (ZERO sine alternation!)
+            lf_dz = float(np.clip((((lf_xy[t, 0] - hips_xy[t, 0]) * facing_sign / sp) - lf_x_ref) * body_len_m * 1.25, -0.16, 0.16)) if has_obs["l_foot"] else 0.0
+            rf_dz = float(np.clip((((rf_xy[t, 0] - hips_xy[t, 0]) * facing_sign / sp) - rf_x_ref) * body_len_m * 1.25, -0.16, 0.16)) if has_obs["r_foot"] else 0.0
+            lf_dy = float(np.clip((((floor_y_t[t] - lf_xy[t, 1]) / sp) - lf_lift_ref) * body_len_m * 1.35, 0.0, 0.16)) if has_obs["l_foot"] else 0.0
+            rf_dy = float(np.clip((((floor_y_t[t] - rf_xy[t, 1]) / sp) - rf_lift_ref) * body_len_m * 1.35, 0.0, 0.16)) if has_obs["r_foot"] else 0.0
 
             # Lock foot vertically to floor ONLY when video shows it planted (low measured velocity)
-            if has_obs["l_foot"] and lf_spd[t] < plant_thresh and lf_dy < 0.018:
+            if has_obs["l_foot"] and lf_spd[t] < plant_thresh and lf_dy < 0.015:
                 lf_dy = 0.0
-            if has_obs["r_foot"] and rf_spd[t] < plant_thresh and rf_dy < 0.018:
+            if has_obs["r_foot"] and rf_spd[t] < plant_thresh and rf_dy < 0.015:
                 rf_dy = 0.0
 
             # Measured wing deltas (ZERO synthetic flutter or wingbeat oscillation!)
-            lw_base_dy = float(np.clip(((lwb_xy[t, 1] - back_xy[t, 1]) - lwb_y_ref) * scale * 0.70, -0.12, 0.12)) if has_obs["lw_base"] else 0.0
-            rw_base_dy = float(np.clip(((rwb_xy[t, 1] - back_xy[t, 1]) - rwb_y_ref) * scale * 0.70, -0.12, 0.12)) if has_obs["rw_base"] else 0.0
-            lw_tip_dy = float(np.clip((lwb_xy[t, 1] - lwt_xy[t, 1]) * scale, -0.22, 0.24)) if has_spread_wingtips and has_obs["lw_tip"] else lw_base_dy
-            rw_tip_dy = float(np.clip((rwb_xy[t, 1] - rwt_xy[t, 1]) * scale, -0.22, 0.24)) if has_spread_wingtips and has_obs["rw_tip"] else rw_base_dy
+            lw_base_dy = float(np.clip((((lwb_xy[t, 1] - back_xy[t, 1]) / sp) - lwb_y_ref) * body_len_m * 0.70, -0.12, 0.12)) if has_obs["lw_base"] else 0.0
+            rw_base_dy = float(np.clip((((rwb_xy[t, 1] - back_xy[t, 1]) / sp) - rwb_y_ref) * body_len_m * 0.70, -0.12, 0.12)) if has_obs["rw_base"] else 0.0
+            lw_tip_dy = float(np.clip((lwb_xy[t, 1] - lwt_xy[t, 1]) * st, -0.22, 0.24)) if has_spread_wingtips and has_obs["lw_tip"] else lw_base_dy
+            rw_tip_dy = float(np.clip((rwb_xy[t, 1] - rwt_xy[t, 1]) * st, -0.22, 0.24)) if has_spread_wingtips and has_obs["rw_tip"] else rw_base_dy
 
             joints: Dict[str, Joint3D] = {}
             for jn, rest in base_joints.items():
@@ -769,7 +793,7 @@ class LearnedCreaturePoseLifter:
                 c = float(confs[k][t]) if k in confs else 0.1
                 x = float((p_xy[0] - cx0) * scale)
                 z = float((cy0 - p_xy[1]) * scale * 0.75 + i * (1.8 / max(N - 1, 1)))
-                y = float(0.06 + 0.025 * abs(math.sin(t * 0.2 + i * 0.45)))
+                y = 0.06  # Flat ground contact; no synthetic sine vertical wave
                 jn = f"Vertebra_{i}"
                 joints[jn] = Joint3D(name=jn, x=x, y=y, z=z, confidence=min(1.0, max(0.15, c)), visibility=min(1.0, max(0.15, c)))
             pose_seq.append(PoseFrame(
@@ -780,6 +804,7 @@ class LearnedCreaturePoseLifter:
                 joints=joints,
             ))
         diag = self._base_diagnostics(data, "serpentine", {
+            "motion_mode": "measured_video_only_no_sine_generation",
             "per_joint_visibility": {j: VIS_DEPTH_INFERRED for j in skel.joints},
         })
         return pose_seq, skel, diag
@@ -815,20 +840,7 @@ class LearnedCreaturePoseLifter:
             is_tracked = c_raw >= 0.25
             for jn, rest in base_joints.items():
                 p = rest.copy()
-                # Tripod alternating gait driven along observed forward travel
-                for grp, sgn in (("Front", 1.0), ("Mid", -1.0), ("Hind", 1.0)):
-                    for side in ("Left", "Right"):
-                        s_mult = 1.0 if side == "Left" else -1.0
-                        if jn.startswith(f"{grp}{side}_"):
-                            ph = t * 0.42 + (0.0 if sgn * s_mult > 0 else math.pi)
-                            swing = max(0.0, math.sin(ph))
-                            stride_z = 0.08 * math.cos(ph)
-                            if jn.endswith("_Foot"):
-                                p[1] += swing * 0.11
-                                p[2] += stride_z
-                            elif jn.endswith("_Knee"):
-                                p[1] += swing * 0.07
-                                p[2] += stride_z * 0.55
+                # Unobserved hexapod legs remain at rest (tagged VIS_LOW_CONF_TEMPLATE; ZERO synthetic tripod sine!)
                 rx = p[0] * c_yaw - p[2] * s_yaw + dx
                 rz = p[0] * s_yaw + p[2] * c_yaw + dz
                 is_core = "Coxa" in jn or jn in ("Head", "Thorax", "Abdomen_Mid", "Abdomen_Tip")
@@ -852,6 +864,7 @@ class LearnedCreaturePoseLifter:
             ))
 
         diag = self._base_diagnostics(data, "insect", {
+            "motion_mode": "measured_video_only_no_sine_generation",
             "raw_mean_thorax_confidence": round(float(np.mean(confs["thorax"])), 4),
             "per_joint_visibility": {
                 j: (VIS_DEPTH_INFERRED if j in ("Head", "Thorax", "Abdomen_Mid", "Abdomen_Tip") else VIS_LOW_CONF_TEMPLATE)
@@ -885,13 +898,13 @@ class LearnedCreaturePoseLifter:
             dx = float((xy["core"][t, 0] - cx0) * scale * 0.6)
             dy = float((cy0 - xy["core"][t, 1]) * scale * 0.6)
             tail_lat = float((xy["tail"][t, 0] - xy["core"][t, 0]) * scale * 0.45)
-            # Heading pitch/yaw from observed snout-to-tail progression + swimming wave
+            # Heading pitch/yaw & caudal lateral displacement from observed keypoints ONLY (ZERO synthetic sine wave!)
             body_dx = float(xy["snout"][t, 0] - xy["tail"][t, 0])
             body_dy = float(xy["snout"][t, 1] - xy["tail"][t, 1])
             yaw_bend = float(np.clip(body_dx * 0.35, -0.35, 0.35))
             pitch_bend = float(np.clip(-body_dy * 0.35, -0.30, 0.30))
-            swim_wave = 0.14 * math.sin(t * 0.42)
-            head_counter = -0.04 * math.sin(t * 0.42)
+            pec_l_dy = float((cy0 - xy["pec_l"][t, 1]) * scale * 0.35) if np.any(confs["pec_l"] >= 0.20) else 0.0
+            pec_r_dy = float((cy0 - xy["pec_r"][t, 1]) * scale * 0.35) if np.any(confs["pec_r"] >= 0.20) else 0.0
             joints: Dict[str, Joint3D] = {}
             c_raw = float(confs["core"][t])
             c_eff = max(0.42, c_raw) if c_raw >= 0.18 else min(0.20, c_raw)
@@ -901,20 +914,20 @@ class LearnedCreaturePoseLifter:
                 p[1] += dy
                 if jn in ("Head", "Snout"):
                     f = 1.0 if jn == "Snout" else 0.55
-                    p[0] += head_counter * f + yaw_bend * 0.3 * f
+                    p[0] += yaw_bend * 0.3 * f
                     p[1] += pitch_bend * 0.45 * f
                 elif jn == "Spine_1":
-                    p[0] += 0.35 * (tail_lat + swim_wave)
+                    p[0] += 0.35 * tail_lat
                 elif jn == "Spine_2":
-                    p[0] += 0.72 * (tail_lat + swim_wave)
+                    p[0] += 0.72 * tail_lat
                 elif jn == "Tail_Peduncle":
-                    p[0] += 1.05 * (tail_lat + swim_wave)
+                    p[0] += 1.05 * tail_lat
                 elif jn.startswith("Tail_Fluke"):
-                    p[0] += 1.45 * (tail_lat + swim_wave)
+                    p[0] += 1.45 * tail_lat
                 elif jn.startswith("LeftPectoral"):
-                    p[1] += 0.04 * math.sin(t * 0.42)
+                    p[1] += pec_l_dy
                 elif jn.startswith("RightPectoral"):
-                    p[1] -= 0.04 * math.sin(t * 0.42)
+                    p[1] += pec_r_dy
                 joints[jn] = Joint3D(
                     name=jn, x=float(p[0]), y=float(p[1]), z=float(p[2]),
                     confidence=min(1.0, c_eff), visibility=min(1.0, c_eff),
@@ -928,6 +941,7 @@ class LearnedCreaturePoseLifter:
             ))
 
         diag = self._base_diagnostics(data, "aquatic", {
+            "motion_mode": "measured_video_only_no_sine_generation",
             "raw_mean_core_confidence": round(float(np.mean(confs["core"])), 4),
             "per_joint_visibility": {j: VIS_DEPTH_INFERRED for j in skel.joints},
         })

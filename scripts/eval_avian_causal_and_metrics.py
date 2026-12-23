@@ -344,8 +344,9 @@ def _render_three_panel_preview(
 
 
 def _audit_blender_asset(asset_path: Path, is_fbx: bool = False) -> Dict[str, Any]:
-    blender_bin = Path(get_settings().blender_executable)
-    if not blender_bin.exists() or not asset_path.exists():
+    blender_exe = get_settings().blender_executable
+    blender_bin = Path(blender_exe) if blender_exe else None
+    if blender_bin is None or not blender_bin.exists() or not asset_path.exists():
         return {"ran": False}
     loader = (
         f"bpy.ops.wm.read_factory_settings(use_empty=True); bpy.ops.import_scene.fbx(filepath={json.dumps(str(asset_path))});"
@@ -375,11 +376,13 @@ def _audit_blender_asset(asset_path: Path, is_fbx: bool = False) -> Dict[str, An
 
 
 def evaluate_hand_labels(pose_doc: Dict[str, Any], labels_path: Path) -> Dict[str, Any]:
-    """Evaluates predicted 2D keypoints against independent hand-labelled frames (`PCK@0.10`, `PCK@0.05`, `NME`)."""
+    """Evaluates predicted 2D keypoints against independent labelled frames (`PCK@0.10`, `PCK@0.05`, `NME`, `px`)."""
     labels = json.loads(labels_path.read_text(encoding="utf-8"))
     f_map = {int(fr["frame_index"]): fr for fr in pose_doc.get("frames", [])}
-    hits_10, hits_05, norm_errs = [], [], []
-    per_kp: Dict[str, List[float]] = {}
+    hits_10, hits_05, norm_errs, px_errs = [], [], [], []
+    per_kp_norm: Dict[str, List[float]] = {}
+    per_kp_px: Dict[str, List[float]] = {}
+    frames_evaluated = 0
     for entry in labels.get("frames", []):
         fi = int(entry["frame_index"])
         if fi not in f_map:
@@ -387,21 +390,38 @@ def evaluate_hand_labels(pose_doc: Dict[str, Any], labels_path: Path) -> Dict[st
         bx1, by1, bx2, by2 = entry["bbox_xyxy"]
         scale = max(1.0, float(bx2 - bx1), float(by2 - by1))
         pred_kpts = f_map[fi]["keypoints_2d"]
+        matched_any = False
         for kn, gt_xy in entry["keypoints_px"].items():
             if kn not in pred_kpts or gt_xy is None:
                 continue
-            err = math.hypot(pred_kpts[kn]["x_px"] - gt_xy[0], pred_kpts[kn]["y_px"] - gt_xy[1]) / scale
+            matched_any = True
+            err_px = math.hypot(pred_kpts[kn]["x_px"] - gt_xy[0], pred_kpts[kn]["y_px"] - gt_xy[1])
+            err = err_px / scale
             hits_10.append(err <= 0.10)
             hits_05.append(err <= 0.05)
             norm_errs.append(err)
-            per_kp.setdefault(kn, []).append(err)
+            px_errs.append(err_px)
+            per_kp_norm.setdefault(kn, []).append(err)
+            per_kp_px.setdefault(kn, []).append(err_px)
+        if matched_any:
+            frames_evaluated += 1
     return {
+        "ran": bool(norm_errs),
         "labels_file": str(labels_path),
+        "annotator": labels.get("annotator", "unspecified"),
+        "provenance_note": labels.get("provenance_note", labels.get("note", "")),
+        "frames_evaluated": frames_evaluated,
         "samples": len(norm_errs),
         "pck_0_10": round(float(np.mean(hits_10)), 4) if hits_10 else None,
         "pck_0_05": round(float(np.mean(hits_05)), 4) if hits_05 else None,
         "nme": round(float(np.mean(norm_errs)), 4) if norm_errs else None,
-        "per_keypoint_pck_0_10": {k: round(float(np.mean([e <= 0.10 for e in v])), 4) for k, v in sorted(per_kp.items())},
+        "mean_err_px": round(float(np.mean(px_errs)), 2) if px_errs else None,
+        "median_err_px": round(float(np.median(px_errs)), 2) if px_errs else None,
+        "per_keypoint_samples": {k: len(v) for k, v in sorted(per_kp_norm.items())},
+        "per_keypoint_mean_px": {k: round(float(np.mean(v)), 2) for k, v in sorted(per_kp_px.items())},
+        "per_keypoint_nme": {k: round(float(np.mean(v)), 4) for k, v in sorted(per_kp_norm.items())},
+        "per_keypoint_pck_0_10": {k: round(float(np.mean([e <= 0.10 for e in v])), 4) for k, v in sorted(per_kp_norm.items())},
+        "per_keypoint_pck_0_05": {k: round(float(np.mean([e <= 0.05 for e in v])), 4) for k, v in sorted(per_kp_norm.items())},
     }
 
 
@@ -514,8 +534,24 @@ def run_clip(clip_path: Path, out_root: Path, label: str, max_frames: int, licen
             "gltf": str(gltf_p.resolve().relative_to(PROJECT_ROOT.resolve())) if gltf_p else None,
             "glb": str(glb_p.resolve().relative_to(PROJECT_ROOT.resolve())) if glb_p else None,
         },
-        "preview": preview_info,
+        "preview": {
+            **preview_info,
+            "single_bird_crop_mp4": str(clip_dir / "single_bird_crop.mp4") if (clip_dir / "single_bird_crop.mp4").exists() else None,
+        },
     }
+
+
+def _parse_kv_map(raw: Optional[str]) -> Dict[str, str]:
+    out: Dict[str, str] = {}
+    if not raw:
+        return out
+    for part in raw.split(";"):
+        part = part.strip()
+        if not part or "=" not in part:
+            continue
+        k, v = part.split("=", 1)
+        out[k.strip()] = v.strip()
+    return out
 
 
 def main() -> None:
@@ -523,7 +559,9 @@ def main() -> None:
     ap.add_argument("--output-dir", default=str(PROJECT_ROOT / "outputs" / "m1_avian_causal_eval"))
     ap.add_argument("--max-frames", type=int, default=45)
     ap.add_argument("--clips", default="real_rooster_clear,real_chicken_kanagawa_2025,real_hen_and_chicks,real_rooster_walking,real_cock_and_hens_yard")
-    ap.add_argument("--labels", default=None)
+    ap.add_argument("--labels", default=None, help="Single labels JSON path (when running one clip).")
+    ap.add_argument("--labels-map", default=None, help="Semicolon-separated clip=path map.")
+    ap.add_argument("--initial-box-map", default=None, help="Semicolon-separated clip=x1,y1,x2,y2 map.")
     ap.add_argument("--reuse-existing", action="store_true")
     args = ap.parse_args()
 
@@ -532,6 +570,8 @@ def main() -> None:
     manifest = json.loads((PROJECT_ROOT / "data" / "real_creatures" / "avian_m1" / "manifest.json").read_text(encoding="utf-8"))
     by_name = {e["name"]: e for e in manifest}
     wanted = [c.strip() for c in args.clips.split(",") if c.strip()]
+    lbl_map = _parse_kv_map(args.labels_map)
+    box_map = _parse_kv_map(args.initial_box_map)
 
     results = []
     for name in wanted:
@@ -540,9 +580,16 @@ def main() -> None:
             print(f"[SKIP] Unknown clip: {name}")
             continue
         cp = PROJECT_ROOT / "data" / "real_creatures" / "avian_m1" / entry["file"]
-        mf = 60 if name == "real_chicken_kanagawa_2025" else args.max_frames
-        print(f"\n=== Causal Eval: {name} (max_frames={mf}) ===", flush=True)
-        res = run_clip(cp, out_root, name, mf, entry["license"], entry["source"], labels_path=Path(args.labels) if args.labels else None, reuse_existing=args.reuse_existing)
+        mf = 90 if name == "real_chicken_kanagawa_2025" and args.max_frames >= 90 else (60 if name == "real_chicken_kanagawa_2025" and args.max_frames < 90 else args.max_frames)
+        lp_str = lbl_map.get(name) or args.labels
+        lp = Path(lp_str) if lp_str else None
+        if lp is None:
+            auto_lp = PROJECT_ROOT / "data" / "real_creatures" / "avian_m1" / f"{name}_grid_labels.json"
+            if auto_lp.exists():
+                lp = auto_lp
+        ibox = box_map.get(name)
+        print(f"\n=== Causal Eval: {name} (max_frames={mf}, initial_box={ibox}, labels={lp.name if lp else None}) ===", flush=True)
+        res = run_clip(cp, out_root, name, mf, entry["license"], entry["source"], initial_box=ibox, labels_path=lp, reuse_existing=args.reuse_existing)
         print(json.dumps({
             "clip": res["clip"],
             "status": res["status"],
@@ -552,6 +599,8 @@ def main() -> None:
             "rev_pass": res.get("causal_invariance_checks", {}).get("reversed_pass"),
             "head_r": res.get("pipeline_2d_to_3d_consistency_r", {}).get("head_y_vs_neg_2d_crown_y_r"),
             "slide_cm": res.get("kinematics", {}).get("stance_foot_sliding_cm_per_frame"),
+            "label_pck10": res.get("independent_hand_labels", {}).get("pck_0_10"),
+            "label_err_px": res.get("independent_hand_labels", {}).get("mean_err_px"),
             "fbx_tex": res.get("blender_fbx_audit", {}).get("has_image_texture"),
         }), flush=True)
         results.append(res)

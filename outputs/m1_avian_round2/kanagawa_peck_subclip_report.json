@@ -1,0 +1,117 @@
+{
+  "clip": "kanagawa_peck_subclip",
+  "status": "PASS",
+  "license": "CC BY 4.0",
+  "source": "Derived trim f44..89 of real_chicken_kanagawa_2025.mp4 (Wikimedia Commons)",
+  "input_sha256": "6c0b24ebbf2d808950c118ee922b4895943376d017ae6e892fd33c7bde95cd03",
+  "wall_seconds": 377.84,
+  "motion_mode": "measured_video_only_no_sine_generation",
+  "posture_mode": "ground_walking_folded_wings",
+  "detector_hit_rate": 0.8261,
+  "bbox_sources": {
+    "yolox_detected": 38,
+    "tracked_from_last_good": 8
+  },
+  "mean_2d_confidence": 0.3932,
+  "median_bill_confidence": 0.0435,
+  "temporal_2d_jitter_pct": 2.5849,
+  "inferred_held_frame_counts": {
+    "bill": 42,
+    "head": 41,
+    "neck": 19,
+    "back": 0,
+    "hips": 0,
+    "lw_base": 0,
+    "lw_mid": 46,
+    "lw_tip": 46,
+    "rw_base": 0,
+    "rw_mid": 46,
+    "rw_tip": 46,
+    "tail": 2,
+    "l_foot": 0,
+    "r_foot": 0
+  },
+  "occluded_or_inferred": [
+    "Beak",
+    "LeftWing_Tip",
+    "RightWing_Tip"
+  ],
+  "leg_max_rom_deg": 28.18,
+  "wing_max_rom_deg": 52.34,
+  "head_max_rom_deg": 81.87,
+  "kinematics": {
+    "max_bone_length_cv_pct": 0.0,
+    "stance_foot_sliding_cm_per_frame": 0.631,
+    "per_foot_sliding_cm_per_frame": {
+      "LeftFoot": 0.599,
+      "RightFoot": 0.673
+    }
+  },
+  "pipeline_2d_to_3d_consistency_r": {
+    "head_y_vs_neg_2d_crown_y_r": 0.3311,
+    "hips_x_vs_2d_back_x_r": 0.6358,
+    "left_foot_z_vs_2d_leg_x_abs_r": 0.4606,
+    "right_foot_z_vs_2d_leg_x_abs_r": 0.5842
+  },
+  "pipeline_consistency_disclaimer": "Measures agreement between 2D detections and lifted 3D rig (NOT independent human-labelled GT).",
+  "causal_invariance_checks": {
+    "ran": true,
+    "still_frame_max_rot_deg": 0.0,
+    "still_frame_root_disp_m": 0.0,
+    "still_frame_pass": true,
+    "reversed_head_y_corr": 1.0,
+    "reversed_root_max_err_m": 0.0,
+    "reversed_pass": true
+  },
+  "independent_hand_labels": {
+    "ran": false,
+    "note": "No independent hand-labelled frames provided for this public clip."
+  },
+  "khronos_gltf": {
+    "ran": true,
+    "errors": 0,
+    "warnings": 0,
+    "infos": 0
+  },
+  "khronos_glb": {
+    "ran": true,
+    "errors": 0,
+    "warnings": 0,
+    "infos": 0
+  },
+  "blender_blend_audit": {
+    "ran": true,
+    "returncode": 0,
+    "bones": 25,
+    "verts": 672,
+    "frame_start": 1,
+    "frame_end": 46,
+    "frames": 46,
+    "max_vert_disp_m": 0.10929,
+    "has_image_texture": true
+  },
+  "blender_fbx_audit": {
+    "ran": true,
+    "returncode": 0,
+    "bones": 25,
+    "verts": 672,
+    "frame_start": 2,
+    "frame_end": 47,
+    "frames": 46,
+    "max_vert_disp_m": 0.10929,
+    "has_image_texture": true
+  },
+  "exports": {
+    "blend": "outputs\\m1_avian_round2\\kanagawa_peck_subclip\\reconstruction_17b9853f.blend",
+    "fbx": "outputs\\m1_avian_round2\\kanagawa_peck_subclip\\kanagawa_peck_subclip_f44_89.fbx",
+    "gltf": "outputs\\m1_avian_round2\\kanagawa_peck_subclip\\reconstruction_17b9853f.gltf",
+    "glb": "outputs\\m1_avian_round2\\kanagawa_peck_subclip\\reconstruction_17b9853f.glb"
+  },
+  "preview": {
+    "ok": true,
+    "frames_rendered": 46,
+    "three_panel_mp4": "D:\\download-chrome\\Leocherd-Project\\outputs\\m1_avian_round2\\kanagawa_peck_subclip\\three_panel_source_2d_3d.mp4",
+    "contact_sheet_png": "D:\\download-chrome\\Leocherd-Project\\outputs\\m1_avian_round2\\kanagawa_peck_subclip\\contact_sheet_three_panel.png",
+    "single_bird_crop_mp4": "D:\\download-chrome\\Leocherd-Project\\outputs\\m1_avian_round2\\kanagawa_peck_subclip\\single_bird_crop.mp4"
+  }
+}

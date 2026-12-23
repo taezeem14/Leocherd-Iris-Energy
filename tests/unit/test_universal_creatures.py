@@ -67,7 +67,7 @@ def test_all_creature_morphologies_build_watertight_sculpted_meshes():
         ("serpentine", 4),
         ("insect", 6),
         ("aquatic", 5),
-        ("tentacular", 8),
+        ("tentacular", 4),  # Measured radial peak motion only (synthetic tentacle sine curl removed)
     ],
 )
 def test_auto_morphology_adapts_skeleton_mesh_and_motion(tmp_path: Path, morph_name: str, expected_min_rot_joints: int):

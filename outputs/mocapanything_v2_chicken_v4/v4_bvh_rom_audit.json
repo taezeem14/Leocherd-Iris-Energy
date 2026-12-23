@@ -1,0 +1,38 @@
+{
+  "IrisChicken__real_rooster_clear": {
+    "bones": 25,
+    "frames": 42,
+    "frame_time": 0.066667,
+    "fps": 15.0,
+    "root_disp": 0.0,
+    "head_rom_deg": 0.0,
+    "neck_rom_deg": 3.42,
+    "hips_rom_deg": 353.58,
+    "max_leg_rom_deg": 25.24,
+    "max_wing_rom_deg": 7.65
+  },
+  "IrisChicken__real_chicken_kanagawa_2025": {
+    "bones": 25,
+    "frames": 90,
+    "frame_time": 0.066667,
+    "fps": 15.0,
+    "root_disp": 0.0,
+    "head_rom_deg": 0.0,
+    "neck_rom_deg": 24.56,
+    "hips_rom_deg": 354.27,
+    "max_leg_rom_deg": 61.16,
+    "max_wing_rom_deg": 23.37
+  },
+  "IrisChicken__real_hen_and_chicks": {
+    "bones": 25,
+    "frames": 75,
+    "frame_time": 0.066667,
+    "fps": 15.0,
+    "root_disp": 0.0,
+    "head_rom_deg": 0.0,
+    "neck_rom_deg": 28.66,
+    "hips_rom_deg": 341.35,
+    "max_leg_rom_deg": 116.94,
+    "max_wing_rom_deg": 23.89
+  }
+}

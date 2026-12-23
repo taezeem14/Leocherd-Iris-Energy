@@ -145,3 +145,80 @@ def test_patch_tracker_follows_shifted_bird_instead_of_center():
     tracked = est._track_patch_box(prev, cur, [30.0, 40.0, 74.0, 90.0])
     assert abs(tracked[0] - 58.0) <= 1.5
     assert abs(tracked[1] - 54.0) <= 1.5
+
+
+def test_snake_insect_aquatic_lifters_still_frame_have_zero_sine_motion():
+    """Verifies pre-M2 sine removal across serpentine, insect, and aquatic learned lifters."""
+    cases = [
+        ("serpentine", [f"spine_{i}" for i in range(12)]),
+        ("insect", ["head", "thorax", "abdomen_mid", "abdomen_tip", "ant_l", "ant_r"]),
+        ("aquatic", ["snout", "head", "mid_body", "peduncle", "tail_tip", "pectoral_l", "pectoral_r"]),
+    ]
+    for morph, names in cases:
+        kp0 = {
+            k: {"x_norm": 0.25 + idx * 0.05, "y_norm": 0.50, "confidence": 0.85}
+            for idx, k in enumerate(names)
+        }
+        doc = {
+            "schema": "iris_learned_pose_2d_v1",
+            "morphology": morph,
+            "keypoint_names": names,
+            "frames": [{"frame_index": i, "timestamp_sec": i / 15.0, "keypoints_2d": kp0} for i in range(24)],
+        }
+        seq, skel, diag = LearnedCreaturePoseLifter().lift_from_dict(doc, morphology_override=morph)
+        assert diag["motion_mode"] == "measured_video_only_no_sine_generation"
+        ctx = ExecutionContext(input_path="t", output_dir="outputs", morphology_name=morph, target_fps=15)
+        ctx.skeleton = skel
+        ctx.pose_sequence = seq
+        anim = AnimationGenerationStage().run(ctx).animation
+        disp = float(np.linalg.norm(anim.root_translations[-1] - anim.root_translations[0]))
+        assert disp < 1e-5, f"{morph} drifted {disp:.6f}m on a repeated still frame!"
+        for jn, qs in anim.rotations.items():
+            dots = np.clip(np.abs(np.sum(qs * qs[0:1], axis=1)), 0.0, 1.0)
+            max_deg = float(np.max(np.degrees(2.0 * np.arccos(dots))))
+            assert max_deg < 0.05, f"{morph} joint {jn} rotated {max_deg:.3f} deg on a repeated still frame!"
+
+
+def test_creature_tracker_still_frame_has_zero_sine_or_drift():
+    """Verifies UniversalCreaturePoseEstimator fallback emits zero synthetic sine/drift on repeated frame."""
+    import cv2
+    from iris.pose.creature_tracker import UniversalCreaturePoseEstimator
+
+    rgb = np.full((180, 240, 3), 230, dtype=np.uint8)
+    cv2.ellipse(rgb, (120, 90), (55, 18), 0, 0, 360, (40, 50, 60), -1)
+    frames = [(rgb, i, i / 15.0) for i in range(16)]
+    est = UniversalCreaturePoseEstimator()
+    for morph in ("serpentine", "insect", "aquatic"):
+        seq, _, _ = est.estimate_for_morphology(frames, morphology_name=morph)
+        j0 = seq[0].joints
+        for t_i in range(1, len(seq)):
+            for jn, jp in seq[t_i].joints.items():
+                p0 = j0[jn]
+                dist = float(np.linalg.norm([jp.x - p0.x, jp.y - p0.y, jp.z - p0.z]))
+                assert dist < 1e-4, f"{morph} fallback moved {jn} by {dist:.5f}m on frame {t_i}!"
+
+
+def test_swap_studio_mesh_tolerates_missing_blender_executable(tmp_path, monkeypatch):
+    """Regression test for Linux CI crash: Path(None) when blender_executable is unset."""
+    from types import SimpleNamespace
+    import iris.rigging.studio_swap as ss_mod
+    from iris.export.blender import BlenderExporter
+    from iris.export.gltf import GltfExporter
+    from iris.morphology import MorphologyRegistry
+    from iris.retargeting.animation import SkeletalAnimation
+    from iris.rigging.skeleton import Skeleton
+
+    monkeypatch.setattr(ss_mod, "get_settings", lambda: SimpleNamespace(blender_executable=None))
+    skel = Skeleton.from_morphology(MorphologyRegistry.get("quadruped"))
+    ts = np.arange(4, dtype=np.float32) / 15.0
+    root_t = np.tile(skel.joints["Pelvis"].rest_world_pos, (4, 1)).astype(np.float32)
+    rots = {jn: np.tile([1.0, 0.0, 0.0, 0.0], (4, 1)).astype(np.float32) for jn in skel.joints}
+    anim = SkeletalAnimation("T", 15.0, ts, "Pelvis", root_t, rots)
+    src = tmp_path / "src"
+    src.mkdir()
+    GltfExporter().export(skel, anim, str(src / "c.gltf"))
+    BlenderExporter().export(skel, anim, str(src / "c.blend"), execute_blender=False)
+    ss_mod.write_studio_rig_manifest(skel, src / "studio_rig_manifest.json", "quadruped", 15.0, 4)
+    rep = ss_mod.swap_studio_mesh(src, "preset:armored_ox", tmp_path / "out", run_blender=True)
+    assert rep["status"] == "PASSED"
+    assert rep["blender_and_fbx"]["ran"] is False

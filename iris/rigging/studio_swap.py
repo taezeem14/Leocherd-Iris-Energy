@@ -683,8 +683,9 @@ def swap_studio_mesh(
     swapped_blend = out_dir / f"studio_{mesh_label}.blend"
     swapped_fbx = out_dir / f"studio_{mesh_label}.fbx"
     blender_info: Dict[str, Any] = {"ran": False}
-    blender_bin = Path(get_settings().blender_executable)
-    if run_blender and blender_bin.exists():
+    blender_exe = get_settings().blender_executable
+    blender_bin = Path(blender_exe) if blender_exe else None
+    if run_blender and blender_bin is not None and blender_bin.exists():
         subprocess.run(
             [
                 str(blender_bin), "--background", "--python", str(project_root / "blender" / "automate_rig.py"), "--",

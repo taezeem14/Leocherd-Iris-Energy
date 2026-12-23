@@ -484,7 +484,7 @@ class UniversalCreaturePoseEstimator:
             for jn in ("Hips", "Spine", "Chest"):
                 world_map[jn] = (rest[jn] + root_shift, 0.88, 0.90)
             world_map["Neck"] = (rest["Neck"] + root_shift + np.array([0.0, 0.45 * head_dy, 0.0], dtype=np.float32), 0.90, 0.92)
-            world_map["Head"] = (rest["Head"] + root_shift + np.array([0.03 * np.sin(0.3 * t), head_dy, 0.0], dtype=np.float32), 0.92, 0.95)
+            world_map["Head"] = (rest["Head"] + root_shift + np.array([0.0, head_dy, 0.0], dtype=np.float32), 0.92, 0.95)
 
             for side, flap in (("Left", lw_flap), ("Right", rw_flap)):
                 pb = rest[f"{side}Wing_Base"] + root_shift
@@ -496,18 +496,17 @@ class UniversalCreaturePoseEstimator:
                 world_map[f"{side}Wing_Tip"] = (ik.p_end, 0.92, 0.95)
 
             if "Beak" in rest:
-                world_map["Beak"] = (rest["Beak"] + root_shift + np.array([0.03 * np.sin(0.3 * t), head_dy, 0.0], dtype=np.float32), 0.85, 0.88)
+                world_map["Beak"] = (rest["Beak"] + root_shift + np.array([0.0, head_dy, 0.0], dtype=np.float32), 0.85, 0.88)
 
-            # Legs alternate gently during walking; tail pitches inversely for pitch stability
+            # Legs stay held relative to torso when silhouette cannot resolve legs (ZERO synthetic sine stepping!)
             mean_flap = 0.5 * (lw_flap + rw_flap)
-            for side, phase_s in (("Left", 1.0), ("Right", -1.0)):
-                step = 0.05 * max(0.0, math.sin(0.35 * t) * phase_s)
+            for side in ("Left", "Right"):
                 world_map[f"{side}Thigh"] = (rest[f"{side}Thigh"] + root_shift, 0.35, 0.25)
-                world_map[f"{side}Knee"] = (rest[f"{side}Knee"] + root_shift + np.array([0.0, 0.03 * max(0.0, mean_flap) + step, 0.03 * step], dtype=np.float32), 0.35, 0.25)
-                world_map[f"{side}Ankle"] = (rest[f"{side}Ankle"] + root_shift + np.array([0.0, 0.04 * max(0.0, mean_flap) + 1.2 * step, 0.0], dtype=np.float32), 0.40, 0.30)
-                world_map[f"{side}Foot"] = (rest[f"{side}Foot"] + root_shift + np.array([0.0, 0.05 * max(0.0, mean_flap) + 1.5 * step, 0.0], dtype=np.float32), 0.42, 0.32)
+                world_map[f"{side}Knee"] = (rest[f"{side}Knee"] + root_shift + np.array([0.0, 0.03 * max(0.0, mean_flap), 0.0], dtype=np.float32), 0.35, 0.25)
+                world_map[f"{side}Ankle"] = (rest[f"{side}Ankle"] + root_shift + np.array([0.0, 0.04 * max(0.0, mean_flap), 0.0], dtype=np.float32), 0.40, 0.30)
+                world_map[f"{side}Foot"] = (rest[f"{side}Foot"] + root_shift + np.array([0.0, 0.05 * max(0.0, mean_flap), 0.0], dtype=np.float32), 0.42, 0.32)
                 if f"{side}Toes" in rest:
-                    world_map[f"{side}Toes"] = (rest[f"{side}Toes"] + root_shift + np.array([0.0, 0.05 * max(0.0, mean_flap) + 1.5 * step, 0.0], dtype=np.float32), 0.42, 0.32)
+                    world_map[f"{side}Toes"] = (rest[f"{side}Toes"] + root_shift + np.array([0.0, 0.05 * max(0.0, mean_flap), 0.0], dtype=np.float32), 0.42, 0.32)
 
             for k in (1, 2, 3):
                 t_key = f"Tail_{k}"
@@ -642,16 +641,12 @@ class UniversalCreaturePoseEstimator:
         cx_arr, cy_arr, ang_arr, w_arr = _smooth_1d(cx_arr, 5), _smooth_1d(cy_arr, 5), _smooth_1d(ang_arr, 5), _smooth_1d(w_arr, 7)
         w0 = max(0.15, float(w_arr[0]))
 
-        # Tripod alternating hexapod gait driven by detected body translation & step oscillation
-        step_disp = np.hypot(np.gradient(cx_arr), np.gradient(cy_arr)) if T > 1 else np.zeros(T, dtype=np.float32)
-        cum_phase = np.cumsum(0.35 + step_disp * 18.0)
-
         poses: List[PoseFrame] = []
         for t, (_, f_idx, ts) in enumerate(frames):
             scale_m = 0.80 / w0
             dx = (float(cx_arr[t]) - float(cx_arr[0])) * scale_m
             dy = -(float(cy_arr[t]) - float(cy_arr[0])) * scale_m * 0.45
-            dz = float(np.clip(((w_arr[t] - w0) / w0) * 0.85, -0.4, 0.8)) + 0.04 * float(t / max(1, T))
+            dz = float(np.clip(((w_arr[t] - w0) / w0) * 0.85, -0.4, 0.8))
             root_shift = np.array([dx, dy, dz], dtype=np.float32)
 
             yaw = float(ang_arr[t])
@@ -661,27 +656,23 @@ class UniversalCreaturePoseEstimator:
                 r = v - rest["Thorax"]
                 return rest["Thorax"] + np.array([r[0] * c_y + r[2] * s_y, r[1], -r[0] * s_y + r[2] * c_y], dtype=np.float32) + root_shift
 
-            ph = float(cum_phase[t])
+            # Purely observed body-core translation/yaw (ZERO synthetic antenna/abdomen/tripod sine wave!)
             world_map: Dict[str, Tuple[np.ndarray, float, float]] = {
                 "Thorax": (_rot_y(rest["Thorax"]), 0.90, 0.92),
-                "Head": (_rot_y(rest["Head"]) + np.array([0.02 * math.sin(ph), 0.015 * math.cos(ph), 0.0], dtype=np.float32), 0.90, 0.90),
-                "LeftAntenna": (_rot_y(rest["LeftAntenna"]) + np.array([-0.03 * math.sin(ph), 0.03 * math.sin(ph * 1.5), 0.0], dtype=np.float32), 0.72, 0.65),
-                "RightAntenna": (_rot_y(rest["RightAntenna"]) + np.array([0.03 * math.cos(ph), 0.03 * math.cos(ph * 1.5), 0.0], dtype=np.float32), 0.72, 0.65),
-                "Abdomen_Mid": (_rot_y(rest["Abdomen_Mid"]) + np.array([-0.02 * math.sin(ph), 0.015 * abs(math.sin(ph)), 0.0], dtype=np.float32), 0.86, 0.85),
-                "Abdomen_Tip": (_rot_y(rest["Abdomen_Tip"]) + np.array([-0.04 * math.sin(ph), 0.025 * math.sin(ph), 0.0], dtype=np.float32), 0.82, 0.80),
+                "Head": (_rot_y(rest["Head"]), 0.90, 0.90),
+                "LeftAntenna": (_rot_y(rest["LeftAntenna"]), 0.30, 0.25),
+                "RightAntenna": (_rot_y(rest["RightAntenna"]), 0.30, 0.25),
+                "Abdomen_Mid": (_rot_y(rest["Abdomen_Mid"]), 0.86, 0.85),
+                "Abdomen_Tip": (_rot_y(rest["Abdomen_Tip"]), 0.82, 0.80),
             }
 
-            # Tripod A: FrontLeft, MidRight, HindLeft; Tripod B: FrontRight, MidLeft, HindRight
-            tripod_a = {"FrontLeft", "MidRight", "HindLeft"}
+            # Unobserved legs remain at body-local rest pose (tagged inferred) instead of fake sine gait
             for prefix in ("Front", "Mid", "Hind"):
                 for side in ("Left", "Right"):
                     tag = f"{prefix}{side}"
-                    p_off = 0.0 if tag in tripod_a else math.pi
-                    swing = max(0.0, math.sin(ph + p_off))
-                    stride_z = 0.08 * math.cos(ph + p_off)
-                    world_map[f"{tag}_Coxa"] = (_rot_y(rest[f"{tag}_Coxa"]), 0.78, 0.70)
-                    world_map[f"{tag}_Knee"] = (_rot_y(rest[f"{tag}_Knee"]) + np.array([0.0, 0.07 * swing, stride_z * 0.6], dtype=np.float32), 0.55, 0.45)
-                    world_map[f"{tag}_Foot"] = (_rot_y(rest[f"{tag}_Foot"]) + np.array([0.0, 0.11 * swing, stride_z], dtype=np.float32), 0.38, 0.30)
+                    world_map[f"{tag}_Coxa"] = (_rot_y(rest[f"{tag}_Coxa"]), 0.55, 0.45)
+                    world_map[f"{tag}_Knee"] = (_rot_y(rest[f"{tag}_Knee"]), 0.25, 0.20)
+                    world_map[f"{tag}_Foot"] = (_rot_y(rest[f"{tag}_Foot"]), 0.20, 0.15)
 
             joints_d = {
                 jn: Joint3D(name=jn, x=float(p[0]), y=float(max(0.01, p[1])), z=float(p[2]), confidence=c, visibility=v, screen_x=float(cx_arr[t]), screen_y=float(cy_arr[t]))
@@ -694,9 +685,9 @@ class UniversalCreaturePoseEstimator:
             "viewpoint": "dorsal_oblique_or_lateral",
             "directly_observed_joints": ["Thorax", "Head", "Abdomen_Mid", "Abdomen_Tip"],
             "partially_observed_joints": ["LeftAntenna", "RightAntenna", "FrontLeft_Coxa", "FrontRight_Coxa", "MidLeft_Coxa", "MidRight_Coxa", "HindLeft_Coxa", "HindRight_Coxa"],
-            "occluded_or_inferred_joints": ["*_Knee", "*_Foot (driven by hexapod tripod gait phase coupled to body velocity when fine leg segments sub-pixel or occluded)"],
+            "occluded_or_inferred_joints": ["*_Knee", "*_Foot (held at body-local rest pose when fine leg segments are not tracked; zero synthetic tripod sine)"],
             "limitations": [
-                "Individual chitinous tarsus tips below ~8px height are phase-coupled via alternating tripod locomotion rather than tracked independently.",
+                "Individual chitinous tarsus tips are not tracked by silhouette fallback; unobserved legs stay at body-local rest pose.",
             ],
         }
         return poses, diag
@@ -724,10 +715,10 @@ class UniversalCreaturePoseEstimator:
         for t, (_, f_idx, ts) in enumerate(frames):
             dx = (float(core_x[t]) - float(core_x[0])) * 1.4
             dy = -(float(core_y[t]) - float(core_y[0])) * 1.1
-            dz = 0.03 * float(t / max(1, T))
+            dz = 0.0
             root_shift = np.array([dx, dy, dz], dtype=np.float32)
 
-            tail_bend = float(np.clip((tail_rel_y[t] - tail_rel_y[0]) * 5.0 + 0.14 * math.sin(0.45 * t), -0.35, 0.35))
+            tail_bend = float(np.clip((tail_rel_y[t] - tail_rel_y[0]) * 5.0, -0.35, 0.35))
             pitch = float(np.clip((head_rel_y[t] - head_rel_y[0]) * 2.5, -0.20, 0.20))
 
             world_map = {
@@ -742,9 +733,9 @@ class UniversalCreaturePoseEstimator:
                 "Tail_Fluke_Top": (rest["Tail_Fluke_Top"] + root_shift + np.array([1.85 * tail_bend, 0.04 * abs(tail_bend), 0.0], dtype=np.float32), 0.88, 0.88),
                 "Tail_Fluke_Bot": (rest["Tail_Fluke_Bot"] + root_shift + np.array([1.85 * tail_bend, -0.04 * abs(tail_bend), 0.0], dtype=np.float32), 0.86, 0.86),
                 "LeftPectoral_Base": (rest["LeftPectoral_Base"] + root_shift, 0.75, 0.70),
-                "LeftPectoral_Tip": (rest["LeftPectoral_Tip"] + root_shift + np.array([0.0, 0.08 * math.sin(0.45 * t), -0.05 * math.cos(0.45 * t)], dtype=np.float32), 0.65, 0.55),
-                "RightPectoral_Base": (rest["RightPectoral_Base"] + root_shift, 0.45, 0.30),
-                "RightPectoral_Tip": (rest["RightPectoral_Tip"] + root_shift + np.array([0.0, 0.08 * math.sin(0.45 * t + 0.5), -0.05 * math.cos(0.45 * t)], dtype=np.float32), 0.40, 0.25),
+                "LeftPectoral_Tip": (rest["LeftPectoral_Tip"] + root_shift, 0.35, 0.25),
+                "RightPectoral_Base": (rest["RightPectoral_Base"] + root_shift, 0.35, 0.25),
+                "RightPectoral_Tip": (rest["RightPectoral_Tip"] + root_shift, 0.30, 0.20),
             }
             joints_d = {
                 jn: Joint3D(name=jn, x=float(p[0]), y=float(p[1]), z=float(p[2]), confidence=c, visibility=v, screen_x=float(core_x[t]), screen_y=float(core_y[t]))
@@ -822,15 +813,11 @@ class UniversalCreaturePoseEstimator:
 
             for m_i, t_id in enumerate(tent_ids):
                 r_mod = float(peak_radii[t, m_i] - peak_radii[0, m_i])
-                wave_phase = 0.42 * t + m_i * (2.0 * math.pi / max(1, M))
-                angle = t_id * (2.0 * math.pi / max(1, M))
-                tang_x, tang_z = -math.sin(angle), math.cos(angle)
                 for s_idx in segs:
                     jn = f"Tentacle_{t_id}_Seg_{s_idx}"
                     amp = 0.055 * (s_idx + 1)
-                    curl_y = amp * (math.sin(wave_phase - 0.55 * s_idx) + 1.5 * r_mod)
-                    sway_lat = 0.035 * (s_idx + 1) * math.cos(wave_phase - 0.45 * s_idx)
-                    p = rest[jn] + root_shift + np.array([sway_lat * tang_x, curl_y, sway_lat * tang_z], dtype=np.float32)
+                    curl_y = amp * (1.5 * r_mod)  # Measured radial peak delta only; ZERO synthetic sine wave!
+                    p = rest[jn] + root_shift + np.array([0.0, curl_y, 0.0], dtype=np.float32)
                     joints_d[jn] = Joint3D(
                         name=jn,
                         x=float(p[0]),

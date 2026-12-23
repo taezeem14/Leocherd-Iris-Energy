@@ -1,0 +1,323 @@
+{
+  "benchmark": "M1 Avian No-Sine Causal & Tracking Evaluation",
+  "motion_mode": "measured_video_only_no_sine_generation",
+  "clips_evaluated": 2,
+  "clips_passed": 2,
+  "results": [
+    {
+      "clip": "real_rooster_clear",
+      "status": "PASS",
+      "license": "CC BY-SA 4.0",
+      "source": "Wikimedia Commons: A Rooster.webm",
+      "input_sha256": "b60c3d532911043304806075156c439156b74411111040d3872bcef21b468e63",
+      "wall_seconds": 262.99,
+      "motion_mode": "measured_video_only_no_sine_generation",
+      "posture_mode": "ground_walking_folded_wings",
+      "detector_hit_rate": 1.0,
+      "bbox_sources": {
+        "yolox_detected": 42
+      },
+      "mean_2d_confidence": 0.7381,
+      "median_bill_confidence": 0.7979,
+      "temporal_2d_jitter_pct": 4.5913,
+      "inferred_held_frame_counts": {
+        "bill": 0,
+        "head": 0,
+        "neck": 0,
+        "back": 0,
+        "hips": 0,
+        "lw_base": 0,
+        "lw_mid": 42,
+        "lw_tip": 42,
+        "rw_base": 0,
+        "rw_mid": 42,
+        "rw_tip": 42,
+        "tail": 1,
+        "l_foot": 0,
+        "r_foot": 1
+      },
+      "occluded_or_inferred": [
+        "LeftWing_Tip",
+        "RightWing_Tip"
+      ],
+      "leg_max_rom_deg": 50.08,
+      "wing_max_rom_deg": 35.1,
+      "head_max_rom_deg": 26.76,
+      "kinematics": {
+        "max_bone_length_cv_pct": 0.0,
+        "stance_foot_sliding_cm_per_frame": 0.419,
+        "per_foot_sliding_cm_per_frame": {
+          "LeftFoot": 0.346,
+          "RightFoot": 0.489
+        }
+      },
+      "pipeline_2d_to_3d_consistency_r": {
+        "head_y_vs_neg_2d_crown_y_r": -0.172,
+        "hips_x_vs_2d_back_x_r": 0.5588,
+        "left_foot_z_vs_2d_leg_x_abs_r": 0.1547,
+        "right_foot_z_vs_2d_leg_x_abs_r": 0.4542
+      },
+      "pipeline_consistency_disclaimer": "Measures agreement between 2D detections and lifted 3D rig (NOT independent human-labelled GT).",
+      "causal_invariance_checks": {
+        "ran": true,
+        "still_frame_max_rot_deg": 0.0,
+        "still_frame_root_disp_m": 0.0,
+        "still_frame_pass": true,
+        "reversed_head_y_corr": 1.0,
+        "reversed_root_max_err_m": 0.0,
+        "reversed_pass": true
+      },
+      "independent_hand_labels": {
+        "ran": true,
+        "labels_file": "D:\\download-chrome\\Leocherd-Project\\data\\real_creatures\\avian_m1\\real_rooster_clear_grid_labels.json",
+        "annotator": "ai_visually_inspected_40px_pixel_grid_pending_human_spot_check",
+        "provenance_note": "Pixel coordinates read manually from 40px coordinate-grid contact sheets and visually verified via re-plotted verification sheets. Not independent human-clicked GT; audit or replace via scripts/label_chicken_frames.html.",
+        "frames_evaluated": 30,
+        "samples": 134,
+        "pck_0_10": 0.903,
+        "pck_0_05": 0.3881,
+        "nme": 0.0666,
+        "mean_err_px": 28.73,
+        "median_err_px": 25.15,
+        "per_keypoint_samples": {
+          "bill": 30,
+          "crown": 30,
+          "left_leg": 22,
+          "nape": 30,
+          "right_leg": 22
+        },
+        "per_keypoint_mean_px": {
+          "bill": 26.87,
+          "crown": 22.77,
+          "left_leg": 39.28,
+          "nape": 18.77,
+          "right_leg": 42.46
+        },
+        "per_keypoint_nme": {
+          "bill": 0.0635,
+          "crown": 0.0521,
+          "left_leg": 0.0942,
+          "nape": 0.0411,
+          "right_leg": 0.0976
+        },
+        "per_keypoint_pck_0_10": {
+          "bill": 0.9333,
+          "crown": 1.0,
+          "left_leg": 0.8182,
+          "nape": 1.0,
+          "right_leg": 0.6818
+        },
+        "per_keypoint_pck_0_05": {
+          "bill": 0.3333,
+          "crown": 0.3667,
+          "left_leg": 0.4091,
+          "nape": 0.6,
+          "right_leg": 0.1818
+        }
+      },
+      "khronos_gltf": {
+        "ran": true,
+        "errors": 0,
+        "warnings": 0,
+        "infos": 0
+      },
+      "khronos_glb": {
+        "ran": true,
+        "errors": 0,
+        "warnings": 0,
+        "infos": 0
+      },
+      "blender_blend_audit": {
+        "ran": true,
+        "returncode": 0,
+        "bones": 25,
+        "verts": 672,
+        "frame_start": 1,
+        "frame_end": 42,
+        "frames": 42,
+        "max_vert_disp_m": 0.08118,
+        "has_image_texture": true
+      },
+      "blender_fbx_audit": {
+        "ran": true,
+        "returncode": 0,
+        "bones": 25,
+        "verts": 672,
+        "frame_start": 2,
+        "frame_end": 43,
+        "frames": 42,
+        "max_vert_disp_m": 0.08118,
+        "has_image_texture": true
+      },
+      "exports": {
+        "blend": "outputs\\m1_avian_round2\\real_rooster_clear\\reconstruction_f2e83a3d.blend",
+        "fbx": "outputs\\m1_avian_round2\\real_rooster_clear\\real_rooster_clear.fbx",
+        "gltf": "outputs\\m1_avian_round2\\real_rooster_clear\\reconstruction_f2e83a3d.gltf",
+        "glb": "outputs\\m1_avian_round2\\real_rooster_clear\\reconstruction_f2e83a3d.glb"
+      },
+      "preview": {
+        "ok": true,
+        "frames_rendered": 42,
+        "three_panel_mp4": "D:\\download-chrome\\Leocherd-Project\\outputs\\m1_avian_round2\\real_rooster_clear\\three_panel_source_2d_3d.mp4",
+        "contact_sheet_png": "D:\\download-chrome\\Leocherd-Project\\outputs\\m1_avian_round2\\real_rooster_clear\\contact_sheet_three_panel.png",
+        "single_bird_crop_mp4": "D:\\download-chrome\\Leocherd-Project\\outputs\\m1_avian_round2\\real_rooster_clear\\single_bird_crop.mp4"
+      }
+    },
+    {
+      "clip": "real_chicken_kanagawa_2025",
+      "status": "PASS",
+      "license": "CC BY 4.0",
+      "source": "Wikimedia Commons: Gallus gallus domesticus - Kanagawa 2025 2 15.webm",
+      "input_sha256": "5b182e62745beaa00d59076365cb2706efcc1563a14b8b0f6b20a4f4d99c02b8",
+      "wall_seconds": 490.59,
+      "motion_mode": "measured_video_only_no_sine_generation",
+      "posture_mode": "ground_walking_folded_wings",
+      "detector_hit_rate": 0.4222,
+      "bbox_sources": {
+        "user_initial_box": 1,
+        "tracked_from_last_good": 80,
+        "yolox_detected": 9
+      },
+      "mean_2d_confidence": 0.6064,
+      "median_bill_confidence": 0.8534,
+      "temporal_2d_jitter_pct": 4.6414,
+      "inferred_held_frame_counts": {
+        "bill": 5,
+        "head": 5,
+        "neck": 6,
+        "back": 0,
+        "hips": 0,
+        "lw_base": 0,
+        "lw_mid": 90,
+        "lw_tip": 90,
+        "rw_base": 2,
+        "rw_mid": 90,
+        "rw_tip": 90,
+        "tail": 0,
+        "l_foot": 17,
+        "r_foot": 16
+      },
+      "occluded_or_inferred": [
+        "LeftWing_Tip",
+        "RightWing_Tip"
+      ],
+      "leg_max_rom_deg": 145.27,
+      "wing_max_rom_deg": 63.86,
+      "head_max_rom_deg": 58.48,
+      "kinematics": {
+        "max_bone_length_cv_pct": 0.0,
+        "stance_foot_sliding_cm_per_frame": 0.552,
+        "per_foot_sliding_cm_per_frame": {
+          "LeftFoot": 0.657,
+          "RightFoot": 0.447
+        }
+      },
+      "pipeline_2d_to_3d_consistency_r": {
+        "head_y_vs_neg_2d_crown_y_r": 0.6849,
+        "hips_x_vs_2d_back_x_r": 0.976,
+        "left_foot_z_vs_2d_leg_x_abs_r": 0.7283,
+        "right_foot_z_vs_2d_leg_x_abs_r": 0.5688
+      },
+      "pipeline_consistency_disclaimer": "Measures agreement between 2D detections and lifted 3D rig (NOT independent human-labelled GT).",
+      "causal_invariance_checks": {
+        "ran": true,
+        "still_frame_max_rot_deg": 0.0,
+        "still_frame_root_disp_m": 0.0,
+        "still_frame_pass": true,
+        "reversed_head_y_corr": 1.0,
+        "reversed_root_max_err_m": 0.0,
+        "reversed_pass": true
+      },
+      "independent_hand_labels": {
+        "ran": true,
+        "labels_file": "D:\\download-chrome\\Leocherd-Project\\data\\real_creatures\\avian_m1\\real_chicken_kanagawa_2025_grid_labels.json",
+        "annotator": "ai_visually_inspected_40px_pixel_grid_pending_human_spot_check",
+        "provenance_note": "Pixel coordinates read manually from 40px coordinate-grid contact sheets and visually verified via re-plotted verification sheets. Not independent human-clicked GT; audit or replace via scripts/label_chicken_frames.html.",
+        "frames_evaluated": 30,
+        "samples": 106,
+        "pck_0_10": 0.7547,
+        "pck_0_05": 0.434,
+        "nme": 0.1123,
+        "mean_err_px": 34.55,
+        "median_err_px": 15.82,
+        "per_keypoint_samples": {
+          "bill": 30,
+          "crown": 30,
+          "left_leg": 16,
+          "nape": 30
+        },
+        "per_keypoint_mean_px": {
+          "bill": 19.61,
+          "crown": 28.46,
+          "left_leg": 78.94,
+          "nape": 31.92
+        },
+        "per_keypoint_nme": {
+          "bill": 0.0662,
+          "crown": 0.0894,
+          "left_leg": 0.2551,
+          "nape": 0.1051
+        },
+        "per_keypoint_pck_0_10": {
+          "bill": 0.8667,
+          "crown": 0.8,
+          "left_leg": 0.4375,
+          "nape": 0.7667
+        },
+        "per_keypoint_pck_0_05": {
+          "bill": 0.4,
+          "crown": 0.6333,
+          "left_leg": 0.3125,
+          "nape": 0.3333
+        }
+      },
+      "khronos_gltf": {
+        "ran": true,
+        "errors": 0,
+        "warnings": 0,
+        "infos": 0
+      },
+      "khronos_glb": {
+        "ran": true,
+        "errors": 0,
+        "warnings": 0,
+        "infos": 0
+      },
+      "blender_blend_audit": {
+        "ran": true,
+        "returncode": 0,
+        "bones": 25,
+        "verts": 672,
+        "frame_start": 1,
+        "frame_end": 90,
+        "frames": 90,
+        "max_vert_disp_m": 0.13927,
+        "has_image_texture": true
+      },
+      "blender_fbx_audit": {
+        "ran": true,
+        "returncode": 0,
+        "bones": 25,
+        "verts": 672,
+        "frame_start": 2,
+        "frame_end": 91,
+        "frames": 90,
+        "max_vert_disp_m": 0.13927,
+        "has_image_texture": true
+      },
+      "exports": {
+        "blend": "outputs\\m1_avian_round2\\real_chicken_kanagawa_2025\\reconstruction_6aa9bde0.blend",
+        "fbx": "outputs\\m1_avian_round2\\real_chicken_kanagawa_2025\\real_chicken_kanagawa_2025.fbx",
+        "gltf": "outputs\\m1_avian_round2\\real_chicken_kanagawa_2025\\reconstruction_6aa9bde0.gltf",
+        "glb": "outputs\\m1_avian_round2\\real_chicken_kanagawa_2025\\reconstruction_6aa9bde0.glb"
+      },
+      "preview": {
+        "ok": true,
+        "frames_rendered": 90,
+        "three_panel_mp4": "D:\\download-chrome\\Leocherd-Project\\outputs\\m1_avian_round2\\real_chicken_kanagawa_2025\\three_panel_source_2d_3d.mp4",
+        "contact_sheet_png": "D:\\download-chrome\\Leocherd-Project\\outputs\\m1_avian_round2\\real_chicken_kanagawa_2025\\contact_sheet_three_panel.png",
+        "single_bird_crop_mp4": "D:\\download-chrome\\Leocherd-Project\\outputs\\m1_avian_round2\\real_chicken_kanagawa_2025\\single_bird_crop.mp4"
+      }
+    }
+  ]
+}

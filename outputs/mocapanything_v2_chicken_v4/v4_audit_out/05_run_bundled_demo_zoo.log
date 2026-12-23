@@ -1,0 +1,415 @@
+/kaggle/working/MocapAnything/utils/bvh.py:151: SyntaxWarning: invalid escape sequence '\s'
+  fmatch = re.match('\s*Frames:\s+(\d+)', line)
+/kaggle/working/MocapAnything/utils/bvh.py:163: SyntaxWarning: invalid escape sequence '\s'
+  fmatch = re.match('\s*Frame Time:\s+([\d\.]+)', line)
+/kaggle/working/MocapAnything/utils/bvh.py:307: SyntaxWarning: invalid escape sequence '\s'
+  fmatch = re.match('\s*Frames:\s+(\d+)', line)
+/kaggle/working/MocapAnything/utils/bvh.py:319: SyntaxWarning: invalid escape sequence '\s'
+  fmatch = re.match('\s*Frame Time:\s+([\d\.]+)', line)
+/kaggle/working/MocapAnything/utils/bvh.py:906: SyntaxWarning: invalid escape sequence '\s'
+  jmatch = re.match('\s*JOINT\s+(\w+)', line)
+/kaggle/working/MocapAnything/utils/bvh.py:922: SyntaxWarning: invalid escape sequence '\s'
+  fmatch = re.match('\s*Frames:\s+(\d+)', line)
+/kaggle/working/MocapAnything/utils/bvh.py:934: SyntaxWarning: invalid escape sequence '\s'
+  fmatch = re.match('\s*Frame Time:\s+([\d\.]+)', line)
+12/23/2026 15:36:30 - INFO - numexpr.utils - NumExpr defaulting to 4 threads.
+12/23/2026 15:36:31 - INFO - utils.logger - Using device: cuda
+12/23/2026 15:36:31 - INFO - httpx - HTTP Request: HEAD https://huggingface.co/briaai/RMBG-1.4/resolve/main/config.json "HTTP/1.1 307 Temporary Redirect"
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+12/23/2026 15:36:31 - WARNING - huggingface_hub.utils._http - Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+12/23/2026 15:36:31 - INFO - httpx - HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/briaai/RMBG-1.4/da1d078376e6691105a5530a374a010627fc60b5/config.json?%2Fbriaai%2FRMBG-1.4%2Fresolve%2Fmain%2Fconfig.json=&etag=%22a587b1fea5d4c20cc7be9ce8790300e414ebed9d%22 "HTTP/1.1 200 OK"
+12/23/2026 15:36:31 - INFO - httpx - HTTP Request: GET https://huggingface.co/api/resolve-cache/models/briaai/RMBG-1.4/da1d078376e6691105a5530a374a010627fc60b5/config.json?%2Fbriaai%2FRMBG-1.4%2Fresolve%2Fmain%2Fconfig.json=&etag=%22a587b1fea5d4c20cc7be9ce8790300e414ebed9d%22 "HTTP/1.1 200 OK"
+12/23/2026 15:36:31 - INFO - httpx - HTTP Request: HEAD https://huggingface.co/briaai/RMBG-1.4/resolve/main/model.safetensors "HTTP/1.1 302 Found"
+12/23/2026 15:36:31 - INFO - httpx - HTTP Request: GET https://huggingface.co/api/models/briaai/RMBG-1.4/xet-read-token/da1d078376e6691105a5530a374a010627fc60b5 "HTTP/1.1 200 OK"
+12/23/2026 15:36:34 - INFO - httpx - HTTP Request: GET https://huggingface.co/api/models/facebook/dinov2-large "HTTP/1.1 200 OK"
+12/23/2026 15:36:34 - INFO - httpx - HTTP Request: HEAD https://huggingface.co/facebook/dinov2-large/resolve/47b73eefe95e8d44ec3623f8890bd894b6ea2d6c/processor_config.json "HTTP/1.1 404 Not Found"
+12/23/2026 15:36:34 - INFO - httpx - HTTP Request: HEAD https://huggingface.co/facebook/dinov2-large/resolve/47b73eefe95e8d44ec3623f8890bd894b6ea2d6c/preprocessor_config.json "HTTP/1.1 307 Temporary Redirect"
+12/23/2026 15:36:34 - INFO - httpx - HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/facebook/dinov2-large/47b73eefe95e8d44ec3623f8890bd894b6ea2d6c/preprocessor_config.json?%2Ffacebook%2Fdinov2-large%2Fresolve%2F47b73eefe95e8d44ec3623f8890bd894b6ea2d6c%2Fpreprocessor_config.json=&etag=%22ff5b47c2edcd1d3556d63c01a65d93b58b9efce1%22 "HTTP/1.1 200 OK"
+12/23/2026 15:36:34 - INFO - httpx - HTTP Request: GET https://huggingface.co/api/resolve-cache/models/facebook/dinov2-large/47b73eefe95e8d44ec3623f8890bd894b6ea2d6c/preprocessor_config.json?%2Ffacebook%2Fdinov2-large%2Fresolve%2F47b73eefe95e8d44ec3623f8890bd894b6ea2d6c%2Fpreprocessor_config.json=&etag=%22ff5b47c2edcd1d3556d63c01a65d93b58b9efce1%22 "HTTP/1.1 200 OK"
+12/23/2026 15:36:34 - INFO - httpx - HTTP Request: GET https://huggingface.co/api/models/facebook/dinov2-large/revision/main "HTTP/1.1 200 OK"
+12/23/2026 15:36:34 - INFO - httpx - HTTP Request: HEAD https://huggingface.co/facebook/dinov2-large/resolve/47b73eefe95e8d44ec3623f8890bd894b6ea2d6c/adapter_config.json "HTTP/1.1 404 Not Found"
+12/23/2026 15:36:34 - INFO - httpx - HTTP Request: HEAD https://huggingface.co/facebook/dinov2-large/resolve/47b73eefe95e8d44ec3623f8890bd894b6ea2d6c/config.json "HTTP/1.1 307 Temporary Redirect"
+12/23/2026 15:36:34 - INFO - httpx - HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/facebook/dinov2-large/47b73eefe95e8d44ec3623f8890bd894b6ea2d6c/config.json?%2Ffacebook%2Fdinov2-large%2Fresolve%2F47b73eefe95e8d44ec3623f8890bd894b6ea2d6c%2Fconfig.json=&etag=%225def28dd2a0ecb2561a4649703f13c4dc595ee95%22 "HTTP/1.1 200 OK"
+12/23/2026 15:36:34 - INFO - httpx - HTTP Request: GET https://huggingface.co/api/resolve-cache/models/facebook/dinov2-large/47b73eefe95e8d44ec3623f8890bd894b6ea2d6c/config.json?%2Ffacebook%2Fdinov2-large%2Fresolve%2F47b73eefe95e8d44ec3623f8890bd894b6ea2d6c%2Fconfig.json=&etag=%225def28dd2a0ecb2561a4649703f13c4dc595ee95%22 "HTTP/1.1 200 OK"
+12/23/2026 15:36:34 - INFO - httpx - HTTP Request: HEAD https://huggingface.co/facebook/dinov2-large/resolve/47b73eefe95e8d44ec3623f8890bd894b6ea2d6c/model.safetensors "HTTP/1.1 302 Found"
+12/23/2026 15:36:34 - INFO - httpx - HTTP Request: GET https://huggingface.co/api/models/facebook/dinov2-large/xet-read-token/47b73eefe95e8d44ec3623f8890bd894b6ea2d6c "HTTP/1.1 200 OK"
+12/23/2026 15:36:45 - INFO - utils.logger - Loaded checkpoint: ./checkpoints/video2pos2rot_epoch60.pt
+12/23/2026 15:36:45 - INFO - utils.logger - [nbg_zoo] found 5 videos (shard 0/1)
+12/23/2026 15:36:45 - INFO - utils.logger - [nbg_zoo] Dog-2#DOG-SwimIdle_y30: 61 frames -> 推理
+/kaggle/working/MocapAnything/preprocess/image_process.py:106: UserWarning: Only one label was provided to `remove_small_objects`. Did you mean to use a boolean array?
+  cleaned_alpha = remove_small_objects(labeled_alpha, min_size=200)
+[Info] Extracted image_embed shape: (61, 257, 1024)
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1798040239.929053    4242 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+12/23/2026 15:37:22 - INFO - utils.logger - [EVALMETRIC] Dog-2#DOG-SwimIdle_y30 pose_mpjpe=0.051088 pose_mpjve=0.020397 rot_l1=0.023699 rot_l2=0.001756 angle_l1=3.8650 fk_l1=0.791831
+12/23/2026 15:37:22 - INFO - utils.logger - [Inference] Completed inference for Dog-2#DOG-SwimIdle_y30
+12/23/2026 15:37:22 - INFO - utils.logger - [Complete] Saved pose predictions to ./demo_outputs/zoo/demo_zoo/nbg_zoo/Dog-2#DOG-SwimIdle_y30
+[INFO] Using skeleton structure: ./demo/data/zoo1030/bvh/Dog-2#DOG-SwimIdle/y30.bvh, valid joints=150, valid chains=11
+12/23/2026 15:37:22 - INFO - matplotlib.animation - Animation.save using <class 'matplotlib.animation.FFMpegWriter'>
+12/23/2026 15:37:22 - INFO - matplotlib.animation - MovieWriter._run: running command: /usr/local/lib/python3.13/dist-packages/imageio_ffmpeg/binaries/ffmpeg-linux-x86_64-v7.0.2 -f rawvideo -vcodec rawvideo -s 400x400 -pix_fmt rgba -framerate 15 -loglevel error -i pipe: -vcodec h264 -pix_fmt yuv420p -b 4000k -y './demo_outputs/zoo/demo_zoo/nbg_zoo/Dog-2#DOG-SwimIdle_y30/Dog-2_Dog-2_pose_compare_camera.mp4'
+[DONE] Saved camera view → ./demo_outputs/zoo/demo_zoo/nbg_zoo/Dog-2#DOG-SwimIdle_y30/Dog-2_Dog-2_pose_compare_camera.mp4
+12/23/2026 15:37:30 - INFO - matplotlib.animation - Animation.save using <class 'matplotlib.animation.FFMpegWriter'>
+12/23/2026 15:37:30 - INFO - matplotlib.animation - MovieWriter._run: running command: /usr/local/lib/python3.13/dist-packages/imageio_ffmpeg/binaries/ffmpeg-linux-x86_64-v7.0.2 -f rawvideo -vcodec rawvideo -s 400x400 -pix_fmt rgba -framerate 15 -loglevel error -i pipe: -vcodec h264 -pix_fmt yuv420p -b 4000k -y './demo_outputs/zoo/demo_zoo/nbg_zoo/Dog-2#DOG-SwimIdle_y30/Dog-2_Dog-2_pose_compare_side.mp4'
+[DONE] Saved side view → ./demo_outputs/zoo/demo_zoo/nbg_zoo/Dog-2#DOG-SwimIdle_y30/Dog-2_Dog-2_pose_compare_side.mp4
+12/23/2026 15:37:38 - INFO - matplotlib.animation - Animation.save using <class 'matplotlib.animation.FFMpegWriter'>
+12/23/2026 15:37:38 - INFO - matplotlib.animation - MovieWriter._run: running command: /usr/local/lib/python3.13/dist-packages/imageio_ffmpeg/binaries/ffmpeg-linux-x86_64-v7.0.2 -f rawvideo -vcodec rawvideo -s 400x400 -pix_fmt rgba -framerate 15 -loglevel error -i pipe: -vcodec h264 -pix_fmt yuv420p -b 4000k -y './demo_outputs/zoo/demo_zoo/nbg_zoo/Dog-2#DOG-SwimIdle_y30/Dog-2_Dog-2_pose_compare_image.mp4'
+[DONE] Saved image view → ./demo_outputs/zoo/demo_zoo/nbg_zoo/Dog-2#DOG-SwimIdle_y30/Dog-2_Dog-2_pose_compare_image.mp4
+ffmpeg version 7.0.2-static https://johnvansickle.com/ffmpeg/  Copyright (c) 2000-2024 the FFmpeg developers
+  built with gcc 8 (Debian 8.3.0-6)
+  configuration: --enable-gpl --enable-version3 --enable-static --disable-debug --disable-ffplay --disable-indev=sndio --disable-outdev=sndio --cc=gcc --enable-fontconfig --enable-frei0r --enable-gnutls --enable-gmp --enable-libgme --enable-gray --enable-libaom --enable-libfribidi --enable-libass --enable-libvmaf --enable-libfreetype --enable-libmp3lame --enable-libopencore-amrnb --enable-libopencore-amrwb --enable-libopenjpeg --enable-librubberband --enable-libsoxr --enable-libspeex --enable-libsrt --enable-libvorbis --enable-libopus --enable-libtheora --enable-libvidstab --enable-libvo-amrwbenc --enable-libvpx --enable-libwebp --enable-libx264 --enable-libx265 --enable-libxml2 --enable-libdav1d --enable-libxvid --enable-libzvbi --enable-libzimg
+  libavutil      59.  8.100 / 59.  8.100
+  libavcodec     61.  3.100 / 61.  3.100
+  libavformat    61.  1.100 / 61.  1.100
+  libavdevice    61.  1.100 / 61.  1.100
+  libavfilter    10.  1.100 / 10.  1.100
+  libswscale      8.  1.100 /  8.  1.100
+  libswresample   5.  1.100 /  5.  1.100
+  libpostproc    58.  1.100 / 58.  1.100
+Input #0, mov,mp4,m4a,3gp,3g2,mj2, from './demo_outputs/zoo/demo_zoo/nbg_zoo/Dog-2#DOG-SwimIdle_y30/Dog-2_Dog-2_pose_compare_image.mp4':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2avc1mp41
+    encoder         : Lavf61.1.100
+  Duration: 00:00:04.07, start: 0.000000, bitrate: 535 kb/s
+  Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 400x400, 532 kb/s, 15 fps, 15 tbr, 15360 tbn (default)
+      Metadata:
+        handler_name    : VideoHandler
+        vendor_id       : [0][0][0][0]
+        encoder         : Lavc61.3.100 libx264
+Input #1, mov,mp4,m4a,3gp,3g2,mj2, from './demo_outputs/zoo/demo_zoo/nbg_zoo/Dog-2#DOG-SwimIdle_y30/Dog-2_Dog-2_pose_compare_camera.mp4':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2avc1mp41
+    encoder         : Lavf61.1.100
+  Duration: 00:00:04.07, start: 0.000000, bitrate: 888 kb/s
+  Stream #1:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 400x400, 885 kb/s, 15 fps, 15 tbr, 15360 tbn (default)
+      Metadata:
+        handler_name    : VideoHandler
+        vendor_id       : [0][0][0][0]
+        encoder         : Lavc61.3.100 libx264
+[in#2 @ 0x2cdec2c0] Error opening input: No such file or directory
+Error opening input file ./demo_outputs/zoo/demo_zoo/nbg_zoo/Dog-2#DOG-SwimIdle_y30/Dog-2_Dog-2_pose_compare_front.mp4.
+Error opening input files: No such file or directory
+[WARN] ffmpeg concatenation failed: Command '['/usr/local/lib/python3.13/dist-packages/imageio_ffmpeg/binaries/ffmpeg-linux-x86_64-v7.0.2', '-y', '-i', './demo_outputs/zoo/demo_zoo/nbg_zoo/Dog-2#DOG-SwimIdle_y30/Dog-2_Dog-2_pose_compare_image.mp4', '-i', './demo_outputs/zoo/demo_zoo/nbg_zoo/Dog-2#DOG-SwimIdle_y30/Dog-2_Dog-2_pose_compare_camera.mp4', '-i', './demo_outputs/zoo/demo_zoo/nbg_zoo/Dog-2#DOG-SwimIdle_y30/Dog-2_Dog-2_pose_compare_front.mp4', '-i', './demo_outputs/zoo/demo_zoo/nbg_zoo/Dog-2#DOG-SwimIdle_y30/Dog-2_Dog-2_pose_compare_side.mp4', '-filter_complex', '[0:v][1:v][2:v][3:v]hstack=inputs=4[v]', '-map', '[v]', '-c:v', 'libx264', '-crf', '18', '-preset', 'fast', '-pix_fmt', 'yuv420p', './demo_outputs/zoo/demo_zoo/nbg_zoo/Dog-2#DOG-SwimIdle_y30/Dog-2_Dog-2_pose_compare.mp4']' returned non-zero exit status 254.
+[INFO] Separate videos are still available.
+[DONE] Finished MP4 (NORMAL mode)
+Detected species: Dog-2
+--- Paths configured ---
+Template BVH path:   ./demo/data/zoo1030/characters_fix_facezplus/Dog-2/Dog-2_ffs.bvh
+Base mesh path:      ./demo/data/zoo1030/characters_fix_facezplus/Dog-2/base_mesh.obj
+Skin weight path:    ./demo/data/zoo1030/characters_fix_facezplus/Dog-2/skinning_weights.npy
+Output BVH path:     ./demo_outputs/zoo/demo_zoo/nbg_zoo/Dog-2#DOG-SwimIdle_y30/Dog-2_Dog-2_rot6d_pred.bvh
+BVH saved to ./demo_outputs/zoo/demo_zoo/nbg_zoo/Dog-2#DOG-SwimIdle_y30/Dog-2_Dog-2_rot6d_pred.bvh
+Detected species: Dog-2
+--- Paths configured ---
+Template BVH path:   ./demo/data/zoo1030/characters_fix_facezplus/Dog-2/Dog-2_ffs.bvh
+Base mesh path:      ./demo/data/zoo1030/characters_fix_facezplus/Dog-2/base_mesh.obj
+Skin weight path:    ./demo/data/zoo1030/characters_fix_facezplus/Dog-2/skinning_weights.npy
+Output BVH path:     ./demo_outputs/zoo/demo_zoo/nbg_zoo/Dog-2#DOG-SwimIdle_y30/Dog-2_rot6d_gt.bvh
+BVH saved to ./demo_outputs/zoo/demo_zoo/nbg_zoo/Dog-2#DOG-SwimIdle_y30/Dog-2_rot6d_gt.bvh
+12/23/2026 15:37:41 - WARNING - utils.logger - Blender path None does not exist. Skipping video export.
+12/23/2026 15:37:41 - INFO - utils.logger - [METRIC] MPJPE (mm): 0.035534
+12/23/2026 15:37:41 - INFO - utils.logger - [METRIC] MPJPE (mm): 0.026378
+12/23/2026 15:37:42 - INFO - utils.logger - [nbg_zoo] Eagle#Eagle-Landing_y15: 91 frames -> 推理
+/kaggle/working/MocapAnything/preprocess/image_process.py:106: UserWarning: Only one label was provided to `remove_small_objects`. Did you mean to use a boolean array?
+  cleaned_alpha = remove_small_objects(labeled_alpha, min_size=200)
+[Info] Extracted image_embed shape: (91, 257, 1024)
+12/23/2026 15:38:03 - INFO - utils.logger - [EVALMETRIC] Eagle#Eagle-Landing_y15 pose_mpjpe=0.082820 pose_mpjve=0.018611 rot_l1=0.137159 rot_l2=0.046577 angle_l1=23.8053 fk_l1=4.806366
+12/23/2026 15:38:03 - INFO - utils.logger - [Inference] Completed inference for Eagle#Eagle-Landing_y15
+12/23/2026 15:38:03 - INFO - utils.logger - [Complete] Saved pose predictions to ./demo_outputs/zoo/demo_zoo/nbg_zoo/Eagle#Eagle-Landing_y15
+[INFO] Using skeleton structure: ./demo/data/zoo1030/bvh/Eagle#Eagle-Landing/y30.bvh, valid joints=150, valid chains=15
+12/23/2026 15:38:03 - INFO - matplotlib.animation - Animation.save using <class 'matplotlib.animation.FFMpegWriter'>
+12/23/2026 15:38:03 - INFO - matplotlib.animation - MovieWriter._run: running command: /usr/local/lib/python3.13/dist-packages/imageio_ffmpeg/binaries/ffmpeg-linux-x86_64-v7.0.2 -f rawvideo -vcodec rawvideo -s 400x400 -pix_fmt rgba -framerate 15 -loglevel error -i pipe: -vcodec h264 -pix_fmt yuv420p -b 4000k -y './demo_outputs/zoo/demo_zoo/nbg_zoo/Eagle#Eagle-Landing_y15/Eagle_Eagle_pose_compare_camera.mp4'
+[DONE] Saved camera view → ./demo_outputs/zoo/demo_zoo/nbg_zoo/Eagle#Eagle-Landing_y15/Eagle_Eagle_pose_compare_camera.mp4
+12/23/2026 15:38:16 - INFO - matplotlib.animation - Animation.save using <class 'matplotlib.animation.FFMpegWriter'>
+12/23/2026 15:38:16 - INFO - matplotlib.animation - MovieWriter._run: running command: /usr/local/lib/python3.13/dist-packages/imageio_ffmpeg/binaries/ffmpeg-linux-x86_64-v7.0.2 -f rawvideo -vcodec rawvideo -s 400x400 -pix_fmt rgba -framerate 15 -loglevel error -i pipe: -vcodec h264 -pix_fmt yuv420p -b 4000k -y './demo_outputs/zoo/demo_zoo/nbg_zoo/Eagle#Eagle-Landing_y15/Eagle_Eagle_pose_compare_side.mp4'
+[DONE] Saved side view → ./demo_outputs/zoo/demo_zoo/nbg_zoo/Eagle#Eagle-Landing_y15/Eagle_Eagle_pose_compare_side.mp4
+12/23/2026 15:38:29 - INFO - matplotlib.animation - Animation.save using <class 'matplotlib.animation.FFMpegWriter'>
+12/23/2026 15:38:29 - INFO - matplotlib.animation - MovieWriter._run: running command: /usr/local/lib/python3.13/dist-packages/imageio_ffmpeg/binaries/ffmpeg-linux-x86_64-v7.0.2 -f rawvideo -vcodec rawvideo -s 400x400 -pix_fmt rgba -framerate 15 -loglevel error -i pipe: -vcodec h264 -pix_fmt yuv420p -b 4000k -y './demo_outputs/zoo/demo_zoo/nbg_zoo/Eagle#Eagle-Landing_y15/Eagle_Eagle_pose_compare_image.mp4'
+[DONE] Saved image view → ./demo_outputs/zoo/demo_zoo/nbg_zoo/Eagle#Eagle-Landing_y15/Eagle_Eagle_pose_compare_image.mp4
+ffmpeg version 7.0.2-static https://johnvansickle.com/ffmpeg/  Copyright (c) 2000-2024 the FFmpeg developers
+  built with gcc 8 (Debian 8.3.0-6)
+  configuration: --enable-gpl --enable-version3 --enable-static --disable-debug --disable-ffplay --disable-indev=sndio --disable-outdev=sndio --cc=gcc --enable-fontconfig --enable-frei0r --enable-gnutls --enable-gmp --enable-libgme --enable-gray --enable-libaom --enable-libfribidi --enable-libass --enable-libvmaf --enable-libfreetype --enable-libmp3lame --enable-libopencore-amrnb --enable-libopencore-amrwb --enable-libopenjpeg --enable-librubberband --enable-libsoxr --enable-libspeex --enable-libsrt --enable-libvorbis --enable-libopus --enable-libtheora --enable-libvidstab --enable-libvo-amrwbenc --enable-libvpx --enable-libwebp --enable-libx264 --enable-libx265 --enable-libxml2 --enable-libdav1d --enable-libxvid --enable-libzvbi --enable-libzimg
+  libavutil      59.  8.100 / 59.  8.100
+  libavcodec     61.  3.100 / 61.  3.100
+  libavformat    61.  1.100 / 61.  1.100
+  libavdevice    61.  1.100 / 61.  1.100
+  libavfilter    10.  1.100 / 10.  1.100
+  libswscale      8.  1.100 /  8.  1.100
+  libswresample   5.  1.100 /  5.  1.100
+  libpostproc    58.  1.100 / 58.  1.100
+Input #0, mov,mp4,m4a,3gp,3g2,mj2, from './demo_outputs/zoo/demo_zoo/nbg_zoo/Eagle#Eagle-Landing_y15/Eagle_Eagle_pose_compare_image.mp4':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2avc1mp41
+    encoder         : Lavf61.1.100
+  Duration: 00:00:06.07, start: 0.000000, bitrate: 441 kb/s
+  Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 400x400, 438 kb/s, 15 fps, 15 tbr, 15360 tbn (default)
+      Metadata:
+        handler_name    : VideoHandler
+        vendor_id       : [0][0][0][0]
+        encoder         : Lavc61.3.100 libx264
+Input #1, mov,mp4,m4a,3gp,3g2,mj2, from './demo_outputs/zoo/demo_zoo/nbg_zoo/Eagle#Eagle-Landing_y15/Eagle_Eagle_pose_compare_camera.mp4':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2avc1mp41
+    encoder         : Lavf61.1.100
+  Duration: 00:00:06.07, start: 0.000000, bitrate: 596 kb/s
+  Stream #1:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 400x400, 594 kb/s, 15 fps, 15 tbr, 15360 tbn (default)
+      Metadata:
+        handler_name    : VideoHandler
+        vendor_id       : [0][0][0][0]
+        encoder         : Lavc61.3.100 libx264
+[in#2 @ 0x38745240] Error opening input: No such file or directory
+Error opening input file ./demo_outputs/zoo/demo_zoo/nbg_zoo/Eagle#Eagle-Landing_y15/Eagle_Eagle_pose_compare_front.mp4.
+Error opening input files: No such file or directory
+[WARN] ffmpeg concatenation failed: Command '['/usr/local/lib/python3.13/dist-packages/imageio_ffmpeg/binaries/ffmpeg-linux-x86_64-v7.0.2', '-y', '-i', './demo_outputs/zoo/demo_zoo/nbg_zoo/Eagle#Eagle-Landing_y15/Eagle_Eagle_pose_compare_image.mp4', '-i', './demo_outputs/zoo/demo_zoo/nbg_zoo/Eagle#Eagle-Landing_y15/Eagle_Eagle_pose_compare_camera.mp4', '-i', './demo_outputs/zoo/demo_zoo/nbg_zoo/Eagle#Eagle-Landing_y15/Eagle_Eagle_pose_compare_front.mp4', '-i', './demo_outputs/zoo/demo_zoo/nbg_zoo/Eagle#Eagle-Landing_y15/Eagle_Eagle_pose_compare_side.mp4', '-filter_complex', '[0:v][1:v][2:v][3:v]hstack=inputs=4[v]', '-map', '[v]', '-c:v', 'libx264', '-crf', '18', '-preset', 'fast', '-pix_fmt', 'yuv420p', './demo_outputs/zoo/demo_zoo/nbg_zoo/Eagle#Eagle-Landing_y15/Eagle_Eagle_pose_compare.mp4']' returned non-zero exit status 254.
+[INFO] Separate videos are still available.
+[DONE] Finished MP4 (NORMAL mode)
+Detected species: Eagle
+--- Paths configured ---
+Template BVH path:   ./demo/data/zoo1030/characters_fix_facezplus/Eagle/Eagle_ffs.bvh
+Base mesh path:      ./demo/data/zoo1030/characters_fix_facezplus/Eagle/base_mesh.obj
+Skin weight path:    ./demo/data/zoo1030/characters_fix_facezplus/Eagle/skinning_weights.npy
+Output BVH path:     ./demo_outputs/zoo/demo_zoo/nbg_zoo/Eagle#Eagle-Landing_y15/Eagle_Eagle_rot6d_pred.bvh
+BVH saved to ./demo_outputs/zoo/demo_zoo/nbg_zoo/Eagle#Eagle-Landing_y15/Eagle_Eagle_rot6d_pred.bvh
+Detected species: Eagle
+--- Paths configured ---
+Template BVH path:   ./demo/data/zoo1030/characters_fix_facezplus/Eagle/Eagle_ffs.bvh
+Base mesh path:      ./demo/data/zoo1030/characters_fix_facezplus/Eagle/base_mesh.obj
+Skin weight path:    ./demo/data/zoo1030/characters_fix_facezplus/Eagle/skinning_weights.npy
+Output BVH path:     ./demo_outputs/zoo/demo_zoo/nbg_zoo/Eagle#Eagle-Landing_y15/Eagle_rot6d_gt.bvh
+BVH saved to ./demo_outputs/zoo/demo_zoo/nbg_zoo/Eagle#Eagle-Landing_y15/Eagle_rot6d_gt.bvh
+12/23/2026 15:38:33 - WARNING - utils.logger - Blender path None does not exist. Skipping video export.
+12/23/2026 15:38:33 - INFO - utils.logger - [METRIC] MPJPE (mm): 0.044877
+12/23/2026 15:38:33 - INFO - utils.logger - [METRIC] MPJPE (mm): 0.146998
+12/23/2026 15:38:34 - INFO - utils.logger - [nbg_zoo] Hamster#Hamster-RollAttack_y60: 109 frames -> 推理
+/kaggle/working/MocapAnything/preprocess/image_process.py:106: UserWarning: Only one label was provided to `remove_small_objects`. Did you mean to use a boolean array?
+  cleaned_alpha = remove_small_objects(labeled_alpha, min_size=200)
+[Info] Extracted image_embed shape: (109, 257, 1024)
+12/23/2026 15:39:01 - INFO - utils.logger - [EVALMETRIC] Hamster#Hamster-RollAttack_y60 pose_mpjpe=0.117303 pose_mpjve=0.036396 rot_l1=0.141709 rot_l2=0.056945 angle_l1=25.8790 fk_l1=2.888182
+12/23/2026 15:39:01 - INFO - utils.logger - [Inference] Completed inference for Hamster#Hamster-RollAttack_y60
+12/23/2026 15:39:01 - INFO - utils.logger - [Complete] Saved pose predictions to ./demo_outputs/zoo/demo_zoo/nbg_zoo/Hamster#Hamster-RollAttack_y60
+[INFO] Using skeleton structure: ./demo/data/zoo1030/bvh/Hamster#Hamster-Idle/y90.bvh, valid joints=150, valid chains=14
+12/23/2026 15:39:01 - INFO - matplotlib.animation - Animation.save using <class 'matplotlib.animation.FFMpegWriter'>
+12/23/2026 15:39:01 - INFO - matplotlib.animation - MovieWriter._run: running command: /usr/local/lib/python3.13/dist-packages/imageio_ffmpeg/binaries/ffmpeg-linux-x86_64-v7.0.2 -f rawvideo -vcodec rawvideo -s 400x400 -pix_fmt rgba -framerate 15 -loglevel error -i pipe: -vcodec h264 -pix_fmt yuv420p -b 4000k -y './demo_outputs/zoo/demo_zoo/nbg_zoo/Hamster#Hamster-RollAttack_y60/Hamster_Hamster_pose_compare_camera.mp4'
+[DONE] Saved camera view → ./demo_outputs/zoo/demo_zoo/nbg_zoo/Hamster#Hamster-RollAttack_y60/Hamster_Hamster_pose_compare_camera.mp4
+12/23/2026 15:39:16 - INFO - matplotlib.animation - Animation.save using <class 'matplotlib.animation.FFMpegWriter'>
+12/23/2026 15:39:16 - INFO - matplotlib.animation - MovieWriter._run: running command: /usr/local/lib/python3.13/dist-packages/imageio_ffmpeg/binaries/ffmpeg-linux-x86_64-v7.0.2 -f rawvideo -vcodec rawvideo -s 400x400 -pix_fmt rgba -framerate 15 -loglevel error -i pipe: -vcodec h264 -pix_fmt yuv420p -b 4000k -y './demo_outputs/zoo/demo_zoo/nbg_zoo/Hamster#Hamster-RollAttack_y60/Hamster_Hamster_pose_compare_side.mp4'
+[DONE] Saved side view → ./demo_outputs/zoo/demo_zoo/nbg_zoo/Hamster#Hamster-RollAttack_y60/Hamster_Hamster_pose_compare_side.mp4
+12/23/2026 15:39:31 - INFO - matplotlib.animation - Animation.save using <class 'matplotlib.animation.FFMpegWriter'>
+12/23/2026 15:39:31 - INFO - matplotlib.animation - MovieWriter._run: running command: /usr/local/lib/python3.13/dist-packages/imageio_ffmpeg/binaries/ffmpeg-linux-x86_64-v7.0.2 -f rawvideo -vcodec rawvideo -s 400x400 -pix_fmt rgba -framerate 15 -loglevel error -i pipe: -vcodec h264 -pix_fmt yuv420p -b 4000k -y './demo_outputs/zoo/demo_zoo/nbg_zoo/Hamster#Hamster-RollAttack_y60/Hamster_Hamster_pose_compare_image.mp4'
+[DONE] Saved image view → ./demo_outputs/zoo/demo_zoo/nbg_zoo/Hamster#Hamster-RollAttack_y60/Hamster_Hamster_pose_compare_image.mp4
+ffmpeg version 7.0.2-static https://johnvansickle.com/ffmpeg/  Copyright (c) 2000-2024 the FFmpeg developers
+  built with gcc 8 (Debian 8.3.0-6)
+  configuration: --enable-gpl --enable-version3 --enable-static --disable-debug --disable-ffplay --disable-indev=sndio --disable-outdev=sndio --cc=gcc --enable-fontconfig --enable-frei0r --enable-gnutls --enable-gmp --enable-libgme --enable-gray --enable-libaom --enable-libfribidi --enable-libass --enable-libvmaf --enable-libfreetype --enable-libmp3lame --enable-libopencore-amrnb --enable-libopencore-amrwb --enable-libopenjpeg --enable-librubberband --enable-libsoxr --enable-libspeex --enable-libsrt --enable-libvorbis --enable-libopus --enable-libtheora --enable-libvidstab --enable-libvo-amrwbenc --enable-libvpx --enable-libwebp --enable-libx264 --enable-libx265 --enable-libxml2 --enable-libdav1d --enable-libxvid --enable-libzvbi --enable-libzimg
+  libavutil      59.  8.100 / 59.  8.100
+  libavcodec     61.  3.100 / 61.  3.100
+  libavformat    61.  1.100 / 61.  1.100
+  libavdevice    61.  1.100 / 61.  1.100
+  libavfilter    10.  1.100 / 10.  1.100
+  libswscale      8.  1.100 /  8.  1.100
+  libswresample   5.  1.100 /  5.  1.100
+  libpostproc    58.  1.100 / 58.  1.100
+Input #0, mov,mp4,m4a,3gp,3g2,mj2, from './demo_outputs/zoo/demo_zoo/nbg_zoo/Hamster#Hamster-RollAttack_y60/Hamster_Hamster_pose_compare_image.mp4':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2avc1mp41
+    encoder         : Lavf61.1.100
+  Duration: 00:00:07.27, start: 0.000000, bitrate: 1100 kb/s
+  Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 400x400, 1098 kb/s, 15 fps, 15 tbr, 15360 tbn (default)
+      Metadata:
+        handler_name    : VideoHandler
+        vendor_id       : [0][0][0][0]
+        encoder         : Lavc61.3.100 libx264
+Input #1, mov,mp4,m4a,3gp,3g2,mj2, from './demo_outputs/zoo/demo_zoo/nbg_zoo/Hamster#Hamster-RollAttack_y60/Hamster_Hamster_pose_compare_camera.mp4':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2avc1mp41
+    encoder         : Lavf61.1.100
+  Duration: 00:00:07.27, start: 0.000000, bitrate: 936 kb/s
+  Stream #1:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 400x400, 934 kb/s, 15 fps, 15 tbr, 15360 tbn (default)
+      Metadata:
+        handler_name    : VideoHandler
+        vendor_id       : [0][0][0][0]
+        encoder         : Lavc61.3.100 libx264
+[in#2 @ 0xf25ad40] Error opening input: No such file or directory
+Error opening input file ./demo_outputs/zoo/demo_zoo/nbg_zoo/Hamster#Hamster-RollAttack_y60/Hamster_Hamster_pose_compare_front.mp4.
+Error opening input files: No such file or directory
+[WARN] ffmpeg concatenation failed: Command '['/usr/local/lib/python3.13/dist-packages/imageio_ffmpeg/binaries/ffmpeg-linux-x86_64-v7.0.2', '-y', '-i', './demo_outputs/zoo/demo_zoo/nbg_zoo/Hamster#Hamster-RollAttack_y60/Hamster_Hamster_pose_compare_image.mp4', '-i', './demo_outputs/zoo/demo_zoo/nbg_zoo/Hamster#Hamster-RollAttack_y60/Hamster_Hamster_pose_compare_camera.mp4', '-i', './demo_outputs/zoo/demo_zoo/nbg_zoo/Hamster#Hamster-RollAttack_y60/Hamster_Hamster_pose_compare_front.mp4', '-i', './demo_outputs/zoo/demo_zoo/nbg_zoo/Hamster#Hamster-RollAttack_y60/Hamster_Hamster_pose_compare_side.mp4', '-filter_complex', '[0:v][1:v][2:v][3:v]hstack=inputs=4[v]', '-map', '[v]', '-c:v', 'libx264', '-crf', '18', '-preset', 'fast', '-pix_fmt', 'yuv420p', './demo_outputs/zoo/demo_zoo/nbg_zoo/Hamster#Hamster-RollAttack_y60/Hamster_Hamster_pose_compare.mp4']' returned non-zero exit status 254.
+[INFO] Separate videos are still available.
+[DONE] Finished MP4 (NORMAL mode)
+Detected species: Hamster
+--- Paths configured ---
+Template BVH path:   ./demo/data/zoo1030/characters_fix_facezplus/Hamster/Hamster_ffs.bvh
+Base mesh path:      ./demo/data/zoo1030/characters_fix_facezplus/Hamster/base_mesh.obj
+Skin weight path:    ./demo/data/zoo1030/characters_fix_facezplus/Hamster/skinning_weights.npy
+Output BVH path:     ./demo_outputs/zoo/demo_zoo/nbg_zoo/Hamster#Hamster-RollAttack_y60/Hamster_Hamster_rot6d_pred.bvh
+BVH saved to ./demo_outputs/zoo/demo_zoo/nbg_zoo/Hamster#Hamster-RollAttack_y60/Hamster_Hamster_rot6d_pred.bvh
+Detected species: Hamster
+--- Paths configured ---
+Template BVH path:   ./demo/data/zoo1030/characters_fix_facezplus/Hamster/Hamster_ffs.bvh
+Base mesh path:      ./demo/data/zoo1030/characters_fix_facezplus/Hamster/base_mesh.obj
+Skin weight path:    ./demo/data/zoo1030/characters_fix_facezplus/Hamster/skinning_weights.npy
+Output BVH path:     ./demo_outputs/zoo/demo_zoo/nbg_zoo/Hamster#Hamster-RollAttack_y60/Hamster_rot6d_gt.bvh
+BVH saved to ./demo_outputs/zoo/demo_zoo/nbg_zoo/Hamster#Hamster-RollAttack_y60/Hamster_rot6d_gt.bvh
+12/23/2026 15:39:37 - WARNING - utils.logger - Blender path None does not exist. Skipping video export.
+12/23/2026 15:39:37 - INFO - utils.logger - [METRIC] MPJPE (mm): 0.048134
+12/23/2026 15:39:37 - INFO - utils.logger - [METRIC] MPJPE (mm): 0.115091
+12/23/2026 15:39:38 - INFO - utils.logger - [nbg_zoo] Horse#HorseALL-FeetUp_y30: 139 frames -> 推理
+/kaggle/working/MocapAnything/preprocess/image_process.py:106: UserWarning: Only one label was provided to `remove_small_objects`. Did you mean to use a boolean array?
+  cleaned_alpha = remove_small_objects(labeled_alpha, min_size=200)
+[Info] Extracted image_embed shape: (139, 257, 1024)
+12/23/2026 15:40:13 - INFO - utils.logger - [EVALMETRIC] Horse#HorseALL-FeetUp_y30 pose_mpjpe=0.033995 pose_mpjve=0.007108 rot_l1=0.052071 rot_l2=0.010118 angle_l1=9.2008 fk_l1=1.030873
+12/23/2026 15:40:13 - INFO - utils.logger - [Inference] Completed inference for Horse#HorseALL-FeetUp_y30
+12/23/2026 15:40:13 - INFO - utils.logger - [Complete] Saved pose predictions to ./demo_outputs/zoo/demo_zoo/nbg_zoo/Horse#HorseALL-FeetUp_y30
+[INFO] Using skeleton structure: ./demo/data/zoo1030/bvh/Horse#HorseALL-Attack/y90.bvh, valid joints=150, valid chains=20
+12/23/2026 15:40:13 - INFO - matplotlib.animation - Animation.save using <class 'matplotlib.animation.FFMpegWriter'>
+12/23/2026 15:40:13 - INFO - matplotlib.animation - MovieWriter._run: running command: /usr/local/lib/python3.13/dist-packages/imageio_ffmpeg/binaries/ffmpeg-linux-x86_64-v7.0.2 -f rawvideo -vcodec rawvideo -s 400x400 -pix_fmt rgba -framerate 15 -loglevel error -i pipe: -vcodec h264 -pix_fmt yuv420p -b 4000k -y './demo_outputs/zoo/demo_zoo/nbg_zoo/Horse#HorseALL-FeetUp_y30/Horse_Horse_pose_compare_camera.mp4'
+[DONE] Saved camera view → ./demo_outputs/zoo/demo_zoo/nbg_zoo/Horse#HorseALL-FeetUp_y30/Horse_Horse_pose_compare_camera.mp4
+12/23/2026 15:40:32 - INFO - matplotlib.animation - Animation.save using <class 'matplotlib.animation.FFMpegWriter'>
+12/23/2026 15:40:32 - INFO - matplotlib.animation - MovieWriter._run: running command: /usr/local/lib/python3.13/dist-packages/imageio_ffmpeg/binaries/ffmpeg-linux-x86_64-v7.0.2 -f rawvideo -vcodec rawvideo -s 400x400 -pix_fmt rgba -framerate 15 -loglevel error -i pipe: -vcodec h264 -pix_fmt yuv420p -b 4000k -y './demo_outputs/zoo/demo_zoo/nbg_zoo/Horse#HorseALL-FeetUp_y30/Horse_Horse_pose_compare_side.mp4'
+[DONE] Saved side view → ./demo_outputs/zoo/demo_zoo/nbg_zoo/Horse#HorseALL-FeetUp_y30/Horse_Horse_pose_compare_side.mp4
+12/23/2026 15:40:52 - INFO - matplotlib.animation - Animation.save using <class 'matplotlib.animation.FFMpegWriter'>
+12/23/2026 15:40:52 - INFO - matplotlib.animation - MovieWriter._run: running command: /usr/local/lib/python3.13/dist-packages/imageio_ffmpeg/binaries/ffmpeg-linux-x86_64-v7.0.2 -f rawvideo -vcodec rawvideo -s 400x400 -pix_fmt rgba -framerate 15 -loglevel error -i pipe: -vcodec h264 -pix_fmt yuv420p -b 4000k -y './demo_outputs/zoo/demo_zoo/nbg_zoo/Horse#HorseALL-FeetUp_y30/Horse_Horse_pose_compare_image.mp4'
+[DONE] Saved image view → ./demo_outputs/zoo/demo_zoo/nbg_zoo/Horse#HorseALL-FeetUp_y30/Horse_Horse_pose_compare_image.mp4
+ffmpeg version 7.0.2-static https://johnvansickle.com/ffmpeg/  Copyright (c) 2000-2024 the FFmpeg developers
+  built with gcc 8 (Debian 8.3.0-6)
+  configuration: --enable-gpl --enable-version3 --enable-static --disable-debug --disable-ffplay --disable-indev=sndio --disable-outdev=sndio --cc=gcc --enable-fontconfig --enable-frei0r --enable-gnutls --enable-gmp --enable-libgme --enable-gray --enable-libaom --enable-libfribidi --enable-libass --enable-libvmaf --enable-libfreetype --enable-libmp3lame --enable-libopencore-amrnb --enable-libopencore-amrwb --enable-libopenjpeg --enable-librubberband --enable-libsoxr --enable-libspeex --enable-libsrt --enable-libvorbis --enable-libopus --enable-libtheora --enable-libvidstab --enable-libvo-amrwbenc --enable-libvpx --enable-libwebp --enable-libx264 --enable-libx265 --enable-libxml2 --enable-libdav1d --enable-libxvid --enable-libzvbi --enable-libzimg
+  libavutil      59.  8.100 / 59.  8.100
+  libavcodec     61.  3.100 / 61.  3.100
+  libavformat    61.  1.100 / 61.  1.100
+  libavdevice    61.  1.100 / 61.  1.100
+  libavfilter    10.  1.100 / 10.  1.100
+  libswscale      8.  1.100 /  8.  1.100
+  libswresample   5.  1.100 /  5.  1.100
+  libpostproc    58.  1.100 / 58.  1.100
+Input #0, mov,mp4,m4a,3gp,3g2,mj2, from './demo_outputs/zoo/demo_zoo/nbg_zoo/Horse#HorseALL-FeetUp_y30/Horse_Horse_pose_compare_image.mp4':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2avc1mp41
+    encoder         : Lavf61.1.100
+  Duration: 00:00:09.27, start: 0.000000, bitrate: 494 kb/s
+  Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 400x400, 492 kb/s, 15 fps, 15 tbr, 15360 tbn (default)
+      Metadata:
+        handler_name    : VideoHandler
+        vendor_id       : [0][0][0][0]
+        encoder         : Lavc61.3.100 libx264
+Input #1, mov,mp4,m4a,3gp,3g2,mj2, from './demo_outputs/zoo/demo_zoo/nbg_zoo/Horse#HorseALL-FeetUp_y30/Horse_Horse_pose_compare_camera.mp4':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2avc1mp41
+    encoder         : Lavf61.1.100
+  Duration: 00:00:09.27, start: 0.000000, bitrate: 862 kb/s
+  Stream #1:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 400x400, 860 kb/s, 15 fps, 15 tbr, 15360 tbn (default)
+      Metadata:
+        handler_name    : VideoHandler
+        vendor_id       : [0][0][0][0]
+        encoder         : Lavc61.3.100 libx264
+[in#2 @ 0x2c766f00] Error opening input: No such file or directory
+Error opening input file ./demo_outputs/zoo/demo_zoo/nbg_zoo/Horse#HorseALL-FeetUp_y30/Horse_Horse_pose_compare_front.mp4.
+Error opening input files: No such file or directory
+[WARN] ffmpeg concatenation failed: Command '['/usr/local/lib/python3.13/dist-packages/imageio_ffmpeg/binaries/ffmpeg-linux-x86_64-v7.0.2', '-y', '-i', './demo_outputs/zoo/demo_zoo/nbg_zoo/Horse#HorseALL-FeetUp_y30/Horse_Horse_pose_compare_image.mp4', '-i', './demo_outputs/zoo/demo_zoo/nbg_zoo/Horse#HorseALL-FeetUp_y30/Horse_Horse_pose_compare_camera.mp4', '-i', './demo_outputs/zoo/demo_zoo/nbg_zoo/Horse#HorseALL-FeetUp_y30/Horse_Horse_pose_compare_front.mp4', '-i', './demo_outputs/zoo/demo_zoo/nbg_zoo/Horse#HorseALL-FeetUp_y30/Horse_Horse_pose_compare_side.mp4', '-filter_complex', '[0:v][1:v][2:v][3:v]hstack=inputs=4[v]', '-map', '[v]', '-c:v', 'libx264', '-crf', '18', '-preset', 'fast', '-pix_fmt', 'yuv420p', './demo_outputs/zoo/demo_zoo/nbg_zoo/Horse#HorseALL-FeetUp_y30/Horse_Horse_pose_compare.mp4']' returned non-zero exit status 254.
+[INFO] Separate videos are still available.
+[DONE] Finished MP4 (NORMAL mode)
+Detected species: Horse
+--- Paths configured ---
+Template BVH path:   ./demo/data/zoo1030/characters_fix_facezplus/Horse/Horse_ffs.bvh
+Base mesh path:      ./demo/data/zoo1030/characters_fix_facezplus/Horse/base_mesh.obj
+Skin weight path:    ./demo/data/zoo1030/characters_fix_facezplus/Horse/skinning_weights.npy
+Output BVH path:     ./demo_outputs/zoo/demo_zoo/nbg_zoo/Horse#HorseALL-FeetUp_y30/Horse_Horse_rot6d_pred.bvh
+BVH saved to ./demo_outputs/zoo/demo_zoo/nbg_zoo/Horse#HorseALL-FeetUp_y30/Horse_Horse_rot6d_pred.bvh
+Detected species: Horse
+--- Paths configured ---
+Template BVH path:   ./demo/data/zoo1030/characters_fix_facezplus/Horse/Horse_ffs.bvh
+Base mesh path:      ./demo/data/zoo1030/characters_fix_facezplus/Horse/base_mesh.obj
+Skin weight path:    ./demo/data/zoo1030/characters_fix_facezplus/Horse/skinning_weights.npy
+Output BVH path:     ./demo_outputs/zoo/demo_zoo/nbg_zoo/Horse#HorseALL-FeetUp_y30/Horse_rot6d_gt.bvh
+BVH saved to ./demo_outputs/zoo/demo_zoo/nbg_zoo/Horse#HorseALL-FeetUp_y30/Horse_rot6d_gt.bvh
+12/23/2026 15:40:59 - WARNING - utils.logger - Blender path None does not exist. Skipping video export.
+12/23/2026 15:40:59 - INFO - utils.logger - [METRIC] MPJPE (mm): 0.029810
+12/23/2026 15:40:59 - INFO - utils.logger - [METRIC] MPJPE (mm): 0.072000
+12/23/2026 15:40:59 - INFO - utils.logger - [nbg_zoo] Jaguar#Jaguar-Run_y60: 34 frames -> 推理
+/kaggle/working/MocapAnything/preprocess/image_process.py:106: UserWarning: Only one label was provided to `remove_small_objects`. Did you mean to use a boolean array?
+  cleaned_alpha = remove_small_objects(labeled_alpha, min_size=200)
+[Info] Extracted image_embed shape: (34, 257, 1024)
+12/23/2026 15:41:07 - INFO - utils.logger - [EVALMETRIC] Jaguar#Jaguar-Run_y60 pose_mpjpe=0.059109 pose_mpjve=0.016065 rot_l1=0.062808 rot_l2=0.012351 angle_l1=11.4906 fk_l1=6.676765
+12/23/2026 15:41:07 - INFO - utils.logger - [Inference] Completed inference for Jaguar#Jaguar-Run_y60
+12/23/2026 15:41:07 - INFO - utils.logger - [Complete] Saved pose predictions to ./demo_outputs/zoo/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60
+[INFO] Using skeleton structure: ./demo/data/zoo1030/bvh/Jaguar#Jaguar-Run/y30.bvh, valid joints=150, valid chains=12
+12/23/2026 15:41:08 - INFO - matplotlib.animation - Animation.save using <class 'matplotlib.animation.FFMpegWriter'>
+12/23/2026 15:41:08 - INFO - matplotlib.animation - MovieWriter._run: running command: /usr/local/lib/python3.13/dist-packages/imageio_ffmpeg/binaries/ffmpeg-linux-x86_64-v7.0.2 -f rawvideo -vcodec rawvideo -s 400x400 -pix_fmt rgba -framerate 15 -loglevel error -i pipe: -vcodec h264 -pix_fmt yuv420p -b 4000k -y './demo_outputs/zoo/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/Jaguar_Jaguar_pose_compare_camera.mp4'
+[DONE] Saved camera view → ./demo_outputs/zoo/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/Jaguar_Jaguar_pose_compare_camera.mp4
+12/23/2026 15:41:12 - INFO - matplotlib.animation - Animation.save using <class 'matplotlib.animation.FFMpegWriter'>
+12/23/2026 15:41:12 - INFO - matplotlib.animation - MovieWriter._run: running command: /usr/local/lib/python3.13/dist-packages/imageio_ffmpeg/binaries/ffmpeg-linux-x86_64-v7.0.2 -f rawvideo -vcodec rawvideo -s 400x400 -pix_fmt rgba -framerate 15 -loglevel error -i pipe: -vcodec h264 -pix_fmt yuv420p -b 4000k -y './demo_outputs/zoo/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/Jaguar_Jaguar_pose_compare_side.mp4'
+[DONE] Saved side view → ./demo_outputs/zoo/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/Jaguar_Jaguar_pose_compare_side.mp4
+12/23/2026 15:41:17 - INFO - matplotlib.animation - Animation.save using <class 'matplotlib.animation.FFMpegWriter'>
+12/23/2026 15:41:17 - INFO - matplotlib.animation - MovieWriter._run: running command: /usr/local/lib/python3.13/dist-packages/imageio_ffmpeg/binaries/ffmpeg-linux-x86_64-v7.0.2 -f rawvideo -vcodec rawvideo -s 400x400 -pix_fmt rgba -framerate 15 -loglevel error -i pipe: -vcodec h264 -pix_fmt yuv420p -b 4000k -y './demo_outputs/zoo/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/Jaguar_Jaguar_pose_compare_image.mp4'
+[DONE] Saved image view → ./demo_outputs/zoo/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/Jaguar_Jaguar_pose_compare_image.mp4
+ffmpeg version 7.0.2-static https://johnvansickle.com/ffmpeg/  Copyright (c) 2000-2024 the FFmpeg developers
+  built with gcc 8 (Debian 8.3.0-6)
+  configuration: --enable-gpl --enable-version3 --enable-static --disable-debug --disable-ffplay --disable-indev=sndio --disable-outdev=sndio --cc=gcc --enable-fontconfig --enable-frei0r --enable-gnutls --enable-gmp --enable-libgme --enable-gray --enable-libaom --enable-libfribidi --enable-libass --enable-libvmaf --enable-libfreetype --enable-libmp3lame --enable-libopencore-amrnb --enable-libopencore-amrwb --enable-libopenjpeg --enable-librubberband --enable-libsoxr --enable-libspeex --enable-libsrt --enable-libvorbis --enable-libopus --enable-libtheora --enable-libvidstab --enable-libvo-amrwbenc --enable-libvpx --enable-libwebp --enable-libx264 --enable-libx265 --enable-libxml2 --enable-libdav1d --enable-libxvid --enable-libzvbi --enable-libzimg
+  libavutil      59.  8.100 / 59.  8.100
+  libavcodec     61.  3.100 / 61.  3.100
+  libavformat    61.  1.100 / 61.  1.100
+  libavdevice    61.  1.100 / 61.  1.100
+  libavfilter    10.  1.100 / 10.  1.100
+  libswscale      8.  1.100 /  8.  1.100
+  libswresample   5.  1.100 /  5.  1.100
+  libpostproc    58.  1.100 / 58.  1.100
+Input #0, mov,mp4,m4a,3gp,3g2,mj2, from './demo_outputs/zoo/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/Jaguar_Jaguar_pose_compare_image.mp4':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2avc1mp41
+    encoder         : Lavf61.1.100
+  Duration: 00:00:02.27, start: 0.000000, bitrate: 672 kb/s
+  Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 400x400, 668 kb/s, 15 fps, 15 tbr, 15360 tbn (default)
+      Metadata:
+        handler_name    : VideoHandler
+        vendor_id       : [0][0][0][0]
+        encoder         : Lavc61.3.100 libx264
+Input #1, mov,mp4,m4a,3gp,3g2,mj2, from './demo_outputs/zoo/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/Jaguar_Jaguar_pose_compare_camera.mp4':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2avc1mp41
+    encoder         : Lavf61.1.100
+  Duration: 00:00:02.27, start: 0.000000, bitrate: 848 kb/s
+  Stream #1:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 400x400, 843 kb/s, 15 fps, 15 tbr, 15360 tbn (default)
+      Metadata:
+        handler_name    : VideoHandler
+        vendor_id       : [0][0][0][0]
+        encoder         : Lavc61.3.100 libx264
+[in#2 @ 0x3a088800] Error opening input: No such file or directory
+Error opening input file ./demo_outputs/zoo/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/Jaguar_Jaguar_pose_compare_front.mp4.
+Error opening input files: No such file or directory
+[WARN] ffmpeg concatenation failed: Command '['/usr/local/lib/python3.13/dist-packages/imageio_ffmpeg/binaries/ffmpeg-linux-x86_64-v7.0.2', '-y', '-i', './demo_outputs/zoo/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/Jaguar_Jaguar_pose_compare_image.mp4', '-i', './demo_outputs/zoo/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/Jaguar_Jaguar_pose_compare_camera.mp4', '-i', './demo_outputs/zoo/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/Jaguar_Jaguar_pose_compare_front.mp4', '-i', './demo_outputs/zoo/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/Jaguar_Jaguar_pose_compare_side.mp4', '-filter_complex', '[0:v][1:v][2:v][3:v]hstack=inputs=4[v]', '-map', '[v]', '-c:v', 'libx264', '-crf', '18', '-preset', 'fast', '-pix_fmt', 'yuv420p', './demo_outputs/zoo/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/Jaguar_Jaguar_pose_compare.mp4']' returned non-zero exit status 254.
+[INFO] Separate videos are still available.
+[DONE] Finished MP4 (NORMAL mode)
+Detected species: Jaguar
+--- Paths configured ---
+Template BVH path:   ./demo/data/zoo1030/characters_fix_facezplus/Jaguar/Jaguar_ffs.bvh
+Base mesh path:      ./demo/data/zoo1030/characters_fix_facezplus/Jaguar/base_mesh.obj
+Skin weight path:    ./demo/data/zoo1030/characters_fix_facezplus/Jaguar/skinning_weights.npy
+Output BVH path:     ./demo_outputs/zoo/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/Jaguar_Jaguar_rot6d_pred.bvh
+BVH saved to ./demo_outputs/zoo/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/Jaguar_Jaguar_rot6d_pred.bvh
+Detected species: Jaguar
+--- Paths configured ---
+Template BVH path:   ./demo/data/zoo1030/characters_fix_facezplus/Jaguar/Jaguar_ffs.bvh
+Base mesh path:      ./demo/data/zoo1030/characters_fix_facezplus/Jaguar/base_mesh.obj
+Skin weight path:    ./demo/data/zoo1030/characters_fix_facezplus/Jaguar/skinning_weights.npy
+Output BVH path:     ./demo_outputs/zoo/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/Jaguar_rot6d_gt.bvh
+BVH saved to ./demo_outputs/zoo/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/Jaguar_rot6d_gt.bvh
+12/23/2026 15:41:19 - WARNING - utils.logger - Blender path None does not exist. Skipping video export.
+12/23/2026 15:41:19 - INFO - utils.logger - [METRIC] MPJPE (mm): 0.034976
+12/23/2026 15:41:19 - INFO - utils.logger - [METRIC] MPJPE (mm): 0.055439
+12/23/2026 15:41:19 - INFO - utils.logger - [DONE] 成功 5 / 失败 0

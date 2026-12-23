@@ -1,0 +1,74 @@
+{
+  "input_video": "kanagawa_peck_subclip_f44_89.mp4",
+  "input_sha256": "6c0b24ebbf2d808950c118ee922b4895943376d017ae6e892fd33c7bde95cd03",
+  "morphology": "avian",
+  "motion_mode": "measured_video_only_no_sine_generation",
+  "pose_backend": "local_onnx",
+  "pose_model_file": "avian_bird_resnet50_v1_int8.onnx",
+  "pose_model_sha256": "4a7c6d28b39f4e77fcd89dac948e195172643d39ef9df5e566e39775d2fb9940",
+  "detector_model_file": "object_detection_yolox_2022nov.onnx",
+  "detected_viewpoint": "monocular",
+  "detected_posture_mode": "ground_walking_folded_wings",
+  "tracking_gap_frames": 8,
+  "bbox_sources": {
+    "yolox_detected": 38,
+    "tracked_from_last_good": 8
+  },
+  "median_bill_confidence": 0.0435,
+  "inferred_held_frame_counts": {
+    "bill": 42,
+    "head": 41,
+    "neck": 19,
+    "back": 0,
+    "hips": 0,
+    "lw_base": 0,
+    "lw_mid": 46,
+    "lw_tip": 46,
+    "rw_base": 0,
+    "rw_mid": 46,
+    "rw_tip": 46,
+    "tail": 2,
+    "l_foot": 0,
+    "r_foot": 0
+  },
+  "inferred_wingtip_frames": {
+    "left": 46,
+    "right": 46
+  },
+  "per_joint_visibility": {
+    "Beak": "OCCLUDED_INFERRED_FROM_GAIT_AND_SYMMETRY",
+    "Chest": "2D_TRACKED_DEPTH_INFERRED",
+    "Head": "2D_TRACKED_DEPTH_INFERRED",
+    "Hips": "2D_TRACKED_DEPTH_INFERRED",
+    "LeftAnkle": "2D_TRACKED_DEPTH_INFERRED",
+    "LeftFoot": "2D_TRACKED_DEPTH_INFERRED",
+    "LeftKnee": "2D_TRACKED_DEPTH_INFERRED",
+    "LeftThigh": "2D_TRACKED_DEPTH_INFERRED",
+    "LeftToes": "2D_TRACKED_DEPTH_INFERRED",
+    "LeftWing_Base": "2D_TRACKED_DEPTH_INFERRED",
+    "LeftWing_Mid": "2D_TRACKED_DEPTH_INFERRED",
+    "LeftWing_Tip": "OCCLUDED_INFERRED_FROM_GAIT_AND_SYMMETRY",
+    "Neck": "2D_TRACKED_DEPTH_INFERRED",
+    "RightAnkle": "2D_TRACKED_DEPTH_INFERRED",
+    "RightFoot": "2D_TRACKED_DEPTH_INFERRED",
+    "RightKnee": "2D_TRACKED_DEPTH_INFERRED",
+    "RightThigh": "2D_TRACKED_DEPTH_INFERRED",
+    "RightToes": "2D_TRACKED_DEPTH_INFERRED",
+    "RightWing_Base": "2D_TRACKED_DEPTH_INFERRED",
+    "RightWing_Mid": "2D_TRACKED_DEPTH_INFERRED",
+    "RightWing_Tip": "OCCLUDED_INFERRED_FROM_GAIT_AND_SYMMETRY",
+    "Spine": "2D_TRACKED_DEPTH_INFERRED",
+    "Tail_1": "2D_TRACKED_DEPTH_INFERRED",
+    "Tail_2": "2D_TRACKED_DEPTH_INFERRED",
+    "Tail_3": "2D_TRACKED_DEPTH_INFERRED"
+  },
+  "occluded_far_side_joints": [
+    "Beak",
+    "LeftWing_Tip",
+    "RightWing_Tip"
+  ],
+  "limitations": [
+    "Monocular single-camera video cannot directly observe hidden depth or far-side occluded joints."
+  ],
+  "license_notice": "RESEARCH_BENCHMARK_ONLY (CUB-200-2011; commercial retrain requires licensed chicken dataset + clean backbone)"
+}

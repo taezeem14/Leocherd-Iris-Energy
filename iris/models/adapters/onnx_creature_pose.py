@@ -542,25 +542,28 @@ class ONNXAvianPoseEstimator:
 
         h, w = frames[0][0].shape[:2]
         grays = [cv2.cvtColor(rgb, cv2.COLOR_RGB2GRAY) for rgb, _, _ in frames]
-        # Pass 1: run YOLOX bird detector on every frame (replace central-crop fallback with tracked box!)
-        raw_dets: List[Optional[Dict[str, Any]]] = []
+        # Pass 1: run YOLOX bird detector on every frame & filter degenerate flat strips
+        raw_dets: List[List[Dict[str, Any]]] = []
         det_hits = 0
         detected_labels: Dict[str, int] = {}
         box_sources: Dict[str, int] = {}
         for t, (rgb, _, _) in enumerate(frames):
             dets = self.detector.detect(rgb, allowed_class_ids=AVIAN_COCO_IDS)
-            raw_dets.append(dets[0] if dets else None)
-            # Store all candidates inside attribute only when tracking
-            if dets:
+            valid_dets = [
+                d for d in dets
+                if (d["bbox_xyxy"][2] - d["bbox_xyxy"][0]) >= 0.08 * w
+                and (d["bbox_xyxy"][3] - d["bbox_xyxy"][1]) >= 0.12 * h
+            ]
+            if valid_dets:
                 det_hits += 1
-            raw_dets[-1] = dets  # type: ignore[assignment]
+            raw_dets.append(valid_dets)
 
-        # Seed initial box from user override OR earliest valid detection (eliminates blind central crop!)
+        # Seed initial box from user override OR earliest valid non-degenerate detection
         first_det_idx = next((i for i, ds in enumerate(raw_dets) if ds), None)
         if initial_box is not None and len(initial_box) == 4:
             seed_box: Optional[List[float]] = [float(v) for v in initial_box]
         elif first_det_idx is not None:
-            seed_box = list(raw_dets[first_det_idx][0]["bbox_xyxy"])  # type: ignore[index]
+            seed_box = list(raw_dets[first_det_idx][0]["bbox_xyxy"])
         else:
             seed_box = None
 
@@ -569,13 +572,32 @@ class ONNXAvianPoseEstimator:
         prev_box: Optional[List[float]] = seed_box
         prev_gray: Optional[np.ndarray] = grays[0] if seed_box is not None else None
 
+        # Single-bird association gate: once locked onto a target bird, refuse jumping to a
+        # distant/differently-sized background bird (fixes multi-bird ID switches in kanagawa/yard!).
         for t in range(len(frames)):
-            dets = raw_dets[t] or []  # type: ignore[assignment]
+            dets = list(raw_dets[t])
+            if prev_box is not None and dets:
+                pw = max(12.0, prev_box[2] - prev_box[0])
+                ph = max(12.0, prev_box[3] - prev_box[1])
+                pcx, pcy = 0.5 * (prev_box[0] + prev_box[2]), 0.5 * (prev_box[1] + prev_box[3])
+                p_area = pw * ph
+                p_diag = math.hypot(pw, ph)
+                matched = []
+                for d in dets:
+                    bx = d["bbox_xyxy"]
+                    bw, bh = max(1.0, bx[2] - bx[0]), max(1.0, bx[3] - bx[1])
+                    cx, cy = 0.5 * (bx[0] + bx[2]), 0.5 * (bx[1] + bx[3])
+                    iou = _bbox_iou(prev_box, bx)
+                    cdist = math.hypot(cx - pcx, cy - pcy) / max(p_diag, 1.0)
+                    area_ratio = (bw * bh) / max(p_area, 1.0)
+                    if (iou >= 0.15 or cdist <= 0.35) and (0.42 <= area_ratio <= 2.40):
+                        matched.append((iou, d))
+                dets = [d for _, d in matched]
             if dets:
                 if prev_box is not None:
                     best_det = max(
                         dets,
-                        key=lambda d: (0.65 * _bbox_iou(prev_box, d["bbox_xyxy"]) + 0.35 * d["score"]),
+                        key=lambda d: (0.75 * _bbox_iou(prev_box, d["bbox_xyxy"]) + 0.25 * d["score"]),
                     )
                 else:
                     best_det = dets[0]
@@ -607,6 +629,11 @@ class ONNXAvianPoseEstimator:
 
         frames_payload: List[Dict[str, Any]] = []
         kpts_all = np.zeros((len(frames), len(CUB_AVIAN_KEYPOINT_NAMES), 3), dtype=np.float32)
+        crop_writer = None
+        crop_mp4_path = (save_pose_json.parent / "single_bird_crop.mp4") if save_pose_json is not None else None
+        if crop_mp4_path is not None:
+            crop_mp4_path.parent.mkdir(parents=True, exist_ok=True)
+            crop_writer = cv2.VideoWriter(str(crop_mp4_path), cv2.VideoWriter_fourcc(*"mp4v"), float(fps), (self.input_size, self.input_size))
 
         for t, (rgb, f_idx, ts) in enumerate(frames):
             chosen_box = bboxes_used[t]
@@ -617,6 +644,10 @@ class ONNXAvianPoseEstimator:
             side = max(bw, bh) * 1.25
             mat = _affine_crop_matrix(center, side, self.input_size)
             patch = cv2.warpAffine(rgb, mat, (self.input_size, self.input_size), flags=cv2.INTER_LINEAR)
+            if crop_writer is not None:
+                crop_bgr = cv2.cvtColor(patch, cv2.COLOR_RGB2BGR)
+                cv2.putText(crop_bgr, f"f{f_idx} {chosen_label[:12]}", (6, 18), cv2.FONT_HERSHEY_SIMPLEX, 0.45, (0, 255, 255), 1, cv2.LINE_AA)
+                crop_writer.write(crop_bgr)
             x_in = ((patch.astype(np.float32) / 255.0 - IMAGENET_MEAN) / IMAGENET_STD).transpose(2, 0, 1)[None]
             hms = self.pose_session.run([self.pose_out], {self.pose_in: x_in})[0][0]
             kpts = _decode_heatmaps(hms, cv2.invertAffineTransform(mat), self.input_size)
@@ -640,6 +671,9 @@ class ONNXAvianPoseEstimator:
                 "detector_label": chosen_label,
                 "keypoints_2d": kp_dict,
             })
+
+        if crop_writer is not None:
+            crop_writer.release()
 
         inferred_mode = posture_mode or self._infer_posture_mode(clip_name, kpts_all, bboxes_used, h, w)
         confs = kpts_all[:, :, 2]

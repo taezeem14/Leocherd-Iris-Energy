@@ -1,0 +1,5 @@
+[transformers] You are using a model of type `sam2_video` to instantiate a model of type `sam2`. This may be expected if you are loading a checkpoint that shares a subset of the architecture (e.g., loading a `sam2_video` checkpoint into `Sam2Model`), but is otherwise not supported and can yield errors. Please verify that the checkpoint is compatible with the model you are instantiating.
+[SAM2] Loaded facebook/sam2.1-hiera-small (Apache-2.0) on cuda
+[SAM2] Masked IrisChicken#real_rooster_clear.mp4: 42 frames @ 15.0 FPS
+[SAM2] Masked IrisChicken#real_chicken_kanagawa_2025.mp4: 90 frames @ 15.0 FPS
+[SAM2] Masked IrisChicken#real_hen_and_chicks.mp4: 75 frames @ 15.0 FPS

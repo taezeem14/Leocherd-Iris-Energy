@@ -678,9 +678,10 @@ def cmd_creature_workflow(args: argparse.Namespace) -> None:
     cl_path = out_dir / "confidence_and_limitations_report.json"
     cl_path.write_text(json.dumps(cl_report, indent=2), encoding="utf-8")
 
-    blender_bin = Path(get_settings().blender_executable)
+    blender_exe = get_settings().blender_executable
+    blender_bin = Path(blender_exe) if blender_exe else None
     baked_fbx = False
-    if not args.skip_blender and blender_bin.exists():
+    if not args.skip_blender and blender_bin is not None and blender_bin.exists():
         project_root = Path(__file__).resolve().parent
         proc = subprocess.run(
             [

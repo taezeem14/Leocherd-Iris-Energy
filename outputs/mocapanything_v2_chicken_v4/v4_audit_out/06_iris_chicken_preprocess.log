@@ -1,0 +1,147 @@
+
+============================================================
+[1/15] move_fbx
+============================================================
+Processing: IrisChicken/
+Done.
+
+============================================================
+[2/15] fix_fbx_batch (Blender)
+============================================================
+==> Fixing 2 FBX files with 8 workers
+
+fix_fbx_analyze:   0%|          | 0/2 [00:00<?, ?it/s]FBX version: 7400
+FBX version: 7400
+Blender 4.2.3 LTS (hash 0e22e4fcea03 built 2024-10-14 23:31:34)
+Blender 4.2.3 LTS (hash 0e22e4fcea03 built 2024-10-14 23:31:34)
+
+Blender quit
+
+Blender quit
+
+fix_fbx_analyze:  50%|█████     | 1/2 [00:00<00:00,  1.16it/s]
+fix_fbx_analyze: 100%|██████████| 2/2 [00:00<00:00,  2.29it/s]
+==> fix_fbx_analyze: success=2, failed=0
+
+fix_fbx_export:   0%|          | 0/2 [00:00<?, ?it/s]FBX version: 7400
+
+FBX export starting... 'zoo/fixed_fbx/IrisChicken/IrisChicken-Walk.fbx'
+(bpy.data.armatures['Skin_avian'], 'POSE')
+export finished in 0.1925 sec.
+FBX version: 7400
+
+FBX export starting... 'zoo/fixed_fbx/IrisChicken/IrisChicken.fbx'
+(bpy.data.armatures['Skin_avian'], 'POSE')
+export finished in 0.1912 sec.
+Blender 4.2.3 LTS (hash 0e22e4fcea03 built 2024-10-14 23:31:34)
+Blender 4.2.3 LTS (hash 0e22e4fcea03 built 2024-10-14 23:31:34)
+
+Blender quit
+
+Blender quit
+
+fix_fbx_export:  50%|█████     | 1/2 [00:00<00:00,  1.15it/s]
+fix_fbx_export: 100%|██████████| 2/2 [00:00<00:00,  2.28it/s]
+==> fix_fbx_export: success=2, failed=0
+
+============================================================
+[3/15] extract_character_from_fbx (Blender)
+============================================================
+Writing to zoo/characters_fix_facezplus/IrisChicken/base_mesh.obj
+Packed image found:'reconstruction_3fec3143_diffuse.png.png'. Unpack and place the image in the same directory as the .MTL file.
+
+============================================================
+Character : IrisChicken
+  Base FBX  : IrisChicken.fbx
+  Animations: 1
+============================================================
+FBX version: 7400
+BVH Exported: zoo/characters_fix_facezplus/IrisChicken/rest.bvh frames:45
+
+✅ Exported BVH to zoo/characters_fix_facezplus/IrisChicken/rest.bvh
+FBX version: 7400
+Warning: No mesh data to join
+✅ Merged 1 meshes → Character_Mesh, triangulated
+BVH joints (25): ['Hips', 'Spine', 'Chest', 'Neck', 'Head', 'Beak', 'LeftWing_Base', 'LeftWing_Mid', 'LeftWing_Tip', 'RightWing_Base', 'RightWing_Mid', 'RightWing_Tip', 'LeftThigh', 'LeftKnee', 'LeftAnkle', 'LeftFoot', 'LeftToes', 'RightThigh', 'RightKnee', 'RightAnkle', 'RightFoot', 'RightToes', 'Tail_1', 'Tail_2', 'Tail_3']
+✅ Skinning weights saved, shape=(672, 25)
+--- Extracting textures ---
+🖼️ Exported embedded texture: reconstruction_3fec3143_diffuse.png.png
+✅ Exported base_mesh.obj/.mtl to zoo/characters_fix_facezplus/IrisChicken
+FBX version: 7400
+BVH Exported: zoo/motions/IrisChicken#IrisChicken-Walk.bvh frames:45
+
+✅ Exported BVH to zoo/motions/IrisChicken#IrisChicken-Walk.bvh
+✅ Done with IrisChicken
+
+============================================================
+[4/15] align_character_face_zplus
+============================================================
+==> Aligning 1 characters to +Z
+
+align_characters:   0%|          | 0/1 [00:00<?, ?it/s][DONE] IrisChicken, motions done=1, skip=0
+
+align_characters: 100%|██████████| 1/1 [00:00<00:00,  7.61it/s]
+align_characters: 100%|██████████| 1/1 [00:00<00:00,  7.59it/s]
+
+============================================================
+[5/15] rotate_bvh_parallel
+============================================================
+[rotate_bvh] source: zoo/motions_face_zplus -> zoo/bvh
+==> Processing 12 rotation tasks with 32 workers...
+
+Rotating BVH:   0%|          | 0/12 [00:00<?, ?it/s][DONE] IrisChicken#IrisChicken-Walk.bvh -> y30.bvh
+
+Rotating BVH:   8%|▊         | 1/12 [00:00<00:02,  5.46it/s][DONE] IrisChicken#IrisChicken-Walk.bvh -> y45.bvh
+[DONE] IrisChicken#IrisChicken-Walk.bvh -> y15.bvh
+[DONE] IrisChicken#IrisChicken-Walk.bvh -> y0.bvh
+[DONE] IrisChicken#IrisChicken-Walk.bvh -> y315.bvh
+[DONE] IrisChicken#IrisChicken-Walk.bvh -> y135.bvh
+
+Rotating BVH:  50%|█████     | 6/12 [00:00<00:00, 23.93it/s][DONE] IrisChicken#IrisChicken-Walk.bvh -> y225.bvh
+[DONE] IrisChicken#IrisChicken-Walk.bvh -> y90.bvh
+[DONE] IrisChicken#IrisChicken-Walk.bvh -> y75.bvh
+[DONE] IrisChicken#IrisChicken-Walk.bvh -> y270.bvh
+[DONE] IrisChicken#IrisChicken-Walk.bvh -> y60.bvh
+[DONE] IrisChicken#IrisChicken-Walk.bvh -> y180.bvh
+
+Rotating BVH: 100%|██████████| 12/12 [00:00<00:00, 38.31it/s]
+==> All BVH rotations completed.
+
+============================================================
+[6/15] extract_bvh_pose
+============================================================
+
+Processing BVH files:   0%|          | 0/12 [00:00<?, ?it/s]
+Processing BVH files:  50%|█████     | 6/12 [00:00<00:00, 55.38it/s]
+Processing BVH files: 100%|██████████| 12/12 [00:00<00:00, 58.38it/s]
+
+============================================================
+[7/15] build_species_info (T5)
+============================================================
+[warn] no joint name map given — joint names will be cleaned automatically.
+       That is correct for obj1k-style data, but it will NOT reproduce the
+       curated canonical names used by the released zoo1030 species_info.
+
+skeletons:   0%|          | 0/1 [00:00<?, ?it/s]
+skeletons: 100%|██████████| 1/1 [00:00<00:00, 159.16it/s]
+1 species
+Loading T5 encoder: t5-base on cuda
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+species_info:   0%|          | 0/1 [00:00<?, ?it/s]
+species_info: 100%|██████████| 1/1 [00:00<00:00,  2.66it/s]
+species_info: 100%|██████████| 1/1 [00:00<00:00,  2.66it/s]
+1 species -> zoo/species_info_dict.npy
+
+============================================================
+[8/15] build_scale_cache
+============================================================
+[INFO] pos_field = position
+
+scale cache:   0%|          | 0/1 [00:00<?, ?it/s]  IrisChicken      global_scale=0.005099  (npz used=12)
+
+scale cache: 100%|██████████| 1/1 [00:00<00:00, 65.24it/s]
+
+✅ wrote scale cache for 1 species -> zoo/cache/__mesh2pose1002_species_scale_cache.pkl
+
+Pipeline complete.
