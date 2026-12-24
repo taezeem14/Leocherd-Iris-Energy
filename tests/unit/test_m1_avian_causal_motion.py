@@ -222,3 +222,79 @@ def test_swap_studio_mesh_tolerates_missing_blender_executable(tmp_path, monkeyp
     rep = ss_mod.swap_studio_mesh(src, "preset:armored_ox", tmp_path / "out", run_blender=True)
     assert rep["status"] == "PASSED"
     assert rep["blender_and_fbx"]["ran"] is False
+
+
+def test_swap_studio_mesh_tolerates_missing_blender_and_node(tmp_path, monkeypatch):
+    """Regression test: clean Linux host without Blender OR Node/gltf-validator still passes via strict fallback."""
+    import shutil
+    from types import SimpleNamespace
+    import iris.rigging.studio_swap as ss_mod
+    from iris.export.blender import BlenderExporter
+    from iris.export.gltf import GltfExporter
+    from iris.morphology import MorphologyRegistry
+    from iris.retargeting.animation import SkeletalAnimation
+    from iris.rigging.skeleton import Skeleton
+
+    monkeypatch.setattr(ss_mod, "get_settings", lambda: SimpleNamespace(blender_executable=None))
+    monkeypatch.setattr(shutil, "which", lambda _name: None)
+    skel = Skeleton.from_morphology(MorphologyRegistry.get("quadruped"))
+    ts = np.arange(4, dtype=np.float32) / 15.0
+    root_t = np.tile(skel.joints["Pelvis"].rest_world_pos, (4, 1)).astype(np.float32)
+    rots = {jn: np.tile([1.0, 0.0, 0.0, 0.0], (4, 1)).astype(np.float32) for jn in skel.joints}
+    anim = SkeletalAnimation("T", 15.0, ts, "Pelvis", root_t, rots)
+    src = tmp_path / "src"
+    src.mkdir()
+    GltfExporter().export(skel, anim, str(src / "c.gltf"))
+    BlenderExporter().export(skel, anim, str(src / "c.blend"), execute_blender=False)
+    ss_mod.write_studio_rig_manifest(skel, src / "studio_rig_manifest.json", "quadruped", 15.0, 4)
+    rep = ss_mod.swap_studio_mesh(src, "preset:armored_ox", tmp_path / "out", run_blender=True)
+    assert rep["status"] == "PASSED"
+    assert rep["khronos_gltf"]["ran"] is False
+    assert rep["strict_gltf"]["ran"] is True
+    assert rep["strict_gltf"]["numErrors"] == 0
+    assert rep["blender_and_fbx"]["ran"] is False
+
+
+def test_quadruped_still_frame_has_zero_tail_sine():
+    """Verifies removal of quadruped tail sine wave across both learned lifter and silhouette estimator."""
+    import cv2
+    from iris.pose.quadruped import QuadrupedVideoPoseEstimator
+
+    # 1) Learned quadruped lifter (front-facing with low tail_base confidence -> previously triggered sin(t * 0.22) + Tail_Mid/Tip!)
+    kp0 = {
+        "nose": {"x_norm": 0.50, "y_norm": 0.42, "confidence": 0.90},
+        "neck_base": {"x_norm": 0.50, "y_norm": 0.36, "confidence": 0.88},
+        "front_left_thai": {"x_norm": 0.58, "y_norm": 0.54, "confidence": 0.85},
+        "front_left_paw": {"x_norm": 0.58, "y_norm": 0.86, "confidence": 0.85},
+        "front_right_thai": {"x_norm": 0.42, "y_norm": 0.54, "confidence": 0.85},
+        "front_right_paw": {"x_norm": 0.42, "y_norm": 0.86, "confidence": 0.85},
+        "tail_base": {"x_norm": 0.50, "y_norm": 0.34, "confidence": 0.05},
+        "back_left_paw": {"x_norm": 0.55, "y_norm": 0.80, "confidence": 0.05},
+        "back_right_paw": {"x_norm": 0.45, "y_norm": 0.80, "confidence": 0.05},
+    }
+    doc = {
+        "schema": "iris_learned_pose_2d_v1",
+        "morphology": "quadruped",
+        "width": 640,
+        "height": 480,
+        "keypoint_names": list(kp0.keys()),
+        "frames": [
+            {"frame_index": i, "timestamp_sec": i / 15.0, "bbox_xyxy": [180, 90, 460, 430], "keypoints_2d": kp0}
+            for i in range(24)
+        ],
+    }
+    seq, _, _ = LearnedCreaturePoseLifter().lift_from_dict(doc, morphology_override="quadruped")
+    for tail_j in ("Tail_Base", "Tail_Mid", "Tail_Tip"):
+        xs = [f.joints[tail_j].x for f in seq]
+        assert max(xs) - min(xs) < 1e-5, f"{tail_j} swayed {max(xs)-min(xs):.5f}m on repeated still frame!"
+
+    # 2) Silhouette quadruped estimator
+    rgb = np.full((240, 320, 3), 220, dtype=np.uint8)
+    cv2.rectangle(rgb, (100, 70), (220, 150), (40, 45, 55), -1)
+    cv2.rectangle(rgb, (112, 150), (132, 210), (40, 45, 55), -1)
+    cv2.rectangle(rgb, (188, 150), (208, 210), (40, 45, 55), -1)
+    frames = [(rgb, i, i / 15.0) for i in range(20)]
+    qseq = QuadrupedVideoPoseEstimator().estimate_batch(frames)
+    for tail_j in ("Tail_Base", "Tail_Mid", "Tail_Tip"):
+        xs = [f.joints[tail_j].x for f in qseq]
+        assert max(xs) - min(xs) < 1e-4, f"Silhouette {tail_j} swayed {max(xs)-min(xs):.5f}m on repeated still frame!"

@@ -284,7 +284,7 @@ class LearnedCreaturePoseLifter:
                 spine_z_back = z_travel - 0.40
                 spine_z_front = z_travel + 0.08
                 head_z = spine_z_front + 0.48
-                tail_x = sway_x + (0.04 * math.sin(t * 0.22) if tail_c < 0.25 else float((xy["tail_base"][t, 0] - thorax_x_n) * scale * 0.5))
+                tail_x = sway_x + (0.0 if tail_c < 0.25 else float((xy["tail_base"][t, 0] - thorax_x_n) * scale * 0.5))
             else:
                 # Side profile: map learned horizontal torso progression along Z/X cleanly
                 dir_sign = 1.0 if float(xy["nose"][t, 0] - xy["tail_base"][t, 0]) >= 0 else -1.0
@@ -358,8 +358,8 @@ class LearnedCreaturePoseLifter:
                 "Neck": np.array([neck_x, neck_y, spine_z_front + 0.28], dtype=np.float32),
                 "Head": np.array([head_x, head_y, head_z], dtype=np.float32),
                 "Tail_Base": np.array([tail_x, 0.68 + bob_y * 0.6, spine_z_back - 0.15], dtype=np.float32),
-                "Tail_Mid": np.array([tail_x + 0.03 * math.sin(t * 0.25), 0.54 + bob_y * 0.4, spine_z_back - 0.34], dtype=np.float32),
-                "Tail_Tip": np.array([tail_x + 0.06 * math.sin(t * 0.25 - 0.6), 0.38 + bob_y * 0.2, spine_z_back - 0.48], dtype=np.float32),
+                "Tail_Mid": np.array([tail_x, 0.54 + bob_y * 0.4, spine_z_back - 0.34], dtype=np.float32),
+                "Tail_Tip": np.array([tail_x, 0.38 + bob_y * 0.2, spine_z_back - 0.48], dtype=np.float32),
                 "FrontLeft_Scapula": fl_scap,
                 "FrontLeft_Knee": fl_mid,
                 "FrontLeft_Ankle": 0.42 * fl_mid + 0.58 * fl_end,

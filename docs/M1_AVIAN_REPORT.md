@@ -163,3 +163,16 @@ Command executed: `python scripts/verify_m1_avian.py --max-frames 45` (local leg
 1. **Human spot-check / replace pixel-grid labels:** Audit or re-click the 30+30 frames in [`scripts/label_chicken_frames.html`](../scripts/label_chicken_frames.html) and run on Mateen's private chicken clip once attached.
 2. **Re-run Kaggle V2 with fixed `IrisChicken_ffs.bvh` + box-prompted `SAM 2.1`:** Re-export `IrisChicken_ffs.bvh` at `+Y` up & `~1.0` world unit scale (matching `demo_zoo`'s `global_scale = 0.39–0.89`) and feed tracked YOLOX `input_boxes` to `Sam2VideoModel` so `kanagawa` never polarity-flips.
 3. **Commercial clean-room avian retrain (target `15 Jan 2027`):** Annotate **200–300+ licensed chicken frames** (incl. low-head pecking poses and feathered silkie legs) replacing `CUB-200-2011` (`RESEARCH_BENCHMARK_ONLY`).
+
+### 6.4 Follow-Up Fixes (`2026-12-24`, V2 Paused Pending Single-Clip Side-View Test)
+- **Single-clip private acceptance runner upgraded (`scripts/accept_chicken_video.py` & `scripts/eval_avian_causal_and_metrics.py`):** Accepts `--initial-box x1,y1,x2,y2`, `--labels <human_labels.json>`, and `--max-frames 0` (full clip up to 900 frames), outputting one continuous side-by-side MP4 (`three_panel_source_2d_3d.mp4`), `single_bird_crop.mp4`, `.blend`/`.fbx`/`.gltf`/`.glb`, and **`PCK@0.05` / `PCK@0.10` with the exact pixel distance each threshold allows** (`threshold * max(bbox_width, bbox_height)`):
+  - `real_rooster_clear` (`30f`, `134` samples): `PCK@0.05 = 38.81%` allows **`18.5–25.8 px` (median `22.3 px`)**; `PCK@0.10 = 90.30%` allows **`37.0–51.6 px` (median `44.6 px`)**. Observed median error: `25.15 px` (mean `28.73 px`).
+  - `real_chicken_kanagawa_2025` (`30f`, `106` samples): `PCK@0.05 = 43.40%` allows **`12.9–18.0 px` (median `14.55 px`)**; `PCK@0.10 = 75.47%` allows **`25.8–36.0 px` (median `29.1 px`)**. Observed median error: `15.82 px` (mean `34.55 px`).
+- **Linux mesh-swap fixes (`iris/rigging/studio_swap.py`, `iris/export/blender.py`, `tests/unit/test_product_workflow.py`):**
+  - `swap_studio_mesh()` now gracefully handles hosts missing `node` or `tools/gltf-validator/node_modules/gltf-validator` (in addition to missing Blender) by falling back honestly to pure-Python `validate_gltf_strict()` (`khronos_gltf.ran = false`, `strict_gltf.ran = true`).
+  - `BlenderExporter.export()` now actually honors `execute_blender=False`.
+  - Added `test_swap_studio_mesh_tolerates_missing_blender_and_node`.
+- **Quadruped tail sine waves removed (`iris/pose/learned_pose.py`, `iris/pose/quadruped.py`):**
+  - Deleted `0.04 * math.sin(t * 0.22)` (`tail_x`), `0.03 * math.sin(t * 0.25)` (`Tail_Mid`), and `0.06 * math.sin(t * 0.25 - 0.6)` (`Tail_Tip`) in `_lift_quadruped`, plus `0.045 * np.sin(0.38 * t + weight_shift)` in `QuadrupedVideoPoseEstimator`.
+  - Confirmed zero remaining time-based `sin`/`cos` anywhere under `iris/pose/*.py` and added `test_quadruped_still_frame_has_zero_tail_sine`.
+- **V2 & new feature work paused** pending receipt of Mateen's private side-view walking+pecking chicken MP4.

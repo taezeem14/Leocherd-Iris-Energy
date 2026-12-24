@@ -376,10 +376,11 @@ def _audit_blender_asset(asset_path: Path, is_fbx: bool = False) -> Dict[str, An
 
 
 def evaluate_hand_labels(pose_doc: Dict[str, Any], labels_path: Path) -> Dict[str, Any]:
-    """Evaluates predicted 2D keypoints against independent labelled frames (`PCK@0.10`, `PCK@0.05`, `NME`, `px`)."""
+    """Evaluates predicted 2D keypoints against labelled frames (`PCK@0.10`, `PCK@0.05`, allowed px thresholds, `NME`, `px`)."""
     labels = json.loads(labels_path.read_text(encoding="utf-8"))
     f_map = {int(fr["frame_index"]): fr for fr in pose_doc.get("frames", [])}
     hits_10, hits_05, norm_errs, px_errs = [], [], [], []
+    scales_px: List[float] = []
     per_kp_norm: Dict[str, List[float]] = {}
     per_kp_px: Dict[str, List[float]] = {}
     frames_evaluated = 0
@@ -405,6 +406,20 @@ def evaluate_hand_labels(pose_doc: Dict[str, Any], labels_path: Path) -> Dict[st
             per_kp_px.setdefault(kn, []).append(err_px)
         if matched_any:
             frames_evaluated += 1
+            scales_px.append(scale)
+
+    def _allowed_stats(mult: float) -> Optional[Dict[str, Any]]:
+        if not scales_px:
+            return None
+        vals = [s * mult for s in scales_px]
+        return {
+            "formula": f"{mult:.2f} * max(bbox_width, bbox_height)",
+            "min_px": round(float(np.min(vals)), 2),
+            "median_px": round(float(np.median(vals)), 2),
+            "mean_px": round(float(np.mean(vals)), 2),
+            "max_px": round(float(np.max(vals)), 2),
+        }
+
     return {
         "ran": bool(norm_errs),
         "labels_file": str(labels_path),
@@ -414,6 +429,8 @@ def evaluate_hand_labels(pose_doc: Dict[str, Any], labels_path: Path) -> Dict[st
         "samples": len(norm_errs),
         "pck_0_10": round(float(np.mean(hits_10)), 4) if hits_10 else None,
         "pck_0_05": round(float(np.mean(hits_05)), 4) if hits_05 else None,
+        "pck_0_10_allowed_px": _allowed_stats(0.10),
+        "pck_0_05_allowed_px": _allowed_stats(0.05),
         "nme": round(float(np.mean(norm_errs)), 4) if norm_errs else None,
         "mean_err_px": round(float(np.mean(px_errs)), 2) if px_errs else None,
         "median_err_px": round(float(np.median(px_errs)), 2) if px_errs else None,

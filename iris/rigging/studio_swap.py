@@ -671,14 +671,46 @@ def swap_studio_mesh(
             "compared_joints": len(common_j),
         }
 
-    # Khronos glTF-Validator check
+    # Khronos glTF-Validator check (gracefully falls back to pure-Python strict validation if node/validator unavailable)
+    import shutil
+
     val_rep = out_dir / "gltf_validation_report.json"
     project_root = Path(__file__).resolve().parent.parent.parent
-    subprocess.run(
-        ["node", str(project_root / "tools" / "gltf-validator" / "validate.mjs"), str(swapped_gltf), "--report", str(val_rep)],
-        capture_output=True, text=True, check=False,
-    )
-    k_issues = json.loads(val_rep.read_text(encoding="utf-8")).get("issues", {"numErrors": -1, "numWarnings": -1}) if val_rep.exists() else {"numErrors": -1, "numWarnings": -1}
+    val_script = project_root / "tools" / "gltf-validator" / "validate.mjs"
+    val_pkg = project_root / "tools" / "gltf-validator" / "node_modules" / "gltf-validator"
+    node_bin = shutil.which("node")
+    k_issues: Dict[str, Any]
+    strict_issues: Dict[str, Any] = {"ran": False}
+    if node_bin and val_script.exists() and val_pkg.exists():
+        subprocess.run(
+            [node_bin, str(val_script), str(swapped_gltf), "--report", str(val_rep)],
+            capture_output=True, text=True, check=False,
+        )
+        if val_rep.exists():
+            raw_issues = json.loads(val_rep.read_text(encoding="utf-8")).get("issues", {"numErrors": -1, "numWarnings": -1})
+            k_issues = {"ran": True, **raw_issues}
+        else:
+            k_issues = {"ran": False, "numErrors": None, "numWarnings": None, "reason": "Khronos validator did not write report"}
+    else:
+        missing = "node" if not node_bin else "tools/gltf-validator/node_modules/gltf-validator"
+        k_issues = {"ran": False, "numErrors": None, "numWarnings": None, "reason": f"{missing} unavailable"}
+
+    if k_issues.get("ran"):
+        validator_used = "khronos_gltf_validator"
+        validator_ok = (k_issues.get("numErrors", -1) == 0 and k_issues.get("numWarnings", -1) == 0)
+    else:
+        from scripts.validate_gltf_strict import validate_gltf_strict
+
+        strict_res = validate_gltf_strict(swapped_gltf, check_ibms=True)
+        strict_issues = {
+            "ran": True,
+            "numErrors": len(strict_res.errors),
+            "numWarnings": len(strict_res.warnings),
+            "errors": strict_res.errors,
+            "warnings": strict_res.warnings,
+        }
+        validator_used = "iris_strict_python_fallback"
+        validator_ok = (len(strict_res.errors) == 0 and len(strict_res.warnings) == 0)
 
     swapped_blend = out_dir / f"studio_{mesh_label}.blend"
     swapped_fbx = out_dir / f"studio_{mesh_label}.fbx"
@@ -707,11 +739,11 @@ def swap_studio_mesh(
     report = {
         "schema": "iris_studio_mesh_swap_report_v1",
         "status": "PASSED" if (
-            k_issues.get("numErrors", -1) == 0
-            and k_issues.get("numWarnings", -1) == 0
+            validator_ok
             and fk_delta["max_joint_rot_delta_deg"] < 0.05
             and fk_delta["bone_order_identical"]
         ) else "FAILED",
+        "validator_used": validator_used,
         "source_dir": str(src_dir),
         "replacement_mesh": mesh_spec,
         "swapped_mesh_stats": {
@@ -723,6 +755,7 @@ def swap_studio_mesh(
         "bone_binding_audit": bone_binding_audit,
         "rig_preservation": fk_delta,
         "khronos_gltf": k_issues,
+        "strict_gltf": strict_issues,
         "blender_and_fbx": blender_info,
         "outputs": {
             "manifest": str(out_dir / "studio_rig_manifest.json"),

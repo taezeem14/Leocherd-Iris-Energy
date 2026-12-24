@@ -500,8 +500,8 @@ class QuadrupedVideoPoseEstimator(BasePoseEstimator):
             bl_h, bl_k, bl_hk, bl_p = _solve_hind_leg("Left", bl_gait, bl_vel_val)
             br_h, br_k, br_hk, br_p = _solve_hind_leg("Right", br_gait, br_vel_val)
 
-            # 4. Tail (Occluded pendulum counter-sway driven by pelvis sway & stride)
-            tail_sway = float(-chest_sway_x * 1.4 + 0.045 * np.sin(0.38 * t + weight_shift))
+            # 4. Tail (coupled to measured pelvis lateral sway & weight shift; ZERO synthetic sine wave!)
+            tail_sway = float(-chest_sway_x * 1.4)
             tail_b = rest["Tail_Base"] + root_shift
             tail_m = rest["Tail_Mid"] + root_shift + np.array([tail_sway * 0.65, 0.02 * abs(weight_shift), 0.0], dtype=np.float32)
             tail_t = rest["Tail_Tip"] + root_shift + np.array([tail_sway * 1.35, 0.04 * abs(weight_shift), 0.0], dtype=np.float32)

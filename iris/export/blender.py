@@ -63,8 +63,9 @@ class BlenderExporter(BaseAssetExporter):
 
         settings = get_settings()
         blender_bin = settings.blender_executable
+        execute_blender = bool(kwargs.get("execute_blender", True))
 
-        if blender_bin and Path(blender_bin).exists():
+        if execute_blender and blender_bin and Path(blender_bin).exists():
             logger.info(f"Executing headless Blender build using: {blender_bin}")
             script_auto = settings.project_root / "blender" / "automate_rig.py"
 

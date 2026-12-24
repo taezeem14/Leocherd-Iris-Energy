@@ -149,7 +149,10 @@ def test_studio_rig_manifest_and_mesh_swap_preserves_exact_fk(tmp_path: Path) ->
     assert rep["rig_preservation"]["bone_order_identical"] is True
     assert rep["rig_preservation"]["max_joint_rot_delta_deg"] < 0.05
     assert rep["rig_preservation"]["max_joint_pos_delta_m"] < 1e-5
-    assert rep["khronos_gltf"]["numErrors"] == 0
+    if rep["khronos_gltf"].get("ran"):
+        assert rep["khronos_gltf"]["numErrors"] == 0
+    else:
+        assert rep["strict_gltf"]["numErrors"] == 0
 
     # 2) Swap via external custom OBJ mesh file
     obj_p = tmp_path / "custom_box.obj"
@@ -162,4 +165,7 @@ def test_studio_rig_manifest_and_mesh_swap_preserves_exact_fk(tmp_path: Path) ->
     rep_obj = swap_studio_mesh(src_dir, str(obj_p), tmp_path / "swap_obj", run_blender=False)
     assert rep_obj["status"] == "PASSED"
     assert rep_obj["rig_preservation"]["max_joint_rot_delta_deg"] < 0.05
-    assert rep_obj["khronos_gltf"]["numErrors"] == 0
+    if rep_obj["khronos_gltf"].get("ran"):
+        assert rep_obj["khronos_gltf"]["numErrors"] == 0
+    else:
+        assert rep_obj["strict_gltf"]["numErrors"] == 0
